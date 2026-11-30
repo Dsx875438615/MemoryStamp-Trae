@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# MemoryStamp is a static site with no private server routes.

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MemoryStamp">
-  <rect width="64" height="64" rx="14" fill="#232019" />
-  <text x="32" y="45" font-family="Georgia, 'Times New Roman', serif" font-size="38" fill="#f6f2ea" text-anchor="middle">M</text>
-  <rect x="18" y="51" width="28" height="2" rx="1" fill="#8a5a3b" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#262219"/>
+  <path d="M17 47V17h6.5l8.5 13 8.5-13H47v30h-6V27.5l-8.5 12.7h-1L23 27.5V47h-6Z" fill="#fbf8f2"/>
+  <circle cx="50" cy="14" r="4" fill="#a96b4f"/>
 </svg>

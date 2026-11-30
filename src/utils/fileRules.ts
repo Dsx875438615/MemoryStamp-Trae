@@ -1,24 +1,21 @@
 /**
- * Import rules for the Phase 1 PoC (spec §6.1, §11).
- * These checks are metadata-only. Actual decodability is verified by the
- * browser decode step, because a valid extension does not prove valid content.
+ * Import rules (spec §6.1, §11). These checks are metadata-only. Actual
+ * decodability is verified by the browser decode step, because a valid
+ * extension does not prove valid content.
  */
 
 export const MAX_FILE_BYTES = 50 * 1024 * 1024
 export const MAX_PHOTOS_PER_SESSION = 100
 
-export type FileKind = 'jpeg' | 'png'
+export type FileKind = 'jpeg' | 'png' | 'heic'
 
 export type FileRejectCode =
   | 'unsupported_type'
-  | 'heic_deferred'
   | 'file_too_large'
   | 'empty_file'
   | 'mime_mismatch'
 
-export type FileCheck =
-  | { ok: true; kind: FileKind }
-  | { ok: false; code: FileRejectCode; message: string }
+export type FileCheck = { ok: true; kind: FileKind } | { ok: false; code: FileRejectCode; message: string }
 
 interface FileLike {
   name: string
@@ -43,36 +40,31 @@ export function checkFile(file: FileLike): FileCheck {
   const isHeicExt = HEIC_EXT.test(ext)
   const isJpegMime = mime === 'image/jpeg' || mime === 'image/jpg' || mime === 'image/pjpeg'
   const isPngMime = mime === 'image/png'
-  const isHeicMime = mime === 'image/heic' || mime === 'image/heif' || mime === 'image/heic-sequence'
+  const isHeicMime =
+    mime === 'image/heic' ||
+    mime === 'image/heif' ||
+    mime === 'image/heic-sequence' ||
+    mime === 'image/heif-sequence'
 
   if (file.size <= 0) {
-    return { ok: false, code: 'empty_file', message: '这个文件是空的（0 字节）。' }
+    return { ok: false, code: 'empty_file', message: 'This file is empty (0 bytes).' }
   }
   if (file.size > MAX_FILE_BYTES) {
     return {
       ok: false,
       code: 'file_too_large',
-      message: `这个文件超过 50 MB 上限（当前 ${(file.size / 1024 / 1024).toFixed(1)} MB）。`,
+      message: `This file is larger than the 50 MB limit (${(file.size / 1024 / 1024).toFixed(1)} MB).`,
     }
   }
 
-  if (isHeicExt || isHeicMime) {
-    return {
-      ok: false,
-      code: 'heic_deferred',
-      message:
-        'HEIC/HEIF 支持安排在阶段 2，本阶段尚未验证。请改用 JPEG 或 PNG 副本。',
-    }
-  }
-
-  const extKind: FileKind | null = isJpegExt ? 'jpeg' : isPngExt ? 'png' : null
-  const mimeKind: FileKind | null = isJpegMime ? 'jpeg' : isPngMime ? 'png' : null
+  const extKind: FileKind | null = isJpegExt ? 'jpeg' : isPngExt ? 'png' : isHeicExt ? 'heic' : null
+  const mimeKind: FileKind | null = isJpegMime ? 'jpeg' : isPngMime ? 'png' : isHeicMime ? 'heic' : null
 
   if (extKind && mimeKind && extKind !== mimeKind) {
     return {
       ok: false,
       code: 'mime_mismatch',
-      message: `文件扩展名（${ext}）与浏览器报告的类型（${mime}）不一致，请检查文件。`,
+      message: `The file extension (${ext}) does not match the type reported by the browser (${mime}).`,
     }
   }
 
@@ -81,7 +73,7 @@ export function checkFile(file: FileLike): FileCheck {
     return {
       ok: false,
       code: 'unsupported_type',
-      message: '不支持这种文件类型。本验证项目目前只接受 JPEG 与 PNG 图片。',
+      message: 'This file type is not supported. Choose JPEG, PNG, HEIC, or HEIF photos.',
     }
   }
 
@@ -97,7 +89,7 @@ export function formatBytes(bytes: number): string {
 
 /** `holiday.jpg` -> `holiday_memorystamp.jpg` */
 export function buildExportFileName(originalFileName: string): string {
-  const base = originalFileName.replace(/\.[^.]+$/, '')
+  const base = originalFileName.replace(/\.[^.]+$/, '').replace(/[/\\]/g, '-')
   const safe = base.trim() || 'photo'
   return `${safe}_memorystamp.jpg`
 }

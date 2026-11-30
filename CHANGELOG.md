@@ -1,5 +1,72 @@
 # 更新日志
 
+## [1.0.0] — 2026-11-30
+
+V1.0 产品化：面向海外英语家庭的纪念照片工作台。核心闭环、HEIC、100 张批量、
+元数据安全与正式英文 UI 均已完成并在 Chromium 中自动化验证。
+
+### 新增
+
+- **HEIC / HEIF**
+  - 浏览器原生 `createImageBitmap` 优先；失败时懒加载 `heic-decode` + `libheif-js` WASM。
+  - 自实现最小 ISO-BMFF 解析，从 HEIF `Exif` item 提取 TIFF，再由 exifr 读取
+    `DateTimeOriginal`、GPS 与 Orientation（exifr 不能直接解析 HEIC 容器）。
+  - 解码像素已按容器方向摆正，渲染阶段强制 `orientation=1`，避免二次旋转。
+  - 真实 HEVC 编码样本（含 EXIF / GPS / 旋转与无 EXIF 两种）进入单元测试与 E2E。
+- **宝宝年龄**
+  - 按日历周年计算年 / 月 / 天；月末钳制；闰日规则 2024-02-29 → 2025-02-28 计 1 岁；
+    出生当天为 Day 0。
+  - 支持 `2 Years, 4 Months, 3 Days` 与 `2Y 4M 3D` 两种格式。
+- **批量处理与导出**
+  - 单次会话最多 100 张、单文件 50 MB；可多次追加；失败文件隔离，不影响其他照片。
+  - 有限并发队列（手机 1、桌面 2，低内存设备降为 1），results 保留原始索引。
+  - 每 25 张一个 ZIP（`memorystamp-part-01.zip` …），Web Worker 压缩；导出文件名
+    `_memorystamp.jpg` 并自动去重。
+  - 每张渲染后立即关闭 bitmap、释放 canvas 与 JPEG Blob；对象 URL 在删除 / 清空 /
+    重新导入 / 卸载时回收。
+- **英文产品 UI**
+  - 首页：Choose Photos 主按钮，Free / No sign-up / Photos stay on your device，
+    示例照片卡片展示日期条效果；HEIC 与隐私说明。
+  - 照片工作台：预览、横向缩略图、单张日期 / 时间 / 地点、模板与字段开关、
+    可展开的 EXIF 高级信息、导出进度与 ZIP 链接。
+  - 手机优先：预览在上、设置在下、底部固定 Create 栏；390px 无横向溢出。
+  - 帮助页 `/how-it-works/` 与隐私页 `/privacy/`；英文 SEO、OG、JSON-LD、robots。
+- **测试**
+  - 单元 / 集成测试增至 **101 项**（HEIC、年龄边界、日期格式、内容解析、队列、
+    分组命名、导入计划、偏好存储、ZIP）。
+  - Playwright Chromium E2E 扩展至 **91 项检查**（S0–S9），覆盖真实浏览器中的
+    单张闭环、HEIC、100 张批量、元数据回读、手机布局、子路径与全流程网络隐私。
+
+### 变更
+
+- 产品文案与界面语言统一为自然英文；模板更名为 Minimal White / Warm Diary / Dark Film。
+- EXIF 调试信息移入可展开的高级区域；GPS 坐标默认隐藏，需显式开启。
+- Vite 改为多页静态构建（首页、帮助、隐私），继续支持 `VITE_BASE_PATH` 根路径与
+  GitHub Pages 子路径。
+- 简化批量导出的尺寸校验：导出时由完整解码校验改为尺寸可选，批量逐张回读由
+  E2E 与单元测试负责，降低 100 张时的峰值内存。
+- 删除 PoC 测试页面 `src/poc/*` 与旧 E2E 脚本；产品工作台取代技术演示页。
+
+### 修复
+
+- 手机首页 8px 横向溢出（`overflow-x: clip`）。
+- 图库卡片图片高度不一致；Hero 大卡日期条被小卡遮挡。
+- 无 EXIF 时重复出现日期提示；`All 1 photos are ready` 单复数；导出禁用文案语法。
+- HEIC 双重旋转风险与 exifr 无法解析 HEIC 容器的问题。
+
+### 已验证
+
+- 类型检查通过；单元测试 **101/101**；两个时区各 **101/101**。
+- 根路径构建 E2E **91/91**；`/MemoryStamp-Trae/` 子路径构建 E2E **91/91**。
+- 100 张导入约 2.1–2.3 秒、导出约 1.9 秒；JS 堆约 8–10 MB；4 个 ZIP 各 25 张；
+  100 张日期保留、GPS 零泄漏、方向全部重置。
+- GitHub Pages 线上地址 E2E 于本次提交前为 43/43（V0.3 版本）；V1.0 推送后将重新验收。
+
+### 未验证
+
+- iPhone Safari、Android Chrome 实机；Safari 原生 HEIC 解码路径；Edge 单独实机。
+- Cloudflare Pages 实际部署；48MP / 50MB 单张与 100 张高清照片的峰值内存。
+
 ## [0.3.0] — 2026-11-30
 
 界面、文档与测试输出统一为中文；GitHub Pages 已完成部署并通过线上验收。

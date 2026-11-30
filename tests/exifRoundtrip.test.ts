@@ -97,7 +97,7 @@ describe('JPEG export EXIF round trip', () => {
     expect(payload.dateTimeOriginalWritten).toBe(false)
     expect(parsed?.DateTimeOriginal).toBeUndefined()
     expect(parsed?.Orientation).toBe(1)
-    expect(payload.notes.join(' ')).toContain('未编造拍摄时间')
+    expect(payload.notes.join(' ')).toContain('no capture time was invented')
   })
 
   it('refuses to write an invalid date value', async () => {
@@ -106,7 +106,7 @@ describe('JPEG export EXIF round trip', () => {
       exifDateTime: '2023:02:29 10:00:00',
     })
     expect(payload.dateTimeOriginalWritten).toBe(false)
-    expect(payload.notes.join(' ')).toContain('不是有效的 EXIF 格式')
+    expect(payload.notes.join(' ')).toContain('not in valid EXIF form')
 
     const exported = insertExif(makeJpeg(80, 60), payload.bytes as string)
     const parsed = await parseRaw(exported)

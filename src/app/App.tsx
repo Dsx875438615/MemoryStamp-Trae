@@ -1,0 +1,870 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import SiteHeader from '@/app/components/SiteHeader'
+import SiteFooter from '@/app/components/SiteFooter'
+import Hero from '@/app/components/Hero'
+import ExampleGallery from '@/app/components/ExampleGallery'
+import { ClosingCall, HowStrip, PrivacyBand } from '@/app/components/MarketingSections'
+import PhotoStrip from '@/app/components/PhotoStrip'
+import EditorPanel from '@/app/components/EditorPanel'
+import ExportPanel from '@/app/components/ExportPanel'
+import type {
+  ExportFailure,
+  ExportState,
+  ImportState,
+  PhotoKind,
+  PhotoRecord,
+  ZipPart,
+} from '@/app/types'
+import { planImport } from '@/features/import/importPlan'
+import { createThumbnailUrl } from '@/features/import/thumbnail'
+import { readHeicPhotoMetadata, readPhotoMetadata } from '@/features/exif/readMetadata'
+import { decodeHeicBytes } from '@/features/heic/decodeHeic'
+import { decodeRasterFile } from '@/features/decode/decodeRaster'
+import { getOrientationTransform } from '@/features/render/orientation'
+import { renderStampedPhoto } from '@/features/render/renderStamp'
+import {
+  buildStampNotices,
+  resolveStampContent,
+  type StampNotice,
+  type StampSettings,
+  type StampSource,
+} from '@/features/stamp/content'
+import { loadPreferences, savePreferences, browserStorage } from '@/features/settings/preferences'
+import { exportStampedJpeg, verifyExportedJpeg, type DateWriteMode } from '@/features/export/exportJpeg'
+import { createGroupZip } from '@/features/export/zipExport'
+import { assignUniqueExportNames, planZipParts } from '@/features/batch/names'
+import { defaultConcurrency, runQueue } from '@/features/batch/queue'
+import { buildExifDateTime, isValidDateInput } from '@/utils/exifDate'
+import { canvasToBlob, releaseCanvas } from '@/utils/canvas'
+
+const INITIAL_IMPORT: ImportState = {
+  active: false,
+  total: 0,
+  done: 0,
+  currentFile: '',
+  failures: [],
+}
+
+const INITIAL_EXPORT: ExportState = {
+  status: 'idle',
+  total: 0,
+  completed: 0,
+  succeeded: 0,
+  failed: 0,
+  currentFile: '',
+  parts: [],
+  failures: [],
+}
+
+let photoCounter = 0
+
+function newPhotoId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
+  }
+  photoCounter += 1
+  return `photo-${Date.now()}-${photoCounter}`
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error)
+}
+
+function normalizeTimeInput(value: string): string | undefined {
+  if (!value) return undefined
+  if (/^\d{2}:\d{2}:\d{2}$/.test(value)) return value
+  if (/^\d{2}:\d{2}$/.test(value)) return `${value}:00`
+  return undefined
+}
+
+function effectiveDateOf(photo: PhotoRecord): string | undefined {
+  if (isValidDateInput(photo.editedDate)) return photo.editedDate
+  return photo.metadata.status === 'valid' ? photo.metadata.parsedDate : undefined
+}
+
+function effectiveTimeOf(photo: PhotoRecord): string | undefined {
+  if (!effectiveDateOf(photo)) return undefined
+  if (isValidDateInput(photo.editedDate)) return normalizeTimeInput(photo.editedTime)
+  return photo.metadata.hasTime ? photo.metadata.parsedTime : undefined
+}
+
+function sourceOf(photo: PhotoRecord): StampSource {
+  const manual = isValidDateInput(photo.editedDate)
+  return {
+    effectiveDate: effectiveDateOf(photo),
+    effectiveTime: effectiveTimeOf(photo),
+    dateOrigin: manual ? 'manual' : photo.metadata.status === 'valid' ? 'exif' : 'none',
+    locationLabel: photo.locationLabel,
+    gps: photo.metadata.gps,
+  }
+}
+
+async function decodePhoto(photo: PhotoRecord): Promise<{ bitmap: ImageBitmap; orientation: number }> {
+  if (photo.kind === 'heic') {
+    const bytes = new Uint8Array(await photo.file.arrayBuffer())
+    const decoded = await decodeHeicBytes(bytes)
+    return { bitmap: decoded.bitmap, orientation: 1 }
+  }
+  const bitmap = await decodeRasterFile(photo.file, photo.kind === 'png' ? 'png' : 'jpeg')
+  return { bitmap, orientation: photo.orientation }
+}
+
+async function loadPhotoRecord(file: File, kind: PhotoKind): Promise<PhotoRecord> {
+  let metadata
+  let bitmap: ImageBitmap
+  let decoder: PhotoRecord['decoder']
+
+  if (kind === 'heic') {
+    const bytes = new Uint8Array(await file.arrayBuffer())
+    const decoded = await decodeHeicBytes(bytes)
+    metadata = await readHeicPhotoMetadata(bytes)
+    bitmap = decoded.bitmap
+    decoder = decoded.decoder
+  } else {
+    metadata = await readPhotoMetadata(file)
+    bitmap = await decodeRasterFile(file, kind)
+  }
+
+  const renderOrientation = kind === 'heic' ? 1 : metadata.orientation
+  const transform = getOrientationTransform(renderOrientation, bitmap.width, bitmap.height)
+  try {
+    const thumbnailUrl = await createThumbnailUrl(bitmap, renderOrientation)
+    return {
+      id: newPhotoId(),
+      file,
+      fileName: file.name,
+      mimeType: file.type || `image/${kind}`,
+      size: file.size,
+      kind,
+      width: transform.outputWidth,
+      height: transform.outputHeight,
+      rawWidth: bitmap.width,
+      rawHeight: bitmap.height,
+      orientation: metadata.orientation,
+      renderOrientation,
+      metadata,
+      thumbnailUrl,
+      editedDate: '',
+      editedTime: '',
+      locationLabel: '',
+      selectedForExport: true,
+      decoder,
+    }
+  } finally {
+    bitmap.close()
+  }
+}
+
+const yieldToUi = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
+
+function ImportBanner({
+  state,
+  onDismiss,
+}: {
+  state: ImportState
+  onDismiss: () => void
+}) {
+  const percent = state.total > 0 ? Math.round((state.done / state.total) * 100) : 0
+  return (
+    <div className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6">
+      <div className="rounded-xl border border-line bg-white/85 px-4 py-3 shadow-sm">
+        {state.active ? (
+          <div data-testid="import-progress">
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <span className="min-w-0 truncate text-ink" data-testid="import-current">
+                {state.done >= state.total && state.total > 0
+                  ? 'Finishing up…'
+                  : state.currentFile
+                    ? `Reading ${state.currentFile}`
+                    : 'Reading photos…'}
+              </span>
+              <span className="shrink-0 text-xs font-medium text-muted">
+                {state.done} / {state.total}
+              </span>
+            </div>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#e8e0d3]">
+              <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${percent}%` }} />
+            </div>
+          </div>
+        ) : (
+          <div className="flex items-start justify-between gap-3">
+            <p className="text-sm text-ink">
+              {state.failures.length} file{state.failures.length === 1 ? '' : 's'} could not be added.
+            </p>
+            <button type="button" className="text-xs text-muted underline underline-offset-2" onClick={onDismiss}>
+              Dismiss
+            </button>
+          </div>
+        )}
+
+        {state.failures.length > 0 ? (
+          <ul className="mt-2 space-y-1" data-testid="import-failures">
+            {state.failures.map((failure) => (
+              <li key={`${failure.fileName}-${failure.message}`} className="text-xs leading-relaxed text-red-700">
+                <span className="font-medium">{failure.fileName}</span> — {failure.message}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+export default function App() {
+  const [photos, setPhotos] = useState<PhotoRecord[]>([])
+  const [currentId, setCurrentId] = useState<string | null>(null)
+  const [settings, setSettings] = useState<StampSettings>(() => loadPreferences(browserStorage()))
+  const [importState, setImportState] = useState<ImportState>(INITIAL_IMPORT)
+  const [exportState, setExportState] = useState<ExportState>(INITIAL_EXPORT)
+  const [previewImage, setPreviewImage] = useState<{ id: string; url: string; width: number; height: number } | null>(null)
+  const [previewBusy, setPreviewBusy] = useState(false)
+  const [previewError, setPreviewError] = useState<string | null>(null)
+  const [previewFrame, setPreviewFrame] = useState(0)
+
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const photosRef = useRef<PhotoRecord[]>([])
+  const previewBitmapRef = useRef<ImageBitmap | null>(null)
+  const decodedPhotoIdRef = useRef<string | null>(null)
+  const previewUrlRef = useRef<string | null>(null)
+  const exportUrlsRef = useRef<string[]>([])
+  const importingRef = useRef(false)
+  const abortRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    photosRef.current = photos
+  }, [photos])
+
+  useEffect(() => {
+    savePreferences(settings, browserStorage())
+  }, [settings])
+
+  useEffect(() => {
+    return () => {
+      previewBitmapRef.current?.close()
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
+      for (const url of exportUrlsRef.current) URL.revokeObjectURL(url)
+      for (const photo of photosRef.current) URL.revokeObjectURL(photo.thumbnailUrl)
+    }
+  }, [])
+
+  const current = useMemo(() => photos.find((photo) => photo.id === currentId) ?? null, [photos, currentId])
+  const currentSource = useMemo(() => (current ? sourceOf(current) : null), [current])
+  const resolved = useMemo(
+    () => (current && currentSource ? resolveStampContent(currentSource, settings) : null),
+    [current, currentSource, settings],
+  )
+
+  const notices = useMemo<StampNotice[]>(() => {
+    if (!current || !currentSource) return []
+    return buildStampNotices({
+      metadataStatus: current.metadata.status,
+      rawDateTimeOriginal: current.metadata.rawDateTimeOriginal,
+      hasExifTime: current.metadata.hasTime,
+      manualDate: isValidDateInput(current.editedDate) ? current.editedDate : undefined,
+      manualTime: current.editedTime,
+      showDate: settings.showDate,
+      showTime: settings.showTime,
+      effectiveTime: currentSource.effectiveTime,
+      showLocation: settings.showLocation,
+      locationLabel: current.locationLabel,
+      showBabyAge: settings.showBabyAge,
+      babyBirthDate: settings.babyBirthDate,
+      effectiveDate: currentSource.effectiveDate,
+    })
+  }, [current, currentSource, settings])
+
+  // Decode only the selected photo, at most once until the selection changes.
+  useEffect(() => {
+    if (!currentId) {
+      setPreviewImage(null)
+      return
+    }
+    if (decodedPhotoIdRef.current === currentId) return
+    const record = photosRef.current.find((photo) => photo.id === currentId)
+    if (!record) return
+    let cancelled = false
+    setPreviewBusy(true)
+    setPreviewError(null)
+
+    decodePhoto(record)
+      .then((decoded) => {
+        if (cancelled) {
+          decoded.bitmap.close()
+          return
+        }
+        previewBitmapRef.current?.close()
+        previewBitmapRef.current = decoded.bitmap
+        decodedPhotoIdRef.current = currentId
+        setPreviewBusy(false)
+        setPreviewFrame((value) => value + 1)
+      })
+      .catch((error) => {
+        if (cancelled) return
+        setPreviewBusy(false)
+        setPreviewError(errorMessage(error))
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [currentId])
+
+  // Render the stamp preview from the decoded photo.
+  useEffect(() => {
+    if (!current || !resolved || !previewBitmapRef.current) return
+    if (decodedPhotoIdRef.current !== current.id) return
+    let cancelled = false
+    const timer = window.setTimeout(async () => {
+      const bitmap = previewBitmapRef.current
+      if (!bitmap) return
+      try {
+        const rendered = renderStampedPhoto({
+          bitmap,
+          orientation: current.renderOrientation,
+          groups: resolved.groups,
+          template: settings.template,
+          maxWidth: 1500,
+        })
+        try {
+          const blob = await canvasToBlob(rendered.canvas, 'image/jpeg', 0.9)
+          if (cancelled) return
+          if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
+          const url = URL.createObjectURL(blob)
+          previewUrlRef.current = url
+          setPreviewImage({
+            id: current.id,
+            url,
+            width: rendered.outputWidth,
+            height: rendered.outputHeight,
+          })
+          setPreviewError(null)
+        } finally {
+          releaseCanvas(rendered.canvas)
+        }
+      } catch (error) {
+        if (!cancelled) setPreviewError(errorMessage(error))
+      }
+    }, 60)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [current, resolved, settings.template, previewFrame])
+
+  const openPicker = useCallback(() => {
+    const input = fileInputRef.current
+    if (!input) return
+    input.value = ''
+    input.click()
+  }, [])
+
+  const handleImport = useCallback(async (files: File[]) => {
+    if (!files.length || importingRef.current) return
+    importingRef.current = true
+    const plan = planImport(photosRef.current.length, files)
+    const failures = plan.rejected.map((entry) => ({
+      fileName: entry.file.name,
+      message: entry.message,
+    }))
+
+    setImportState({
+      active: plan.accepted.length > 0,
+      total: plan.accepted.length,
+      done: 0,
+      currentFile: plan.accepted[0]?.file.name ?? '',
+      failures,
+    })
+
+    if (plan.accepted.length === 0) {
+      importingRef.current = false
+      return
+    }
+
+    for (let index = 0; index < plan.accepted.length; index++) {
+      const entry = plan.accepted[index]
+      setImportState((state) => ({ ...state, currentFile: entry.file.name }))
+      try {
+        const record = await loadPhotoRecord(entry.file, entry.kind)
+        setPhotos((previous) => [...previous, record])
+        setCurrentId((previous) => previous ?? record.id)
+      } catch (error) {
+        failures.push({ fileName: entry.file.name, message: errorMessage(error) })
+      }
+      setImportState((state) => ({
+        ...state,
+        done: index + 1,
+        failures: [...failures],
+      }))
+      await yieldToUi()
+    }
+
+    setImportState((state) => ({ ...state, active: false, currentFile: '', failures }))
+    importingRef.current = false
+  }, [])
+
+  const onFileInput = useCallback(
+    (fileList: FileList | null) => {
+      if (!fileList) return
+      const files = Array.from(fileList)
+      if (files.length) void handleImport(files)
+    },
+    [handleImport],
+  )
+
+  function updatePhoto(
+    patch: Partial<Pick<PhotoRecord, 'editedDate' | 'editedTime' | 'locationLabel'>>,
+  ) {
+    if (!current) return
+    setPhotos((previous) =>
+      previous.map((photo) => (photo.id === current.id ? { ...photo, ...patch } : photo)),
+    )
+  }
+
+  function updateSettings(patch: Partial<StampSettings>) {
+    setSettings((previous) => ({ ...previous, ...patch }))
+  }
+
+  function clearExportResults() {
+    for (const url of exportUrlsRef.current) URL.revokeObjectURL(url)
+    exportUrlsRef.current = []
+    setExportState(INITIAL_EXPORT)
+  }
+
+  function toggleSelection(id: string) {
+    setPhotos((previous) =>
+      previous.map((photo) =>
+        photo.id === id ? { ...photo, selectedForExport: !photo.selectedForExport } : photo,
+      ),
+    )
+  }
+
+  function setAllSelected(selected: boolean) {
+    setPhotos((previous) => previous.map((photo) => ({ ...photo, selectedForExport: selected })))
+  }
+
+  function removeCurrent() {
+    if (!current) return
+    abortRef.current?.abort()
+    URL.revokeObjectURL(current.thumbnailUrl)
+    const remaining = photos.filter((photo) => photo.id !== current.id)
+    const oldIndex = photos.findIndex((photo) => photo.id === current.id)
+    setPhotos(remaining)
+    setCurrentId(remaining[Math.min(oldIndex, remaining.length - 1)]?.id ?? null)
+    if (decodedPhotoIdRef.current === current.id) {
+      previewBitmapRef.current?.close()
+      previewBitmapRef.current = null
+      decodedPhotoIdRef.current = null
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current)
+        previewUrlRef.current = null
+      }
+      setPreviewImage(null)
+    }
+    clearExportResults()
+  }
+
+  function clearAll() {
+    abortRef.current?.abort()
+    for (const photo of photosRef.current) URL.revokeObjectURL(photo.thumbnailUrl)
+    previewBitmapRef.current?.close()
+    previewBitmapRef.current = null
+    decodedPhotoIdRef.current = null
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current)
+      previewUrlRef.current = null
+    }
+    setPreviewImage(null)
+    setPreviewError(null)
+    setPhotos([])
+    setCurrentId(null)
+    setImportState(INITIAL_IMPORT)
+    clearExportResults()
+  }
+
+  const selectedPhotos = useMemo(() => photos.filter((photo) => photo.selectedForExport), [photos])
+  const missingDatePhotos = useMemo(
+    () => (settings.showDate ? selectedPhotos.filter((photo) => !effectiveDateOf(photo)) : []),
+    [selectedPhotos, settings.showDate],
+  )
+
+  const exportDisabledReason =
+    exportState.status === 'running'
+      ? null
+      : photos.length === 0
+        ? 'Choose at least one photo.'
+        : selectedPhotos.length === 0
+          ? 'Select at least one photo to create.'
+          : missingDatePhotos.length > 0
+            ? missingDatePhotos.length === 1
+              ? '1 selected photo needs a date. Add a date, or turn the date field off.'
+              : `${missingDatePhotos.length} selected photos need a date. Add a date, or turn the date field off.`
+            : null
+
+  async function handleCreate() {
+    if (exportState.status === 'running') return
+    const selected = photos.filter((photo) => photo.selectedForExport)
+    if (!selected.length) return
+    if (settings.showDate && selected.some((photo) => !effectiveDateOf(photo))) return
+
+    const snapshot = { ...settings }
+    const names = assignUniqueExportNames(selected.map((photo) => photo.fileName))
+    const items = selected.map((photo, index) => ({ photo, name: names[index] }))
+    const plans = planZipParts(items)
+
+    abortRef.current?.abort()
+    clearExportResults()
+    const controller = new AbortController()
+    abortRef.current = controller
+
+    setExportState({
+      ...INITIAL_EXPORT,
+      status: 'running',
+      total: selected.length,
+      currentFile: selected[0].fileName,
+    })
+
+    const parts: ZipPart[] = []
+    const failures: ExportFailure[] = []
+    let base = 0
+
+    for (const plan of plans) {
+      if (controller.signal.aborted) break
+
+      const queueResult = await runQueue(
+        plan.items,
+        async (item) => {
+          setExportState((state) => ({ ...state, currentFile: item.photo.fileName }))
+          const decoded = await decodePhoto(item.photo)
+          const source = sourceOf(item.photo)
+          const content = resolveStampContent(source, snapshot)
+          let rendered
+          try {
+            rendered = renderStampedPhoto({
+              bitmap: decoded.bitmap,
+              orientation: item.photo.renderOrientation,
+              groups: content.groups,
+              template: snapshot.template,
+            })
+          } finally {
+            decoded.bitmap.close()
+          }
+
+          const date = effectiveDateOf(item.photo)
+          const time = effectiveTimeOf(item.photo)
+          const dateMode: DateWriteMode = date ? (time ? 'full' : 'date-only') : 'none'
+          const expectedExifDateTime =
+            dateMode === 'full' && date ? buildExifDateTime(date, time) : null
+          if (dateMode === 'full' && !expectedExifDateTime) {
+            throw new Error('The selected date and time could not be written in EXIF format.')
+          }
+
+          try {
+            const result = await exportStampedJpeg(rendered.canvas, snapshot.jpegQuality, {
+              dateMode,
+              expectedExifDateTime,
+            })
+            const verification = await verifyExportedJpeg(
+              result.blob,
+              {
+                width: rendered.outputWidth,
+                height: rendered.outputHeight,
+                dateMode,
+                expectedExifDateTime,
+                sourceHadOffset: item.photo.metadata.rawOffsetTimeOriginal,
+              },
+              { checkDimensions: false },
+            )
+            if (!verification.passed) {
+              const failed = verification.checks
+                .filter((check) => check.status === 'fail')
+                .map((check) => check.label)
+                .join('; ')
+              throw new Error(`Export check failed: ${failed}`)
+            }
+            return { name: item.name, blob: result.blob }
+          } finally {
+            releaseCanvas(rendered.canvas)
+          }
+        },
+        {
+          concurrency: defaultConcurrency(),
+          signal: controller.signal,
+          onProgress: (progress) => {
+            setExportState((state) => ({
+              ...state,
+              completed: base + progress.completed,
+              succeeded: base + progress.succeeded,
+              failed: base + progress.failed,
+            }))
+          },
+        },
+      )
+
+      base += plan.items.length
+
+      const successes = queueResult.results.filter(
+        (value): value is { name: string; blob: Blob } => Boolean(value),
+      )
+      for (const failure of queueResult.failures) {
+        failures.push({
+          fileName: plan.items[failure.index]?.photo.fileName ?? 'Photo',
+          message: failure.error.message,
+        })
+      }
+
+      if (successes.length > 0) {
+        try {
+          const zipBlob = await createGroupZip(successes)
+          const url = URL.createObjectURL(zipBlob)
+          exportUrlsRef.current.push(url)
+          parts.push({
+            name: plan.name,
+            url,
+            count: successes.length,
+            bytes: zipBlob.size,
+          })
+        } catch (error) {
+          for (const success of successes) {
+            failures.push({
+              fileName: success.name,
+              message: `The ZIP could not be created: ${errorMessage(error)}`,
+            })
+          }
+        }
+      }
+
+      setExportState((state) => ({
+        ...state,
+        parts: [...parts],
+        failures: [...failures],
+      }))
+
+      if (queueResult.aborted) break
+    }
+
+    const aborted = controller.signal.aborted
+    const succeeded = parts.reduce((sum, part) => sum + part.count, 0)
+    setExportState((state) => ({
+      ...state,
+      status: aborted ? 'canceled' : 'done',
+      currentFile: '',
+      parts,
+      failures,
+      succeeded,
+      failed: failures.length,
+      completed: aborted ? state.completed : selected.length,
+    }))
+    abortRef.current = null
+  }
+
+  const shownPreview = current && previewImage?.id === current.id ? previewImage : null
+  const allSelected = photos.length > 0 && photos.every((photo) => photo.selectedForExport)
+
+  return (
+    <div className="min-h-screen">
+      <SiteHeader />
+
+      <input
+        ref={fileInputRef}
+        type="file"
+        multiple
+        accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif"
+        className="hidden"
+        data-testid="file-input"
+        onChange={(event) => {
+          onFileInput(event.target.files)
+          event.target.value = ''
+        }}
+      />
+
+      {importState.active || importState.failures.length > 0 ? (
+        <ImportBanner
+          state={importState}
+          onDismiss={() => setImportState((state) => ({ ...state, failures: [] }))}
+        />
+      ) : null}
+
+      {photos.length === 0 ? (
+        <main>
+          <Hero onChoose={openPicker} onFiles={handleImport} busy={importState.active} />
+          <div className="mt-20">
+            <ExampleGallery />
+          </div>
+          <div className="mt-20">
+            <HowStrip />
+          </div>
+          <div className="mt-16">
+            <PrivacyBand />
+          </div>
+          <div className="mt-20">
+            <ClosingCall onChoose={openPicker} />
+          </div>
+        </main>
+      ) : (
+        <main className="mx-auto max-w-6xl px-4 pb-28 pt-6 sm:px-6 md:pb-16">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Your photos</p>
+              <h1 className="mt-1 font-serif text-3xl leading-tight" data-testid="photo-count">
+                {photos.length} photo{photos.length === 1 ? '' : 's'}
+                <span className="ml-2 text-base font-normal text-muted">
+                  · {selectedPhotos.length} selected
+                </span>
+              </h1>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" className="btn" onClick={openPicker} data-testid="add-photos">
+                + Add photos
+              </button>
+              <button
+                type="button"
+                className="btn text-xs"
+                onClick={() => setAllSelected(!allSelected)}
+                data-testid="toggle-select-all"
+              >
+                {allSelected ? 'Deselect all' : 'Select all'}
+              </button>
+              <button
+                type="button"
+                className="btn text-xs text-muted"
+                onClick={clearAll}
+                data-testid="clear-all"
+              >
+                Clear all
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_390px]">
+            <section className="card order-1 p-4 sm:p-5">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <h2 className="font-serif text-xl">Preview</h2>
+                  <p className="truncate text-xs text-muted" data-testid="current-filename">
+                    {current?.fileName ?? 'No photo selected'}
+                    {shownPreview ? ` · ${shownPreview.width} × ${shownPreview.height} px` : ''}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="btn text-xs text-muted"
+                  onClick={removeCurrent}
+                  data-testid="remove-photo"
+                >
+                  Remove this photo
+                </button>
+              </div>
+
+              {previewError ? (
+                <p role="alert" className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+                  {previewError}
+                </p>
+              ) : null}
+
+              <div className="relative mt-3 flex min-h-[280px] items-center justify-center overflow-hidden rounded-2xl bg-[#efe9df] p-2 sm:min-h-[360px] sm:p-4">
+                {shownPreview ? (
+                  <img
+                    src={shownPreview.url}
+                    alt={`Preview of ${current?.fileName ?? 'photo'} with its memory stamp`}
+                    data-testid="preview-image"
+                    className={`max-h-[64vh] w-auto max-w-full rounded-md shadow-[0_18px_40px_-24px_rgba(38,34,25,0.6)] transition-opacity ${
+                      previewBusy ? 'opacity-50' : 'opacity-100'
+                    }`}
+                  />
+                ) : (
+                  <div className="flex flex-col items-center gap-2 text-sm text-muted" data-testid="preview-busy">
+                    <span className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent" />
+                    Preparing preview…
+                  </div>
+                )}
+                {previewBusy && shownPreview ? (
+                  <span className="absolute bottom-3 right-3 rounded-full bg-black/55 px-3 py-1 text-[11px] text-white">
+                    Loading photo…
+                  </span>
+                ) : null}
+              </div>
+
+              <div className="mt-3">
+                <PhotoStrip
+                  photos={photos}
+                  currentId={currentId}
+                  showDate={settings.showDate}
+                  onSelect={setCurrentId}
+                  onToggle={toggleSelection}
+                />
+              </div>
+              <p className="mt-1 text-[11px] leading-relaxed text-muted">
+                Tap a photo to preview it. The small square controls whether it is included in the ZIP.
+              </p>
+            </section>
+
+            <div className="order-2 lg:row-span-2">
+              {current ? (
+                <EditorPanel
+                  photo={current}
+                  effectiveDate={currentSource?.effectiveDate}
+                  effectiveTime={currentSource?.effectiveTime}
+                  settings={settings}
+                  notices={notices}
+                  onSettings={updateSettings}
+                  onPhoto={updatePhoto}
+                  onResetDate={() => updatePhoto({ editedDate: '', editedTime: '' })}
+                />
+              ) : null}
+            </div>
+
+            <div className="order-3">
+              <ExportPanel
+                state={exportState}
+                selectedCount={selectedPhotos.length}
+                totalCount={photos.length}
+                missingDates={missingDatePhotos.length}
+                quality={settings.jpegQuality}
+                onQuality={(value) => updateSettings({ jpegQuality: value })}
+                onCreate={handleCreate}
+                onCancel={() => abortRef.current?.abort()}
+                disabledReason={exportDisabledReason}
+              />
+            </div>
+          </div>
+        </main>
+      )}
+
+      <SiteFooter />
+
+      {photos.length > 0 ? (
+        <div
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-paper/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden"
+          data-testid="sticky-bar"
+        >
+          <div className="mx-auto flex max-w-6xl items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium text-ink">
+                {selectedPhotos.length} selected
+              </p>
+              <p className={`truncate text-[11px] ${missingDatePhotos.length ? 'text-amber-800' : 'text-muted'}`}>
+                {missingDatePhotos.length
+                  ? missingDatePhotos.length === 1
+                    ? '1 needs a date'
+                    : `${missingDatePhotos.length} need a date`
+                  : exportState.status === 'running'
+                    ? `Creating ${exportState.completed} of ${exportState.total}…`
+                    : 'Ready when you are'}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn-accent shrink-0 px-5 py-2.5 text-sm"
+              data-testid="create-button-mobile"
+              onClick={handleCreate}
+              disabled={Boolean(exportDisabledReason) || exportState.status === 'running'}
+            >
+              {exportState.status === 'running' ? 'Creating…' : 'Create photos'}
+            </button>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  )
+}

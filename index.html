@@ -1,14 +1,51 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f7f3ec" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <title>MemoryStamp — 阶段 1 可行性验证</title>
+    <title>MemoryStamp — Add dates, places and growing moments to photos</title>
+    <meta
+      name="description"
+      content="Add the date, the place, and your child's age to photos — privately in your browser. Free, no sign-up, and photos never leave your device."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MemoryStamp" />
+    <meta property="og:title" content="MemoryStamp — Keep the days that go by too fast" />
+    <meta
+      property="og:description"
+      content="Add dates, places and your child's growing age to family photos. Everything stays on your device."
+    />
+    <meta property="og:image" content="%BASE_URL%examples/baby-morning.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MemoryStamp — Add dates, places and growing moments to photos" />
+    <meta
+      name="twitter:description"
+      content="Free, private photo memories. No sign-up. Photos stay on your device."
+    />
+    <meta name="twitter:image" content="%BASE_URL%examples/baby-morning.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MemoryStamp",
+        "applicationCategory": "PhotographyApplication",
+        "operatingSystem": "Any modern browser",
+        "isAccessibleForFree": true,
+        "description": "Add photo capture dates, places, and a child's calendar age to family photos, entirely in the browser.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root" data-page="home"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: Georgia, serif">
+        MemoryStamp needs JavaScript to read and stamp photos locally in your browser. No photos
+        are ever uploaded.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

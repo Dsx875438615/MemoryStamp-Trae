@@ -1,5 +1,17 @@
-import { formatDateZh, formatTime } from '@/utils/exifDate'
 import type { StampTextGroup } from '@/features/render/layout'
+import type { TemplateId } from '@/features/render/templates'
+import {
+  computeBabyAge,
+  formatBabyAge,
+  type BabyAge,
+  type BabyAgeError,
+} from '@/features/babyAge/babyAge'
+import {
+  formatDisplayDate,
+  formatDisplayTime,
+  type DateFormatId,
+  type TimeFormatId,
+} from '@/features/date/displayDate'
 
 export type DateOrigin = 'exif' | 'manual' | 'none'
 
@@ -10,26 +22,74 @@ export interface StampSource {
   effectiveTime?: string
   dateOrigin: DateOrigin
   locationLabel?: string
-  customNote?: string
+  gps?: { latitude: number; longitude: number }
 }
 
 export interface StampSettings {
-  template: 'minimal-white' | 'warm-diary' | 'dark-film'
+  template: TemplateId
   showDate: boolean
   showTime: boolean
   showLocation: boolean
+  showBabyAge: boolean
+  showNickname: boolean
   showNote: boolean
+  showCoordinates: boolean
+  babyBirthDate?: string
+  nickname?: string
+  customNote?: string
+  dateFormat: DateFormatId
+  timeFormat: TimeFormatId
+  ageFormat: 'long' | 'short'
   jpegQuality: number
+}
+
+export const DEFAULT_STAMP_SETTINGS: StampSettings = {
+  template: 'minimal-white',
+  showDate: true,
+  showTime: false,
+  showLocation: false,
+  showBabyAge: false,
+  showNickname: false,
+  showNote: false,
+  showCoordinates: false,
+  babyBirthDate: '',
+  nickname: '',
+  customNote: '',
+  dateFormat: 'month-d-year',
+  timeFormat: '12h',
+  ageFormat: 'long',
+  jpegQuality: 0.92,
 }
 
 export interface ResolvedStamp {
   groups: StampTextGroup[]
   /** True when the date field is enabled but there is no trusted date. */
   dateMissing: boolean
+  age?: BabyAge
+  ageError?: BabyAgeError
+}
+
+export interface ResolvedAge {
+  age?: BabyAge
+  error?: BabyAgeError
 }
 
 function clean(value: string | undefined): string {
   return (value ?? '').replace(/\s+/g, ' ').trim()
+}
+
+export function resolveAge(source: StampSource, settings: StampSettings): ResolvedAge {
+  if (!settings.showBabyAge) return {}
+  if (!settings.babyBirthDate) return { error: 'invalid_birth_date' }
+  const result = computeBabyAge(settings.babyBirthDate, source.effectiveDate)
+  if (!result.ok) return { error: result.reason }
+  return { age: result.age }
+}
+
+export function formatCoordinates(gps: { latitude: number; longitude: number }): string {
+  const latDir = gps.latitude >= 0 ? 'N' : 'S'
+  const lonDir = gps.longitude >= 0 ? 'E' : 'W'
+  return `${Math.abs(gps.latitude).toFixed(5)}° ${latDir}, ${Math.abs(gps.longitude).toFixed(5)}° ${lonDir}`
 }
 
 /**
@@ -40,17 +100,22 @@ export function resolveStampContent(source: StampSource, settings: StampSettings
   const groups: StampTextGroup[] = []
   const hasDate = Boolean(source.effectiveDate)
   const dateMissing = settings.showDate && !hasDate
+  const { age, error: ageError } = resolveAge(source, settings)
 
   if (settings.showDate && source.effectiveDate) {
-    let primary = formatDateZh(source.effectiveDate)
+    let primary = formatDisplayDate(source.effectiveDate, settings.dateFormat)
     if (settings.showTime && source.effectiveTime) {
-      const time = formatTime(source.effectiveTime)
+      const time = formatDisplayTime(source.effectiveTime, settings.timeFormat)
       if (time) primary = `${primary} · ${time}`
     }
     groups.push({ text: primary, role: 'primary' })
   } else if (!settings.showDate && settings.showTime && source.effectiveTime) {
-    const time = formatTime(source.effectiveTime)
+    const time = formatDisplayTime(source.effectiveTime, settings.timeFormat)
     if (time) groups.push({ text: time, role: 'primary' })
+  }
+
+  if (age) {
+    groups.push({ text: formatBabyAge(age, settings.ageFormat), role: 'primary' })
   }
 
   const location = clean(source.locationLabel)
@@ -58,16 +123,39 @@ export function resolveStampContent(source: StampSource, settings: StampSettings
     groups.push({ text: location, role: 'secondary' })
   }
 
-  const note = clean(source.customNote)
+  const nickname = clean(settings.nickname)
+  if (settings.showNickname && nickname) {
+    groups.push({ text: nickname, role: 'secondary' })
+  }
+
+  const note = clean(settings.customNote)
   if (settings.showNote && note) {
     groups.push({ text: note, role: 'secondary' })
   }
 
-  return { groups, dateMissing }
+  if (settings.showCoordinates && source.gps) {
+    groups.push({ text: formatCoordinates(source.gps), role: 'secondary' })
+  }
+
+  return { groups, dateMissing, age, ageError }
 }
 
-export interface DateNotice {
+export type NoticeCode =
+  | 'manual_date'
+  | 'missing_date'
+  | 'invalid_date'
+  | 'parse_error'
+  | 'date_only'
+  | 'date_required'
+  | 'time_missing'
+  | 'location_empty'
+  | 'age_needs_birthday'
+  | 'age_before_birth'
+  | 'age_needs_photo_date'
+
+export interface StampNotice {
   level: 'info' | 'warning'
+  code: NoticeCode
   message: string
 }
 
@@ -75,62 +163,126 @@ export interface DateNotice {
  * Honest messaging about date provenance. File modified time is never
  * presented as a capture date.
  */
-export function buildDateNotices(input: {
+export function buildStampNotices(input: {
   metadataStatus: 'valid' | 'missing' | 'invalid' | 'parse_error'
   rawDateTimeOriginal?: string
   hasExifTime: boolean
   manualDate?: string
   manualTime?: string
   showDate: boolean
-}): DateNotice[] {
-  const notices: DateNotice[] = []
+  showTime: boolean
+  effectiveTime?: string
+  showLocation: boolean
+  locationLabel?: string
+  showBabyAge: boolean
+  babyBirthDate?: string
+  effectiveDate?: string
+}): StampNotice[] {
+  const notices: StampNotice[] = []
 
   if (input.manualDate) {
     notices.push({
       level: 'info',
+      code: 'manual_date',
       message:
-        '正在使用你手动输入的日期。水印和导出的拍摄日期字段都会使用这个值，而不是 EXIF。',
+        "Using the date you entered. The stamp and the exported capture date use this value instead of the photo's EXIF.",
     })
   }
 
   if (input.metadataStatus === 'missing' && !input.manualDate) {
     notices.push({
       level: 'warning',
+      code: 'missing_date',
       message:
-        '这张照片没有 DateTimeOriginal。文件修改时间不会被当作拍摄日期。',
+        "This photo has no capture date in its EXIF. The file's modified date is never used as a capture date.",
     })
   }
 
   if (input.metadataStatus === 'invalid' && !input.manualDate) {
     notices.push({
       level: 'warning',
-      message: `这张照片的 DateTimeOriginal 无法读取${
-        input.rawDateTimeOriginal ? `（"${input.rawDateTimeOriginal}"）` : ''
-      }。没有进行任何猜测。`,
+      code: 'invalid_date',
+      message: `The capture date in this photo could not be read${
+        input.rawDateTimeOriginal ? ` ("${input.rawDateTimeOriginal}")` : ''
+      }. Nothing was guessed.`,
     })
   }
 
   if (input.metadataStatus === 'parse_error' && !input.manualDate) {
     notices.push({
       level: 'warning',
-      message: '无法解析 EXIF 元数据，因此没有可用的拍摄日期。',
+      code: 'parse_error',
+      message: "This photo's EXIF metadata could not be read, so there is no capture date.",
     })
   }
 
   if (input.showDate && !input.manualDate && input.metadataStatus === 'valid' && !input.hasExifTime) {
     notices.push({
       level: 'info',
+      code: 'date_only',
       message:
-        '这张照片只有日历日期。水印会显示日期，但导出的 EXIF 不会写入拍摄时间。',
+        'This photo has a calendar date but no time. The stamp shows the date, and the exported file will not contain an invented capture time.',
     })
   }
 
-  if (input.showDate && !input.manualDate && input.metadataStatus !== 'valid') {
+  if (
+    input.showDate &&
+    !input.manualDate &&
+    input.metadataStatus === 'valid' &&
+    !input.effectiveDate
+  ) {
     notices.push({
       level: 'warning',
-      message:
-        '日期字段已开启，但没有可用日期。请手动输入日期，或关闭日期字段。',
+      code: 'date_required',
+      message: 'The date field is on, but this photo has no date. Add a date, or turn the date field off.',
     })
+  }
+
+  if (input.showTime && !input.effectiveTime) {
+    notices.push({
+      level: 'warning',
+      code: 'time_missing',
+      message: 'Time is on, but there is no trustworthy time for this photo. No time will be added.',
+    })
+  }
+
+  if (input.showLocation && !clean(input.locationLabel)) {
+    notices.push({
+      level: 'info',
+      code: 'location_empty',
+      message: 'The location field is on but empty, so no location will appear.',
+    })
+  }
+
+  if (input.showBabyAge) {
+    if (!input.babyBirthDate) {
+      notices.push({
+        level: 'info',
+        code: 'age_needs_birthday',
+        message: "Add a birthday in the style settings to show your child's age.",
+      })
+    } else if (input.effectiveDate) {
+      const age = computeBabyAge(input.babyBirthDate, input.effectiveDate)
+      if (!age.ok && age.reason === 'photo_before_birth') {
+        notices.push({
+          level: 'warning',
+          code: 'age_before_birth',
+          message: 'This photo is dated before the birthday, so no age will be shown.',
+        })
+      } else if (!age.ok && age.reason === 'invalid_birth_date') {
+        notices.push({
+          level: 'warning',
+          code: 'age_needs_birthday',
+          message: 'The birthday is not a valid date, so no age will be shown.',
+        })
+      }
+    } else {
+      notices.push({
+        level: 'info',
+        code: 'age_needs_photo_date',
+        message: 'Add a date to this photo to show an age.',
+      })
+    }
   }
 
   return notices

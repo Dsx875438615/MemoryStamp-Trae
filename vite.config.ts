@@ -14,12 +14,23 @@ function normalizeBase(value: string | undefined): string {
   return withLeading.endsWith('/') ? withLeading : `${withLeading}/`
 }
 
+const page = (path: string) => fileURLToPath(new URL(path, import.meta.url))
+
 export default defineConfig({
   base: normalizeBase(process.env.VITE_BASE_PATH),
   plugins: [react()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  build: {
+    rollupOptions: {
+      input: {
+        home: page('./index.html'),
+        howItWorks: page('./how-it-works/index.html'),
+        privacy: page('./privacy/index.html'),
+      },
     },
   },
   test: {

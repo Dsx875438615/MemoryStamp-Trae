@@ -1,6 +1,7 @@
 import exifr from 'exifr'
 import { parseExifDate } from '@/utils/exifDate'
 import { normalizeOrientation } from '@/features/render/orientation'
+import { extractHeicExifTiff } from '@/features/heic/readHeicExif'
 
 export type MetadataStatus = 'valid' | 'missing' | 'invalid' | 'parse_error'
 
@@ -112,6 +113,28 @@ export function metadataFromParsed(parsed: Record<string, unknown> | undefined |
 export async function readPhotoMetadata(file: File): Promise<PhotoMetadata> {
   try {
     const parsed = (await exifr.parse(file, RAW_EXIF_OPTIONS)) as Record<string, unknown> | undefined
+    return metadataFromParsed(parsed)
+  } catch (error) {
+    return {
+      status: 'parse_error',
+      orientation: 1,
+      hasTime: false,
+      error: error instanceof Error ? error.message : String(error),
+    }
+  }
+}
+
+/**
+ * exifr cannot walk the HEIF container itself, so the Exif item is extracted
+ * first and parsed as a raw TIFF block with the same options.
+ */
+export async function readHeicPhotoMetadata(bytes: Uint8Array): Promise<PhotoMetadata> {
+  try {
+    const tiff = extractHeicExifTiff(bytes)
+    if (!tiff) return { status: 'missing', orientation: 1, hasTime: false }
+    const parsed = (await exifr.parse(tiff, RAW_EXIF_OPTIONS)) as
+      | Record<string, unknown>
+      | undefined
     return metadataFromParsed(parsed)
   } catch (error) {
     return {

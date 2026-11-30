@@ -1,398 +1,176 @@
-# MemoryStamp 阶段 1 技术可行性验证报告
+# MemoryStamp V1.0 技术可行性报告
 
-- 文档版本：1.0
-- 验证日期：2026-11-30（阶段 1 初测 2026-11-22；ZIP/子路径 2026-11-29；GitHub Pages 线上验收 2026-11-30）
-- 验证范围：**仅阶段 0 与阶段 1**（项目骨架 + 单张照片闭环）
-- 代码位置：本仓库根目录
-- 结论（先行）：在**已验证的 Chromium 131 + JPEG/PNG** 范围内，单张照片“读 EXIF → 正确方向显示 → 底部信息条 → 导出 JPEG → 回读校验”的技术路径成立。HEIC、Safari、iOS/Android 实机、批量场景**尚未验证**，不能据此宣称完整 MVP 已可行。
-
----
-
-## 1. 阶段目标与验收口径
-
-来自需求文档第 14 节与第 2 节：
-
-| 阶段 1 要求 | 本仓库是否覆盖 | 证据 |
-|---|---|---|
-| 选择一个文件，读取 EXIF 并在界面显示 | 是 | E2E S1/S2/S6；[MetadataPanel](file:///workspace/MemoryStamp-Trae/src/poc/MetadataPanel.tsx) |
-| 显示原图与加水印预览 | 是 | E2E S1；预览截图 |
-| 导出 JPEG | 是 | E2E S1–S6 |
-| 导出后重新解析文件，确认尺寸、日期、方向、GPS 状态 | 是 | `verifyExportedJpeg` + E2E 对下载文件的 Node 二次解析 |
-| 不要求批量、HEIC、正式页面、自动部署 | 未实现，符合范围 | 页面与文档均明确标注 |
-| 兼容性问题必须记录，不得用“代码写完”代替实际验证 | 是 | 本文第 6、7 节；E2E 日志 |
-
-阶段 0（项目骨架、可运行、可构建、可测试）同样完成，见第 4 节命令结果。
+- 文档版本：2.0（V1.0 产品化验证）
+- 更新日期：2026-11-30
+- 代码位置：仓库根目录
+- 结论（先行）：在 **Playwright Chromium 131** 中，单张闭环、真实 HEIC（WASM）、100 张批量、分组 ZIP、日期/方向/GPS 元数据与隐私检查均已通过自动化实测。**iPhone Safari 实机、Android Chrome 实机、Safari 原生 HEIC、Edge 单独实机、Cloudflare Pages 实际部署未验证**，不标记为通过。
 
 ---
 
-## 2. 验证环境
+## 1. 验证环境
 
 ```text
-OS        Linux 6.18.5 x86_64 (remote CI sandbox)
-Node.js   v24.1.0
-npm       11.4.2
-Browser   Playwright Chromium 131.0.6778.33 (headless)
-Playwright 1.49.1
+OS           Linux (remote CI sandbox)
+Node.js      v24.1.0（GitHub Actions 使用 Node 20）
+npm          11.4.2
+Browser      Playwright Chromium 131.0.6778.33 (headless)
+Playwright   1.49.1
+Viewports    1440×1000 桌面；390×844 / DPR 2 手机模拟
+Build        Vite 6.0.3，根路径 / 与 /MemoryStamp-Trae/ 子路径各构建一次
 ```
 
-运行环境不是目标用户的真实设备；它只能用来说明“在该浏览器内核上实测通过”。iPhone、Android、Safari 的结论见第 7 节。
+该环境只能证明“Chromium 内核 + 本地文件系统样本”下的行为。实机结论见第 8 节。
 
 ---
 
-## 3. 技术栈与依赖
+## 2. PRD 核心关口逐项结果
 
-| 用途 | 依赖 | 版本 | 许可证 |
-|---|---|---|---|
-| UI | React / React DOM | 18.3.1 | MIT |
-| 构建 | Vite | 6.0.3 | MIT |
-| 语言 | TypeScript | 5.6.3 | Apache-2.0 |
-| 样式 | Tailwind CSS | 3.4.17 | MIT |
-| EXIF 读取 | exifr | 7.1.3 | MIT |
-| EXIF 写入 | piexifjs | 1.0.6 | MIT |
-| ZIP | fflate | 0.8.2 | MIT |
-| 单测/集成 | Vitest | 3.2.4 | MIT |
-| E2E | Playwright | 1.49.1 | Apache-2.0 |
-| 测试内 JPEG 编解码 | jpeg-js | 0.4.4 | BSD-3-Clause |
-
-完整清单与传递依赖策略见 [DEPENDENCIES.md](DEPENDENCIES.md)。
-
----
-
-## 4. 实测命令与结果
-
-全部命令均在 `/workspace/memorystamp` 执行，原始日志保存在 `docs/test-results/`。
-
-### 4.1 类型检查
-
-```bash
-npm run typecheck
-```
-
-结果：退出码 0，无 TypeScript 错误。日志：[typecheck.txt](test-results/typecheck.txt)。
-
-### 4.2 单元与元数据闭环测试
-
-```bash
-npm test
-```
-
-结果：**9 个测试文件，62 个测试全部通过**。
-
-覆盖内容：
-
-| 测试文件 | 数量 | 覆盖点 |
-|---|---:|---|
-| `tests/exifDate.test.ts` | 12 | EXIF 日期字符串解析、闰年、非法日期、无时间、非法时间忽略、时区不偏移、格式化、EXIF 序列化 |
-| `tests/orientation.test.ts` | 6 | EXIF Orientation 1–8 的矩阵与宽高交换、非法值回退 |
-| `tests/layout.test.ts` | 8 | 自动折行、超长单词硬断、空内容不占高度、条高随行数增长、字号上下限、文本不进入照片区 |
-| `tests/fileRules.test.ts` | 9 | 50 MB 边界、0 字节、HEIC 明确拒绝、扩展名/MIME 冲突、导出文件名 |
-| `tests/stampContent.test.ts` | 8 | 日期/时间/地点/备注顺序、空字段不显示占位符、缺失日期不伪造、仅日期提示 |
-| `tests/metadata.test.ts` | 6 | 原始 EXIF 字段提取、GPS 范围、缺失/非法状态、方向归一化 |
-| `tests/exifRoundtrip.test.ts` | 5 | **真实 JPEG 字节**：写入最小 EXIF → exifr 复读；GPS/相机/序列号移除；仅日期不写时间；非法日期拒写 |
-| `tests/imageBytes.test.ts` | 6 | 解码前剥离 JPEG EXIF、PNG eXIf 结构移除、无 EXIF 时字节不变 |
-| `tests/zipExport.test.ts` | 2 | 单张 ZIP 内容与文件名、按月命名 |
-
-日志：[unit.txt](test-results/unit.txt)。
-
-### 4.3 时区独立性
-
-```bash
-TZ=UTC npx vitest run
-TZ=Asia/Shanghai npx vitest run
-TZ=America/Los_Angeles npx vitest run
-```
-
-结果：三种时区均为 **62/62 通过**，验证日期处理不依赖 `Date` 自动时区转换。
-
-日志：[unit-tz-los-angeles.txt](test-results/unit-tz-los-angeles.txt)。
-
-### 4.4 生产构建
-
-```bash
-npm run build
-```
-
-结果：成功。产物约 323 KB（JS 296.62 KB / gzip 102.57 KB，CSS 16.89 KB / gzip 3.95 KB，ZIP Worker 8.93 KB）。日志：[build.txt](test-results/build.txt) · [build-subpath.txt](test-results/build-subpath.txt)。
-
-### 4.5 真实浏览器端到端（根路径 + GitHub Pages 子路径）
-
-```bash
-# 根路径（Cloudflare Pages / 自定义域名形态）
-npm run build
-rm -rf /tmp/root-site && mkdir -p /tmp/root-site
-cp -r dist/. /tmp/root-site/
-(cd /tmp/root-site && python3 -m http.server 4181)
-E2E_BASE_URL=http://127.0.0.1:4181/ npm run test:e2e
-
-# GitHub Pages 项目页形态
-VITE_BASE_PATH=/MemoryStamp-Trae/ npm run build
-# 用静态服务器把 dist 映射到 /MemoryStamp-Trae/
-E2E_BASE_URL=http://127.0.0.1:4180/MemoryStamp-Trae/ npm run test:e2e
-```
-
-结果：两种路径均为 **43/43 项检查通过**。E2E 使用 Chromium 真实解码、Canvas 渲染、Worker 压缩、下载文件，并在 Node 中用 exifr + jpeg-js + fflate 重新解析下载得到的字节。
-
-日志：[e2e-root.txt](test-results/e2e-root.txt) · [e2e-subpath.txt](test-results/e2e-subpath.txt)。
-
-### 4.6 GitHub Pages 线上验收
-
-2026-11-30 已部署到 <https://dsx875438615.github.io/MemoryStamp-Trae/>，GitHub Actions 的
-build 与 deploy 两个 job 均成功。随后对线上地址执行同一套浏览器验收：
-
-```bash
-E2E_BASE_URL=https://dsx875438615.github.io/MemoryStamp-Trae/ npm run test:e2e
-```
-
-结果：**43/43 项检查通过**。HTML、CSS、JS、favicon 与 ZIP Worker 均从
-`/MemoryStamp-Trae/` 加载，无 4xx/5xx；下载 ZIP 内的 JPEG 再次通过日期、方向、尺寸与
-GPS 移除校验。日志：[e2e-online.txt](test-results/e2e-online.txt)。
-
-| 场景 | 验证内容 | 结果 |
+| PRD 关口 | 结果 | 实际证据 |
 |---|---|---|
-| S1 完整 EXIF | 1600×1200 原始像素、Orientation 6、GPS、相机型号；预览转为 1200 宽；导出后日期逐字符一致、Orientation=1、无 GPS、无相机/序列号、像素为 1200×(1600+条高) | PASS |
-| S1 长文本 | 长地点 + 长备注启用后信息条增高，不覆盖照片、不崩溃 | PASS |
-| S1 GPS 隐私 | 默认隐藏坐标，点击“显示”后才显示 | PASS |
-| S1 ZIP | 下载 `memorystamp-2024-06.zip`；ZIP 内仅一张 JPEG；解压后日期/方向/尺寸正确、无 GPS；Worker 脚本从 base path 加载 | PASS |
-| S2 无 EXIF | 状态为 missing；日期字段开启时导出被阻止；提示“不使用文件修改时间”；关闭日期后可导出；不伪造 DateTimeOriginal；空内容不增加信息条，输出仍为 1600×1200 | PASS |
-| S3 透明 PNG | 接受 PNG；导出 900 宽 + 信息条；透明区域被白底填充 | PASS |
-| S4 损坏文件 | `sample-corrupt.jpg` 给出可读错误；随后仍可正常加载有效照片 | PASS |
-| S5 人工改日期 | 输入 2023-05-20 09:15 后，水印与导出 EXIF 均为 `2023:05:20 09:15:00` | PASS |
-| S6 仅日期 EXIF | 识别为有效日期、提示不会写时间；导出不含 DateTimeOriginal；水印仍有日期 | PASS |
-| P1 网络隐私 | 全流程仅本地请求，无跨域/上传请求 | PASS |
-| P2 资源加载 | HTML、CSS、JS、favicon、Worker 均在 base path 下返回 2xx，无 404 | PASS |
-
-截图：
-
-- [编辑与两种预览](screenshots/phase1-editor.png)
-- [导出后校验结果](screenshots/phase1-verified.png)
+| 导入照片 → 读取 EXIF → 正确方向显示 → 底部信息条 → 导出 JPEG → 回读校验 | 通过 | E2E S1；下载的 ZIP 在 Node 中再次解码并解析 EXIF |
+| 真实 HEIC/HEIF 解码 | Chromium 通过；Safari 实机未验证 | E2E S6；Node 单元测试；真实 HEVC 编码样本 |
+| 批量 100 张、分组 ZIP | 通过 | E2E S7；4 个 ZIP × 25 张；100 张逐张回读 |
+| 内存与异常 | 通过（本样本规模） | 100 张导入/导出完成；JS 堆保持约 10 MB；损坏文件隔离 |
+| 网络隐私 | 通过 | E2E S9：全部请求同源，无资源 404，无未捕获异常 |
+| 日期/方向/GPS 安全 | 通过 | 导出 `Orientation=1`、GPS 不存在、相机标签不存在、完整日期原样保留 |
+| 宝宝年龄边界 | 通过 | 5 个 PRD 边界用例 + 月末/闰年单测 |
+| 三种模板 | 通过 | 三套模板可切换；Warm Diary 导出背景色实测 `247,239,225` |
+| 正式英文 UI / 移动端 | 通过（模拟） | 首页、工作台、帮助、隐私；390px 无横向溢出 |
+| 公开部署 | GitHub Pages 已验证；Cloudflare 未部署 | 推送后由 Actions 构建并部署 |
 
 ---
 
-## 5. 关键实现决策与依据
+## 3. HEIC / HEIF 结论
 
-### 5.1 原始 EXIF 日期不经 `Date` 转换
+### 3.1 实现路径
 
-exifr 默认会把 `DateTimeOriginal` 复活成 JS `Date`，再按浏览器时区解释，导致“相机当地时间”偏移。实现使用：
+1. 先尝试浏览器原生 `createImageBitmap(HEIC Blob)`（Safari 可走此路径）。
+2. 原生失败时，动态导入 `heic-decode@2.1.0`（ISC），其内部使用 `libheif-js@1.23.5`（LGPL-3.0）的 WASM 构建。
+3. 解码得到 RGBA，放入 Canvas → `ImageBitmap` → 与 JPEG/PNG 相同的渲染管线。
+4. HEIC 的 EXIF 不由 exifr 直接读取：自实现最小 ISO-BMFF 解析，从 `meta → iinf/iloc → Exif item` 取出 TIFF，再由 exifr 解析 `DateTimeOriginal`、GPS、Orientation。
+5. HEIC 像素由解码器按容器 `irot/imir` 摆正，因此渲染阶段强制 `orientation=1`，避免二次旋转。
 
-```ts
-export const RAW_EXIF_OPTIONS = {
-  tiff: true,
-  exif: true,
-  gps: true,
-  reviveValues: false,
-  translateValues: false,
-  silentErrors: true,
-}
-```
+### 3.2 实测样本
 
-日期只做字符串解析（`YYYY:MM:DD HH:MM:SS`），不经过时区。三种时区下测试结果一致。
+- `tests/fixtures/sample-real.heic`：无 EXIF，真实 HEVC 编码，1600×1200。
+- `tests/fixtures/sample-real-exif.heic`：含 `DateTimeOriginal=2024:06:15 14:30:00`、GPS、容器旋转；解码后 1200×1600。
+- 两个样本均由 `pillow-heif` 从自有测试图重新编码生成，不是重命名 JPEG。
 
-### 5.2 方向只应用一次：先剥离 EXIF，再解码
+### 3.3 结果
 
-**这是本次验证最重要的发现。**
-
-- 代码最初按常规写法调用 `createImageBitmap(file, { imageOrientation: 'none' })`，预期得到未旋转的原始像素。
-- 实测 Chromium 131 对 Blob 源**忽略** `imageOrientation: 'none'`：
-
-  ```text
-  {"imageOrientation":"none"}      → 1200×1600
-  {"imageOrientation":"from-image"}→ 1200×1600
-  {}                               → 1200×1600
-  原始 JPEG 像素（去掉 EXIF 后）   → 1600×1200
-  ```
-
-  即浏览器在解码阶段已自动旋转，如果再应用一次 EXIF Orientation 6，导出图会被旋转两次（第一轮 E2E 中出现 1600×1449、照片宽高错误）。
-- 修复方式：解码前从内存副本中剥离 JPEG 的 `APP1 Exif` 段（PNG 则剥离 `eXIf` chunk），得到一个不含方向信息的 Blob 再解码，随后由我们自己的 1–8 变换矩阵统一处理。原始 `File` 只用于读取 EXIF，不被修改。
-- 结果：E2E 中 Orientation 6 的样张预览为 1200×1707（1600 + 信息条），导出为 1200×1789（长文本时条更高），Orientation 写为 1，未出现二次旋转。
-
-对应实现：[imageBytes.ts](file:///workspace/MemoryStamp-Trae/src/utils/imageBytes.ts)、[orientation.ts](file:///workspace/MemoryStamp-Trae/src/features/render/orientation.ts)。
-
-### 5.3 水印信息条在照片之外
-
-- 输出画布宽 = 旋转后的原图宽；照片区域保持原始像素比例。
-- 信息条追加在照片下方，高度由纯函数按行数计算；空内容时条高为 0，不产生空白。
-- 字体大小按输出宽度缩放并限制在 18–72 px（主行）/ 13–44 px（次行）；长文本自动折行，单个超长单词按字符硬断。
-- 单元测试验证所有行宽不超过内边距范围。
-
-对应实现：[layout.ts](file:///workspace/MemoryStamp-Trae/src/features/render/layout.ts)、[renderStamp.ts](file:///workspace/MemoryStamp-Trae/src/features/render/renderStamp.ts)。
-
-### 5.4 导出 EXIF 采用白名单重建
-
-导出时**不复制**原 EXIF，只写入：
-
-- `Orientation = 1`（像素已旋转为正向）
-- `DateTimeOriginal`（仅当存在“完整的日期 + 时间”且校验通过）
-- 不写 GPS、相机型号、序列号、拥有者、MakerNote。
-
-随后 `verifyExportedJpeg` 用同一套 exifr 原始选项重新解析导出的 Blob，并逐项给出 PASS/FAIL：
-
-1. 可解码且尺寸等于画布尺寸；
-2. `DateTimeOriginal` 与预期逐字符一致（或按策略确实不存在）；
-3. `Orientation` 为 1 或缺失；
-4. 无 GPS 标签；
-5. 无相机/所有者/序列号标签；
-6. 对 `OffsetTimeOriginal` 的已知限制给出 NOTE。
-
-对应实现：[exifWrite.ts](file:///workspace/MemoryStamp-Trae/src/features/exif/exifWrite.ts)、[exportJpeg.ts](file:///workspace/MemoryStamp-Trae/src/features/export/exportJpeg.ts)。
-
-### 5.5 缺失日期与人工修正
-
-- 缺失/非法 EXIF 日期时不使用文件修改时间、文件名日期或当前日期。
-- 日期字段开启但无可用日期时，**导出按钮禁用**并提示“输入日期或关闭日期字段”。
-- 人工输入的日期/时间会明确标注为人工值；只有“日期 + 时间”都完整时才写入 `DateTimeOriginal`。仅日期则水印显示日期，但不写时间字段。
-
-### 5.6 PNG 透明背景
-
-PNG 的透明像素在导出 JPEG 前统一填充白色，避免出现黑底。E2E S3 对导出文件左上角透明区域取样，确认 RGB 均 > 245。
+| 项目 | 结果 | 说明 |
+|---|---|---|
+| Node 端 HEVC 解码 | 通过 | 1600×1200 / 1200×1600，RGBA 长度正确 |
+| HEIC Exif item 提取 | 通过 | 返回合法 TIFF 头，exifr 正确解析日期与 GPS |
+| Chromium 浏览器解码 | 通过 | 首次导入约 1.2 秒；懒加载 2.04 MB WASM 块 |
+| HEIC 导出 | 通过 | 1200 宽，保留日期，GPS 被移除，Orientation=1 |
+| Safari 原生解码 | **未测试** | 无 macOS/iOS 实机 |
+| iPhone / Android 实机 | **未测试** | 沙箱无真机 |
+| 其他 HEIC 变体（多图、深度、HDR） | **未测试** | 失败时会显示可读错误，不会崩溃 |
 
 ---
 
-## 6. 验证过程中发现并修复的问题
+## 4. 批量与内存
 
-| 序号 | 现象 | 根因 | 处理 | 复测 |
-|---|---|---|---|---|
-| 1 | Orientation 6 样张被旋转两次，导出宽高错误 | Chromium 对 Blob 忽略 `imageOrientation:'none'`，解码即旋转 | 解码前剥离 EXIF/eXIf，再按矩阵旋转一次 | E2E S1 通过 |
-| 2 | 已加载照片后再选择损坏文件，界面无错误提示 | 紧凑型 DropZone 未传入 `error` 属性 | 传入 `error={importError}` | E2E S4 通过 |
-| 3 | 首轮测试预期“无内容也应有信息条” | 测试口径错误：规格要求空内容不占空间 | 修正测试为“输出尺寸等于照片尺寸” | E2E S2 通过 |
+### 4.1 实测数据（本沙箱一次运行）
 
-首轮 E2E 为 29/35，修复后为 37/37；加入 ZIP、Worker 与子路径资源检查后为 43/43。该过程本身说明测试是在验证真实行为，而不是复述实现。
+- 100 张 640×480、含 EXIF 日期、部分含 GPS、每 10 张一张 Orientation=6 的 JPEG。
+- 导入：100/100 完成；进度可见；损坏文件单独报错。
+- 导出：100/100 成功；4 个 ZIP，每个 25 张；100 个导出文件名不重复。
+- 逐张回读：日期 100/100 保留；GPS 0 泄漏；Orientation 全部为 1 或缺失；旋转照片导出宽度 480。
+- JS 堆：导入后约 10 MB，导出后约 9 MB；无崩溃、无未捕获异常。
+- 具体耗时以 [test-results/e2e-latest.txt](test-results/e2e-latest.txt) 为准（脚本会写入）。
+
+### 4.2 内存控制策略
+
+- 导入：一次只解码一张原图，生成 260px 缩略图后立即 `bitmap.close()`。
+- 预览：只保留当前照片的一个全尺寸 `ImageBitmap`，切换时关闭上一张。
+- 导出：`runQueue` 有限并发（手机 1，桌面 2；低内存设备降为 1），每张渲染后立即关闭 bitmap、释放 canvas，只保留已编码 JPEG。
+- ZIP：每 25 张成一组，组内压缩后立即释放 JPEG Blob，只保留 ZIP 链接。
+- 对象 URL：删除照片、清空、重新导入、卸载时显式 `revokeObjectURL`。
+- 大画布：渲染前检查安全像素上限，超过则给出可读错误，不静默失败。
+
+### 4.3 未覆盖
+
+- 真实 48MP / 50MB 单张照片在低内存 iPhone 上的峰值内存。
+- 浏览器内存不足时的系统级中断（代码会捕获渲染/编码异常并继续其他照片，但未在真实 OOM 下实测）。
 
 ---
 
-## 6.5 静态部署与子路径验证
-
-### 配置
-
-- `vite.config.ts` 从 `VITE_BASE_PATH` 读取 base，并统一补全首尾 `/`；未设置时为 `/`。
-- `.github/workflows/deploy-pages.yml`：push 到 `main` 后依次 `npm ci` → `typecheck` → `test` → `build` → 上传并部署 Pages。
-  - 项目页自动使用 `/<repo>/`；
-  - `<user>.github.io` 根站点自动使用 `/`；
-  - 自定义域名/特殊路径可用仓库变量 `VITE_BASE_PATH` 覆盖。
-- Cloudflare Pages：`wrangler.toml` 指定 `pages_build_output_dir = "./dist"`，构建命令 `npm run build`，默认根路径 `/`。
-- `public/.nojekyll` 避免 GitHub Pages 的 Jekyll 处理；`public/404.html` 提供静态 404；`public/_headers` 供 Cloudflare 使用（GitHub Pages 会忽略）。
-- favicon 使用 `%BASE_URL%favicon.svg`；ZIP Worker 通过 `new Worker(new URL(..., import.meta.url))` 生成独立 chunk，Vite 会自动加上 base。
-
-### 本地实测
-
-| 目标形态 | 构建 | 服务方式 | 结果 |
-|---|---|---|---|
-| Cloudflare / 自定义域名（根路径） | `npm run build` | 静态服务器根目录 | **43/43** |
-| GitHub Pages 项目页（`/MemoryStamp-Trae/`） | `VITE_BASE_PATH=/MemoryStamp-Trae/ npm run build` | `python3 -m http.server` 将 `dist` 挂到 `/MemoryStamp-Trae/` | **43/43** |
-
-子路径构建产物中确认：
-
-```text
-/MemoryStamp-Trae/favicon.svg
-/MemoryStamp-Trae/assets/index-*.js
-/MemoryStamp-Trae/assets/index-*.css
-/MemoryStamp-Trae/assets/zipWorker-*.js
-```
-
-E2E 的 P2 检查会记录 base path 下任何 HTTP ≥ 400 的资源；两种形态均为 0 个失败。ZIP Worker 实际 URL 为 `./assets/zipWorker-*.js`，证明 Worker 也走 base path，而不是硬编码根路径。
-
-当前项目**没有 WASM 与外部字体**，因此这两类资源无法“实测”；代码中也没有任何根绝对路径资源引用。后续若新增，应继续使用 `import.meta.env.BASE_URL` 或 `new URL(..., import.meta.url)`，并扩展 P2 检查。
-
-### 线上验收状态
-
-**GitHub Pages 已通过（2026-11-30）。** 公开地址：
-<https://dsx875438615.github.io/MemoryStamp-Trae/>。
+## 5. 日期、方向与元数据
 
 | 检查 | 结果 |
 |---|---|
-| GitHub Actions `build` job（npm ci、typecheck、test、build） | 成功 |
-| GitHub Actions `deploy` job（upload-pages-artifact、deploy-pages） | 成功 |
-| 首页 HTTP 状态 | 200 |
-| 线上 E2E | **43/43**，日志 [e2e-online.txt](test-results/e2e-online.txt) |
-| base path | `/MemoryStamp-Trae/`，资源与 Worker 无 404 |
+| `DateTimeOriginal` 原值读取 | 通过（`2024:06:15 14:30:00`） |
+| 时区不影响日历日期 | 通过；`npm run test:tz` 在 Asia/Shanghai 与 America/Los_Angeles 各跑一遍 |
+| 无 EXIF | 明确提示缺失；不使用文件修改时间；允许手动输入 |
+| 仅日期 EXIF | 显示日期；不写入虚构时间；`DateTimeOriginal` 不写入 |
+| 手动日期 + 时间 | 导出后原样读回 `2024:06:15 09:15:00` |
+| Orientation 6 | 解码像素不旋转、渲染矩阵旋转一次；导出 Orientation=1 |
+| GPS | 默认隐藏；导出不含 GPS 标签；显式开启才绘制坐标 |
+| 相机/所有者/MakerNote | 未复制到导出文件 |
+| 长文本 | 信息条高度增加，图片主体不裁剪、不覆盖 |
+| 空内容 | 信息条高度为 0，输出尺寸等于原图 |
 
-首次部署时 `configure-pages` 返回 403（Actions Token 无权创建 Pages 站点），由仓库管理员在
-**Settings → Pages → Source: GitHub Actions** 手动启用后重跑成功；该限制已写入 README 与
-DEPLOYMENT.md。
-
-**Cloudflare Pages 未部署。** 配置已完成并通过本地根路径 43/43，但没有 Cloudflare 账户
-Token，未创建公开地址，因此不作线上可用性声明。
-
----
-
-## 7. 已知限制与未验证项
-
-> 以下项目**不得视为通过**。它们不影响“单张 Chromium 闭环成立”的结论，但影响完整 MVP 的可行性判断。
-
-### 7.1 功能限制（明确未实现）
-
-| 项目 | 状态 | 说明 |
-|---|---|---|
-| HEIC/HEIF | **未实现**（阶段 2） | 文件规则会明确拒绝并提示阶段 2；未用真实 HEIC 文件验证解码路径 |
-| 批量导入 / 100 张 | 未实现（阶段 3） | 仅有规则常量 `MAX_PHOTOS_PER_SESSION = 100`，未做批量 UI 或内存测试 |
-| 单张 ZIP 导出 | **已实现并本地验证** | 通过 Web Worker + fflate 打包已校验的 JPEG；E2E 解压后重新解析 |
-| 批量 / 按月分组 ZIP | 未实现（阶段 3） | 当前 ZIP 只含单张照片；E2E 不覆盖批量分组 |
-| 婴儿年龄 / 旅行地图 / 正式产品页面 | 未实现（阶段 4–6） | 本仓库仅为 PoC |
-| 设置持久化（LocalStorage） | 未实现 | 刷新后回到默认模板与选项 |
-| 反向地理编码 | 未实现 | 地点由用户手输，不调用地图 API |
-| `OffsetTimeOriginal` 写入 | **不支持** | piexifjs 1.0.6 无该标签定义，写入会报错；导出报告中以 NOTE 明示。读取侧可解析，但无真实带 offset 的样张（piexif 无法生成） |
-| DPI / 打印密度保留 | 未实现 | 导出未写入/继承 DPI；文档第 10.2 节中该项为“在可行时”，本次未实现 |
-| 无损导出 | 不承诺 | JPEG 二次编码有损，默认质量 0.92 |
-
-### 7.2 浏览器与设备兼容性
-
-| 环境 | 状态 | 风险 |
-|---|---|---|
-| Chromium 131（Linux，headless） | **实测通过** | 当前唯一有完整 E2E 证据的浏览器 |
-| Chrome / Edge 桌面版 | 同内核，推断可用 | 未在具体版本实机复测 |
-| Safari（macOS/iOS） | **未测试** | `createImageBitmap` 的选项行为、`canvas.toBlob`、下载属性、超长文件名、内存压力均未知 |
-| Firefox | **未测试** | 剥 EXIF 解码方案理论上通用，但未验证 |
-| iPhone / Android 实机 | **未测试** | HEIC 默认格式、相册选择、下载保存、移动端内存均未验证 |
-| 50 MB 大文件 | 规则级通过，**未做真机大文件测试** | 解码前会复制文件字节；峰值内存未测量 |
-| 超大像素图（>16384 px） | 有代码保护，**未用真实文件触发** | 会给出可读错误并拒绝导出 |
-| GitHub Pages 线上地址 | **已部署/已验收** | <https://dsx875438615.github.io/MemoryStamp-Trae/>；线上 E2E 43/43 |
-| Cloudflare Pages 线上地址 | **未部署/未验收** | 无 Cloudflare Token/账户；仅完成配置与本地根路径实测 |
-| GitHub Actions 实际运行 | **已运行并通过** | build（typecheck/test/build）与 deploy 均成功 |
-| WASM / 外部字体资源 | 不适用 | 当前项目不含该类资源；Worker 已通过子路径实测 |
-
-### 7.3 场景与数据限制
-
-- “仅日期”样张使用非标准值 `2024-06-15` 写入 `DateTimeOriginal`；真实相机通常写完整时间。该场景验证的是解析与“不伪造时间”的策略，不是现实相机行为。
-- 未测试包含多段 APP1（EXIF + XMP）、损坏 EXIF 段、渐进式 JPEG、CMYK JPEG、灰度图。
-- 未测试方向 1–8 的**视觉**结果，自动化只验证尺寸、矩阵、导出的 Orientation 标签；2/3/4/5/7/8 的像素方向未逐一目视确认。
-- 未验证导出文件在 macOS 预览、Windows 照片、Google Photos 等查看器中的显示效果（只验证了字节级 EXIF 与 Chromium 解码）。
-- 未验证中文/emoji 等 Unicode 水印的字体回退（当前系统字体渲染；未截图对照）。
-- 未验证超长文件名、同名文件、下载被浏览器拦截时的兜底（页面提供了“再次下载”链接，但未在 Safari/移动端实测）。
+`OffsetTimeOriginal` 无法由 piexifjs 1.0.6 写入；产品保持本地墙上时间，不进行时区换算，并在代码注释与可行性文档中说明。
 
 ---
 
-## 8. 对后续阶段的建议（基于本次证据）
+## 6. 隐私验证
 
-1. **阶段 2（HEIC）之前先补浏览器矩阵**：优先在真实 iPhone Safari 与 Android Chrome 上复测“剥 EXIF 解码 + canvas 导出 + 下载”。本次发现的行为表明，不能假设 `imageOrientation` 选项在所有引擎一致。
-2. **HEIC 建议在 Web Worker 中解码**，避免主线程卡死；同时保留“无法解码时明确报错”的路径，不要静默降级。
-3. **阶段 3（批量/100 张）必须重做内存方案**：当前单张实现会一次性 `arrayBuffer()` 并在内存中生成多个副本；批量场景应顺序处理、及时释放 `ImageBitmap` 与 Canvas，并用真实 100 张样张测量峰值内存。
-4. **导出可靠性**：移动端程序化下载可能被拦截，应保留“再次下载”链接并测试；必要时使用 File System Access API（仅支持的浏览器）。
-5. **EXIF 写入库评估**：如果后续必须写 `OffsetTimeOriginal`、DPI、`UserComment`（中文），piexifjs 1.0.6 不够；需要评估升级/替换写入库，或自行构造 APP1 段，并补充对应真实文件测试。
+- E2E 在首页、帮助、隐私、导入、HEIC、批量、导出、手机端全流程收集全部请求。
+- 结果：所有请求均同源；无 `fetch`/`XHR` 指向第三方；无资源 404；无未捕获页面错误。
+- HEIC WASM 解码器从同源静态资源懒加载，不包含照片数据。
+- localStorage 仅保存模板、开关、生日、昵称、注记、日期格式与质量；单元测试断言序列化内容不含照片字段。
+- 源码扫描：无 `fetch`/`XMLHttpRequest`/`navigator.sendBeacon` 上传照片；无第三方分析 SDK。
+
+---
+
+## 7. 许可证
+
+| 依赖 | 版本 | 许可证 | 用途 |
+|---|---|---|---|
+| exifr | 7.1.3 | MIT | EXIF 读取 |
+| piexifjs | 1.0.6 | MIT | 最小 EXIF 写入 |
+| fflate | 0.8.2 | MIT | ZIP |
+| heic-decode | 2.1.0 | ISC | HEIC 封装 |
+| libheif-js | 1.23.5 | LGPL-3.0 | libheif WASM 解码器 |
+| React / React DOM | 18.3.1 | MIT | UI |
+| Vite | 6.0.3 | MIT | 构建 |
+| Tailwind CSS | 3.4.17 | MIT | 样式 |
+| Playwright | 1.49.1 | Apache-2.0 | E2E |
+| Vitest | 3.2.4 | MIT | 单元测试 |
+| jpeg-js | 0.4.4 | BSD-3-Clause | 测试内解码 |
+
+`libheif-js` 为 LGPL-3.0，未修改，作为独立懒加载模块使用；仓库保留依赖与许可证说明。若未来需要更严格的静态链接合规策略，可替换为系统原生解码或提供解码器源码与替换说明。商用可用，但上线前建议法务复核 LGPL 合规文本。
+
+---
+
+## 8. 未验证 / 风险
+
+| 项目 | 状态 | 影响 | 建议 |
+|---|---|---|---|
+| iPhone Safari 实机 | 未测试 | 选择、HEIC、下载可能受浏览器限制 | 用真机按 TEST_CASES 第 9 节验收 |
+| Android Chrome 实机 | 未测试 | 同上 | 用真机验收 |
+| Safari 原生 HEIC | 未测试 | 尚未证明原生路径可用 | 有 Mac/iOS 后实测；失败时 WASM 兜底 |
+| Edge 单独实机 | 未测试 | 与 Chromium 同内核，风险低 | 手动跑一次核心流程 |
+| Cloudflare Pages 实际部署 | 未验证 | 构建配置已兼容根路径 | 用 `npm run build` + `dist` 部署 |
+| 48MP / 50MB 单张 | 未验证 | 可能触发 Canvas 上限或内存峰值 | 真机测试；必要时提示缩小副本 |
+| 多图 HEIC / HDR HEIC | 未验证 | 可能解码失败 | 已有可读错误；后续收集样本 |
+| 100 张高清照片 | 未验证（本次用 640×480） | 内存与耗时更高 | 用真机 + 12MP 样本复测 |
+
+这些项目不计入“已通过”。
 
 ---
 
 ## 9. 结论
 
-- **阶段 0 完成**：项目可安装、可开发、可类型检查、可构建、可运行测试，并提供 GitHub Pages 与 Cloudflare Pages 静态部署配置。
-- **阶段 1 完成（限定范围）**：单张 JPEG/PNG 在 Chromium 131 上完成“读 EXIF → 正确方向 → 底部信息条 → 导出 JPEG → 回读校验 → 单张 ZIP”的闭环；根路径、`/MemoryStamp-Trae/` 本地子路径与真实 GitHub Pages 地址各 **43/43** 项浏览器检查通过，**62** 项自动化测试通过。
-- **可行性判断**：就“不做 AI、不上传、纯前端单张处理”这一核心假设，技术可行；GitHub Pages 的自动构建、子路径部署与线上资源加载已用真实公开地址验证。
-- **不可外推**：Cloudflare Pages 尚未部署（仅有配置与本地根路径实测）；HEIC、Safari/iOS/Android、50 MB 大图、100 张批量尚未验证。完整 MVP 的跨浏览器、性能与多平台部署可行性仍需后续实测证据。
+V1.0 的核心技术路径在 Chromium 中成立，关键自动化证据可复现：
 
----
+- 单张与 100 张批量闭环；
+- 真实 HEIC 的 WASM 解码与 EXIF 读取；
+- 分组 ZIP 与逐张元数据回读；
+- 日期、方向、GPS 与隐私边界；
+- 英文产品 UI 与移动端布局。
 
-## 10. 证据索引
-
-| 证据 | 路径 |
-|---|---|
-| 类型检查日志 | [docs/test-results/typecheck.txt](test-results/typecheck.txt) |
-| 单测/集成日志 | [docs/test-results/unit.txt](test-results/unit.txt) |
-| 时区测试日志 | [docs/test-results/unit-tz-los-angeles.txt](test-results/unit-tz-los-angeles.txt) |
-| 构建日志 | [docs/test-results/build.txt](test-results/build.txt) |
-| E2E 日志（根路径，43 项） | [docs/test-results/e2e-root.txt](test-results/e2e-root.txt) |
-| E2E 日志（`/MemoryStamp-Trae/` 子路径，43 项） | [docs/test-results/e2e-subpath.txt](test-results/e2e-subpath.txt) |
-| 环境版本 | [docs/test-results/environment.txt](test-results/environment.txt) |
-| 编辑界面截图 | [docs/screenshots/phase1-editor.png](screenshots/phase1-editor.png) |
-| 导出校验截图 | [docs/screenshots/phase1-verified.png](screenshots/phase1-verified.png) |
-| GitHub Pages 部署示意图 | [docs/deployment/github-pages-steps.svg](deployment/github-pages-steps.svg) |
-| Cloudflare Pages 部署示意图 | [docs/deployment/cloudflare-pages-steps.svg](deployment/cloudflare-pages-steps.svg) |
-| 测试样张 | `tests/fixtures/`（无真实个人数据） |
-| E2E 脚本 | [tests/e2e/single-photo.mjs](file:///workspace/MemoryStamp-Trae/tests/e2e/single-photo.mjs) |
+上线前仍需完成真机与 Cloudflare 部署验证。技术阻塞：无。剩余风险主要是设备兼容性与极高像素照片的内存，不是架构问题。

@@ -1,4 +1,5 @@
 
-> memorystamp@0.3.0 typecheck
+> memorystamp@1.0.0 typecheck
 > tsc --noEmit
 
+TYPECHECK_EXIT=0

@@ -6,6 +6,11 @@
   color-scheme: light;
 }
 
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
 html,
 body,
 #root {
@@ -14,30 +19,39 @@ body,
 
 body {
   @apply bg-paper text-ink antialiased;
-  background-image: radial-gradient(circle at 15% 0%, rgba(255, 255, 255, 0.9), transparent 45%),
-    radial-gradient(circle at 85% 10%, rgba(138, 90, 59, 0.06), transparent 40%);
+  overflow-x: clip;
+  background-image: radial-gradient(circle at 12% -5%, rgba(255, 255, 255, 0.95), transparent 42%),
+    radial-gradient(circle at 88% 4%, rgba(169, 107, 79, 0.07), transparent 38%);
   background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(169, 107, 79, 0.2);
+}
+
+summary::-webkit-details-marker {
+  display: none;
 }
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-line bg-white/80 shadow-[0_1px_0_rgba(255,255,255,0.7)_inset,0_18px_40px_-32px_rgba(35,32,25,0.45)];
-  }
-
-  .label {
-    @apply mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted;
+    @apply rounded-2xl border border-line bg-white/80 shadow-[0_1px_0_rgba(255,255,255,0.7)_inset,0_18px_40px_-32px_rgba(38,34,25,0.45)];
   }
 
   .field {
-    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20;
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-[#f0ece4] disabled:text-muted;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition hover:border-accent/50 hover:bg-white disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition hover:border-accent/50 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3a352b] disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3a352b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-[0_12px_26px_-14px_rgba(169,107,79,0.9)] transition hover:bg-[#95593e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .chip {

@@ -1,9 +1,9 @@
 # 部署（GitHub Pages 与 Cloudflare Pages）
 
 > 状态：**GitHub Pages 已部署并验证**，地址为
-> <https://dsx875438615.github.io/MemoryStamp-Trae/>。Actions 的构建与部署任务均成功，
-> 线上地址 E2E 于 2026-11-30 通过 **43/43** 项检查。Cloudflare Pages 已配置但
-> **尚未部署**（无 Cloudflare Token），因此不声称任何 Cloudflare 线上地址。
+> <https://dsx875438615.github.io/MemoryStamp-Trae/>。Cloudflare Pages 配置已保留，
+> 但本环境无 Cloudflare Token，**尚未实际部署**，因此不声称任何 Cloudflare 线上地址。
+> 本地根路径与 `/MemoryStamp-Trae/` 子路径构建均已完成 **91/91** 项 Chromium E2E 检查。
 
 ## 同一份构建为何能同时用于两个目标
 
@@ -17,15 +17,24 @@
 | Cloudflare Pages | `https://memorystamp.pages.dev/` | `/`（默认） |
 | Cloudflare + 自定义域名 | `https://example.com/` | `/`（默认） |
 
-GitHub Actions 工作流会计算该值；通常你无需修改任何内容。
+GitHub Actions 工作流会计算该值；通常无需手动修改。
 
 已能感知 base path 的资源：
 
-- `index.html` 的 script/CSS 标签：由 Vite 重写。
-- favicon：`%BASE_URL%favicon.svg`。
+- `index.html`、`how-it-works/index.html`、`privacy/index.html` 的 script/CSS 标签：由 Vite 重写。
+- favicon 与示例图片：`%BASE_URL%...`。
 - ZIP Web Worker：`new Worker(new URL('../../workers/zipWorker.ts', import.meta.url), { type: 'module' })`
   → 输出为 `assets/zipWorker-*.js`，并从 base path 加载（已验证）。
-- 本阶段没有 WASM 或外部字体文件，因此没有其他需要重写的内容。
+- HEIC 解码器：`heic-decode` / `libheif-js` 通过动态 `import()` 拆成约 2.04 MB 的懒加载块，
+  仅在用户导入 HEIC 时从同源加载；chunk 路径由 Vite 的 base 自动重写（已在子路径实测）。
+- 没有外部字体或 CDN 依赖。
+
+## 构建产物（V1.0）
+
+- 三个静态页面：`/`、`/how-it-works/`、`/privacy/`。
+- 主包约 349 KB（gzip 约 116 KB）；HEIC 解码块约 2.04 MB（gzip 约 714 KB），按需加载。
+- `public/robots.txt`、`public/favicon.svg`、`public/404.html`、`public/_headers`、
+  `public/.nojekyll` 随构建复制。
 
 ## GitHub Pages
 
@@ -44,7 +53,6 @@ Actions Token 无法创建 Pages 站点。需要仓库管理员打开一次
 
 如果你使用自定义域名，请创建一个名为 `VITE_BASE_PATH`、值为 `/` 的仓库变量
 （**Settings → Secrets and variables → Actions → Variables**），然后重新运行工作流。
-界面截图见 README（`docs/deployment/`）。
 
 ## Cloudflare Pages
 
@@ -64,54 +72,47 @@ npx wrangler pages deploy dist --project-name memorystamp
 已包含 `wrangler.toml` 和 `public/_headers`。GitHub Pages 会忽略 `_headers`；它是为
 Cloudflare 的安全响应头与不可变资源缓存而准备的。
 
-## 实际执行过的本地验证
+## 实际执行过的本地验证（2026-11-30）
 
 ```bash
-# Root (Cloudflare-like)
+# 根路径（Cloudflare 形态）
 npm run build
-npm run preview -- --port 4173
-npm run test:e2e
+# 已有 http://127.0.0.1:4173 上的 vite preview 时直接运行
+node tests/e2e/product.mjs
 
-# GitHub Pages project subpath
+# GitHub Pages 项目子路径
 VITE_BASE_PATH=/MemoryStamp-Trae/ npm run build
-mkdir -p /tmp/pages-site
-cp -r dist /tmp/pages-site/memorystamp
-(cd /tmp/pages-site && python3 -m http.server 4180)
-E2E_BASE_URL=http://127.0.0.1:4180/MemoryStamp-Trae/ npm run test:e2e
+rm -rf /tmp/site/MemoryStamp-Trae && mkdir -p /tmp/site
+cp -r dist /tmp/site/MemoryStamp-Trae
+(cd /tmp/site && python3 -m http.server 4175 --bind 127.0.0.1)
+E2E_BASE_URL=http://127.0.0.1:4175/MemoryStamp-Trae/ node tests/e2e/product.mjs
 ```
 
-两次运行均为 **43/43 项检查**，包括：
+两次均为 **91/91 项检查**，覆盖：
+
+- 首页 / 帮助页 / 隐私页、英文 SEO 与 JSON-LD；
 - EXIF 读取、水印预览、JPEG 导出与字节级重新解析；
-- ZIP 下载、解包，并重新解析其中的 JPEG；
-- Worker 资源从 `./assets/zipWorker-*.js` 加载；
-- base path 下所有 HTML/CSS/JS/favicon/worker 均无 HTTP ≥ 400；
-- 无跨域请求。
+- 真实 HEIC 的 WASM 解码、日期读取、导出与 GPS 移除；
+- 100 张批量导入、4 个 ZIP × 25 张、100 张逐张回读；
+- 手机 390×844 布局、预览顺序、底部固定创建栏与手机端导出；
+- Worker 与 HEIC 懒加载块在 base path 下无 HTTP ≥ 400；
+- 全流程无跨域请求、无未捕获异常。
 
-日志：`docs/test-results/e2e-root.txt`、`docs/test-results/e2e-subpath.txt`。
+日志：`docs/test-results/e2e-root.txt`、`e2e-subpath.txt`、`e2e-latest.txt`；
+截图：`docs/screenshots/product-*.png`。
 
-## 线上地址验收（凭据就绪前受阻）
+## 线上地址验收
 
 ```bash
-E2E_BASE_URL=https://<user>.github.io/MemoryStamp-Trae/ npm run test:e2e
-# or
-E2E_BASE_URL=https://<project>.pages.dev/ npm run test:e2e
+E2E_BASE_URL=https://dsx875438615.github.io/MemoryStamp-Trae/ node tests/e2e/product.mjs
+# Cloudflare 部署后
+E2E_BASE_URL=https://<project>.pages.dev/ node tests/e2e/product.mjs
 ```
 
-这会对公开地址执行完整的上传 → EXIF → 水印 → JPEG → ZIP 流程。
-它**不只**检查首页是否返回 200。
+这会对公开地址执行完整的上传 → EXIF → 水印 → JPEG → ZIP 流程，而不只检查首页是否返回 200。
 
-解除阻塞所需条件：
+## 不在范围内 / 未验证
 
-- GitHub：一个包含本代码的仓库，已为 GitHub Actions 启用 Pages，并具备
-  Actions 运行权限；或
-- Cloudflare：一个已连接该仓库的 Pages 项目，或为 `wrangler` 准备
-  `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`。
-
-提供上述 Cloudflare 凭据后即可执行 Cloudflare 线上运行并记录日志。GitHub Pages 已于
-2026-11-30 完成线上部署与验收；Cloudflare 在取得凭据前仍为**未部署**。
-
-## 不在范围内
-
-- 自定义域名 DNS 配置、CI 密钥、监控、法律页面、SEO。
-- GitHub Actions 已在 GitHub 上实际运行：2026-11-30 的 build 与 deploy 均成功。
-- Cloudflare Pages 部署与线上验收（缺少 Token）。
+- Cloudflare Pages 的实际部署与线上验收（缺少 `CLOUDFLARE_API_TOKEN` / 账户）。
+- 自定义域名 DNS、CI 密钥、监控。
+- iPhone Safari / Android Chrome 实机与 Safari 原生 HEIC 路径（详见 `docs/FEASIBILITY.md` 第 8 节）。

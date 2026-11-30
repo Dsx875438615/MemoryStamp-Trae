@@ -3,6 +3,7 @@ export type TemplateId = 'minimal-white' | 'warm-diary' | 'dark-film'
 export interface TemplateStyle {
   id: TemplateId
   label: string
+  description: string
   background: string
   primary: string
   secondary: string
@@ -14,7 +15,8 @@ export interface TemplateStyle {
 export const TEMPLATES: Record<TemplateId, TemplateStyle> = {
   'minimal-white': {
     id: 'minimal-white',
-    label: '极简白',
+    label: 'Minimal White',
+    description: 'Clean and quiet',
     background: '#ffffff',
     primary: '#2b2b2b',
     secondary: '#8b8b8b',
@@ -24,7 +26,8 @@ export const TEMPLATES: Record<TemplateId, TemplateStyle> = {
   },
   'warm-diary': {
     id: 'warm-diary',
-    label: '暖色日记',
+    label: 'Warm Diary',
+    description: 'Soft and nostalgic',
     background: '#f7efe2',
     primary: '#57402c',
     secondary: '#a08a73',
@@ -34,7 +37,8 @@ export const TEMPLATES: Record<TemplateId, TemplateStyle> = {
   },
   'dark-film': {
     id: 'dark-film',
-    label: '暗色胶片',
+    label: 'Dark Film',
+    description: 'Modern and cinematic',
     background: '#191919',
     primary: '#f4f1ea',
     secondary: '#a39c90',

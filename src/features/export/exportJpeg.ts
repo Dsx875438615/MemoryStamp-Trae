@@ -3,6 +3,7 @@ import piexif from 'piexifjs'
 import { buildExportExifDump, isValidExifDateTimeString } from '@/features/exif/exifWrite'
 import { RAW_EXIF_OPTIONS } from '@/features/exif/readMetadata'
 import { normalizeOrientation } from '@/features/render/orientation'
+import { canvasToBlob } from '@/utils/canvas'
 
 export type DateWriteMode = 'full' | 'date-only' | 'none'
 
@@ -24,6 +25,15 @@ export interface ExportResult {
 
 export type CheckStatus = 'pass' | 'fail' | 'skip'
 
+export interface VerificationOptions {
+  /**
+   * False for large batches: the pixel size is already known from the canvas,
+   * and decoding every exported JPEG again would double the memory cost. The
+   * end-to-end tests decode the downloaded ZIP contents instead.
+   */
+  checkDimensions?: boolean
+}
+
 export interface VerificationCheck {
   id: string
   label: string
@@ -34,19 +44,6 @@ export interface VerificationCheck {
 export interface VerificationReport {
   checks: VerificationCheck[]
   passed: boolean
-}
-
-function canvasToBlob(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(
-      (blob) => {
-        if (blob) resolve(blob)
-        else reject(new Error('The browser could not encode this canvas as JPEG (it may be too large).'))
-      },
-      'image/jpeg',
-      quality,
-    )
-  })
 }
 
 function blobToDataUrl(blob: Blob): Promise<string> {
@@ -63,7 +60,7 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 
 function dataUrlToBlob(dataUrl: string): Blob {
   const comma = dataUrl.indexOf(',')
-  if (comma === -1) throw new Error('EXIF 写入器返回了无效的 data URL。')
+  if (comma === -1) throw new Error('The EXIF writer returned an invalid data URL.')
   const header = dataUrl.slice(0, comma)
   const base64 = dataUrl.slice(comma + 1)
   const mime = header.match(/^data:([^;]+)/)?.[1] ?? 'image/jpeg'
@@ -83,7 +80,7 @@ export async function exportStampedJpeg(
   quality: number,
   expectation: Pick<ExportExpectation, 'dateMode' | 'expectedExifDateTime'>,
 ): Promise<ExportResult> {
-  const jpegBlob = await canvasToBlob(canvas, quality)
+  const jpegBlob = await canvasToBlob(canvas, 'image/jpeg', quality)
   const includeDateTime = expectation.dateMode === 'full'
   const payload = buildExportExifDump({
     includeDateTime,
@@ -98,7 +95,7 @@ export async function exportStampedJpeg(
       blob: jpegBlob,
       exifWritten: false,
       exifNotes: payload.notes,
-      warning: '没有生成 EXIF 块；JPEG 本身不含位置元数据。',
+      warning: 'No EXIF block was written; the JPEG itself contains no location metadata.',
     }
   }
 
@@ -115,9 +112,9 @@ export async function exportStampedJpeg(
       blob: jpegBlob,
       exifWritten: false,
       exifNotes: payload.notes,
-      warning: `无法在本地写入 EXIF：${
+      warning: `EXIF could not be written locally: ${
         error instanceof Error ? error.message : String(error)
-      }。导出的 JPEG 不含 GPS 或个人元数据。`,
+      }. The exported JPEG still contains no GPS or personal metadata.`,
     }
   }
 }
@@ -134,28 +131,39 @@ function hasAnyKey(parsed: Record<string, unknown> | undefined, keys: string[]):
 export async function verifyExportedJpeg(
   blob: Blob,
   expectation: ExportExpectation,
+  options: VerificationOptions = {},
 ): Promise<VerificationReport> {
   const checks: VerificationCheck[] = []
 
-  let bitmap: ImageBitmap | undefined
-  try {
-    bitmap = await createImageBitmap(blob)
-    const dimsOk = bitmap.width === expectation.width && bitmap.height === expectation.height
+  if (options.checkDimensions === false) {
     checks.push({
       id: 'dimensions',
-      label: '导出的 JPEG 可以打开，且像素尺寸符合预期',
-      status: dimsOk ? 'pass' : 'fail',
-      detail: `预期 ${expectation.width}×${expectation.height}，实际解码 ${bitmap.width}×${bitmap.height}。`,
+      label: 'Exported JPEG size comes from the canvas',
+      status: 'skip',
+      detail:
+        'Batch export skips a second decode to save memory; the downloaded ZIP is decoded file by file in the automated tests.',
     })
-  } catch (error) {
-    checks.push({
-      id: 'dimensions',
-      label: '导出的 JPEG 可以打开，且像素尺寸符合预期',
-      status: 'fail',
-      detail: `导出的文件无法解码：${error instanceof Error ? error.message : String(error)}`,
-    })
-  } finally {
-    bitmap?.close()
+  } else {
+    let bitmap: ImageBitmap | undefined
+    try {
+      bitmap = await createImageBitmap(blob)
+      const dimsOk = bitmap.width === expectation.width && bitmap.height === expectation.height
+      checks.push({
+        id: 'dimensions',
+        label: 'Exported JPEG opens and has the expected pixel size',
+        status: dimsOk ? 'pass' : 'fail',
+        detail: `Expected ${expectation.width}×${expectation.height}; decoded ${bitmap.width}×${bitmap.height}.`,
+      })
+    } catch (error) {
+      checks.push({
+        id: 'dimensions',
+        label: 'Exported JPEG opens and has the expected pixel size',
+        status: 'fail',
+        detail: `The exported file could not be decoded: ${error instanceof Error ? error.message : String(error)}`,
+      })
+    } finally {
+      bitmap?.close()
+    }
   }
 
   let parsed: Record<string, unknown> | undefined
@@ -164,7 +172,7 @@ export async function verifyExportedJpeg(
   } catch (error) {
     checks.push({
       id: 'exif-read',
-      label: '导出的 EXIF 可以重新解析',
+      label: 'Exported EXIF can be parsed again',
       status: 'fail',
       detail: error instanceof Error ? error.message : String(error),
     })
@@ -177,11 +185,11 @@ export async function verifyExportedJpeg(
     const ok = Boolean(expected) && rawDateTime === expected
     checks.push({
       id: 'datetime',
-      label: '拍摄日期/时间写入后可被原样读回',
+      label: 'Capture date/time reads back exactly after writing',
       status: ok ? 'pass' : 'fail',
       detail: ok
-        ? `DateTimeOriginal = "${rawDateTime}"（本地墙上时间保持不变）。`
-        : `预期 "${expected}"，实际 ${rawDateTime ? `"${rawDateTime}"` : '没有 DateTimeOriginal'}。`,
+        ? `DateTimeOriginal = "${rawDateTime}" (local wall time preserved).`
+        : `Expected "${expected}"; found ${rawDateTime ? `"${rawDateTime}"` : 'no DateTimeOriginal'}.`,
     })
   } else {
     const ok = rawDateTime === undefined
@@ -189,24 +197,24 @@ export async function verifyExportedJpeg(
       id: 'datetime',
       label:
         expectation.dateMode === 'date-only'
-          ? '仅日期照片不编造拍摄时间'
-          : '不编造拍摄日期',
+          ? 'Date-only photo does not invent a capture time'
+          : 'No capture date is invented',
       status: ok ? 'pass' : 'fail',
       detail: ok
-        ? '导出文件中有意不包含 DateTimeOriginal。'
-        : `发现意外的 DateTimeOriginal："${rawDateTime}"。`,
+        ? 'The exported file deliberately has no DateTimeOriginal.'
+        : `Unexpected DateTimeOriginal found: "${rawDateTime}".`,
     })
   }
 
   const orientation = parsed?.Orientation === undefined ? 1 : normalizeOrientation(parsed.Orientation)
   checks.push({
     id: 'orientation',
-    label: '方向与已旋转的像素一致',
+    label: 'Orientation matches the already-rotated pixels',
     status: orientation === 1 ? 'pass' : 'fail',
     detail:
       orientation === 1
-        ? '方向为 1（正常）或不存在，查看器不会再次旋转图片。'
-        : `方向为 ${orientation}；导出的图片可能被旋转两次。`,
+        ? 'Orientation is 1 (normal) or absent; viewers will not rotate the image again.'
+        : `Orientation is ${orientation}; the exported image may be rotated twice.`,
   })
 
   const gpsKeys = hasAnyKey(parsed, [
@@ -220,12 +228,12 @@ export async function verifyExportedJpeg(
   ])
   checks.push({
     id: 'gps',
-    label: '导出的 JPEG 不含 GPS 元数据',
+    label: 'Exported JPEG contains no GPS metadata',
     status: gpsKeys.length === 0 ? 'pass' : 'fail',
     detail:
       gpsKeys.length === 0
-        ? '导出文件中未发现 GPS 标签。'
-        : `发现意外的 GPS 标签：${gpsKeys.join(', ')}。`,
+        ? 'No GPS tags were found in the exported file.'
+        : `Unexpected GPS tags found: ${gpsKeys.join(', ')}.`,
   })
 
   const sensitiveKeys = hasAnyKey(parsed, [
@@ -241,21 +249,21 @@ export async function verifyExportedJpeg(
   ])
   checks.push({
     id: 'sensitive',
-    label: '原始相机与所有者元数据未被复制',
+    label: 'Original camera and owner metadata was not copied',
     status: sensitiveKeys.length === 0 ? 'pass' : 'fail',
     detail:
       sensitiveKeys.length === 0
-        ? '导出文件不含相机型号、序列号、所有者或 MakerNote 标签。'
-        : `发现意外复制的标签：${sensitiveKeys.join(', ')}。`,
+        ? 'The export has no camera model, serial number, owner or MakerNote tags.'
+        : `Unexpected tags were copied: ${sensitiveKeys.join(', ')}.`,
   })
 
   checks.push({
     id: 'offset',
-    label: '已说明 OffsetTimeOriginal 的处理方式',
+    label: 'OffsetTimeOriginal handling is explained',
     status: 'skip',
     detail: expectation.sourceHadOffset
-      ? `源文件的偏移量为 "${expectation.sourceHadOffset}"。piexifjs 1.0.6 无法写入该标签；本地墙上时间已保留，未做时区转换。`
-      : '源照片没有 OffsetTimeOriginal 值。',
+      ? `The source offset was "${expectation.sourceHadOffset}". piexifjs 1.0.6 cannot write this tag; local wall time is preserved without a timezone conversion.`
+      : 'The source photo has no OffsetTimeOriginal value.',
   })
 
   return {

@@ -1,10 +1,17 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from '@/poc/App'
+import App from '@/app/App'
+import HowItWorks from '@/pages/HowItWorks'
+import Privacy from '@/pages/Privacy'
 import '@/index.css'
 
-ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
+const rootElement = document.getElementById('root') as HTMLElement
+const page = rootElement.dataset.page
+
+const Page = page === 'how-it-works' ? HowItWorks : page === 'privacy' ? Privacy : App
+
+ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
-    <App />
+    <Page />
   </React.StrictMode>,
 )

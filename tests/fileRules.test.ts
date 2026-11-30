@@ -28,13 +28,14 @@ describe('import rules', () => {
     if (!result.ok) expect(result.code).toBe('empty_file')
   })
 
-  it('reports HEIC as deliberately deferred, not silently accepted', () => {
-    const byExt = checkFile({ name: 'IMG_0001.HEIC', type: 'image/heic', size: 100 })
-    expect(byExt.ok).toBe(false)
-    if (!byExt.ok) {
-      expect(byExt.code).toBe('heic_deferred')
-      expect(byExt.message).toContain('阶段 2')
-    }
+  it('accepts HEIC/HEIF by extension or MIME type', () => {
+    expect(checkFile({ name: 'IMG_0001.HEIC', type: 'image/heic', size: 100 })).toEqual({
+      ok: true,
+      kind: 'heic',
+    })
+    expect(checkFile({ name: 'IMG_0002.heif', type: 'image/heif', size: 100 }).ok).toBe(true)
+    expect(checkFile({ name: 'IMG_0003.HEIC', type: '', size: 100 }).ok).toBe(true)
+    expect(checkFile({ name: 'photo.jpg', type: 'image/heic', size: 100 }).ok).toBe(false)
   })
 
   it('rejects unsupported types', () => {
@@ -57,6 +58,7 @@ describe('import rules', () => {
     expect(buildExportFileName('holiday.jpg')).toBe('holiday_memorystamp.jpg')
     expect(buildExportFileName('family.2024.png')).toBe('family.2024_memorystamp.jpg')
     expect(buildExportFileName('.jpg')).toBe('photo_memorystamp.jpg')
+    expect(buildExportFileName('trip/beach.heic')).toBe('trip-beach_memorystamp.jpg')
   })
 
   it('formats sizes for display', () => {

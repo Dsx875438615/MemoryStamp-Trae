@@ -14,7 +14,23 @@ export function zipJpegFallback(jpeg: Uint8Array, fileName: string): Uint8Array 
   return zipSync({ [fileName]: jpeg }, { level: 6 })
 }
 
-function zipInWorker(jpeg: ArrayBuffer, fileName: string): Promise<Uint8Array> {
+export interface ZipEntryInput {
+  name: string
+  bytes: Uint8Array
+}
+
+/** Main-thread group ZIP fallback, also used by unit tests. */
+export function zipFilesFallback(files: readonly ZipEntryInput[]): Uint8Array {
+  const entries: Record<string, Uint8Array> = {}
+  for (const file of files) entries[file.name] = file.bytes
+  return zipSync(entries, { level: 6 })
+}
+
+type ZipRequest =
+  | { jpeg: ArrayBuffer; name: string }
+  | { files: Array<{ name: string; data: ArrayBuffer }> }
+
+async function zipInWorker(request: ZipRequest): Promise<Uint8Array> {
   return new Promise((resolve, reject) => {
     let worker: Worker
     try {
@@ -28,8 +44,8 @@ function zipInWorker(jpeg: ArrayBuffer, fileName: string): Promise<Uint8Array> {
 
     const timer = window.setTimeout(() => {
       worker.terminate()
-      reject(new Error('ZIP 压缩超时。'))
-    }, 30000)
+      reject(new Error('Creating the ZIP archive timed out.'))
+    }, 120000)
 
     worker.onmessage = (event: MessageEvent<{ zip: ArrayBuffer }>) => {
       window.clearTimeout(timer)
@@ -39,10 +55,14 @@ function zipInWorker(jpeg: ArrayBuffer, fileName: string): Promise<Uint8Array> {
     worker.onerror = (event) => {
       window.clearTimeout(timer)
       worker.terminate()
-      reject(new Error(event.message || 'ZIP Worker 运行失败。'))
+      reject(new Error(event.message || 'The ZIP worker failed.'))
     }
 
-    worker.postMessage({ jpeg, name: fileName }, [jpeg])
+    if ('files' in request) {
+      worker.postMessage(request, request.files.map((file) => file.data))
+    } else {
+      worker.postMessage(request, [request.jpeg])
+    }
   })
 }
 
@@ -55,10 +75,39 @@ export async function createPhotoZip(jpegBlob: Blob, fileName: string): Promise<
   const transferable = original.slice().buffer as ArrayBuffer
 
   try {
-    const bytes = await zipInWorker(transferable, fileName)
+    const bytes = await zipInWorker({ jpeg: transferable, name: fileName })
     return new Blob([bytes], { type: ZIP_MIME })
   } catch (error) {
     console.warn('ZIP worker unavailable; using main-thread fallback.', error)
     return new Blob([zipJpegFallback(original, fileName)], { type: ZIP_MIME })
+  }
+}
+
+/**
+ * ZIP one group of already-encoded JPEGs (at most 25) in a Worker. The blobs
+ * are read and released here so a 100-photo batch never keeps four groups of
+ * decoded RGBA data in memory.
+ */
+export async function createGroupZip(
+  files: ReadonlyArray<{ name: string; blob: Blob }>,
+): Promise<Blob> {
+  const read: ZipEntryInput[] = await Promise.all(
+    files.map(async (file) => ({
+      name: file.name,
+      bytes: new Uint8Array(await file.blob.arrayBuffer()),
+    })),
+  )
+
+  try {
+    const bytes = await zipInWorker({
+      files: read.map((entry) => ({
+        name: entry.name,
+        data: entry.bytes.slice().buffer as ArrayBuffer,
+      })),
+    })
+    return new Blob([bytes], { type: ZIP_MIME })
+  } catch (error) {
+    console.warn('ZIP worker unavailable; using main-thread fallback.', error)
+    return new Blob([zipFilesFallback(read)], { type: ZIP_MIME })
   }
 }
