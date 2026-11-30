@@ -1,0 +1,50 @@
+
+> memorystamp@0.2.0 test:e2e
+> node tests/e2e/single-photo.mjs
+
+PASS  S1 status is EXIF date valid
+PASS  S1 raw DateTimeOriginal displayed unchanged
+PASS  S1 raw decoded pixels are 1600x1200
+PASS  S1 GPS coordinates are hidden by default
+PASS  S1 GPS can be revealed on demand
+PASS  S1 preview is upright (1200 wide, bar added below 1600 photo) — 1200x1707
+PASS  S1 long text grows the bar instead of overflowing — 1789px bar area
+PASS  S1 in-app verification reports no failure — All required checks passed for this export.Exported JPEG opens and keeps the exp
+PASS  S1 exported pixels are 1200 wide with a bottom bar — 1200x1789, bar 189px
+PASS  S1 DateTimeOriginal preserved exactly
+PASS  S1 exported Orientation is 1
+PASS  S1 export has no GPS tags
+PASS  S1 export has no camera/owner metadata
+PASS  S1 bar background is actually painted — corner rgb(255,255,255)
+PASS  S1 ZIP filename is grouped by capture month — memorystamp-2024-06.zip
+PASS  S1 ZIP contains exactly the stamped JPEG — sample-date-gps-orientation6_memorystamp.jpg
+PASS  S1 JPEG inside the ZIP keeps date, orientation and dimensions — 1200x1789
+PASS  S1 JPEG inside the ZIP has no GPS
+PASS  S1 ZIP compression runs in a Web Worker loaded from the configured base — ./assets/zipWorker-BvOvNBvJ.js
+PASS  S2 reports a missing date
+PASS  S2 export is blocked while the date field has no date
+PASS  S2 explains modified time is not used
+PASS  S2 export becomes available after hiding the date
+PASS  S2 verification has no failure
+PASS  S2 no DateTimeOriginal was fabricated
+PASS  S2 exported Orientation is 1
+PASS  S2 empty content adds no bar (photo pixels unchanged) — 1600x1200
+PASS  S3 PNG is accepted
+PASS  S3 verification has no failure
+PASS  S3 exported pixels are 900 wide with a bar
+PASS  S3 bar background is painted — rgb(255,255,255)
+PASS  S3 transparent PNG area flattened to white — rgb(255,255,255)
+PASS  S4 corrupted file produces a readable error
+PASS  S4 a valid photo still loads after the error
+PASS  S5 verification has no failure
+PASS  S5 manual date/time is written to EXIF — 2023:05:20 09:15:00
+PASS  S6 date-only photo is accepted
+PASS  S6 warns that no time will be written
+PASS  S6 verification has no failure
+PASS  S6 no invented shooting time
+PASS  S6 image has a bar with the date
+PASS  P1 no requests leave the local origin — 4 local requests
+PASS  P2 every asset under the base path loads without an HTTP error — HTML/CSS/JS/favicon/worker all loaded
+
+43/43 E2E checks passed.
+All E2E checks passed. Artifacts: /tmp/memorystamp-e2e-3Ka7NK Screenshots: /workspace/memorystamp/docs/screenshots

@@ -41,9 +41,9 @@ Legend: **PASS** verified · **PARTIAL** some layers verified, others not · **N
 | P1-13 | ZIP Worker under base path | Worker chunk loads from `/<base>/assets/` | **PASS** | E2E S1: `./assets/zipWorker-*.js` at both root and `/memorystamp/` |
 | P1-14 | Subpath deployment | HTML/CSS/JS/favicon/Worker all load under `/memorystamp/` | **PASS** | 43/43 E2E at simulated GitHub Pages subpath; P2 zero HTTP ≥ 400 |
 | P1-15 | Root deployment | Same app works at `/` for Cloudflare/custom domain | **PASS** | 43/43 E2E at root |
-| P1-16 | GitHub Actions workflow | Push to `main` builds and deploys | **NOT RUN** | Workflow file provided; not executed on GitHub (no remote repo/login) |
+| P1-16 | GitHub Actions workflow | Push to `main` builds and deploys | **PASS** | Run 46393134087: build + deploy succeeded on GitHub |
 | P1-17 | Cloudflare Pages deployment | Static build deploys and serves | **NOT RUN** | `wrangler.toml` provided; no Cloudflare token/account |
-| P1-18 | Live-URL acceptance | Online import/EXIF/watermark/JPEG/ZIP verified | **BLOCKED** | No public URL/credentials; command `E2E_BASE_URL=... npm run test:e2e` ready |
+| P1-18 | Live-URL acceptance | Online import/EXIF/watermark/JPEG/ZIP verified | **PASS** | 43/43 on <https://dsx875438615.github.io/MemoryStamp-Trae/>; log `docs/test-results/e2e-online.txt` |
 
 ## Layer coverage matrix
 

@@ -1,8 +1,9 @@
 # Deployment (GitHub Pages & Cloudflare Pages)
 
-> Status: configuration and local subpath/root verification are complete. **No public
-> deployment was performed** because this environment has no Git repository, GitHub login or
-> Cloudflare token. Do not mark the live-URL acceptance as passed until it is run.
+> Status: **GitHub Pages is deployed and verified** at
+> <https://dsx875438615.github.io/MemoryStamp-Trae/>. The Actions build and deploy jobs
+> succeeded, and the live-URL E2E run passed **43/43** checks on 2026-11-30. Cloudflare Pages
+> is configured but **not deployed** (no Cloudflare token), so no Cloudflare live URL is claimed.
 
 ## What makes the same build work on both targets
 
@@ -10,7 +11,7 @@
 
 | Host | URL shape | `VITE_BASE_PATH` |
 |---|---|---|
-| GitHub Pages project site | `https://user.github.io/memorystamp/` | `/memorystamp/` (automatic) |
+| GitHub Pages project site | `https://user.github.io/MemoryStamp-Trae/` | `/MemoryStamp-Trae/` (automatic) |
 | GitHub Pages user site | `https://user.github.io/` | `/` (automatic) |
 | GitHub Pages + custom domain | `https://example.com/` | `/` (repository variable) |
 | Cloudflare Pages | `https://memorystamp.pages.dev/` | `/` (default) |
@@ -33,7 +34,13 @@ Resources already base-aware:
 3. Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 4. The included `.github/workflows/deploy-pages.yml` runs on every push to `main`:
    install → typecheck → tests → build with the computed base → deploy.
-5. Open `https://<user>.github.io/memorystamp/`.
+5. Open `https://<user>.github.io/<repository-name>/`. This repository is live at
+   <https://dsx875438615.github.io/MemoryStamp-Trae/>.
+
+If `actions/configure-pages` returns **403 "Resource not accessible by integration"**, the
+Actions token cannot create the Pages site. A repository admin must open
+**Settings → Pages → Build and deployment → Source: GitHub Actions** once, then re-run the
+workflow. This is the only manual step; later pushes deploy automatically.
 
 If you use a custom domain, create a repository variable
 **Settings → Secrets and variables → Actions → Variables** named `VITE_BASE_PATH` with value

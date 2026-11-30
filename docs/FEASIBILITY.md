@@ -1,7 +1,7 @@
 # MemoryStamp Phase 1 技术可行性验证报告
 
 - 文档版本：1.0
-- 验证日期：2026-11-29（阶段 1 初测 2026-11-22；部署与 ZIP 追加验证 2026-11-29）
+- 验证日期：2026-11-30（阶段 1 初测 2026-11-22；ZIP/子路径 2026-11-29；GitHub Pages 线上验收 2026-11-30）
 - 验证范围：**仅阶段 0 与阶段 1**（项目骨架 + 单张照片闭环）
 - 代码位置：本仓库根目录
 - 结论（先行）：在**已验证的 Chromium 131 + JPEG/PNG** 范围内，单张照片“读 EXIF → 正确方向显示 → 底部信息条 → 导出 JPEG → 回读校验”的技术路径成立。HEIC、Safari、iOS/Android 实机、批量场景**尚未验证**，不能据此宣称完整 MVP 已可行。
@@ -133,6 +133,19 @@ E2E_BASE_URL=http://127.0.0.1:4180/memorystamp/ npm run test:e2e
 结果：两种路径均为 **43/43 项检查通过**。E2E 使用 Chromium 真实解码、Canvas 渲染、Worker 压缩、下载文件，并在 Node 中用 exifr + jpeg-js + fflate 重新解析下载得到的字节。
 
 日志：[e2e-root.txt](test-results/e2e-root.txt) · [e2e-subpath.txt](test-results/e2e-subpath.txt)。
+
+### 4.6 GitHub Pages 线上验收
+
+2026-11-30 已部署到 <https://dsx875438615.github.io/MemoryStamp-Trae/>，GitHub Actions 的
+build 与 deploy 两个 job 均成功。随后对线上地址执行同一套浏览器验收：
+
+```bash
+E2E_BASE_URL=https://dsx875438615.github.io/MemoryStamp-Trae/ npm run test:e2e
+```
+
+结果：**43/43 项检查通过**。HTML、CSS、JS、favicon 与 ZIP Worker 均从
+`/MemoryStamp-Trae/` 加载，无 4xx/5xx；下载 ZIP 内的 JPEG 再次通过日期、方向、尺寸与
+GPS 移除校验。日志：[e2e-online.txt](test-results/e2e-online.txt)。
 
 | 场景 | 验证内容 | 结果 |
 |---|---|---|
@@ -281,13 +294,23 @@ E2E 的 P2 检查会记录 base path 下任何 HTTP ≥ 400 的资源；两种�
 
 ### 线上验收状态
 
-**未完成，原因是缺少部署凭据。** 本环境没有 Git 仓库、GitHub 登录（`gh auth status` 未登录）和 Cloudflare Token，无法创建真实公开地址。已提供可直接运行的线上验收命令：
+**GitHub Pages 已通过（2026-11-30）。** 公开地址：
+<https://dsx875438615.github.io/MemoryStamp-Trae/>。
 
-```bash
-E2E_BASE_URL=https://<username>.github.io/memorystamp/ npm run test:e2e
-```
+| 检查 | 结果 |
+|---|---|
+| GitHub Actions `build` job（npm ci、typecheck、test、build） | 成功 |
+| GitHub Actions `deploy` job（upload-pages-artifact、deploy-pages） | 成功 |
+| 首页 HTTP 状态 | 200 |
+| 线上 E2E | **43/43**，日志 [e2e-online.txt](test-results/e2e-online.txt) |
+| base path | `/MemoryStamp-Trae/`，资源与 Worker 无 404 |
 
-该命令会真实上传照片，验证 EXIF、水印、JPEG 导出、ZIP 下载与资源加载，而不是只打开首页。部署完成后必须运行一次并保存日志，才能把“线上验收”标记为通过。
+首次部署时 `configure-pages` 返回 403（Actions Token 无权创建 Pages 站点），由仓库管理员在
+**Settings → Pages → Source: GitHub Actions** 手动启用后重跑成功；该限制已写入 README 与
+DEPLOYMENT.md。
+
+**Cloudflare Pages 未部署。** 配置已完成并通过本地根路径 43/43，但没有 Cloudflare 账户
+Token，未创建公开地址，因此不作线上可用性声明。
 
 ---
 
@@ -321,9 +344,9 @@ E2E_BASE_URL=https://<username>.github.io/memorystamp/ npm run test:e2e
 | iPhone / Android 实机 | **未测试** | HEIC 默认格式、相册选择、下载保存、移动端内存均未验证 |
 | 50 MB 大文件 | 规则级通过，**未做真机大文件测试** | 解码前会复制文件字节；峰值内存未测量 |
 | 超大像素图（>16384 px） | 有代码保护，**未用真实文件触发** | 会给出可读错误并拒绝导出 |
-| GitHub Pages 线上地址 | **未部署/未验收** | 无 Git 仓库与 GitHub 凭据；仅完成配置与本地 `/memorystamp/` 子路径实测 |
-| Cloudflare Pages 线上地址 | **未部署/未验收** | 无 Cloudflare Token/账户；仅完成配置与根路径实测 |
-| GitHub Actions 实际运行 | **未运行** | 工作流文件已提供，但本环境无远程仓库；本地等价执行了 typecheck/test/build |
+| GitHub Pages 线上地址 | **已部署/已验收** | <https://dsx875438615.github.io/MemoryStamp-Trae/>；线上 E2E 43/43 |
+| Cloudflare Pages 线上地址 | **未部署/未验收** | 无 Cloudflare Token/账户；仅完成配置与本地根路径实测 |
+| GitHub Actions 实际运行 | **已运行并通过** | build（typecheck/test/build）与 deploy 均成功 |
 | WASM / 外部字体资源 | 不适用 | 当前项目不含该类资源；Worker 已通过子路径实测 |
 
 ### 7.3 场景与数据限制
@@ -350,9 +373,9 @@ E2E_BASE_URL=https://<username>.github.io/memorystamp/ npm run test:e2e
 ## 9. 结论
 
 - **阶段 0 完成**：项目可安装、可开发、可类型检查、可构建、可运行测试，并提供 GitHub Pages 与 Cloudflare Pages 静态部署配置。
-- **阶段 1 完成（限定范围）**：单张 JPEG/PNG 在 Chromium 131 上完成“读 EXIF → 正确方向 → 底部信息条 → 导出 JPEG → 回读校验 → 单张 ZIP”的闭环，根路径与 `/memorystamp/` 子路径各 **43/43** 项浏览器检查通过，**62** 项自动化测试通过。
-- **可行性判断**：就“不做 AI、不上传、纯前端单张处理”这一核心假设，技术可行；静态部署路径与资源加载在本地模拟中可行。
-- **不可外推**：真实 GitHub Pages / Cloudflare 线上部署尚未执行（缺少凭据）；HEIC、Safari/iOS/Android、50 MB 大图、100 张批量尚未验证。完整 MVP 的跨浏览器、性能与线上部署可行性仍需后续实测证据。
+- **阶段 1 完成（限定范围）**：单张 JPEG/PNG 在 Chromium 131 上完成“读 EXIF → 正确方向 → 底部信息条 → 导出 JPEG → 回读校验 → 单张 ZIP”的闭环；根路径、`/memorystamp/` 本地子路径与真实 GitHub Pages 地址各 **43/43** 项浏览器检查通过，**62** 项自动化测试通过。
+- **可行性判断**：就“不做 AI、不上传、纯前端单张处理”这一核心假设，技术可行；GitHub Pages 的自动构建、子路径部署与线上资源加载已用真实公开地址验证。
+- **不可外推**：Cloudflare Pages 尚未部署（仅有配置与本地根路径实测）；HEIC、Safari/iOS/Android、50 MB 大图、100 张批量尚未验证。完整 MVP 的跨浏览器、性能与多平台部署可行性仍需后续实测证据。
 
 ---
 
