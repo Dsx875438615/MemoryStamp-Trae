@@ -1,0 +1,9 @@
+v24.1.0
+11.4.2
+Version 1.49.1
+OS: Linux 6.18.5 x86_64
+Chromium: /root/.cache/ms-playwright/chromium-1148/chrome-linux/chrome
+Git repository: none (project folder was not a git repo during verification)
+GitHub CLI auth: not logged in
+Cloudflare credentials: absent
+Static subpath server: python3 http.server (simulates GitHub Pages /memorystamp/)

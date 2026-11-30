@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="980" viewBox="0 0 1100 980" role="img" aria-label="GitHub Pages deployment steps">
+  <rect width="1100" height="980" fill="#f6f2ea"/>
+  <text x="60" y="72" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#232019">GitHub Pages 部署步骤（零编程基础）</text>
+  <text x="60" y="106" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#7b7265">示意图，非真实界面截图；按钮文字以 GitHub 实际页面为准。</text>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="60" y="140" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
+    <circle cx="112" cy="192" r="24" fill="#232019"/>
+    <text x="112" y="200" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">1</text>
+    <text x="156" y="184" font-size="21" font-weight="700" fill="#232019">新建仓库</text>
+    <text x="156" y="216" font-size="17" fill="#5b554b">GitHub → New repository → 名称填 memorystamp → 选择 Public → Create repository。</text>
+
+    <rect x="60" y="262" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
+    <circle cx="112" cy="314" r="24" fill="#232019"/>
+    <text x="112" y="322" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">2</text>
+    <text x="156" y="306" font-size="21" font-weight="700" fill="#232019">上传项目文件</text>
+    <text x="156" y="338" font-size="17" fill="#5b554b">把 memorystamp 文件夹里的内容上传到仓库根目录；不要上传 node_modules 和 dist。</text>
+
+    <rect x="60" y="384" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
+    <circle cx="112" cy="436" r="24" fill="#232019"/>
+    <text x="112" y="444" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">3</text>
+    <text x="156" y="428" font-size="21" font-weight="700" fill="#232019">打开 Pages 设置</text>
+    <text x="156" y="460" font-size="17" fill="#5b554b">仓库页面 → Settings → 左侧 Pages → Build and deployment。</text>
+
+    <rect x="60" y="506" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
+    <circle cx="112" cy="558" r="24" fill="#8a5a3b"/>
+    <text x="112" y="566" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+    <text x="156" y="550" font-size="21" font-weight="700" fill="#232019">Source 选择 GitHub Actions</text>
+    <text x="156" y="582" font-size="17" fill="#5b554b">不要选择 “Deploy from a branch”。仓库已包含 .github/workflows/deploy-pages.yml。</text>
+
+    <rect x="60" y="628" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
+    <circle cx="112" cy="680" r="24" fill="#232019"/>
+    <text x="112" y="688" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">5</text>
+    <text x="156" y="672" font-size="21" font-weight="700" fill="#232019">推送代码，等待自动部署</text>
+    <text x="156" y="704" font-size="17" fill="#5b554b">提交到 main 分支后，Actions 自动运行 Deploy to GitHub Pages；首次约 1–3 分钟。</text>
+
+    <rect x="60" y="750" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
+    <circle cx="112" cy="802" r="24" fill="#232019"/>
+    <text x="112" y="810" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">6</text>
+    <text x="156" y="794" font-size="21" font-weight="700" fill="#232019">打开线上地址</text>
+    <text x="156" y="826" font-size="17" fill="#5b554b">https://你的用户名.github.io/memorystamp/ （项目页会自动使用 /memorystamp/ 作为 base path）。</text>
+
+    <rect x="60" y="878" width="980" height="66" rx="12" fill="#f0e7da" stroke="#e2d4c2"/>
+    <text x="84" y="906" font-size="16" font-weight="700" fill="#6b4a33">排错提示</text>
+    <text x="84" y="930" font-size="15" fill="#6b5544">资源 404：确认仓库名是 memorystamp，且 Pages Source 为 GitHub Actions。自定义域名：设置仓库变量 VITE_BASE_PATH=/ 后重新运行工作流。</text>
+  </g>
+</svg>

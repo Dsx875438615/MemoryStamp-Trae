@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="900" viewBox="0 0 1100 900" role="img" aria-label="Cloudflare Pages deployment steps">
+  <rect width="1100" height="900" fill="#f6f2ea"/>
+  <text x="60" y="72" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#232019">Cloudflare Pages 部署步骤</text>
+  <text x="60" y="106" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#7b7265">示意图，非真实界面截图；适用于静态站点与后续绑定独立域名。</text>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="60" y="140" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
+    <circle cx="112" cy="192" r="24" fill="#232019"/>
+    <text x="112" y="200" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">1</text>
+    <text x="156" y="184" font-size="21" font-weight="700" fill="#232019">进入 Pages</text>
+    <text x="156" y="216" font-size="17" fill="#5b554b">Cloudflare 控制台 → Workers &amp; Pages → Create → Pages → Connect to Git。</text>
+
+    <rect x="60" y="262" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
+    <circle cx="112" cy="314" r="24" fill="#232019"/>
+    <text x="112" y="322" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">2</text>
+    <text x="156" y="306" font-size="21" font-weight="700" fill="#232019">选择仓库</text>
+    <text x="156" y="338" font-size="17" fill="#5b554b">授权 Cloudflare 访问 GitHub，选择 memorystamp 仓库，分支选 main。</text>
+
+    <rect x="60" y="384" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
+    <circle cx="112" cy="436" r="24" fill="#8a5a3b"/>
+    <text x="112" y="444" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="156" y="428" font-size="21" font-weight="700" fill="#232019">填写构建参数</text>
+    <text x="156" y="460" font-size="17" fill="#5b554b">Framework preset: Vite ｜ Build command: npm run build ｜ Build output directory: dist</text>
+
+    <rect x="60" y="506" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
+    <circle cx="112" cy="558" r="24" fill="#232019"/>
+    <text x="112" y="566" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">4</text>
+    <text x="156" y="550" font-size="21" font-weight="700" fill="#232019">环境变量（可选）</text>
+    <text x="156" y="582" font-size="17" fill="#5b554b">VITE_BASE_PATH=/ 。根路径部署可省略；绑定独立域名时也保持 “/”。</text>
+
+    <rect x="60" y="628" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
+    <circle cx="112" cy="680" r="24" fill="#232019"/>
+    <text x="112" y="688" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">5</text>
+    <text x="156" y="672" font-size="21" font-weight="700" fill="#232019">保存并部署</text>
+    <text x="156" y="704" font-size="17" fill="#5b554b">Save and Deploy；之后每次 push 到 main 都会自动构建并更新。</text>
+
+    <rect x="60" y="750" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
+    <circle cx="112" cy="802" r="24" fill="#232019"/>
+    <text x="112" y="810" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">6</text>
+    <text x="156" y="794" font-size="21" font-weight="700" fill="#232019">绑定独立域名</text>
+    <text x="156" y="826" font-size="17" fill="#5b554b">项目 → Custom domains → Set up a custom domain，按提示添加 DNS 记录。</text>
+  </g>
+</svg>
