@@ -1,7 +1,8 @@
 # 部署（GitHub Pages 与 Cloudflare Pages）
 
 > 状态：**GitHub Pages 已部署并验证**，地址为
-> <https://dsx875438615.github.io/MemoryStamp-Trae/>。Cloudflare Pages 配置已保留，
+> <https://dsx875438615.github.io/MemoryStamp-Trae/>。2026-11-30 推送 V1.0 后
+> Actions 构建与部署成功，**线上 E2E 91/91 通过**。Cloudflare Pages 配置已保留，
 > 但本环境无 Cloudflare Token，**尚未实际部署**，因此不声称任何 Cloudflare 线上地址。
 > 本地根路径与 `/MemoryStamp-Trae/` 子路径构建均已完成 **91/91** 项 Chromium E2E 检查。
 

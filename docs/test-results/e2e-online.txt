@@ -1,50 +1,99 @@
+PASS  S0 首页返回 200 — 200
+PASS  S0 html lang 为英文
+PASS  S0 标题包含 MemoryStamp
+PASS  S0 有 SEO 描述 — Add the date, the place, and your child's age to photos — privately in your browser. Free, no sign-up, and photos never leave your device.
+PASS  S0 JSON-LD 应用结构化数据有效
+PASS  S0 首页主标题存在
+PASS  S0 主按钮为 Choose Photos
+PASS  S0 展示 Free / No sign-up / Photos stay on your device
+PASS  S0 首页示例照片全部加载 — 5 images, 0 broken
+PASS  S0 帮助页可访问
+PASS  S0 帮助页回答 HEIC 与隐私问题
+PASS  S0 隐私页可访问
+PASS  S0 隐私页明确无上传
+PASS  S1 状态显示相机日期
+PASS  S1 DateTimeOriginal 原样显示
+PASS  S1 原始解码尺寸 1600×1200
+PASS  S1 GPS 默认隐藏
+PASS  S1 GPS 可按需展开
+PASS  S1 预览方向正确（1200 宽，信息条在照片下方） — 1200×1707
+PASS  S1 长文本增高信息条而不是溢出 — 1707 → 1819
+PASS  S1 生日晚于拍摄日时明确提示
+PASS  S1 修正生日后可计算年龄
+PASS  S1 模板 minimal-white 可切换
+PASS  S1 模板 warm-diary 可切换
+PASS  S1 模板 dark-film 可切换
+PASS  S1 生成一个 ZIP 且只含一张 JPEG
+PASS  S1 导出像素宽 1200 且带底部信息条 — 1200×1849
+PASS  S1 导出保留 DateTimeOriginal
+PASS  S1 导出 Orientation 为 1
+PASS  S1 导出不含 GPS
+PASS  S1 导出不含相机/所有者信息
+PASS  S1 Warm Diary 信息条背景色正确 — 247,239,225
+PASS  S1 ZIP 由同源 Worker 生成
+PASS  S1b 刷新后照片清空
+PASS  S1b 刷新后保留模板偏好
+PASS  S1b 刷新后保留显示字段偏好
+PASS  S2 无 EXIF 时标注需要日期
+PASS  S2 无日期时禁止创建
+PASS  S2 明确未使用文件修改时间
+PASS  S2 手动输入日期后可创建
+PASS  S2 仅日期不编造拍摄时间
+PASS  S2 仅日期仍绘制日期信息条
+PASS  S2 手动日期+时间写入 EXIF — 2024:06:15 09:15:00
+PASS  S2 关闭日期字段后可以创建
+PASS  S2 无内容时不增加信息条 — 1600×1200
+PASS  S2 无内容时也不编造日期
+PASS  S3 导出 PNG 宽度 900 且带信息条 — 900×766
+PASS  S3 透明区域填为白色 — 255,255,255
+PASS  S3 PNG 导出的 Orientation 为 1
+PASS  S4 损坏文件给出可读错误且不崩溃
+PASS  S4 损坏文件后仍停留在可用首页
+PASS  S4 出错后仍能导入有效照片
+PASS  S5 接受仅日期 EXIF
+PASS  S5 提示不会写入时间
+PASS  S5 仅日期 EXIF 不写入虚构时间
+PASS  S5 仅日期 EXIF 仍显示日期条
+HEIC preview ready in 73311 ms
+PASS  S6 真实 HEIC 在 180 秒内完成首次解码（含下载解码器） — 73311 ms
+PASS  S6 真实 HEIC 可导入并预览
+PASS  S6 HEIC 的 EXIF 日期被读取
+PASS  S6 HEIC 由 WASM 解码器解码
+PASS  S6 HEIC 像素已按容器方向摆正（1200×1600 + 信息条） — 1200×1707
+PASS  S6 HEIC 导出保留日期
+PASS  S6 HEIC 导出移除 GPS
+PASS  S6 HEIC 导出尺寸为 1200 宽 — 1200×1707
+Batch import ready in 2119 ms
+PASS  S7 100 张导入在 120 秒内完成 — 2119 ms
+PASS  S7 一次导入 100 张照片 — 100 photos· 100 selected
+PASS  S7 默认全选
+PASS  S7 导入后 JS 堆保持在合理范围 — 7.7 MB
+PASS  S7 超过 100 张时拒绝额外文件
+Batch export ready in 1896 ms
+PASS  S7 100 张导出在 300 秒内完成 — 1896 ms
+PASS  S7 导出后 JS 堆仍保持受控 — 9.1 MB
+PASS  S7 100 张分为 4 个 ZIP 链接
+PASS  S7 导出汇总为全部完成 — All 100 photos are ready.
+PASS  S7 每个 ZIP 恰好 25 张 — 25, 25, 25, 25
+PASS  S7 100 个导出文件名不重复 — 100 unique
+PASS  S7 全部 100 张保留日期 — 0 bad
+PASS  S7 全部 100 张移除 GPS — 0 leaks
+PASS  S7 全部 100 张方向已重置 — 0 bad
+PASS  S7 旋转照片导出尺寸正确（480 宽） — 0 bad
+PASS  S8 手机首页无横向溢出
+PASS  S8 修改一张照片不影响另一张
+PASS  S8 切换照片后仍显示各自的日期来源
+PASS  S8 切回后保留单张修改
+PASS  S8 手机端显示底部固定创建栏
+PASS  S8 手机工作台无横向溢出
+PASS  S8 手机端预览在设置之前 — preview 191.5, settings 956.34375
+PASS  S8 手机端可完成导出
+PASS  S8 手机端 ZIP 中 GPS 已移除
+PASS  S9 没有任何请求离开当前站点 — 105 个同源请求
+PASS  S9 没有 HTTP 资源错误 — all resources loaded
+PASS  S9 没有未捕获的页面错误 — none
 
-> memorystamp@0.3.0 test:e2e
-> node tests/e2e/single-photo.mjs
-
-通过  S1 状态显示 EXIF 日期有效
-通过  S1 原始 DateTimeOriginal 原样显示
-通过  S1 原始解码像素为 1600x1200
-通过  S1 GPS 坐标默认隐藏
-通过  S1 GPS 可按需显示
-通过  S1 预览方向正确（宽 1200，1600 高照片下方增加信息条） — 1200x1707
-通过  S1 长文本会增高信息条而不是溢出 — 1789px 信息条区域
-通过  S1 应用内校验未报告失败 — 本次导出的所有必需检查均已通过。导出的 JPEG 可以打开，且像素尺寸符合预期通过预期 1200×1789，实际解码 1200×1789。拍摄日期/时间写入后可
-通过  S1 导出像素宽 1200，且带底部信息条 — 1200x1789, bar 189px
-通过  S1 DateTimeOriginal 完全保留
-通过  S1 导出的 Orientation 为 1
-通过  S1 导出文件不含 GPS 标签
-通过  S1 导出文件不含相机/所有者元数据
-通过  S1 信息条背景确实已绘制 — corner rgb(255,255,255)
-通过  S1 ZIP 文件名按拍摄月份分组 — memorystamp-2024-06.zip
-通过  S1 ZIP 内只包含加水印的 JPEG — sample-date-gps-orientation6_memorystamp.jpg
-通过  S1 ZIP 内 JPEG 保留日期、方向和尺寸 — 1200x1789
-通过  S1 ZIP 内 JPEG 不含 GPS
-通过  S1 ZIP 压缩在配置 base 下加载的 Web Worker 中运行 — ./assets/zipWorker-BvOvNBvJ.js
-通过  S2 报告缺少日期
-通过  S2 日期字段无日期时禁止导出
-通过  S2 说明未使用文件修改时间
-通过  S2 关闭日期字段后可以导出
-通过  S2 校验未报告失败
-通过  S2 未编造 DateTimeOriginal
-通过  S2 导出的 Orientation 为 1
-通过  S2 空内容不增加信息条（照片像素不变） — 1600x1200
-通过  S3 接受 PNG
-通过  S3 校验未报告失败
-通过  S3 导出像素宽 900，且带信息条
-通过  S3 信息条背景已绘制 — rgb(255,255,255)
-通过  S3 PNG 透明区域填充为白色 — rgb(255,255,255)
-通过  S4 损坏文件给出可读错误
-通过  S4 出错后仍能加载有效照片
-通过  S5 校验未报告失败
-通过  S5 手动日期/时间写入 EXIF — 2023:05:20 09:15:00
-通过  S6 接受仅日期照片
-通过  S6 提示不会写入时间
-通过  S6 校验未报告失败
-通过  S6 未编造拍摄时间
-通过  S6 图片信息条包含日期
-通过  P1 没有请求离开本地源 — 4 个本地请求
-通过  P2 base 路径下所有资源加载均无 HTTP 错误 — HTML/CSS/JS/favicon/Worker 全部加载成功
-
-43/43 项 E2E 检查通过。
-所有 E2E 检查通过。产物： /tmp/memorystamp-e2e-aVmpTN 截图： /workspace/memorystamp/docs/screenshots
+91/91 E2E checks passed.
+All product E2E checks passed.
+Log: /workspace/memorystamp/docs/test-results/e2e-latest.txt
+E2E_ONLINE_EXIT=0

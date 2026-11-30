@@ -20,6 +20,10 @@ import { unzipSync } from 'fflate'
 const RAW_BASE = process.env.E2E_BASE_URL ?? 'http://127.0.0.1:4173'
 const BASE = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`
 const BASE_ORIGIN = new URL(BASE).origin
+const IS_LOCAL = /^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(BASE)
+// The HEIC decoder is a ~2 MB lazy chunk. On a local server it is effectively instant;
+// over a public host we allow for slow downloads instead of pretending the network is fast.
+const HEIC_DECODE_BUDGET_MS = IS_LOCAL ? 30000 : 180000
 const FIXTURES = path.resolve('tests/fixtures')
 const SHOTS = path.resolve('docs/screenshots')
 const RESULTS_DIR = path.resolve('docs/test-results')
@@ -186,6 +190,24 @@ function writeBatchFixtures() {
   }
 }
 
+async function gotoPage(page, url) {
+  const response = await page.goto(url, { waitUntil: 'load', timeout: 90000 })
+  // Trigger lazy-loaded example images, then wait until every visible image has decoded.
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await page.waitForTimeout(250)
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page
+    .waitForFunction(
+      () => [...document.querySelectorAll('main img')].every((img) => img.complete && img.naturalWidth > 0),
+      undefined,
+      { timeout: 90000 },
+    )
+    .catch(() => {
+      // The S0 image assertion below reports any genuinely broken image.
+    })
+  return response
+}
+
 async function ensureServer() {
   if (process.env.E2E_BASE_URL) return null
   try {
@@ -243,7 +265,7 @@ try {
   })
 
   // ---------- S0: home page, SEO and trust copy ----------
-  const homeResponse = await page.goto(BASE, { waitUntil: 'networkidle' })
+  const homeResponse = await gotoPage(page, BASE)
   check('S0 首页返回 200', homeResponse?.status() === 200, String(homeResponse?.status()))
   check('S0 html lang 为英文', (await page.getAttribute('html', 'lang')) === 'en')
   check('S0 标题包含 MemoryStamp', (await page.title()).includes('MemoryStamp'))
@@ -271,17 +293,17 @@ try {
   check('S0 首页示例照片全部加载', exampleImages >= 4 && brokenExamples === 0, `${exampleImages} images, ${brokenExamples} broken`)
   await page.screenshot({ path: path.join(SHOTS, 'product-home-desktop.png'), fullPage: true })
 
-  await page.goto(`${BASE}how-it-works/`, { waitUntil: 'networkidle' })
+  await gotoPage(page, `${BASE}how-it-works/`)
   check('S0 帮助页可访问', (await page.locator('h1').first().innerText()).includes('A few seconds'))
   check('S0 帮助页回答 HEIC 与隐私问题', (await page.textContent('body')).includes('HEIC'))
   await page.screenshot({ path: path.join(SHOTS, 'product-how-it-works.png'), fullPage: true })
 
-  await page.goto(`${BASE}privacy/`, { waitUntil: 'networkidle' })
+  await gotoPage(page, `${BASE}privacy/`)
   check('S0 隐私页可访问', (await page.locator('h1').first().innerText()).includes('never leave your device'))
   check('S0 隐私页明确无上传', (await page.textContent('body')).includes('No photo uploads'))
   await page.screenshot({ path: path.join(SHOTS, 'product-privacy.png'), fullPage: true })
 
-  await page.goto(BASE, { waitUntil: 'networkidle' })
+  await gotoPage(page, BASE)
 
   // ---------- S1: full EXIF + GPS + orientation 6 + long text ----------
   await importFiles(page, path.join(FIXTURES, 'sample-date-gps-orientation6.jpg'), 1)
@@ -371,7 +393,7 @@ try {
 
   // ---------- S1b: refresh clears photos, keeps preferences ----------
   await page.waitForTimeout(400)
-  await page.reload({ waitUntil: 'networkidle' })
+  await page.reload({ waitUntil: 'load' })
   check('S1b 刷新后照片清空', (await page.locator('[data-testid="choose-photos"]').count()) === 1)
   await importFiles(page, path.join(FIXTURES, 'sample-no-exif.jpg'), 1)
   await page.waitForSelector('[data-testid="preview-image"]', { timeout: 60000 })
@@ -510,12 +532,12 @@ try {
   await clearAll(page)
   const heicStart = Date.now()
   await importFiles(page, path.join(FIXTURES, 'sample-real-exif.heic'), 1)
-  await page.waitForSelector('[data-testid="preview-image"]', { timeout: 120000 })
+  await page.waitForSelector('[data-testid="preview-image"]', { timeout: 240000 })
   await page.waitForTimeout(500)
   console.log(`HEIC preview ready in ${Date.now() - heicStart} ms`)
   check(
-    'S6 真实 HEIC 在 30 秒内完成首次解码',
-    Date.now() - heicStart < 30000,
+    `S6 真实 HEIC 在 ${HEIC_DECODE_BUDGET_MS / 1000} 秒内完成首次解码（含下载解码器）`,
+    Date.now() - heicStart < HEIC_DECODE_BUDGET_MS,
     `${Date.now() - heicStart} ms`,
   )
   check('S6 真实 HEIC 可导入并预览', (await page.locator('[data-testid="date-status"]').innerText()).includes('FROM CAMERA'))
@@ -632,7 +654,7 @@ try {
   const mobile = await mobileContext.newPage()
   mobile.on('request', (request) => allRequests.push(request.url()))
   mobile.on('pageerror', (error) => pageErrors.push(`mobile: ${error.message}`))
-  await mobile.goto(BASE, { waitUntil: 'networkidle' })
+  await gotoPage(mobile, BASE)
   check(
     'S8 手机首页无横向溢出',
     (await mobile.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) === 0,

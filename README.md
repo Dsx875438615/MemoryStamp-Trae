@@ -71,7 +71,8 @@ npm run test:e2e    # 自动构建 + Playwright Chromium 真实浏览器测试
 
 - 类型检查：通过。
 - 单元 / 集成测试：**101 / 101 通过**。
-- 真实浏览器 E2E：**91 / 91 通过**（桌面 1440px + 手机 390×844 模拟；根路径与 `/MemoryStamp-Trae/` 子路径各 91 项）。
+- 真实浏览器 E2E：**91 / 91 通过**（桌面 1440px + 手机 390×844 模拟；根路径、`/MemoryStamp-Trae/` 子路径与 GitHub Pages 线上地址各 91 项）。
+- 线上地址：<https://dsx875438615.github.io/MemoryStamp-Trae/>（2026-11-30 线上 E2E 91/91）。
 - 构建：`npm run build` 通过；主包约 349 KB（gzip 116 KB），HEIC WASM 为 2.04 MB 的懒加载块。
 - 证据：[docs/test-results](docs/test-results)、[docs/TEST_CASES.md](docs/TEST_CASES.md)。
 

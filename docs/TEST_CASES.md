@@ -3,7 +3,7 @@
 - 更新日期：2026-11-30
 - 执行环境：Playwright Chromium 131.0.6778.33（desktop + 390×844 手机模拟），Node 24.1.0
 - 单元 / 集成测试：**101 / 101 通过**
-- 产品 E2E：**91 / 91 通过**（根路径与 `/MemoryStamp-Trae/` 子路径各一次）
+- 产品 E2E：**91 / 91 通过**（根路径、`/MemoryStamp-Trae/` 子路径与 GitHub Pages 线上地址各一次）
 - 结果文件：[test-results/e2e-latest.txt](test-results/e2e-latest.txt)
 
 状态含义：
@@ -70,7 +70,7 @@
 | S3 | 透明 PNG、地点字段、白底、导出 |
 | S4 | 损坏文件隔离、随后恢复 |
 | S5 | 仅日期 EXIF、不写虚构时间 |
-| S6 | 真实 HEIC、WASM 解码、日期读取、GPS 移除、30 秒内完成 |
+| S6 | 真实 HEIC、WASM 解码、日期读取、GPS 移除；首次解码耗时（本地 30 秒 / 公网 180 秒预算，含下载约 2 MB 解码器） |
 | S7 | 100 张导入、超限拒绝、4 ZIP、100 张逐张回读、JS 堆、耗时 |
 | S8 | 390×844 手机、固定创建栏、无横向溢出、预览在设置前、单张独立编辑、导出 |
 | S9 | 全流程网络隐私、资源错误、未捕获异常 |
@@ -99,6 +99,10 @@ E2E_BASE_URL=http://127.0.0.1:4175/MemoryStamp-Trae/ node tests/e2e/product.mjs
 ```bash
 E2E_BASE_URL=https://dsx875438615.github.io/MemoryStamp-Trae/ node tests/e2e/product.mjs
 ```
+
+2026-11-30 实际执行：线上 **91/91 通过**（日志 `test-results/e2e-online.txt`）。公网环境下
+约 2 MB 的 HEIC 解码器首次下载耗时较长，脚本对非 localhost 地址采用 180 秒预算；
+本地与子路径仍为 30 秒预算，实际约 1.1 秒。
 
 ## 5. 实机验收清单（未执行，需用户）
 
