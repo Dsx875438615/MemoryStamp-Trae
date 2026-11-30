@@ -69,20 +69,20 @@ export function getOrientationTransform(
 export function orientationLabel(orientation: number): string {
   switch (normalizeOrientation(orientation)) {
     case 2:
-      return 'Mirrored horizontally (2)'
+      return '水平镜像（2）'
     case 3:
-      return 'Rotated 180° (3)'
+      return '旋转 180°（3）'
     case 4:
-      return 'Mirrored vertically (4)'
+      return '垂直镜像（4）'
     case 5:
-      return 'Transposed (5)'
+      return '转置（5）'
     case 6:
-      return 'Rotated 90° clockwise (6)'
+      return '顺时针旋转 90°（6）'
     case 7:
-      return 'Transverse (7)'
+      return '横向翻转（7）'
     case 8:
-      return 'Rotated 90° counter-clockwise (8)'
+      return '逆时针旋转 90°（8）'
     default:
-      return 'Normal (1)'
+      return '正常（1）'
   }
 }

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   buildExifDateTime,
   compareCalendarDates,
-  formatDateEn,
-  formatTimeEn,
+  formatDateZh,
+  formatTime,
   isValidCalendarDate,
   isValidDateInput,
   parseExifDate,
@@ -74,9 +74,9 @@ describe('EXIF date helpers', () => {
   })
 
   it('formats English dates without timezone conversion', () => {
-    expect(formatDateEn('2024-06-15')).toBe('June 15, 2024')
-    expect(formatTimeEn('14:30:00')).toBe('14:30')
-    expect(formatTimeEn(undefined)).toBe('')
+    expect(formatDateZh('2024-06-15')).toBe('2024年6月15日')
+    expect(formatTime('14:30:00')).toBe('14:30')
+    expect(formatTime(undefined)).toBe('')
   })
 
   it('compares calendar dates and validates inputs', () => {

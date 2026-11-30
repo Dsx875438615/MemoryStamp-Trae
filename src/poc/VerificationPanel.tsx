@@ -14,18 +14,17 @@ const STATUS_STYLE = {
 } as const
 
 const STATUS_MARK = {
-  pass: 'PASS',
-  fail: 'FAIL',
-  skip: 'NOTE',
+  pass: '通过',
+  fail: '失败',
+  skip: '提示',
 } as const
 
 export default function VerificationPanel({ report, warning, error, busy }: VerificationPanelProps) {
   return (
     <section className="card p-5">
-      <h2 className="font-serif text-lg">Export verification</h2>
+      <h2 className="font-serif text-lg">导出校验</h2>
       <p className="mt-0.5 text-xs leading-relaxed text-muted">
-        After export, the produced JPEG is decoded and re-parsed again. These results come from the actual exported
-        bytes, not from the writer's intentions.
+        导出后会对生成的 JPEG 再次解码和解析。以下结果来自实际导出的字节，而不是写入器的意图。
       </p>
 
       {error ? (
@@ -40,11 +39,11 @@ export default function VerificationPanel({ report, warning, error, busy }: Veri
         </p>
       ) : null}
 
-      {busy ? <p className="mt-4 text-sm text-muted">Exporting and verifying the JPEG…</p> : null}
+      {busy ? <p className="mt-4 text-sm text-muted">正在导出并校验 JPEG…</p> : null}
 
       {!busy && !report && !error ? (
         <p className="mt-4 rounded-lg border border-dashed border-line px-3 py-6 text-center text-sm text-muted">
-          Export a JPEG to run the verification checks.
+          导出一张 JPEG 后运行校验。
         </p>
       ) : null}
 
@@ -58,8 +57,8 @@ export default function VerificationPanel({ report, warning, error, busy }: Veri
             }`}
           >
             {report.passed
-              ? 'All required checks passed for this export.'
-              : 'One or more required checks failed. Review the details below before using the file.'}
+              ? '本次导出的所有必需检查均已通过。'
+              : '一项或多项必需检查失败。使用文件前请查看下方详情。'}
           </div>
           <ul className="space-y-2">
             {report.checks.map((check) => (

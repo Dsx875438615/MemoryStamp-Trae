@@ -26,19 +26,19 @@ export interface ParsedExifDate {
   warning?: 'invalid_time_ignored'
 }
 
-const MONTHS_EN = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
+const MONTHS_ZH = [
+  '1月',
+  '2月',
+  '3月',
+  '4月',
+  '5月',
+  '6月',
+  '7月',
+  '8月',
+  '9月',
+  '10月',
+  '11月',
+  '12月',
 ]
 
 export function daysInMonth(year: number, month: number): number {
@@ -133,18 +133,18 @@ export function buildExifDateTime(date: string, time: string | undefined): strin
   return `${String(year).padStart(4, '0')}:${pad2(month)}:${pad2(day)} ${pad2(hour)}:${pad2(minute)}:${pad2(second)}`
 }
 
-/** "June 15, 2024" — pure string formatting, no timezone involvement. */
-export function formatDateEn(date: string): string {
+/** "2024年6月15日" —— 纯字符串格式化，不涉及时区。 */
+export function formatDateZh(date: string): string {
   const m = date.match(/^(\d{4})-(\d{2})-(\d{2})$/)
   if (!m) return date
   const month = Number(m[2])
   const day = Number(m[3])
   if (month < 1 || month > 12) return date
-  return `${MONTHS_EN[month - 1]} ${day}, ${m[1]}`
+  return `${m[1]}年${MONTHS_ZH[month - 1]}${day}日`
 }
 
-/** "14:30" for display; seconds stay in EXIF but are usually visual noise. */
-export function formatTimeEn(time: string | undefined): string {
+/** "14:30" —— 秒仍保留在 EXIF 中，显示时通常只保留到分钟。 */
+export function formatTime(time: string | undefined): string {
   if (!time) return ''
   const m = time.match(/^(\d{2}):(\d{2})/)
   if (!m) return time

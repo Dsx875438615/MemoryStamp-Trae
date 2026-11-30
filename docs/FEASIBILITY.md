@@ -1,4 +1,4 @@
-# MemoryStamp Phase 1 技术可行性验证报告
+# MemoryStamp 阶段 1 技术可行性验证报告
 
 - 文档版本：1.0
 - 验证日期：2026-11-30（阶段 1 初测 2026-11-22；ZIP/子路径 2026-11-29；GitHub Pages 线上验收 2026-11-30）
@@ -14,7 +14,7 @@
 
 | 阶段 1 要求 | 本仓库是否覆盖 | 证据 |
 |---|---|---|
-| 选择一个文件，读取 EXIF 并在界面显示 | 是 | E2E S1/S2/S6；[MetadataPanel](file:///workspace/memorystamp/src/poc/MetadataPanel.tsx) |
+| 选择一个文件，读取 EXIF 并在界面显示 | 是 | E2E S1/S2/S6；[MetadataPanel](file:///workspace/MemoryStamp-Trae/src/poc/MetadataPanel.tsx) |
 | 显示原图与加水印预览 | 是 | E2E S1；预览截图 |
 | 导出 JPEG | 是 | E2E S1–S6 |
 | 导出后重新解析文件，确认尺寸、日期、方向、GPS 状态 | 是 | `verifyExportedJpeg` + E2E 对下载文件的 Node 二次解析 |
@@ -112,7 +112,7 @@ TZ=America/Los_Angeles npx vitest run
 npm run build
 ```
 
-结果：成功。产物约 327 KB（JS 301.15 KB / gzip 100.64 KB，CSS 16.89 KB / gzip 3.95 KB，ZIP Worker 8.93 KB）。日志：[build.txt](test-results/build.txt) · [build-subpath.txt](test-results/build-subpath.txt)。
+结果：成功。产物约 323 KB（JS 296.62 KB / gzip 102.57 KB，CSS 16.89 KB / gzip 3.95 KB，ZIP Worker 8.93 KB）。日志：[build.txt](test-results/build.txt) · [build-subpath.txt](test-results/build-subpath.txt)。
 
 ### 4.5 真实浏览器端到端（根路径 + GitHub Pages 子路径）
 
@@ -125,9 +125,9 @@ cp -r dist/. /tmp/root-site/
 E2E_BASE_URL=http://127.0.0.1:4181/ npm run test:e2e
 
 # GitHub Pages 项目页形态
-VITE_BASE_PATH=/memorystamp/ npm run build
-# 用静态服务器把 dist 映射到 /memorystamp/
-E2E_BASE_URL=http://127.0.0.1:4180/memorystamp/ npm run test:e2e
+VITE_BASE_PATH=/MemoryStamp-Trae/ npm run build
+# 用静态服务器把 dist 映射到 /MemoryStamp-Trae/
+E2E_BASE_URL=http://127.0.0.1:4180/MemoryStamp-Trae/ npm run test:e2e
 ```
 
 结果：两种路径均为 **43/43 项检查通过**。E2E 使用 Chromium 真实解码、Canvas 渲染、Worker 压缩、下载文件，并在 Node 中用 exifr + jpeg-js + fflate 重新解析下载得到的字节。
@@ -151,7 +151,7 @@ GPS 移除校验。日志：[e2e-online.txt](test-results/e2e-online.txt)。
 |---|---|---|
 | S1 完整 EXIF | 1600×1200 原始像素、Orientation 6、GPS、相机型号；预览转为 1200 宽；导出后日期逐字符一致、Orientation=1、无 GPS、无相机/序列号、像素为 1200×(1600+条高) | PASS |
 | S1 长文本 | 长地点 + 长备注启用后信息条增高，不覆盖照片、不崩溃 | PASS |
-| S1 GPS 隐私 | 默认隐藏坐标，点击 Reveal 才显示 | PASS |
+| S1 GPS 隐私 | 默认隐藏坐标，点击“显示”后才显示 | PASS |
 | S1 ZIP | 下载 `memorystamp-2024-06.zip`；ZIP 内仅一张 JPEG；解压后日期/方向/尺寸正确、无 GPS；Worker 脚本从 base path 加载 | PASS |
 | S2 无 EXIF | 状态为 missing；日期字段开启时导出被阻止；提示“不使用文件修改时间”；关闭日期后可导出；不伪造 DateTimeOriginal；空内容不增加信息条，输出仍为 1600×1200 | PASS |
 | S3 透明 PNG | 接受 PNG；导出 900 宽 + 信息条；透明区域被白底填充 | PASS |
@@ -205,7 +205,7 @@ export const RAW_EXIF_OPTIONS = {
 - 修复方式：解码前从内存副本中剥离 JPEG 的 `APP1 Exif` 段（PNG 则剥离 `eXIf` chunk），得到一个不含方向信息的 Blob 再解码，随后由我们自己的 1–8 变换矩阵统一处理。原始 `File` 只用于读取 EXIF，不被修改。
 - 结果：E2E 中 Orientation 6 的样张预览为 1200×1707（1600 + 信息条），导出为 1200×1789（长文本时条更高），Orientation 写为 1，未出现二次旋转。
 
-对应实现：[imageBytes.ts](file:///workspace/memorystamp/src/utils/imageBytes.ts)、[orientation.ts](file:///workspace/memorystamp/src/features/render/orientation.ts)。
+对应实现：[imageBytes.ts](file:///workspace/MemoryStamp-Trae/src/utils/imageBytes.ts)、[orientation.ts](file:///workspace/MemoryStamp-Trae/src/features/render/orientation.ts)。
 
 ### 5.3 水印信息条在照片之外
 
@@ -214,7 +214,7 @@ export const RAW_EXIF_OPTIONS = {
 - 字体大小按输出宽度缩放并限制在 18–72 px（主行）/ 13–44 px（次行）；长文本自动折行，单个超长单词按字符硬断。
 - 单元测试验证所有行宽不超过内边距范围。
 
-对应实现：[layout.ts](file:///workspace/memorystamp/src/features/render/layout.ts)、[renderStamp.ts](file:///workspace/memorystamp/src/features/render/renderStamp.ts)。
+对应实现：[layout.ts](file:///workspace/MemoryStamp-Trae/src/features/render/layout.ts)、[renderStamp.ts](file:///workspace/MemoryStamp-Trae/src/features/render/renderStamp.ts)。
 
 ### 5.4 导出 EXIF 采用白名单重建
 
@@ -233,7 +233,7 @@ export const RAW_EXIF_OPTIONS = {
 5. 无相机/所有者/序列号标签；
 6. 对 `OffsetTimeOriginal` 的已知限制给出 NOTE。
 
-对应实现：[exifWrite.ts](file:///workspace/memorystamp/src/features/exif/exifWrite.ts)、[exportJpeg.ts](file:///workspace/memorystamp/src/features/export/exportJpeg.ts)。
+对应实现：[exifWrite.ts](file:///workspace/MemoryStamp-Trae/src/features/exif/exifWrite.ts)、[exportJpeg.ts](file:///workspace/MemoryStamp-Trae/src/features/export/exportJpeg.ts)。
 
 ### 5.5 缺失日期与人工修正
 
@@ -277,15 +277,15 @@ PNG 的透明像素在导出 JPEG 前统一填充白色，避免出现黑底。E
 | 目标形态 | 构建 | 服务方式 | 结果 |
 |---|---|---|---|
 | Cloudflare / 自定义域名（根路径） | `npm run build` | 静态服务器根目录 | **43/43** |
-| GitHub Pages 项目页（`/memorystamp/`） | `VITE_BASE_PATH=/memorystamp/ npm run build` | `python3 -m http.server` 将 `dist` 挂到 `/memorystamp/` | **43/43** |
+| GitHub Pages 项目页（`/MemoryStamp-Trae/`） | `VITE_BASE_PATH=/MemoryStamp-Trae/ npm run build` | `python3 -m http.server` 将 `dist` 挂到 `/MemoryStamp-Trae/` | **43/43** |
 
 子路径构建产物中确认：
 
 ```text
-/memorystamp/favicon.svg
-/memorystamp/assets/index-*.js
-/memorystamp/assets/index-*.css
-/memorystamp/assets/zipWorker-*.js
+/MemoryStamp-Trae/favicon.svg
+/MemoryStamp-Trae/assets/index-*.js
+/MemoryStamp-Trae/assets/index-*.css
+/MemoryStamp-Trae/assets/zipWorker-*.js
 ```
 
 E2E 的 P2 检查会记录 base path 下任何 HTTP ≥ 400 的资源；两种形态均为 0 个失败。ZIP Worker 实际 URL 为 `./assets/zipWorker-*.js`，证明 Worker 也走 base path，而不是硬编码根路径。
@@ -322,7 +322,7 @@ Token，未创建公开地址，因此不作线上可用性声明。
 
 | 项目 | 状态 | 说明 |
 |---|---|---|
-| HEIC/HEIF | **未实现**（阶段 2） | 文件规则会明确拒绝并提示 Phase 2；未用真实 HEIC 文件验证解码路径 |
+| HEIC/HEIF | **未实现**（阶段 2） | 文件规则会明确拒绝并提示阶段 2；未用真实 HEIC 文件验证解码路径 |
 | 批量导入 / 100 张 | 未实现（阶段 3） | 仅有规则常量 `MAX_PHOTOS_PER_SESSION = 100`，未做批量 UI 或内存测试 |
 | 单张 ZIP 导出 | **已实现并本地验证** | 通过 Web Worker + fflate 打包已校验的 JPEG；E2E 解压后重新解析 |
 | 批量 / 按月分组 ZIP | 未实现（阶段 3） | 当前 ZIP 只含单张照片；E2E 不覆盖批量分组 |
@@ -356,7 +356,7 @@ Token，未创建公开地址，因此不作线上可用性声明。
 - 未测试方向 1–8 的**视觉**结果，自动化只验证尺寸、矩阵、导出的 Orientation 标签；2/3/4/5/7/8 的像素方向未逐一目视确认。
 - 未验证导出文件在 macOS 预览、Windows 照片、Google Photos 等查看器中的显示效果（只验证了字节级 EXIF 与 Chromium 解码）。
 - 未验证中文/emoji 等 Unicode 水印的字体回退（当前系统字体渲染；未截图对照）。
-- 未验证超长文件名、同名文件、下载被浏览器拦截时的兜底（页面提供了 “Download again” 链接，但未在 Safari/移动端实测）。
+- 未验证超长文件名、同名文件、下载被浏览器拦截时的兜底（页面提供了“再次下载”链接，但未在 Safari/移动端实测）。
 
 ---
 
@@ -373,7 +373,7 @@ Token，未创建公开地址，因此不作线上可用性声明。
 ## 9. 结论
 
 - **阶段 0 完成**：项目可安装、可开发、可类型检查、可构建、可运行测试，并提供 GitHub Pages 与 Cloudflare Pages 静态部署配置。
-- **阶段 1 完成（限定范围）**：单张 JPEG/PNG 在 Chromium 131 上完成“读 EXIF → 正确方向 → 底部信息条 → 导出 JPEG → 回读校验 → 单张 ZIP”的闭环；根路径、`/memorystamp/` 本地子路径与真实 GitHub Pages 地址各 **43/43** 项浏览器检查通过，**62** 项自动化测试通过。
+- **阶段 1 完成（限定范围）**：单张 JPEG/PNG 在 Chromium 131 上完成“读 EXIF → 正确方向 → 底部信息条 → 导出 JPEG → 回读校验 → 单张 ZIP”的闭环；根路径、`/MemoryStamp-Trae/` 本地子路径与真实 GitHub Pages 地址各 **43/43** 项浏览器检查通过，**62** 项自动化测试通过。
 - **可行性判断**：就“不做 AI、不上传、纯前端单张处理”这一核心假设，技术可行；GitHub Pages 的自动构建、子路径部署与线上资源加载已用真实公开地址验证。
 - **不可外推**：Cloudflare Pages 尚未部署（仅有配置与本地根路径实测）；HEIC、Safari/iOS/Android、50 MB 大图、100 张批量尚未验证。完整 MVP 的跨浏览器、性能与多平台部署可行性仍需后续实测证据。
 
@@ -388,11 +388,11 @@ Token，未创建公开地址，因此不作线上可用性声明。
 | 时区测试日志 | [docs/test-results/unit-tz-los-angeles.txt](test-results/unit-tz-los-angeles.txt) |
 | 构建日志 | [docs/test-results/build.txt](test-results/build.txt) |
 | E2E 日志（根路径，43 项） | [docs/test-results/e2e-root.txt](test-results/e2e-root.txt) |
-| E2E 日志（`/memorystamp/` 子路径，43 项） | [docs/test-results/e2e-subpath.txt](test-results/e2e-subpath.txt) |
+| E2E 日志（`/MemoryStamp-Trae/` 子路径，43 项） | [docs/test-results/e2e-subpath.txt](test-results/e2e-subpath.txt) |
 | 环境版本 | [docs/test-results/environment.txt](test-results/environment.txt) |
 | 编辑界面截图 | [docs/screenshots/phase1-editor.png](screenshots/phase1-editor.png) |
 | 导出校验截图 | [docs/screenshots/phase1-verified.png](screenshots/phase1-verified.png) |
 | GitHub Pages 部署示意图 | [docs/deployment/github-pages-steps.svg](deployment/github-pages-steps.svg) |
 | Cloudflare Pages 部署示意图 | [docs/deployment/cloudflare-pages-steps.svg](deployment/cloudflare-pages-steps.svg) |
 | 测试样张 | `tests/fixtures/`（无真实个人数据） |
-| E2E 脚本 | [tests/e2e/single-photo.mjs](file:///workspace/memorystamp/tests/e2e/single-photo.mjs) |
+| E2E 脚本 | [tests/e2e/single-photo.mjs](file:///workspace/MemoryStamp-Trae/tests/e2e/single-photo.mjs) |

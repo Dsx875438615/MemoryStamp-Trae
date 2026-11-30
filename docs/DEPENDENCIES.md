@@ -1,38 +1,37 @@
-# Dependency licenses (direct dependencies)
+# 依赖许可证（直接依赖）
 
-Verified against the installed `node_modules/*/package.json` on 2026-11-22.
+已于 2026-11-22 对照已安装的 `node_modules/*/package.json` 核对。
 
-## Runtime
+## 运行时
 
-| Package | Version | License | Purpose |
+| 包 | 版本 | 许可证 | 用途 |
 |---|---|---|---|
-| react | 18.3.1 | MIT | UI |
-| react-dom | 18.3.1 | MIT | UI |
-| exifr | 7.1.3 | MIT | EXIF reading |
-| piexifjs | 1.0.6 | MIT | EXIF writing |
-| fflate | 0.8.2 | MIT | ZIP creation (Worker) |
+| react | 18.3.1 | MIT | 界面 |
+| react-dom | 18.3.1 | MIT | 界面 |
+| exifr | 7.1.3 | MIT | EXIF 读取 |
+| piexifjs | 1.0.6 | MIT | EXIF 写入 |
+| fflate | 0.8.2 | MIT | ZIP 创建（Worker） |
 
-## Development / build / test
+## 开发 / 构建 / 测试
 
-| Package | Version | License | Purpose |
+| 包 | 版本 | 许可证 | 用途 |
 |---|---|---|---|
-| vite | 6.0.3 | MIT | Build/dev server |
-| @vitejs/plugin-react | 4.3.4 | MIT | React plugin |
-| typescript | 5.6.3 | Apache-2.0 | Type checking |
-| tailwindcss | 3.4.17 | MIT | Styles |
-| postcss | 8.4.49 | MIT | CSS pipeline |
-| autoprefixer | 10.4.20 | MIT | CSS pipeline |
-| vitest | 3.2.4 | MIT | Unit/integration tests |
-| playwright | 1.49.1 | Apache-2.0 | Browser E2E (dev only) |
-| jpeg-js | 0.4.4 | BSD-3-Clause | JPEG encode/decode in tests (dev only) |
-| @types/node | 22.10.2 | MIT | Types |
-| @types/react | 18.3.12 | MIT | Types |
-| @types/react-dom | 18.3.1 | MIT | Types |
+| vite | 6.0.3 | MIT | 构建/开发服务器 |
+| @vitejs/plugin-react | 4.3.4 | MIT | React 插件 |
+| typescript | 5.6.3 | Apache-2.0 | 类型检查 |
+| tailwindcss | 3.4.17 | MIT | 样式 |
+| postcss | 8.4.49 | MIT | CSS 处理管线 |
+| autoprefixer | 10.4.20 | MIT | CSS 处理管线 |
+| vitest | 3.2.4 | MIT | 单元/集成测试 |
+| playwright | 1.49.1 | Apache-2.0 | 浏览器 E2E（仅开发） |
+| jpeg-js | 0.4.4 | BSD-3-Clause | 测试中的 JPEG 编解码（仅开发） |
+| @types/node | 22.10.2 | MIT | 类型定义 |
+| @types/react | 18.3.12 | MIT | 类型定义 |
+| @types/react-dom | 18.3.1 | MIT | 类型定义 |
 
-## Notes
+## 说明
 
-- `package-lock.json` pins the full transitive dependency tree used by the build and tests.
-- This inventory covers **direct** dependencies only. A formal legal review of transitive
-  licenses has **not** been performed; that is required before commercial publication.
-- Playwright and jpeg-js are development-only and are not shipped in `dist/`.
-- No web fonts, icon packs, analytics SDKs or remote scripts are included.
+- `package-lock.json` 锁定了构建与测试所使用的完整传递依赖树。
+- 本清单仅覆盖**直接**依赖。尚未对传递依赖的许可证进行正式法务审查；商业发布前必须完成该审查。
+- Playwright 与 jpeg-js 仅用于开发，不会随 `dist/` 发布。
+- 不包含任何 Web 字体、图标包、统计 SDK 或远程脚本。

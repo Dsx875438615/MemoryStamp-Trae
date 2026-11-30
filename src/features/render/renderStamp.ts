@@ -48,7 +48,7 @@ export function renderStampedPhoto(input: RenderStampInput): RenderedStamp {
   // Measure with the same font stack that will be used for painting.
   const measureCanvas = document.createElement('canvas')
   const measureCtx = measureCanvas.getContext('2d')
-  if (!measureCtx) throw new Error('Canvas 2D is not available in this browser.')
+  if (!measureCtx) throw new Error('当前浏览器不支持 Canvas 2D。')
 
   const layout = computeStampLayout(width, photoHeight, input.groups, {
     measureText: (text, fontSize, role) => {
@@ -59,7 +59,7 @@ export function renderStampedPhoto(input: RenderStampInput): RenderedStamp {
 
   if (width > MAX_CANVAS_DIMENSION || layout.canvasHeight > MAX_CANVAS_DIMENSION) {
     throw new Error(
-      `The resulting canvas would be ${width}×${layout.canvasHeight}px, beyond this browser's safe canvas size. Please use a smaller copy of the photo.`,
+      `生成的画布尺寸为 ${width}×${layout.canvasHeight}px，超过当前浏览器的安全画布上限。请使用更小的照片副本。`,
     )
   }
 
@@ -67,7 +67,7 @@ export function renderStampedPhoto(input: RenderStampInput): RenderedStamp {
   canvas.width = width
   canvas.height = layout.canvasHeight
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('Canvas 2D is not available in this browser.')
+  if (!ctx) throw new Error('当前浏览器不支持 Canvas 2D。')
 
   // PNG transparency is flattened onto white, as documented in the export rules.
   ctx.fillStyle = '#ffffff'

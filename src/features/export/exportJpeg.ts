@@ -63,7 +63,7 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 
 function dataUrlToBlob(dataUrl: string): Blob {
   const comma = dataUrl.indexOf(',')
-  if (comma === -1) throw new Error('Invalid data URL from the EXIF writer.')
+  if (comma === -1) throw new Error('EXIF 写入器返回了无效的 data URL。')
   const header = dataUrl.slice(0, comma)
   const base64 = dataUrl.slice(comma + 1)
   const mime = header.match(/^data:([^;]+)/)?.[1] ?? 'image/jpeg'
@@ -98,7 +98,7 @@ export async function exportStampedJpeg(
       blob: jpegBlob,
       exifWritten: false,
       exifNotes: payload.notes,
-      warning: 'No EXIF block was produced; the JPEG itself contains no location metadata.',
+      warning: '没有生成 EXIF 块；JPEG 本身不含位置元数据。',
     }
   }
 
@@ -115,9 +115,9 @@ export async function exportStampedJpeg(
       blob: jpegBlob,
       exifWritten: false,
       exifNotes: payload.notes,
-      warning: `EXIF could not be written locally: ${
+      warning: `无法在本地写入 EXIF：${
         error instanceof Error ? error.message : String(error)
-      }. The exported JPEG contains no GPS or personal metadata.`,
+      }。导出的 JPEG 不含 GPS 或个人元数据。`,
     }
   }
 }
@@ -143,16 +143,16 @@ export async function verifyExportedJpeg(
     const dimsOk = bitmap.width === expectation.width && bitmap.height === expectation.height
     checks.push({
       id: 'dimensions',
-      label: 'Exported JPEG opens and keeps the expected pixel size',
+      label: '导出的 JPEG 可以打开，且像素尺寸符合预期',
       status: dimsOk ? 'pass' : 'fail',
-      detail: `Expected ${expectation.width}×${expectation.height}, decoded ${bitmap.width}×${bitmap.height}.`,
+      detail: `预期 ${expectation.width}×${expectation.height}，实际解码 ${bitmap.width}×${bitmap.height}。`,
     })
   } catch (error) {
     checks.push({
       id: 'dimensions',
-      label: 'Exported JPEG opens and keeps the expected pixel size',
+      label: '导出的 JPEG 可以打开，且像素尺寸符合预期',
       status: 'fail',
-      detail: `The exported file could not be decoded: ${error instanceof Error ? error.message : String(error)}`,
+      detail: `导出的文件无法解码：${error instanceof Error ? error.message : String(error)}`,
     })
   } finally {
     bitmap?.close()
@@ -164,7 +164,7 @@ export async function verifyExportedJpeg(
   } catch (error) {
     checks.push({
       id: 'exif-read',
-      label: 'Exported EXIF can be re-parsed',
+      label: '导出的 EXIF 可以重新解析',
       status: 'fail',
       detail: error instanceof Error ? error.message : String(error),
     })
@@ -177,11 +177,11 @@ export async function verifyExportedJpeg(
     const ok = Boolean(expected) && rawDateTime === expected
     checks.push({
       id: 'datetime',
-      label: 'Shooting date/time is written and re-read exactly',
+      label: '拍摄日期/时间写入后可被原样读回',
       status: ok ? 'pass' : 'fail',
       detail: ok
-        ? `DateTimeOriginal = "${rawDateTime}" (local wall-clock preserved).`
-        : `Expected "${expected}", found ${rawDateTime ? `"${rawDateTime}"` : 'no DateTimeOriginal'}.`,
+        ? `DateTimeOriginal = "${rawDateTime}"（本地墙上时间保持不变）。`
+        : `预期 "${expected}"，实际 ${rawDateTime ? `"${rawDateTime}"` : '没有 DateTimeOriginal'}。`,
     })
   } else {
     const ok = rawDateTime === undefined
@@ -189,24 +189,24 @@ export async function verifyExportedJpeg(
       id: 'datetime',
       label:
         expectation.dateMode === 'date-only'
-          ? 'No invented shooting time for a date-only photo'
-          : 'No shooting date is fabricated',
+          ? '仅日期照片不编造拍摄时间'
+          : '不编造拍摄日期',
       status: ok ? 'pass' : 'fail',
       detail: ok
-        ? 'DateTimeOriginal is intentionally absent from the export.'
-        : `Unexpected DateTimeOriginal found: "${rawDateTime}".`,
+        ? '导出文件中有意不包含 DateTimeOriginal。'
+        : `发现意外的 DateTimeOriginal："${rawDateTime}"。`,
     })
   }
 
   const orientation = parsed?.Orientation === undefined ? 1 : normalizeOrientation(parsed.Orientation)
   checks.push({
     id: 'orientation',
-    label: 'Orientation matches the already-rotated pixels',
+    label: '方向与已旋转的像素一致',
     status: orientation === 1 ? 'pass' : 'fail',
     detail:
       orientation === 1
-        ? 'Orientation is 1 (normal) or absent, so viewers will not rotate the image again.'
-        : `Orientation is ${orientation}; the exported image may be rotated twice.`,
+        ? '方向为 1（正常）或不存在，查看器不会再次旋转图片。'
+        : `方向为 ${orientation}；导出的图片可能被旋转两次。`,
   })
 
   const gpsKeys = hasAnyKey(parsed, [
@@ -220,12 +220,12 @@ export async function verifyExportedJpeg(
   ])
   checks.push({
     id: 'gps',
-    label: 'Exported JPEG contains no GPS metadata',
+    label: '导出的 JPEG 不含 GPS 元数据',
     status: gpsKeys.length === 0 ? 'pass' : 'fail',
     detail:
       gpsKeys.length === 0
-        ? 'No GPS tags were found in the exported file.'
-        : `Unexpected GPS tags: ${gpsKeys.join(', ')}.`,
+        ? '导出文件中未发现 GPS 标签。'
+        : `发现意外的 GPS 标签：${gpsKeys.join(', ')}。`,
   })
 
   const sensitiveKeys = hasAnyKey(parsed, [
@@ -241,21 +241,21 @@ export async function verifyExportedJpeg(
   ])
   checks.push({
     id: 'sensitive',
-    label: 'Original camera and owner metadata is not copied',
+    label: '原始相机与所有者元数据未被复制',
     status: sensitiveKeys.length === 0 ? 'pass' : 'fail',
     detail:
       sensitiveKeys.length === 0
-        ? 'The export contains no camera model, serial number, owner or maker-note tags.'
-        : `Unexpected copied tags: ${sensitiveKeys.join(', ')}.`,
+        ? '导出文件不含相机型号、序列号、所有者或 MakerNote 标签。'
+        : `发现意外复制的标签：${sensitiveKeys.join(', ')}。`,
   })
 
   checks.push({
     id: 'offset',
-    label: 'OffsetTimeOriginal handling is documented',
+    label: '已说明 OffsetTimeOriginal 的处理方式',
     status: 'skip',
     detail: expectation.sourceHadOffset
-      ? `Source offset was "${expectation.sourceHadOffset}". piexifjs 1.0.6 cannot write this tag; the local wall-clock value was preserved without timezone conversion.`
-      : 'The source photo had no OffsetTimeOriginal value.',
+      ? `源文件的偏移量为 "${expectation.sourceHadOffset}"。piexifjs 1.0.6 无法写入该标签；本地墙上时间已保留，未做时区转换。`
+      : '源照片没有 OffsetTimeOriginal 值。',
   })
 
   return {

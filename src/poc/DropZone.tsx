@@ -20,7 +20,7 @@ export default function DropZone({ onFile, disabled, compact, error }: DropZoneP
       <div
         role="button"
         tabIndex={0}
-        aria-label="Choose or drop a photo"
+        aria-label="选择或拖入照片"
         onClick={pick}
         onKeyDown={(event) => {
           if (event.key === 'Enter' || event.key === ' ') {
@@ -67,20 +67,19 @@ export default function DropZone({ onFile, disabled, compact, error }: DropZoneP
         />
         {compact ? (
           <>
-            <span className="text-muted">Drop or choose another JPG/PNG</span>
-            <span className="rounded-md border border-line bg-white px-3 py-1 text-xs font-semibold">Choose file</span>
+            <span className="text-muted">拖入或选择另一张 JPG/PNG</span>
+            <span className="rounded-md border border-line bg-white px-3 py-1 text-xs font-semibold">选择文件</span>
           </>
         ) : (
           <>
             <span className="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-white text-2xl">
               +
             </span>
-            <span className="text-base font-semibold">Drop a photo here, or click to choose</span>
+            <span className="text-base font-semibold">把照片拖到这里，或点击选择</span>
             <span className="max-w-sm text-sm leading-relaxed text-muted">
-              JPEG and PNG are fully supported in this Phase 1 build. HEIC/HEIF is deferred to Phase 2 and is
-              reported honestly instead of being faked.
+              本阶段完整支持 JPEG 与 PNG。HEIC/HEIF 推迟到阶段 2，会如实提示，不会伪造支持。
             </span>
-            <span className="chip border-line bg-white/80 text-muted">Processed locally in your browser</span>
+            <span className="chip border-line bg-white/80 text-muted">全程在浏览器本地处理</span>
           </>
         )}
       </div>

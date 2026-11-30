@@ -1,218 +1,213 @@
-# MemoryStamp — Phase 0 & 1 Feasibility PoC
+# MemoryStamp — 阶段 0 与阶段 1 可行性 PoC
 
-This repository is **not the production MemoryStamp website**. It is the Phase 0 + Phase 1
-deliverable from `MemoryStamp_Codex_Development_Spec.md`:
+本仓库**不是 MemoryStamp 正式产品站点**。它是 `MemoryStamp_Codex_Development_Spec.md` 中
+阶段 0 + 阶段 1 的交付物：
 
-- **Phase 0** — a runnable project skeleton (Vite + React + TypeScript), with type checking,
-  production build and automated tests.
-- **Phase 1** — one complete single-photo loop, verified on real file bytes:
+- **阶段 0** —— 可运行的项目骨架（Vite + React + TypeScript），包含类型检查、生产构建与自动化测试。
+- **阶段 1** —— 一条完整的单张照片闭环，基于真实文件字节完成验证：
 
 ```
-JPEG/PNG File
-  → read raw EXIF with exifr (DateTimeOriginal / OffsetTimeOriginal / GPS / Orientation)
-  → decode pixels without the browser double-applying orientation
-  → preview the correctly rotated photo
-  → add an information bar BELOW the photo (never over it)
-  → encode JPEG and write a fresh, minimal EXIF block
-  → decode + re-parse the exported JPEG and verify size, date, orientation and GPS removal
+JPEG/PNG 文件
+  → 用 exifr 读取原始 EXIF（DateTimeOriginal / OffsetTimeOriginal / GPS / Orientation）
+  → 解码像素，避免浏览器重复应用方向
+  → 预览已正确旋转的照片
+  → 在照片下方添加信息条（绝不覆盖照片）
+  → 编码 JPEG 并写入全新的精简 EXIF 块
+  → 解码并重新解析导出的 JPEG，校验尺寸、日期、方向与 GPS 移除
 ```
 
-Everything runs locally in the browser. No photo bytes, EXIF, GPS, filenames or analytics
-leave the tab.
+一切都只在浏览器本地运行。没有任何照片字节、EXIF、GPS、文件名或统计数据离开当前标签页。
 
-**Live demo:** <https://dsx875438615.github.io/MemoryStamp-Trae/> — deployed by the included
-GitHub Actions workflow and verified with the online E2E suite on 2026-11-30.
+**在线演示：** <https://dsx875438615.github.io/MemoryStamp-Trae/> —— 由仓库内置的
+GitHub Actions 工作流部署，并于 2026-11-30 通过线上 E2E 套件验证。
 
-## Quick start (no prior frontend experience needed)
+## 快速开始（无需前端经验）
 
-1. Install **Node.js 20 or newer** (22 LTS recommended) from <https://nodejs.org/>.
-2. Open a terminal in this folder (`memorystamp/`).
-3. Install dependencies once:
+1. 安装 **Node.js 20 或更高版本**（推荐 22 LTS）：<https://nodejs.org/>。
+2. 在本项目文件夹中打开终端。
+3. 首次安装依赖：
 
    ```bash
    npm install
    ```
 
-4. Start the app:
+4. 启动应用：
 
    ```bash
    npm run dev
    ```
 
-5. Open the URL printed in the terminal (usually <http://localhost:5173>).
-6. Drop a **JPEG or PNG** into the page. Compare the two previews, then click
-   **Export JPEG and verify**. The browser downloads `*_memorystamp.jpg`, and the
-   Verification panel lists the checks re-read from that exact file.
-7. Click **Download ZIP** to download the same verified JPEG inside `memorystamp-YYYY-MM.zip`.
-   This is a single-photo ZIP; batch ZIP is not part of this phase.
+5. 打开终端输出的地址（通常是 <http://localhost:5173>）。
+6. 将一张 **JPEG 或 PNG** 拖入页面。对比两个预览，然后点击
+   **导出 JPEG 并校验**。浏览器会下载 `*_memorystamp.jpg`，
+   校验面板会列出从该实际文件重新读出的各项检查结果。
+7. 点击 **下载 ZIP**，下载包含同一张已校验 JPEG 的 `memorystamp-YYYY-MM.zip`。
+   这是单张照片 ZIP；批量 ZIP 不属于本阶段范围。
 
-If the terminal reports a missing command, make sure you are inside the folder that contains
-`package.json`.
+如果终端提示找不到命令，请确认你位于包含 `package.json` 的文件夹内。
 
-## What is validated (and how)
+## 已验证内容（及验证方式）
 
-| Area | Result | Evidence |
+| 领域 | 结果 | 证据 |
 |---|---|---|
-| TypeScript type check | PASS | `docs/test-results/typecheck.txt` |
-| Production build | PASS | `docs/test-results/build.txt` |
-| Unit/integration tests | **62 / 62 passed** | `docs/test-results/unit.txt` |
-| Tests under other timezones | **62 / 62** in UTC, Asia/Shanghai, America/Los_Angeles | `docs/test-results/unit-tz-los-angeles.txt` |
-| Chromium E2E at site root | **43 / 43 checks passed** | `docs/test-results/e2e-root.txt` |
-| Chromium E2E at `/memorystamp/` subpath | **43 / 43 checks passed** | `docs/test-results/e2e-subpath.txt` |
-| Chromium E2E on the live GitHub Pages URL | **43 / 43 checks passed** | `docs/test-results/e2e-online.txt` |
-| Single photo, EXIF date + GPS + Orientation 6 | PASS | E2E scenario 1, screenshots |
-| No-EXIF photo (no fabricated date) | PASS | E2E scenario 2 |
-| Transparent PNG → white-flattened JPEG | PASS | E2E scenario 3 |
-| Corrupt/undecodable file error | PASS | E2E scenario 4 |
-| Manual date correction writes EXIF | PASS | E2E scenario 5 |
-| Date-only EXIF (no invented time) | PASS | E2E scenario 6 |
-| Single-photo ZIP download (Web Worker) | PASS | E2E scenario 1 ZIP checks |
-| Every HTML/CSS/JS/favicon/worker asset loads under the base path | PASS | E2E P2 |
-| No off-origin network requests | PASS | E2E P1 |
+| TypeScript 类型检查 | PASS | `docs/test-results/typecheck.txt` |
+| 生产构建 | PASS | `docs/test-results/build.txt` |
+| 单元/集成测试 | **62 / 62 通过** | `docs/test-results/unit.txt` |
+| 其他时区下的测试 | **62 / 62**，覆盖 UTC、Asia/Shanghai、America/Los_Angeles | `docs/test-results/unit-tz-los-angeles.txt` |
+| Chromium E2E（站点根路径） | **43 / 43 项检查通过** | `docs/test-results/e2e-root.txt` |
+| Chromium E2E（`/MemoryStamp-Trae/` 子路径） | **43 / 43 项检查通过** | `docs/test-results/e2e-subpath.txt` |
+| Chromium E2E（GitHub Pages 线上地址） | **43 / 43 项检查通过** | `docs/test-results/e2e-online.txt` |
+| 单张照片，EXIF 日期 + GPS + Orientation 6 | PASS | E2E 场景 1，截图 |
+| 无 EXIF 照片（不伪造日期） | PASS | E2E 场景 2 |
+| 透明 PNG → 白底压平的 JPEG | PASS | E2E 场景 3 |
+| 损坏/无法解码文件的错误提示 | PASS | E2E 场景 4 |
+| 人工修正日期并写入 EXIF | PASS | E2E 场景 5 |
+| 仅日期 EXIF（不虚构时间） | PASS | E2E 场景 6 |
+| 单张照片 ZIP 下载（Web Worker） | PASS | E2E 场景 1 的 ZIP 检查 |
+| 所有 HTML/CSS/JS/favicon/worker 资源均能在 base path 下加载 | PASS | E2E P2 |
+| 无跨域网络请求 | PASS | E2E P1 |
 
-Detailed results, measured limitations and untested items: **[docs/FEASIBILITY.md](docs/FEASIBILITY.md)**.
+详细结果、实测限制与未测试项：**[docs/FEASIBILITY.md](docs/FEASIBILITY.md)**。
 
-Screenshots: [editor](docs/screenshots/phase1-editor.png) ·
-[verified export](docs/screenshots/phase1-verified.png).
+截图：[编辑界面](docs/screenshots/phase1-editor.png) ·
+[导出校验结果](docs/screenshots/phase1-verified.png)。
 
-## Commands
+## 命令
 
 ```bash
-npm run dev        # development server
-npm run typecheck  # TypeScript only
-npm test           # unit + metadata round-trip tests (Vitest)
-npm run test:tz    # unit tests in two additional timezones
-npm run build      # typecheck + production build into dist/
-npm run preview    # serve the production build (default port 4173)
+npm run dev        # 开发服务器
+npm run typecheck  # 仅做 TypeScript 类型检查
+npm test           # 单元与元数据往返测试（Vitest）
+npm run test:tz    # 在另外两个时区运行单元测试
+npm run build      # 类型检查 + 生产构建到 dist/
+npm run preview    # 本地预览生产构建（默认端口 4173）
 ```
 
-### Browser end-to-end test
+### 浏览器端到端测试
 
-The E2E test uses Playwright and a real Chromium:
+E2E 测试使用 Playwright 和真实的 Chromium：
 
 ```bash
 npx playwright install --with-deps chromium
 npm run build
-npm run preview -- --port 4173         # leave this running in another terminal
+npm run preview -- --port 4173         # 保持运行，另开一个终端
 npm run test:e2e
 ```
 
-To verify a **subpath build** exactly like `username.github.io/memorystamp/`:
+要验证与 `username.github.io/MemoryStamp-Trae/` 完全一致的**子路径构建**：
 
 ```bash
-VITE_BASE_PATH=/memorystamp/ npm run build
+VITE_BASE_PATH=/MemoryStamp-Trae/ npm run build
 rm -rf /tmp/pages-site && mkdir -p /tmp/pages-site
-cp -r dist /tmp/pages-site/memorystamp
+cp -r dist /tmp/pages-site/MemoryStamp-Trae
 (cd /tmp/pages-site && python3 -m http.server 4180)
-# in another terminal:
-E2E_BASE_URL=http://127.0.0.1:4180/memorystamp/ npm run test:e2e
+# 在另一个终端运行：
+E2E_BASE_URL=http://127.0.0.1:4180/MemoryStamp-Trae/ npm run test:e2e
 ```
 
-The E2E test uploads `tests/fixtures/*`, exports real JPEGs and a ZIP, re-parses the
-downloaded bytes with exifr/jpeg-js/fflate, and fails if any asset under the base path
-returns HTTP 4xx/5xx. Screenshots are refreshed in `docs/screenshots/`.
+E2E 测试会上传 `tests/fixtures/*` 中的文件，导出真实 JPEG 和 ZIP，用
+exifr/jpeg-js/fflate 重新解析下载得到的字节，并在 base path 下任何资源返回
+HTTP 4xx/5xx 时判定失败。截图会更新到 `docs/screenshots/`。
 
-### Regenerating test photos
+### 重新生成测试照片
 
-The fixtures are committed, so this is optional. Regeneration needs ImageMagick (`convert`)
-and injects synthetic EXIF with piexifjs:
+样张已提交到仓库，因此这一步是可选的。重新生成需要 ImageMagick（`convert`），
+并使用 piexifjs 注入合成的 EXIF：
 
 ```bash
 npm run fixtures
 ```
 
-Fixtures contain no real person's data.
+样张不包含任何真实人物的数据。
 
-## Deploy to GitHub Pages (zero coding)
+## 部署到 GitHub Pages（零编码）
 
-![GitHub Pages deployment steps](docs/deployment/github-pages-steps.svg)
+![GitHub Pages 部署步骤](docs/deployment/github-pages-steps.svg)
 
 > 示意图，非 GitHub 真实截图；界面文字以 GitHub 当前版本为准。
 
-1. **Create the repository.** Sign in to GitHub → **New repository** → name it
-   `memorystamp` → choose **Public** → **Create repository**.
-2. **Upload this project.** Use GitHub Desktop (“Add local repository” → publish) or the
-   browser’s **Add file → Upload files**. Upload the project contents, **not**
-   `node_modules/` or `dist/`.
-3. **Enable Pages.** In the repository: **Settings → Pages → Build and deployment**.
-4. **Set Source to “GitHub Actions”.** Do not choose “Deploy from a branch”. The workflow is
-   already at `.github/workflows/deploy-pages.yml`.
-5. **Push to `main`.** The workflow runs **Deploy to GitHub Pages**: it installs, type-checks,
-   tests, builds with the correct base path, and deploys.
-6. **Open** `https://<your-username>.github.io/<repository-name>/`. This repository is
-   already live at <https://dsx875438615.github.io/MemoryStamp-Trae/>.
+1. **创建仓库。** 登录 GitHub → **New repository** → 命名为
+   `MemoryStamp-Trae` → 选择 **Public** → **Create repository**。
+2. **上传本项目。** 使用 GitHub Desktop（“Add local repository” → publish），或浏览器中的
+   **Add file → Upload files**。上传项目内容，**不要**上传 `node_modules/` 或 `dist/`。
+3. **启用 Pages。** 在仓库中进入 **Settings → Pages → Build and deployment**。
+4. **将 Source 设为 “GitHub Actions”。** 不要选择 “Deploy from a branch”。工作流已经位于
+   `.github/workflows/deploy-pages.yml`。
+5. **推送到 `main`。** 工作流会运行 **Deploy to GitHub Pages**：依次安装、类型检查、
+   测试、按正确的 base path 构建并部署。
+6. **打开** `https://<your-username>.github.io/<repository-name>/`。本仓库已经上线于
+   <https://dsx875438615.github.io/MemoryStamp-Trae/>。
 
-The workflow automatically uses `/<repository-name>/` for project sites and `/` for a
-`<username>.github.io` root site. If you attach a **custom domain**, add a repository
-variable **Settings → Secrets and variables → Actions → Variables → New variable** named
-`VITE_BASE_PATH` with value `/`, then re-run the workflow.
+工作流会自动为项目站点使用 `/<repository-name>/`，为 `<username>.github.io` 根站点使用 `/`。
+如果你绑定了**自定义域名**，请在 **Settings → Secrets and variables → Actions → Variables →
+New variable** 中添加名为 `VITE_BASE_PATH`、值为 `/` 的仓库变量，然后重新运行工作流。
 
-Common problems:
+常见问题：
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 |---|---|
-| Page opens but CSS/JS 404 | Repository name must match the base path; or set `VITE_BASE_PATH` explicitly and re-run. |
-| Actions fails at deploy | Settings → Pages → Source must be **GitHub Actions**, and the workflow needs `pages: write` / `id-token: write` (already configured). |
-| `Configure Pages` returns 403 | The Actions token cannot create a Pages site. A repository admin must enable it once in **Settings → Pages → Source: GitHub Actions**, then re-run the workflow. |
-| Old content after push | Wait for the workflow to finish; check the **Actions** tab. |
-| Workflow does not run | The workflow listens on `main`. Rename the default branch to `main`, or change `branches: [main]` in the workflow. |
+| 页面能打开，但 CSS/JS 404 | 仓库名必须与 base path 匹配；或显式设置 `VITE_BASE_PATH` 后重新运行。 |
+| Actions 在部署阶段失败 | Settings → Pages → Source 必须为 **GitHub Actions**，且工作流需要 `pages: write` / `id-token: write` 权限（已配置）。 |
+| `Configure Pages` 返回 403 | Actions Token 无法创建 Pages 站点。需要仓库管理员在 **Settings → Pages → Source: GitHub Actions** 中手动启用一次，然后重新运行工作流。 |
+| 推送后仍是旧内容 | 等待工作流完成；检查 **Actions** 标签页。 |
+| 工作流没有运行 | 工作流监听 `main` 分支。请将默认分支重命名为 `main`，或修改工作流中的 `branches: [main]`。 |
 
-## Deploy to Cloudflare Pages
+## 部署到 Cloudflare Pages
 
-![Cloudflare Pages deployment steps](docs/deployment/cloudflare-pages-steps.svg)
+![Cloudflare Pages 部署步骤](docs/deployment/cloudflare-pages-steps.svg)
 
 > 示意图，非 Cloudflare 真实截图。
 
-1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**.
-2. Select the `memorystamp` repository and the `main` branch.
-3. Build settings: **Framework preset: Vite**, **Build command: `npm run build`**,
-   **Build output directory: `dist`**.
-4. Environment variable (optional): `VITE_BASE_PATH=/` (root deployment is the default).
-5. **Save and Deploy**. Every push to `main` rebuilds the site.
-6. Add a custom domain under **Custom domains**; keep `VITE_BASE_PATH=/`.
+1. Cloudflare 控制台 → **Workers & Pages → Create → Pages → Connect to Git**。
+2. 选择 `memorystamp` 仓库和 `main` 分支。
+3. 构建设置：**Framework preset: Vite**、**Build command: `npm run build`**、
+   **Build output directory: `dist`**。
+4. 环境变量（可选）：`VITE_BASE_PATH=/`（根路径部署为默认值）。
+5. **Save and Deploy**。每次推送到 `main` 都会重新构建站点。
+6. 在 **Custom domains** 下添加自定义域名；保持 `VITE_BASE_PATH=/`。
 
-CLI alternative after `npm run build`:
+`npm run build` 之后也可使用 CLI：
 
 ```bash
 npx wrangler pages deploy dist --project-name memorystamp
 ```
 
-`wrangler.toml`, `public/_headers`, `public/.nojekyll` and `public/404.html` are already
-included. Cloudflare serves from `/`; GitHub Pages project sites serve from `/<repo>/`.
-The single `VITE_BASE_PATH` setting covers both.
+仓库已包含 `wrangler.toml`、`public/_headers`、`public/.nojekyll` 和 `public/404.html`。
+Cloudflare 从 `/` 提供服务；GitHub Pages 项目站点从 `/<repo>/` 提供服务。
+同一个 `VITE_BASE_PATH` 设置即可同时覆盖两者。
 
-## Verify a deployed URL (not just the home page)
+## 验证已部署地址（不仅是首页）
 
-The same E2E suite can run against a real deployment:
+同一套 E2E 套件可以对真实部署运行：
 
 ```bash
-E2E_BASE_URL=https://<your-username>.github.io/memorystamp/ npm run test:e2e
+E2E_BASE_URL=https://<your-username>.github.io/MemoryStamp-Trae/ npm run test:e2e
 ```
 
-It performs a real browser upload and verifies:
+它会执行真实的浏览器上传，并验证：
 
-1. the page and every asset load under the base path (no 404);
-2. EXIF date and orientation are read from a JPEG;
-3. the watermark preview is generated;
-4. the exported JPEG downloads and its bytes are re-parsed (size, date, orientation, GPS);
-5. the ZIP downloads, opens, and contains the same verified JPEG;
-6. no request leaves the site origin.
+1. 页面和所有资源都能在 base path 下加载（无 404）；
+2. 从 JPEG 中读出 EXIF 日期与方向；
+3. 生成水印预览；
+4. 导出 JPEG 可下载，且其字节可被重新解析（尺寸、日期、方向、GPS）；
+5. ZIP 可下载、可打开，且包含同一张已校验的 JPEG；
+6. 没有任何请求离开站点来源。
 
-> **Online status:** deployed and verified at
-> <https://dsx875438615.github.io/MemoryStamp-Trae/>. The GitHub Actions build/deploy succeeded
-> and the live-URL E2E run passed **43/43** checks on 2026-11-30. Cloudflare Pages is configured
-> but not deployed.
+> **线上状态：** 已于
+> <https://dsx875438615.github.io/MemoryStamp-Trae/> 部署并验证。GitHub Actions 的
+> 构建/部署均成功，线上地址的 E2E 运行于 2026-11-30 通过 **43/43** 项检查。Cloudflare Pages
+> 已配置但尚未部署。
 
-## Deliberately out of scope
+## 明确不在范围内
 
-- HEIC/HEIF decoding — rejected with a clear "Phase 2" message; never silently accepted.
-- Batch import, batch/month-grouped ZIP, 100-photo runs — Phase 3.
-- Baby age, travel map, production pages, SEO — later phases.
-- Safari/iOS/Android real-device validation — **not tested**; see FEASIBILITY.md.
-- `OffsetTimeOriginal` writing — piexifjs 1.0.6 has no definition for this tag. The local
-  wall-clock time is preserved unchanged; the limitation is shown in the UI report.
+- HEIC/HEIF 解码 —— 以明确的“阶段 2”提示拒绝；绝不静默接受。
+- 批量导入、批量/按月分组 ZIP、100 张照片运行 —— 阶段 3。
+- 婴儿年龄、旅行地图、正式产品页面、SEO —— 更晚阶段。
+- Safari/iOS/Android 真机验证 —— **未测试**；见 FEASIBILITY.md。
+- 写入 `OffsetTimeOriginal` —— piexifjs 1.0.6 没有该标签的定义。本地墙上时钟时间原样保留；
+  该限制会在界面报告中显示。
 
-## Repository map
+## 仓库结构
 
 ```
 src/
@@ -233,12 +228,11 @@ scripts/                fixture generator
 docs/                   feasibility, task list, test cases, deployment guides
 ```
 
-## Privacy model
+## 隐私模型
 
-- EXIF is read from the original `File` in memory.
-- Decoding uses a metadata-stripped copy so orientation is applied exactly once.
-- Rendering uses the Canvas API; export uses `canvas.toBlob` + a new EXIF block built from an
-  allow-list. Original EXIF is never copied.
-- The export verification step re-reads the produced file and fails loudly if GPS, camera
-  metadata or a wrong orientation reaches it.
-- There is no server component, upload endpoint, analytics call or external font/CDN request.
+- EXIF 从内存中的原始 `File` 读取。
+- 解码使用一份已剥离元数据的副本，确保方向只应用一次。
+- 渲染使用 Canvas API；导出使用 `canvas.toBlob` 加一个按白名单重建的 EXIF 块。原始 EXIF
+  从不复制。
+- 导出校验步骤会重新读取生成的文件，一旦 GPS、相机元数据或错误方向进入文件就明确报错。
+- 没有服务端组件、上传接口、统计调用或外部字体/CDN 请求。

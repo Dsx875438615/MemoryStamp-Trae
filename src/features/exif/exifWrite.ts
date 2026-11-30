@@ -54,16 +54,16 @@ export function buildExportExifDump(input: ExportExifInput): ExportExifPayload {
       exifIfd[piexif.ExifIFD.DateTimeOriginal] = input.exifDateTime
       dateTimeOriginalWritten = true
     } else {
-      notes.push('The shooting date/time was not valid EXIF format, so it was not written.')
+      notes.push('拍摄日期/时间不是有效的 EXIF 格式，因此未写入。')
     }
   } else {
-    notes.push('Date only: no shooting time was invented, so DateTimeOriginal was not written.')
+    notes.push('仅有日期：未编造拍摄时间，因此未写入 DateTimeOriginal。')
   }
 
   // piexifjs 1.0.6 has no OffsetTimeOriginal tag definition (0x9010).
   // The local wall-clock value itself is preserved, never timezone-shifted.
   notes.push(
-    'OffsetTimeOriginal is not written by piexifjs 1.0.6 (tag unsupported); the local wall-clock value is preserved unchanged.',
+    'piexifjs 1.0.6 不支持写入 OffsetTimeOriginal（标签不受支持）；本地墙上时间保持不变。',
   )
 
   const bytes = piexif.dump({

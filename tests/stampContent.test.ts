@@ -23,7 +23,7 @@ describe('resolveStampContent', () => {
       { ...settings, showTime: true, showLocation: true, showNote: true },
     )
     expect(result.groups).toEqual([
-      { text: 'June 15, 2024 · 14:30', role: 'primary' },
+      { text: '2024年6月15日 · 14:30', role: 'primary' },
       { text: 'Kyoto, Japan', role: 'secondary' },
       { text: 'First trip', role: 'secondary' },
     ])
@@ -41,7 +41,7 @@ describe('resolveStampContent', () => {
       { ...settings, showLocation: true, showNote: true },
     )
     expect(result.groups).toHaveLength(1)
-    expect(result.groups[0].text).toBe('June 15, 2024')
+    expect(result.groups[0].text).toBe('2024年6月15日')
   })
 
   it('flags a missing date instead of showing the current date', () => {
@@ -58,7 +58,7 @@ describe('resolveStampContent', () => {
       { effectiveDate: '2024-06-15', effectiveTime: '08:05:00', dateOrigin: 'exif' },
       { ...settings, showTime: true },
     )
-    expect(withDate.groups[0].text).toBe('June 15, 2024 · 08:05')
+    expect(withDate.groups[0].text).toBe('2024年6月15日 · 08:05')
 
     const timeOnly = resolveStampContent(
       { effectiveDate: '2024-06-15', effectiveTime: '08:05:00', dateOrigin: 'exif' },
@@ -76,8 +76,8 @@ describe('buildDateNotices', () => {
       showDate: true,
     })
     const text = notices.map((notice) => notice.message).join(' ')
-    expect(text).toContain('file modified time is not used')
-    expect(text).toContain('no date is available')
+    expect(text).toContain('文件修改时间不会被当作拍摄日期')
+    expect(text).toContain('没有可用日期')
   })
 
   it('does not claim a missing date when the user entered one', () => {
@@ -89,7 +89,7 @@ describe('buildDateNotices', () => {
     })
     expect(notices).toHaveLength(1)
     expect(notices[0].level).toBe('info')
-    expect(notices[0].message).toContain('manually')
+    expect(notices[0].message).toContain('手动输入')
   })
 
   it('explains the date-only EXIF limitation', () => {
@@ -98,7 +98,7 @@ describe('buildDateNotices', () => {
       hasExifTime: false,
       showDate: true,
     })
-    expect(notices.some((notice) => notice.message.includes('no shooting time will be written'))).toBe(true)
+    expect(notices.some((notice) => notice.message.includes('不会写入拍摄时间'))).toBe(true)
   })
 
   it('reports an invalid raw value without guessing', () => {
@@ -109,7 +109,7 @@ describe('buildDateNotices', () => {
       showDate: true,
     })
     const text = notices.map((notice) => notice.message).join(' ')
-    expect(text).toContain('unreadable DateTimeOriginal')
-    expect(text).toContain('Nothing has been guessed')
+    expect(text).toContain('无法读取')
+    expect(text).toContain('没有进行任何猜测')
   })
 })

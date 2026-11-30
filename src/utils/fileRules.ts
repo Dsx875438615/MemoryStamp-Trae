@@ -46,13 +46,13 @@ export function checkFile(file: FileLike): FileCheck {
   const isHeicMime = mime === 'image/heic' || mime === 'image/heif' || mime === 'image/heic-sequence'
 
   if (file.size <= 0) {
-    return { ok: false, code: 'empty_file', message: 'This file is empty (0 bytes).' }
+    return { ok: false, code: 'empty_file', message: '这个文件是空的（0 字节）。' }
   }
   if (file.size > MAX_FILE_BYTES) {
     return {
       ok: false,
       code: 'file_too_large',
-      message: `This file is larger than the 50 MB limit (${(file.size / 1024 / 1024).toFixed(1)} MB).`,
+      message: `这个文件超过 50 MB 上限（当前 ${(file.size / 1024 / 1024).toFixed(1)} MB）。`,
     }
   }
 
@@ -61,7 +61,7 @@ export function checkFile(file: FileLike): FileCheck {
       ok: false,
       code: 'heic_deferred',
       message:
-        'HEIC/HEIF support is scheduled for Phase 2 and is not validated in this Phase 1 build. Please use a JPEG or PNG copy.',
+        'HEIC/HEIF 支持安排在阶段 2，本阶段尚未验证。请改用 JPEG 或 PNG 副本。',
     }
   }
 
@@ -72,7 +72,7 @@ export function checkFile(file: FileLike): FileCheck {
     return {
       ok: false,
       code: 'mime_mismatch',
-      message: `The file extension (${ext}) and the reported type (${mime}) disagree. Please check the file.`,
+      message: `文件扩展名（${ext}）与浏览器报告的类型（${mime}）不一致，请检查文件。`,
     }
   }
 
@@ -81,7 +81,7 @@ export function checkFile(file: FileLike): FileCheck {
     return {
       ok: false,
       code: 'unsupported_type',
-      message: 'Unsupported file type. This PoC accepts JPEG and PNG images only.',
+      message: '不支持这种文件类型。本验证项目目前只接受 JPEG 与 PNG 图片。',
     }
   }
 

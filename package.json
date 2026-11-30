@@ -1,9 +1,9 @@
 {
   "name": "memorystamp",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
-  "description": "MemoryStamp PoC — single-photo feasibility validation (Phase 0-1)",
+  "description": "MemoryStamp 验证项目 — 单张照片可行性验证（阶段 0–1）",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",

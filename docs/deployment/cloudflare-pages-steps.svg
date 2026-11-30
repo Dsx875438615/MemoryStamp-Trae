@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="900" viewBox="0 0 1100 900" role="img" aria-label="Cloudflare Pages deployment steps">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="900" viewBox="0 0 1100 900" role="img" aria-label="Cloudflare Pages 部署步骤">
   <rect width="1100" height="900" fill="#f6f2ea"/>
   <text x="60" y="72" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#232019">Cloudflare Pages 部署步骤</text>
   <text x="60" y="106" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#7b7265">示意图，非真实界面截图；适用于静态站点与后续绑定独立域名。</text>
@@ -14,7 +14,7 @@
     <circle cx="112" cy="314" r="24" fill="#232019"/>
     <text x="112" y="322" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">2</text>
     <text x="156" y="306" font-size="21" font-weight="700" fill="#232019">选择仓库</text>
-    <text x="156" y="338" font-size="17" fill="#5b554b">授权 Cloudflare 访问 GitHub，选择 memorystamp 仓库，分支选 main。</text>
+    <text x="156" y="338" font-size="17" fill="#5b554b">授权 Cloudflare 访问 GitHub，选择 MemoryStamp-Trae 仓库，分支选 main。</text>
 
     <rect x="60" y="384" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
     <circle cx="112" cy="436" r="24" fill="#8a5a3b"/>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="980" viewBox="0 0 1100 980" role="img" aria-label="GitHub Pages deployment steps">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="980" viewBox="0 0 1100 980" role="img" aria-label="GitHub Pages 部署步骤">
   <rect width="1100" height="980" fill="#f6f2ea"/>
   <text x="60" y="72" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#232019">GitHub Pages 部署步骤（零编程基础）</text>
   <text x="60" y="106" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#7b7265">示意图，非真实界面截图；按钮文字以 GitHub 实际页面为准。</text>
@@ -8,13 +8,13 @@
     <circle cx="112" cy="192" r="24" fill="#232019"/>
     <text x="112" y="200" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">1</text>
     <text x="156" y="184" font-size="21" font-weight="700" fill="#232019">新建仓库</text>
-    <text x="156" y="216" font-size="17" fill="#5b554b">GitHub → New repository → 名称填 memorystamp → 选择 Public → Create repository。</text>
+    <text x="156" y="216" font-size="17" fill="#5b554b">GitHub → New repository → 名称填 MemoryStamp-Trae → 选择 Public → Create repository。</text>
 
     <rect x="60" y="262" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
     <circle cx="112" cy="314" r="24" fill="#232019"/>
     <text x="112" y="322" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">2</text>
     <text x="156" y="306" font-size="21" font-weight="700" fill="#232019">上传项目文件</text>
-    <text x="156" y="338" font-size="17" fill="#5b554b">把 memorystamp 文件夹里的内容上传到仓库根目录；不要上传 node_modules 和 dist。</text>
+    <text x="156" y="338" font-size="17" fill="#5b554b">把 MemoryStamp-Trae 文件夹里的内容上传到仓库根目录；不要上传 node_modules 和 dist。</text>
 
     <rect x="60" y="384" width="980" height="104" rx="14" fill="#ffffff" stroke="#ddd5c7"/>
     <circle cx="112" cy="436" r="24" fill="#232019"/>
@@ -38,10 +38,10 @@
     <circle cx="112" cy="802" r="24" fill="#232019"/>
     <text x="112" y="810" font-size="22" font-weight="700" fill="#f6f2ea" text-anchor="middle">6</text>
     <text x="156" y="794" font-size="21" font-weight="700" fill="#232019">打开线上地址</text>
-    <text x="156" y="826" font-size="17" fill="#5b554b">https://你的用户名.github.io/memorystamp/ （项目页会自动使用 /memorystamp/ 作为 base path）。</text>
+    <text x="156" y="826" font-size="17" fill="#5b554b">https://你的用户名.github.io/MemoryStamp-Trae/ （项目页会自动使用 /MemoryStamp-Trae/ 作为 base path）。</text>
 
     <rect x="60" y="878" width="980" height="66" rx="12" fill="#f0e7da" stroke="#e2d4c2"/>
     <text x="84" y="906" font-size="16" font-weight="700" fill="#6b4a33">排错提示</text>
-    <text x="84" y="930" font-size="15" fill="#6b5544">资源 404：确认仓库名是 memorystamp，且 Pages Source 为 GitHub Actions。自定义域名：设置仓库变量 VITE_BASE_PATH=/ 后重新运行工作流。</text>
+    <text x="84" y="930" font-size="15" fill="#6b5544">资源 404：确认仓库名是 MemoryStamp-Trae，且 Pages Source 为 GitHub Actions。自定义域名：设置仓库变量 VITE_BASE_PATH=/ 后重新运行工作流。</text>
   </g>
 </svg>

@@ -40,7 +40,7 @@ describe('computeStampLayout', () => {
       2000,
       1500,
       [
-        { text: 'June 15, 2024 · 14:30', role: 'primary' },
+        { text: '2024年6月15日 · 14:30', role: 'primary' },
         { text: 'Kyoto, Japan', role: 'secondary' },
       ],
       { measureText: measure },
@@ -60,7 +60,7 @@ describe('computeStampLayout', () => {
       2000,
       1500,
       [
-        { text: 'June 15, 2024', role: 'primary' },
+        { text: '2024年6月15日', role: 'primary' },
         {
           text: 'A very long note that must wrap over several lines instead of overflowing the information bar',
           role: 'secondary',
@@ -80,7 +80,7 @@ describe('computeStampLayout', () => {
   })
 
   it('never puts text inside the photo area', () => {
-    const layout = computeStampLayout(2000, 1500, [{ text: 'June 15, 2024', role: 'primary' }], {
+    const layout = computeStampLayout(2000, 1500, [{ text: '2024年6月15日', role: 'primary' }], {
       measureText: measure,
     })
     for (const line of layout.lines) {

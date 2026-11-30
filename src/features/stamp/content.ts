@@ -1,4 +1,4 @@
-import { formatDateEn, formatTimeEn } from '@/utils/exifDate'
+import { formatDateZh, formatTime } from '@/utils/exifDate'
 import type { StampTextGroup } from '@/features/render/layout'
 
 export type DateOrigin = 'exif' | 'manual' | 'none'
@@ -42,14 +42,14 @@ export function resolveStampContent(source: StampSource, settings: StampSettings
   const dateMissing = settings.showDate && !hasDate
 
   if (settings.showDate && source.effectiveDate) {
-    let primary = formatDateEn(source.effectiveDate)
+    let primary = formatDateZh(source.effectiveDate)
     if (settings.showTime && source.effectiveTime) {
-      const time = formatTimeEn(source.effectiveTime)
+      const time = formatTime(source.effectiveTime)
       if (time) primary = `${primary} · ${time}`
     }
     groups.push({ text: primary, role: 'primary' })
   } else if (!settings.showDate && settings.showTime && source.effectiveTime) {
-    const time = formatTimeEn(source.effectiveTime)
+    const time = formatTime(source.effectiveTime)
     if (time) groups.push({ text: time, role: 'primary' })
   }
 
@@ -89,7 +89,7 @@ export function buildDateNotices(input: {
     notices.push({
       level: 'info',
       message:
-        'Using the date you entered manually. This value (not EXIF) is used for the watermark and for the exported shooting-date field.',
+        '正在使用你手动输入的日期。水印和导出的拍摄日期字段都会使用这个值，而不是 EXIF。',
     })
   }
 
@@ -97,23 +97,23 @@ export function buildDateNotices(input: {
     notices.push({
       level: 'warning',
       message:
-        'No DateTimeOriginal found in this photo. The file modified time is not used as a capture date.',
+        '这张照片没有 DateTimeOriginal。文件修改时间不会被当作拍摄日期。',
     })
   }
 
   if (input.metadataStatus === 'invalid' && !input.manualDate) {
     notices.push({
       level: 'warning',
-      message: `The photo has an unreadable DateTimeOriginal${
-        input.rawDateTimeOriginal ? ` ("${input.rawDateTimeOriginal}")` : ''
-      }. Nothing has been guessed.`,
+      message: `这张照片的 DateTimeOriginal 无法读取${
+        input.rawDateTimeOriginal ? `（"${input.rawDateTimeOriginal}"）` : ''
+      }。没有进行任何猜测。`,
     })
   }
 
   if (input.metadataStatus === 'parse_error' && !input.manualDate) {
     notices.push({
       level: 'warning',
-      message: 'EXIF metadata could not be parsed. No capture date is available.',
+      message: '无法解析 EXIF 元数据，因此没有可用的拍摄日期。',
     })
   }
 
@@ -121,7 +121,7 @@ export function buildDateNotices(input: {
     notices.push({
       level: 'info',
       message:
-        'This photo only has a calendar date. The date is shown in the watermark, and no shooting time will be written to the exported EXIF.',
+        '这张照片只有日历日期。水印会显示日期，但导出的 EXIF 不会写入拍摄时间。',
     })
   }
 
@@ -129,7 +129,7 @@ export function buildDateNotices(input: {
     notices.push({
       level: 'warning',
       message:
-        'The date field is enabled but no date is available. Enter a date manually or turn the date field off.',
+        '日期字段已开启，但没有可用日期。请手动输入日期，或关闭日期字段。',
     })
   }
 

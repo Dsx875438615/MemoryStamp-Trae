@@ -140,13 +140,13 @@ export default function App() {
       list.push({
         level: 'warning',
         message:
-          'The time field is enabled, but no trusted time exists for this photo. It is not rendered and no time will be invented.',
+          '时间字段已开启，但这张照片没有可信时间。水印不会渲染时间，也不会编造时间。',
       })
     }
     if (settings.showLocation && !locationLabel.trim()) {
       list.push({
         level: 'info',
-        message: 'The location field is enabled but empty, so nothing is displayed for it.',
+        message: '地点字段已开启但内容为空，因此不会显示地点。',
       })
     }
     return list
@@ -223,7 +223,7 @@ export default function App() {
       }
     } catch (error) {
       setImportError(
-        `This file could not be decoded as a JPEG/PNG image. It may be corrupted or use an unsupported codec. (${errorMessage(
+        `这个文件无法按 JPEG/PNG 解码，可能已损坏或使用了不支持的编码格式。（${errorMessage(
           error,
         )})`,
       )
@@ -267,11 +267,11 @@ export default function App() {
 
   const dateBlocked = Boolean(photo) && settings.showDate && !effective.date
   const exportDisabledReason = !photo
-    ? 'Choose a photo before exporting.'
+    ? '请先选择一张照片再导出。'
     : dateBlocked
-      ? 'The date field is on but no trusted date exists. Enter a date or turn the date field off.'
+      ? '日期字段已开启，但没有可信日期。请输入日期，或关闭日期字段。'
       : exporting
-        ? 'Export in progress…'
+        ? '正在导出…'
         : null
 
   async function handleExport() {
@@ -293,7 +293,7 @@ export default function App() {
       const expectedExifDateTime =
         dateMode === 'full' && effective.date ? buildExifDateTime(effective.date, effective.time) : null
       if (dateMode === 'full' && !expectedExifDateTime) {
-        throw new Error('The selected date/time could not be formatted as a valid EXIF value.')
+        throw new Error('所选日期/时间无法格式化为有效的 EXIF 值。')
       }
 
       const result = await exportStampedJpeg(rendered.canvas, settings.jpegQuality, {
@@ -371,53 +371,53 @@ export default function App() {
               M
             </span>
             <span className="font-serif text-xl tracking-tight">MemoryStamp</span>
-            <span className="chip border-line bg-white text-muted">Phase 1 PoC</span>
+            <span className="chip border-line bg-white text-muted">阶段 1 验证版</span>
           </div>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            Feasibility test for one photo: read raw EXIF, display the correct orientation, add a bar below the photo,
-            export JPEG, then re-read the exported file to verify size, date, orientation and GPS removal.
+            单张照片可行性验证：读取原始 EXIF、按正确方向显示、在照片下方添加信息条、导出 JPEG，
+            再回读导出文件校验尺寸、日期、方向和 GPS 移除情况。
           </p>
         </div>
         <div className="rounded-xl border border-line bg-white/70 px-4 py-3 text-xs leading-relaxed text-muted">
-          <p className="font-semibold text-ink">Private by construction</p>
-          <p>No uploads · no account · no analytics</p>
-          <p>Photos stay in this tab's memory.</p>
+          <p className="font-semibold text-ink">隐私由架构保证</p>
+          <p>不上传 · 无账号 · 无统计</p>
+          <p>照片只保留在当前标签页内存中。</p>
         </div>
       </header>
 
       {!photo ? (
         <div className="space-y-6">
           <DropZone onFile={handleFile} disabled={loading} error={importError} />
-          {loading ? <p className="text-center text-sm text-muted">Reading EXIF and decoding the photo…</p> : null}
+          {loading ? <p className="text-center text-sm text-muted">正在读取 EXIF 并解码照片…</p> : null}
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="card p-4">
-              <h2 className="text-sm font-semibold">Validated in this build</h2>
+              <h2 className="text-sm font-semibold">本版本已验证</h2>
               <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-muted">
-                <li>JPEG/PNG import from the original File</li>
-                <li>Raw DateTimeOriginal without timezone shifting</li>
-                <li>EXIF orientation 1–8 applied once</li>
-                <li>Bar below the photo, never over it</li>
-                <li>JPEG export with a fresh minimal EXIF block</li>
-                <li>GPS and camera metadata removed and re-checked</li>
+                <li>从原始 File 导入 JPEG/PNG</li>
+                <li>读取原始 DateTimeOriginal，不做时区偏移</li>
+                <li>EXIF 方向 1–8 只应用一次</li>
+                <li>信息条位于照片下方，绝不覆盖照片</li>
+                <li>导出 JPEG 并写入全新的精简 EXIF</li>
+                <li>移除 GPS 与相机元数据并再次校验</li>
               </ul>
             </div>
             <div className="card p-4">
-              <h2 className="text-sm font-semibold">Deliberately not enabled</h2>
+              <h2 className="text-sm font-semibold">有意未启用</h2>
               <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-muted">
-                <li>HEIC/HEIF decoding (Phase 2)</li>
-                <li>Batch, ZIP and 100-photo runs (Phase 3)</li>
-                <li>Baby age calculation (Phase 5)</li>
-                <li>Production pages, SEO and deployment (Phase 4+)</li>
+                <li>HEIC/HEIF 解码（阶段 2）</li>
+                <li>批量、ZIP 与 100 张处理（阶段 3）</li>
+                <li>宝宝年龄计算（阶段 5）</li>
+                <li>正式页面、SEO 与部署（阶段 4+）</li>
               </ul>
             </div>
             <div className="card p-4">
-              <h2 className="text-sm font-semibold">How to test</h2>
+              <h2 className="text-sm font-semibold">如何测试</h2>
               <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-muted">
-                <li>Choose a JPEG with a date (and optionally GPS).</li>
-                <li>Compare both previews; check the EXIF panel.</li>
-                <li>Export, then read the verification results.</li>
-                <li>Open the downloaded file and confirm its properties.</li>
+                <li>选择一张带日期的 JPEG（可选带 GPS）。</li>
+                <li>对比两种预览，并查看 EXIF 面板。</li>
+                <li>导出后查看校验结果。</li>
+                <li>打开下载的文件并确认其属性。</li>
               </ol>
             </div>
           </div>
@@ -428,13 +428,13 @@ export default function App() {
             <section className="card p-4 sm:p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="font-serif text-lg">Preview</h2>
+                  <h2 className="font-serif text-lg">预览</h2>
                   <p className="text-xs text-muted">
-                    {photo.fileName} · preview is downscaled, export uses original pixels
+                    {photo.fileName} · 预览已缩小，导出仍使用原始像素
                   </p>
                 </div>
                 <button type="button" className="btn" onClick={handleClear}>
-                  Clear
+                  清除
                 </button>
               </div>
 
@@ -447,35 +447,35 @@ export default function App() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <figure>
                   <figcaption className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
-                    Original · orientation applied
+                    原图 · 已应用方向
                   </figcaption>
                   <div className="flex min-h-[160px] items-center justify-center rounded-xl border border-line bg-[#efece5] p-2">
                     {originalPreview ? (
                       <img
                         src={originalPreview}
-                        alt="Original photo with orientation applied"
+                        alt="已应用方向的原始照片"
                         data-testid="original-preview"
                         className="max-h-[440px] w-auto max-w-full"
                       />
                     ) : (
-                      <span className="text-xs text-muted">Rendering…</span>
+                      <span className="text-xs text-muted">渲染中…</span>
                     )}
                   </div>
                 </figure>
                 <figure>
                   <figcaption className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
-                    With bottom stamp bar
+                    带底部信息条
                   </figcaption>
                   <div className="flex min-h-[160px] items-center justify-center rounded-xl border border-line bg-[#efece5] p-2">
                     {stampPreview ? (
                       <img
                         src={stampPreview}
-                        alt="Photo with the generated bottom stamp bar"
+                        alt="已生成底部信息条的照片"
                         data-testid="stamped-preview"
                         className="max-h-[440px] w-auto max-w-full"
                       />
                     ) : (
-                      <span className="text-xs text-muted">Rendering…</span>
+                      <span className="text-xs text-muted">渲染中…</span>
                     )}
                   </div>
                 </figure>
@@ -504,10 +504,10 @@ export default function App() {
             ) : null}
 
             <section className="card p-4 sm:p-5">
-              <h2 className="font-serif text-lg">Export</h2>
+              <h2 className="font-serif text-lg">导出</h2>
               <p className="mt-0.5 text-xs leading-relaxed text-muted">
-                Output: {buildExportFileName(photo.fileName)} · JPEG quality {settings.jpegQuality.toFixed(2)} · bar
-                added below the photo at full resolution.
+                输出：{buildExportFileName(photo.fileName)} · JPEG 质量 {settings.jpegQuality.toFixed(2)} ·
+                按原始分辨率在照片下方添加信息条。
               </p>
               <button
                 type="button"
@@ -516,13 +516,13 @@ export default function App() {
                 onClick={handleExport}
                 disabled={Boolean(exportDisabledReason)}
               >
-                {exporting ? 'Exporting…' : 'Export JPEG and verify'}
+                {exporting ? '正在导出…' : '导出 JPEG 并校验'}
               </button>
               {exportDisabledReason ? (
                 <p className="mt-2 text-xs text-amber-700">{exportDisabledReason}</p>
               ) : (
                 <p className="mt-2 text-xs text-muted">
-                  The file is produced locally. Verification runs against the downloaded bytes.
+                  文件在本地生成，校验针对实际下载的字节运行。
                 </p>
               )}
               {downloadUrl ? (
@@ -532,16 +532,16 @@ export default function App() {
                   data-testid="download-link"
                   className="mt-3 inline-block text-xs font-semibold text-accent underline underline-offset-2"
                 >
-                  Download again: {downloadName}
+                  再次下载：{downloadName}
                 </a>
               ) : null}
 
               <div className="mt-4 rounded-lg border border-line bg-paper/70 px-3 py-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-semibold">ZIP download (single photo)</p>
+                    <p className="text-xs font-semibold">下载 ZIP（单张照片）</p>
                     <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
-                      Packages the verified JPEG. Compression runs in a Web Worker.
+                      打包已校验的 JPEG，压缩在 Web Worker 中运行。
                     </p>
                   </div>
                   <button
@@ -551,7 +551,7 @@ export default function App() {
                     onClick={handleZip}
                     disabled={!exportedJpeg || zipping}
                   >
-                    {zipping ? 'Zipping…' : 'Download ZIP'}
+                    {zipping ? '正在压缩…' : '下载 ZIP'}
                   </button>
                 </div>
                 {zipError ? (
@@ -566,11 +566,11 @@ export default function App() {
                     data-testid="download-zip-link"
                     className="mt-2 inline-block text-xs font-semibold text-accent underline underline-offset-2"
                   >
-                    Download ZIP again: {zipName}
+                    再次下载 ZIP：{zipName}
                   </a>
                 ) : null}
                 <p className="mt-2 text-[11px] leading-relaxed text-muted">
-                  This is a single-photo ZIP. Batch packaging and month grouping are Phase 3 and are not claimed here.
+                  这是单张照片 ZIP。批量打包与按月份分组属于阶段 3，本版本不作承诺。
                 </p>
               </div>
             </section>
@@ -607,12 +607,11 @@ export default function App() {
 
       <footer className="mt-10 border-t border-line pt-4 text-xs leading-relaxed text-muted">
         <p>
-          Phase 1 feasibility PoC — not the production site. Known gaps: HEIC/HEIF, Safari and mobile real-device
-          checks, batch/ZIP, and 100-photo memory tests are not validated here.
+          MemoryStamp 阶段 1 可行性验证版 — 不是正式站点。已知缺口：HEIC/HEIF、Safari 与移动端实机检查、
+          批量/ZIP、100 张照片的内存测试均未在此验证。
         </p>
         <p className="mt-1">
-          No photo bytes, EXIF, GPS or filenames are sent to a server. All rendering happens with the Canvas API in
-          this browser.
+          照片字节、EXIF、GPS 与文件名都不会发送到服务器。所有渲染都在当前浏览器中通过 Canvas API 完成。
         </p>
       </footer>
     </div>

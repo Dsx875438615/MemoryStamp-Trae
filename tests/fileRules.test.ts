@@ -33,7 +33,7 @@ describe('import rules', () => {
     expect(byExt.ok).toBe(false)
     if (!byExt.ok) {
       expect(byExt.code).toBe('heic_deferred')
-      expect(byExt.message).toContain('Phase 2')
+      expect(byExt.message).toContain('阶段 2')
     }
   })
 

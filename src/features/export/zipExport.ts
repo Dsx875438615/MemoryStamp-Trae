@@ -28,7 +28,7 @@ function zipInWorker(jpeg: ArrayBuffer, fileName: string): Promise<Uint8Array> {
 
     const timer = window.setTimeout(() => {
       worker.terminate()
-      reject(new Error('ZIP worker timed out.'))
+      reject(new Error('ZIP 压缩超时。'))
     }, 30000)
 
     worker.onmessage = (event: MessageEvent<{ zip: ArrayBuffer }>) => {
@@ -39,7 +39,7 @@ function zipInWorker(jpeg: ArrayBuffer, fileName: string): Promise<Uint8Array> {
     worker.onerror = (event) => {
       window.clearTimeout(timer)
       worker.terminate()
-      reject(new Error(event.message || 'ZIP worker failed.'))
+      reject(new Error(event.message || 'ZIP Worker 运行失败。'))
     }
 
     worker.postMessage({ jpeg, name: fileName }, [jpeg])

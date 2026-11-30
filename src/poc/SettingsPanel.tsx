@@ -64,13 +64,13 @@ export default function SettingsPanel({
 }: SettingsPanelProps) {
   return (
     <section className="card p-5">
-      <h2 className="font-serif text-lg">Stamp settings</h2>
+      <h2 className="font-serif text-lg">水印设置</h2>
       <p className="mt-0.5 text-xs text-muted">
-        Changes refresh the preview immediately. The photo body is never covered or cropped.
+        修改后立即刷新预览，照片主体不会被遮挡或裁剪。
       </p>
 
       <div className="mt-4">
-        <span className="label">Template</span>
+        <span className="label">模板</span>
         <div className="grid grid-cols-3 gap-2">
           {TEMPLATE_LIST.map((template) => {
             const active = settings.template === template.id
@@ -100,31 +100,31 @@ export default function SettingsPanel({
         <Toggle
           checked={settings.showDate}
           onChange={(value) => onChange({ showDate: value })}
-          label="Show capture date"
-          hint="Requires a real EXIF date or a date you enter below. Nothing is guessed."
+          label="显示拍摄日期"
+          hint="需要真实的 EXIF 日期，或你在下方手动输入日期。不会猜测。"
           testId="toggle-show-date"
         />
         <Toggle
           checked={settings.showTime}
           onChange={(value) => onChange({ showTime: value })}
-          label="Show capture time"
+          label="显示拍摄时间"
           hint={
             hasEffectiveTime
-              ? 'A trusted time is available.'
-              : 'No trusted time for this photo. Enable only after entering a time manually.'
+              ? '已有可信时间。'
+              : '这张照片没有可信时间。请先手动输入时间再开启。'
           }
         />
         <Toggle
           checked={settings.showLocation}
           onChange={(value) => onChange({ showLocation: value })}
-          label="Show location label"
-          hint="You type this yourself. No map API or reverse geocoding is used."
+          label="显示地点文字"
+          hint="由你手动输入，不使用地图 API 或逆地理编码。"
           testId="toggle-show-location"
         />
         {settings.showLocation ? (
           <input
             className="field mt-1 mb-2"
-            placeholder="e.g. Kyoto, Japan"
+            placeholder="例如：日本京都"
             value={locationLabel}
             maxLength={120}
             onChange={(event) => onLocationLabel(event.target.value)}
@@ -133,14 +133,14 @@ export default function SettingsPanel({
         <Toggle
           checked={settings.showNote}
           onChange={(value) => onChange({ showNote: value })}
-          label="Show a custom note"
-          hint="Empty notes take no space in the bar."
+          label="显示自定义备注"
+          hint="备注为空时不会占用信息条空间。"
           testId="toggle-show-note"
         />
         {settings.showNote ? (
           <input
             className="field mt-1 mb-2"
-            placeholder="e.g. First trip to the sea"
+            placeholder="例如：第一次看海"
             value={note}
             maxLength={160}
             onChange={(event) => onNote(event.target.value)}
@@ -149,16 +149,16 @@ export default function SettingsPanel({
       </div>
 
       <div className="mt-4 border-t border-line/70 pt-4">
-        <span className="label">Manual date correction</span>
+        <span className="label">手动校正日期</span>
         <p className="mb-2 text-xs leading-relaxed text-muted">
           {hasExifDate
-            ? 'Leave both fields empty to use the original EXIF date. Entering one does not modify the source file.'
-            : 'No trusted EXIF date was found. Enter the real capture date yourself, or turn the date field off.'}
+            ? '两项都留空则使用原始 EXIF 日期。输入不会修改源文件。'
+            : '未找到可信的 EXIF 日期。请手动输入真实拍摄日期，或关闭日期字段。'}
         </p>
         <div className="grid grid-cols-2 gap-2">
           <div>
             <label className="label" htmlFor="manual-date">
-              Date
+              日期
             </label>
             <input
               id="manual-date"
@@ -170,7 +170,7 @@ export default function SettingsPanel({
           </div>
           <div>
             <label className="label" htmlFor="manual-time">
-              Time (optional)
+              时间（可选）
             </label>
             <input
               id="manual-time"
@@ -185,14 +185,14 @@ export default function SettingsPanel({
         </div>
         {manualDate || manualTime ? (
           <button type="button" className="btn mt-2 w-full" onClick={onClearManual}>
-            Clear manual date and use EXIF again
+            清除手动日期，改用 EXIF
           </button>
         ) : null}
       </div>
 
       <div className="mt-4 border-t border-line/70 pt-4">
         <label className="label" htmlFor="quality">
-          JPEG quality · {settings.jpegQuality.toFixed(2)}
+          JPEG 质量 · {settings.jpegQuality.toFixed(2)}
         </label>
         <input
           id="quality"
@@ -205,7 +205,7 @@ export default function SettingsPanel({
           className="w-full accent-[#8a5a3b]"
         />
         <p className="mt-1 text-xs text-muted">
-          Default 0.92. Higher quality means larger files. JPEG is re-encoded; lossless output is not promised.
+          默认 0.92。质量越高文件越大。JPEG 会重新编码，不承诺无损输出。
         </p>
       </div>
     </section>

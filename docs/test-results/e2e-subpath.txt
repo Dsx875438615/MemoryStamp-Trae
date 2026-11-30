@@ -1,46 +1,50 @@
-PASS  S1 status is EXIF date valid
-PASS  S1 raw DateTimeOriginal displayed unchanged
-PASS  S1 raw decoded pixels are 1600x1200
-PASS  S1 GPS coordinates are hidden by default
-PASS  S1 GPS can be revealed on demand
-PASS  S1 preview is upright (1200 wide, bar added below 1600 photo) — 1200x1707
-PASS  S1 long text grows the bar instead of overflowing — 1789px bar area
-PASS  S1 in-app verification reports no failure — All required checks passed for this export.Exported JPEG opens and keeps the exp
-PASS  S1 exported pixels are 1200 wide with a bottom bar — 1200x1789, bar 189px
-PASS  S1 DateTimeOriginal preserved exactly
-PASS  S1 exported Orientation is 1
-PASS  S1 export has no GPS tags
-PASS  S1 export has no camera/owner metadata
-PASS  S1 bar background is actually painted — corner rgb(255,255,255)
-PASS  S1 ZIP filename is grouped by capture month — memorystamp-2024-06.zip
-PASS  S1 ZIP contains exactly the stamped JPEG — sample-date-gps-orientation6_memorystamp.jpg
-PASS  S1 JPEG inside the ZIP keeps date, orientation and dimensions — 1200x1789
-PASS  S1 JPEG inside the ZIP has no GPS
-PASS  S1 ZIP compression runs in a Web Worker loaded from the configured base — ./assets/zipWorker-BvOvNBvJ.js
-PASS  S2 reports a missing date
-PASS  S2 export is blocked while the date field has no date
-PASS  S2 explains modified time is not used
-PASS  S2 export becomes available after hiding the date
-PASS  S2 verification has no failure
-PASS  S2 no DateTimeOriginal was fabricated
-PASS  S2 exported Orientation is 1
-PASS  S2 empty content adds no bar (photo pixels unchanged) — 1600x1200
-PASS  S3 PNG is accepted
-PASS  S3 verification has no failure
-PASS  S3 exported pixels are 900 wide with a bar
-PASS  S3 bar background is painted — rgb(255,255,255)
-PASS  S3 transparent PNG area flattened to white — rgb(255,255,255)
-PASS  S4 corrupted file produces a readable error
-PASS  S4 a valid photo still loads after the error
-PASS  S5 verification has no failure
-PASS  S5 manual date/time is written to EXIF — 2023:05:20 09:15:00
-PASS  S6 date-only photo is accepted
-PASS  S6 warns that no time will be written
-PASS  S6 verification has no failure
-PASS  S6 no invented shooting time
-PASS  S6 image has a bar with the date
-PASS  P1 no requests leave the local origin — 4 local requests
-PASS  P2 every asset under the base path loads without an HTTP error — HTML/CSS/JS/favicon/worker all loaded
 
-43/43 E2E checks passed.
-All E2E checks passed. Artifacts: /tmp/memorystamp-e2e-j90gFT Screenshots: /workspace/memorystamp/docs/screenshots
+> memorystamp@0.3.0 test:e2e
+> node tests/e2e/single-photo.mjs
+
+通过  S1 状态显示 EXIF 日期有效
+通过  S1 原始 DateTimeOriginal 原样显示
+通过  S1 原始解码像素为 1600x1200
+通过  S1 GPS 坐标默认隐藏
+通过  S1 GPS 可按需显示
+通过  S1 预览方向正确（宽 1200，1600 高照片下方增加信息条） — 1200x1707
+通过  S1 长文本会增高信息条而不是溢出 — 1789px 信息条区域
+通过  S1 应用内校验未报告失败 — 本次导出的所有必需检查均已通过。导出的 JPEG 可以打开，且像素尺寸符合预期通过预期 1200×1789，实际解码 1200×1789。拍摄日期/时间写入后可
+通过  S1 导出像素宽 1200，且带底部信息条 — 1200x1789, bar 189px
+通过  S1 DateTimeOriginal 完全保留
+通过  S1 导出的 Orientation 为 1
+通过  S1 导出文件不含 GPS 标签
+通过  S1 导出文件不含相机/所有者元数据
+通过  S1 信息条背景确实已绘制 — corner rgb(255,255,255)
+通过  S1 ZIP 文件名按拍摄月份分组 — memorystamp-2024-06.zip
+通过  S1 ZIP 内只包含加水印的 JPEG — sample-date-gps-orientation6_memorystamp.jpg
+通过  S1 ZIP 内 JPEG 保留日期、方向和尺寸 — 1200x1789
+通过  S1 ZIP 内 JPEG 不含 GPS
+通过  S1 ZIP 压缩在配置 base 下加载的 Web Worker 中运行 — ./assets/zipWorker-BvOvNBvJ.js
+通过  S2 报告缺少日期
+通过  S2 日期字段无日期时禁止导出
+通过  S2 说明未使用文件修改时间
+通过  S2 关闭日期字段后可以导出
+通过  S2 校验未报告失败
+通过  S2 未编造 DateTimeOriginal
+通过  S2 导出的 Orientation 为 1
+通过  S2 空内容不增加信息条（照片像素不变） — 1600x1200
+通过  S3 接受 PNG
+通过  S3 校验未报告失败
+通过  S3 导出像素宽 900，且带信息条
+通过  S3 信息条背景已绘制 — rgb(255,255,255)
+通过  S3 PNG 透明区域填充为白色 — rgb(255,255,255)
+通过  S4 损坏文件给出可读错误
+通过  S4 出错后仍能加载有效照片
+通过  S5 校验未报告失败
+通过  S5 手动日期/时间写入 EXIF — 2023:05:20 09:15:00
+通过  S6 接受仅日期照片
+通过  S6 提示不会写入时间
+通过  S6 校验未报告失败
+通过  S6 未编造拍摄时间
+通过  S6 图片信息条包含日期
+通过  P1 没有请求离开本地源 — 4 个本地请求
+通过  P2 base 路径下所有资源加载均无 HTTP 错误 — HTML/CSS/JS/favicon/Worker 全部加载成功
+
+43/43 项 E2E 检查通过。
+所有 E2E 检查通过。产物： /tmp/memorystamp-e2e-q7xKkC 截图： /workspace/memorystamp/docs/screenshots
