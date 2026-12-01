@@ -10,5 +10,7 @@
 | D-006 | 一份现行 PRD，CR 管变更，任务与验收分离；流程类更新 AGENTS 等权威文档 | APPROVED；本轮用户授权，CR-001 |
 | D-007 | 先使用 GitHub Download ZIP 同步上下文，不开发公开上下文站 | APPROVED 本轮范围；用户已提供 ZIP，公开镜像暂缓；精简导出按治理规范后续验收 |
 | D-008 | 保留现有 Vite 多页实现，不为遵循旧建议迁移 Astro | 本轮整理记录实际实现；不改变产品要求 |
+| D-009 | 单张导出按 PRD §10.3 直接下载 JPEG，多张仍按 25 张分组 ZIP | APPROVED；用户 2026-12-01 明确要求“按要求修改”，替代此前单张也走 ZIP 的实现；E2E 91/91 已验证 |
+| D-010 | 导出 EXIF 按 PRD §7.1 原样写入 `OffsetTimeOriginal`，仅日期照片不写偏移 | APPROVED；用户 2026-12-01 明确要求“按要求修改”，不转换时区；piexifjs 1.0.6 通过运行时注册 Exif 0x9011 ASCII 标签实现，回读验证通过 |
 
 历史依据：[原 PRD](archive/PRD-v1.1-original.md)、[CR 索引](changes/INDEX.md)。后续重要决策追加编号、日期、批准范围、替代关系和证据；本表不记录开发完成率。

@@ -1,6 +1,10 @@
 import exifr from 'exifr'
 import piexif from 'piexifjs'
-import { buildExportExifDump, isValidExifDateTimeString } from '@/features/exif/exifWrite'
+import {
+  buildExportExifDump,
+  isValidExifDateTimeString,
+  isValidOffsetTimeOriginal,
+} from '@/features/exif/exifWrite'
 import { RAW_EXIF_OPTIONS } from '@/features/exif/readMetadata'
 import { normalizeOrientation } from '@/features/render/orientation'
 import { canvasToBlob } from '@/utils/canvas'
@@ -78,7 +82,7 @@ function dataUrlToBlob(dataUrl: string): Blob {
 export async function exportStampedJpeg(
   canvas: HTMLCanvasElement,
   quality: number,
-  expectation: Pick<ExportExpectation, 'dateMode' | 'expectedExifDateTime'>,
+  expectation: Pick<ExportExpectation, 'dateMode' | 'expectedExifDateTime' | 'sourceHadOffset'>,
 ): Promise<ExportResult> {
   const jpegBlob = await canvasToBlob(canvas, 'image/jpeg', quality)
   const includeDateTime = expectation.dateMode === 'full'
@@ -88,6 +92,7 @@ export async function exportStampedJpeg(
       includeDateTime && expectation.expectedExifDateTime && isValidExifDateTimeString(expectation.expectedExifDateTime)
         ? expectation.expectedExifDateTime
         : null,
+    offsetTimeOriginal: expectation.sourceHadOffset,
   })
 
   if (!payload.bytes) {
@@ -257,13 +262,22 @@ export async function verifyExportedJpeg(
         : `Unexpected tags were copied: ${sensitiveKeys.join(', ')}.`,
   })
 
+  const rawOffset = typeof parsed?.OffsetTimeOriginal === 'string' ? parsed.OffsetTimeOriginal : undefined
+  const sourceOffset = expectation.sourceHadOffset?.trim()
+  const shouldPreserveOffset =
+    expectation.dateMode === 'full' && isValidOffsetTimeOriginal(sourceOffset) ? sourceOffset : undefined
+  const offsetOk = shouldPreserveOffset ? rawOffset === shouldPreserveOffset : rawOffset === undefined
   checks.push({
     id: 'offset',
-    label: 'OffsetTimeOriginal handling is explained',
-    status: 'skip',
-    detail: expectation.sourceHadOffset
-      ? `The source offset was "${expectation.sourceHadOffset}". piexifjs 1.0.6 cannot write this tag; local wall time is preserved without a timezone conversion.`
-      : 'The source photo has no OffsetTimeOriginal value.',
+    label: shouldPreserveOffset
+      ? 'Source OffsetTimeOriginal is preserved without timezone conversion'
+      : 'No timezone offset is invented',
+    status: offsetOk ? 'pass' : 'fail',
+    detail: shouldPreserveOffset
+      ? `Expected "${shouldPreserveOffset}"; found ${rawOffset ? `"${rawOffset}"` : 'no OffsetTimeOriginal'}.`
+      : rawOffset
+        ? `Unexpected OffsetTimeOriginal found: "${rawOffset}".`
+        : 'The exported file has no invented timezone offset.',
   })
 
   return {

@@ -20,6 +20,8 @@ declare module 'piexifjs' {
     ImageIFD: Record<string, number>
     ExifIFD: Record<string, number>
     GPSIFD: Record<string, number>
+    /** Mutable tag dictionary; piexifjs 1.0.6 lacks Exif 0x9011 by default. */
+    TAGS: Record<string, Record<number, { name: string; type: string }>>
     version: string
   }
 

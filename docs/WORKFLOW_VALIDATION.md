@@ -63,11 +63,11 @@
 
 - 环境：Node v24.14.0、npm 10.9.7、本机 Google Chrome 通道；Playwright 自带 Chromium 未安装，故使用 `E2E_BROWSER_CHANNEL=chrome`。未做真机测试。
 - `npm ci`、`npm run typecheck`、`npm run docs:check`：退出 0；文档校验从 13 个任务行更新为 16 个。
-- `npm test`：193/193；`npm run test:tz`：两个时区各 193/193（原 `TZ=...` 语法在 Windows 失败，已改为 `scripts/run-tz.mjs`）。
-- `npm run build` 与 `VITE_BASE_PATH=/MemoryStamp-Trae/ npm run build`：均通过。
-- `E2E_BROWSER_CHANNEL=chrome node tests/e2e/product.mjs`：根路径 91/91。
-- `VITE_BASE_PATH=MemoryStamp-Trae npm run build` + `E2E_BASE_URL=http://127.0.0.1:4175/MemoryStamp-Trae/ node tests/e2e/product.mjs`：子路径 91/91。本 shell 会重写以 `/` 开头的 VITE_BASE_PATH 值，故用裸仓库名。
-- `E2E_BROWSER_CHANNEL=chrome node tests/geo/e2e/product.mjs`：25/25。
+- `npm test`：196/196；`npm run test:tz`：两个时区各 196/196（原 `TZ=...` 语法在 Windows 失败，已改为 `scripts/run-tz.mjs`）。
+- `npm run build` 与 `VITE_BASE_PATH=MemoryStamp-Trae npm run build`：均通过。
+- `E2E_BROWSER_CHANNEL=chrome node tests/e2e/product.mjs`：根路径 92/92（新增 OffsetTimeOriginal 回读）。
+- `VITE_BASE_PATH=MemoryStamp-Trae npm run build` + `E2E_BASE_URL=http://127.0.0.1:4175/MemoryStamp-Trae/ node tests/e2e/product.mjs`：子路径 92/92。本 shell 会重写以 `/` 开头的 VITE_BASE_PATH 值，故用裸仓库名。
+- `E2E_BROWSER_CHANNEL=chrome node tests/geo/e2e/product.mjs`：26/26（新增导出偏移回读）。
 - `npm run context:export`：21 个白名单文件 + MANIFEST，ZIP 生成成功；`tests/contextExport.test.ts` 3/3 覆盖白名单、缺失项、伪造凭证拒绝。
 - 本轮未执行：Playwright 自带 Chromium 路径、GitHub Pages 线上重新部署、Cloudflare、真机 Safari/Edge、48MP/50MB 高清批量、G047–G050。
 

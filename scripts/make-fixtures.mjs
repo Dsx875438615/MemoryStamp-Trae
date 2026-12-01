@@ -34,6 +34,10 @@ if (!fs.existsSync(basePath)) {
 const base = fs.readFileSync(basePath)
 const baseBinary = base.toString('latin1')
 
+// piexifjs 1.0.6 has no built-in definition for Exif 2.3 OffsetTimeOriginal.
+const OFFSET_TIME_ORIGINAL_TAG = 0x9011
+piexif.TAGS.Exif[OFFSET_TIME_ORIGINAL_TAG] = { name: 'OffsetTimeOriginal', type: 'Ascii' }
+
 function writeWithExif(name, exifDict) {
   const bytes = piexif.insert(piexif.dump(exifDict), baseBinary)
   fs.writeFileSync(path.join(dir, name), Buffer.from(bytes, 'latin1'))
@@ -48,6 +52,7 @@ writeWithExif('sample-date-gps-orientation6.jpg', {
   },
   Exif: {
     [piexif.ExifIFD.DateTimeOriginal]: '2024:06:15 14:30:00',
+    [OFFSET_TIME_ORIGINAL_TAG]: '+08:00',
     [piexif.ExifIFD.BodySerialNumber]: 'SAMPLE-SERIAL-001',
   },
   GPS: {

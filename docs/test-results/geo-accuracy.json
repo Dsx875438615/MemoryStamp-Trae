@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-12-01T06:58:01.284Z",
+  "generatedAtUtc": "2026-12-01T07:22:55.593Z",
   "selectionPolicy": "Tune only: 5/15/30 km; require country errors 0, distance-rule violations 0, accuracy >= 0.95, major-city coverage >= 0.90 and town coverage >= 0.70; prefer 15, then 5, then 30. Evaluate only the selected threshold on the frozen holdout.",
   "exonymTolerance": "Major city and coast rows require a name match or a same-country metro alias within 5 km with population >= 5000; town/suburb rows accept any same-country settlement within the distance rule, as the PRD allows.",
   "accuracyCandidate": "cities5000",

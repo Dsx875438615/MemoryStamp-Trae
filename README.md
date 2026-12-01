@@ -25,7 +25,7 @@ MemoryStamp 是一个面向海外家庭用户的照片纪念工具。它为照�
 - 底部信息栏：按原图像素宽度渲染，自动换行、缩放，不覆盖照片主体。
 - 宝宝年龄：按日历周年计算年 / 月 / 天，支持月末与 2 月 29 日边界。
 - 日期可信规则：优先 EXIF `DateTimeOriginal`；缺失时明确提示；绝不使用文件修改时间或当前日期冒充拍摄日期；仅日期照片不编造时间。
-- 导出：JPEG（默认质量 0.92），重新写入最小 EXIF（Orientation=1，仅在日期时间完整时写入 `DateTimeOriginal`），默认移除 GPS、相机型号、序列号、所有者等敏感字段。
+- 导出：JPEG（默认质量 0.92），单张直接下载 JPEG，多张按 25 张一组生成 ZIP；重新写入最小 EXIF（Orientation=1，仅在日期时间完整时写入 `DateTimeOriginal` 与原始 `OffsetTimeOriginal`），默认移除 GPS、相机型号、序列号、所有者等敏感字段。
 - 批量 ZIP：每 25 张一个 ZIP，100 张得到 4 个包；Web Worker 压缩；页面保留逐个下载链接，不强制触发多次下载。
 - 手机端优先：预览优先、横向缩略图、底部固定创建栏。
 - 帮助页、隐私页、基础 SEO、GitHub Pages 与 Cloudflare Pages 双平台静态兼容。
@@ -80,8 +80,8 @@ E2E 默认使用 Playwright 自带 Chromium；若本机已安装 Chrome/Edge 而
 当前结果（2026-12-01 接手复验）：
 
 - 类型检查、文档检查：通过。
-- 单元 / 集成测试：**193 / 193 通过**；双时区各 193 / 193。
-- 产品 E2E：本机 Chrome 通道根路径与 `/MemoryStamp-Trae/` 子路径各 **91 / 91 通过**；历史记录另含 GitHub Pages 线上 91 项，见 [test-results](docs/test-results)。
+- 单元 / 集成测试：**196 / 196 通过**；双时区各 196 / 196。
+- 产品 E2E：本机 Chrome 通道根路径与 `/MemoryStamp-Trae/` 子路径各 **92 / 92 通过**；历史记录另含 GitHub Pages 线上结果，见 [test-results](docs/test-results)。
 - 线上地址：<https://dsx875438615.github.io/MemoryStamp-Trae/>（线上 E2E 结果见历史日志，本轮未重新部署）。
 - 构建：`npm run build` 通过；主包约 449 KB（gzip 150 KB），HEIC WASM 为懒加载块。
 - 证据：[docs/test-results](docs/test-results)、[docs/TEST_CASES.md](docs/TEST_CASES.md)。

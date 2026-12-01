@@ -58,6 +58,13 @@ export interface ZipPart {
   bytes: number
 }
 
+/** A single direct JPEG download, used when exactly one photo is exported. */
+export interface ExportFile {
+  name: string
+  url: string
+  bytes: number
+}
+
 export interface ExportState {
   status: ExportStatus
   total: number
@@ -65,6 +72,9 @@ export interface ExportState {
   succeeded: number
   failed: number
   currentFile: string
+  /** Direct JPEG links; populated only for a single-photo export (PRD §10.3). */
+  files: ExportFile[]
+  /** Grouped ZIP links; used for two or more photos (max 25 per ZIP). */
   parts: ZipPart[]
   failures: ExportFailure[]
 }

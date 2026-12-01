@@ -491,4 +491,4 @@ GeoNames 静态数据作为候选，已对比 cities5000/cities1000 完整数据
 
 ## 18. 现行需求与实现差异
 
-差异及核实任务见 [TASKS](TASKS.md)（BASE-GAP）；不通过改写需求掩盖缺失。原始 v1.1 详细条款保留；未决问题应形成后续 CR，不自行放宽标准。当前已确认差异：GPS 离线建议与双语 UI 已实现，不再是“待专项验证”；PRD §10.3 要求单张直接下载 JPEG，当前实现即使只有一张也生成 ZIP（需用户确认是改 PRD 还是改实现）；`OffsetTimeOriginal` 当前不写入导出 EXIF，PRD §7.1 要求保留语义，属待用户确认的实现差异；真实设备、Cloudflare 与高清批量仍未验证。
+差异及核实任务见 [TASKS](TASKS.md)（BASE-GAP）；不通过改写需求掩盖缺失。原始 v1.1 详细条款保留；未决问题应形成后续 CR，不自行放宽标准。历史差异已关闭：GPS 离线建议与双语 UI 已实现；2026-12-01 用户确认按 PRD 执行后，单张导出改为直接下载 JPEG（多张仍分组 ZIP），导出 EXIF 按 §7.1 原样写入 `OffsetTimeOriginal`。真实设备、Cloudflare 与高清批量仍未验证。

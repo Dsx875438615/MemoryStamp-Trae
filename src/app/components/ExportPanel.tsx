@@ -192,15 +192,36 @@ export default function ExportPanel({
                 : t('export.partialReady', { succeeded: state.succeeded, total: state.total })}
             </p>
             <ul className="mt-3 space-y-2">
+              {state.files.map((file, index) => (
+                <li
+                  key={`file-${file.name}`}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 py-2.5"
+                >
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium text-ink">{file.name}</span>
+                    <span className="block text-[11px] text-muted">
+                      {t('app.photoCount', { count: 1 })} · {formatBytes(file.bytes)}
+                    </span>
+                  </span>
+                  <a
+                    href={file.url}
+                    download={file.name}
+                    data-testid={`photo-link-${index + 1}`}
+                    className="btn px-3 py-1.5 text-xs"
+                  >
+                    {t('export.download')}
+                  </a>
+                </li>
+              ))}
               {parts.map((part, index) => (
                 <li
-                  key={part.name}
+                  key={`zip-${part.name}`}
                   className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 py-2.5"
                 >
                   <span className="min-w-0">
                     <span className="block text-sm font-medium text-ink">{part.name}</span>
                     <span className="block text-[11px] text-muted">
-                      {part.count} photo{part.count === 1 ? '' : 's'} · {formatBytes(part.bytes)}
+                      {t('app.photoCount', { count: part.count })} · {formatBytes(part.bytes)}
                     </span>
                   </span>
                   <a

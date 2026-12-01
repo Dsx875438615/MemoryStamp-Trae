@@ -96,6 +96,15 @@ async function downloadPart(page, part = 1) {
   return file
 }
 
+async function downloadSinglePhoto(page) {
+  const selector = '[data-testid="photo-link-1"]'
+  await page.waitForSelector(selector, { timeout: 180000 })
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click(selector)])
+  const file = path.join(TMP, `geo-single-${Date.now()}.jpg`)
+  await download.saveAs(file)
+  return fs.readFileSync(file)
+}
+
 function unzip(file) {
   const entries = unzipSync(new Uint8Array(fs.readFileSync(file)))
   return Object.fromEntries(Object.entries(entries).map(([name, bytes]) => [name, Buffer.from(bytes)]))
@@ -210,15 +219,14 @@ try {
 
   // ---------- G028/G045: export from an accepted suggestion ----------
   await page.click('[data-testid="create-button"]')
-  const zipFile = await downloadPart(page)
-  const entries = unzip(zipFile)
-  const names = Object.keys(entries)
-  check('G028 接受建议后可导出 JPEG', names.length === 1 && names[0].endsWith('_memorystamp.jpg'), names.join(', '))
-  const exported = entries[names[0]]
+  const downloaded = await downloadSinglePhoto(page)
+  check('G028 单张照片直接导出 JPEG', downloaded.length > 0)
+  const exported = downloaded
   const meta = (await exifr.parse(exported, RAW_OPTIONS)) ?? {}
   const pixels = jpeg.decode(exported, { useTArray: true })
   check('G028 导出保留照片尺寸与方向', pixels.width === 1200, `${pixels.width}×${pixels.height}`)
   check('G028 导出保留可信拍摄日期', meta.DateTimeOriginal === '2024:06:15 14:30:00', String(meta.DateTimeOriginal))
+  check('G045 导出保留原始时区偏移', meta.OffsetTimeOriginal === '+08:00', String(meta.OffsetTimeOriginal))
   check('G045 导出 JPEG 不含 GPS', !hasGps(meta))
 
   // ---------- G042: after loading, queries and export work offline ----------
@@ -235,10 +243,9 @@ try {
   await page.click('[data-testid="geo-use-suggestion"]')
   await page.waitForTimeout(300)
   await page.click('[data-testid="create-button"]')
-  const offlineZip = await downloadPart(page)
-  const offlineEntries = unzip(offlineZip)
-  const offlineMeta = (await exifr.parse(Object.values(offlineEntries)[0], RAW_OPTIONS)) ?? {}
-  check('G042 断网后仍可导出且不含 GPS', Object.keys(offlineEntries).length === 1 && !hasGps(offlineMeta))
+  const offlineJpeg = await downloadSinglePhoto(page)
+  const offlineMeta = (await exifr.parse(offlineJpeg, RAW_OPTIONS)) ?? {}
+  check('G042 断网后仍可导出且不含 GPS', offlineJpeg.length > 0 && !hasGps(offlineMeta))
   await context.setOffline(false)
 
   // ---------- G034/G035: batch detection and Apply suggestions ----------

@@ -2,9 +2,9 @@
 
 - 更新日期：2026-12-01
 - 执行环境：Playwright Chromium 159.0.8154.6（desktop + 390×844 手机模拟），Node 24.1.0
-- 单元 / 集成测试：**193 / 193 通过**（双时区各 193 / 193；2026-12-01 接手复验）
-- 产品 E2E：**91 / 91 通过**（本轮本机 Chrome 根路径与子路径；历史记录另含 GitHub Pages 线上）
-- 离线地理专项：单元/数据测试并入 193 项；地理 E2E **25 / 25 通过**（本轮本机 Chrome 根路径复跑；历史记录含子路径与线上）
+- 单元 / 集成测试：**196 / 196 通过**（双时区各 196 / 196；2026-12-01 接手复验）
+- 产品 E2E：**92 / 92 通过**（本轮本机 Chrome 根路径；历史记录另含子路径与 GitHub Pages 线上）
+- 离线地理专项：单元/数据测试并入 196 项；地理 E2E 本轮复跑结果见 `docs/test-results/geo-e2e.txt`
 - 线上地址：https://dsx875438615.github.io/MemoryStamp-Trae/
 - 结果文件：[test-results/e2e-latest.txt](test-results/e2e-latest.txt)、[test-results/geo-e2e.txt](test-results/geo-e2e.txt)
 - GPS 专项记录：[GPS_TEST_CASES.md](GPS_TEST_CASES.md)、[GPS_FEASIBILITY.md](GPS_FEASIBILITY.md)、[GPS_DATA_SOURCES.md](GPS_DATA_SOURCES.md)
@@ -32,8 +32,8 @@
 | T011 | 切换三种模板 | 通过 | E2E S1 模板循环；Warm Diary 导出底色实测 |
 | T012 | 横/竖拍、EXIF 方向 | 通过 | E2E S1 Orientation 6；S6 HEIC 竖图；S7 每 10 张旋转 |
 | T013 | 超长英文文字 | 通过 | E2E S1：信息条从 1707 增高到 1819，不溢出 |
-| T014 | JPEG 导出 | 通过 | E2E S1/S3/S7；Node jpeg-js 解码 |
-| T015 | 导出元数据 | 通过 | E2E S1/S2/S5：完整日期保留、仅日期不写时间、无 EXIF 不编造 |
+| T014 | JPEG 导出 | 通过 | E2E S1/S3/S7；单张直接下载 JPEG，多张分组 ZIP；Node jpeg-js 解码 |
+| T015 | 导出元数据 | 通过 | E2E S1/S2/S5：完整日期保留、`OffsetTimeOriginal` 原样回读、仅日期不写时间或偏移、无 EXIF 不编造 |
 | T016 | 导出 JPEG 无精确 GPS | 通过 | E2E S1/S7/S8：100 张 0 泄漏 |
 | T017 | 50 张批量导出 | 通过 | 100 张批量覆盖（S7）；单张失败隔离见 S4 |
 | T018 | 一张损坏文件 | 通过 | E2E S4：可读错误，页面不崩溃，随后可继续导入 |

@@ -134,6 +134,15 @@ async function downloadPart(page, part = 1) {
   return file
 }
 
+async function downloadSinglePhoto(page) {
+  const selector = '[data-testid="photo-link-1"]'
+  await page.waitForSelector(selector, { timeout: 180000 })
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click(selector)])
+  const file = path.join(TMP, `single-${Date.now()}.jpg`)
+  await download.saveAs(file)
+  return { bytes: fs.readFileSync(file), suggestedName: download.suggestedFilename() }
+}
+
 function unzip(file) {
   const entries = unzipSync(new Uint8Array(fs.readFileSync(file)))
   return Object.fromEntries(Object.entries(entries).map(([name, bytes]) => [name, Buffer.from(bytes)]))
@@ -375,18 +384,20 @@ try {
   await page.screenshot({ path: path.join(SHOTS, 'product-editor-desktop.png'), fullPage: true })
 
   await page.click('[data-testid="create-button"]')
-  await page.waitForSelector('[data-testid="zip-link-1"]', { timeout: 90000 })
-  const singleZip = await downloadPart(page, 1)
-  const singleEntries = unzip(singleZip)
-  const singleNames = Object.keys(singleEntries)
-  check('S1 生成一个 ZIP 且只含一张 JPEG', singleNames.length === 1 && singleNames[0].endsWith('_memorystamp.jpg'))
-  const single = await parseJpegBuffer(singleEntries[singleNames[0]])
+  const singleDownload = await downloadSinglePhoto(page)
+  check(
+    'S1 单张直接下载 JPEG 而不是 ZIP',
+    singleDownload.suggestedName.endsWith('_memorystamp.jpg'),
+    singleDownload.suggestedName,
+  )
+  const single = await parseJpegBuffer(singleDownload.bytes)
   check(
     'S1 导出像素宽 1200 且带底部信息条',
     single.pixels.width === 1200 && single.pixels.height > 1600,
     `${single.pixels.width}×${single.pixels.height}`,
   )
   check('S1 导出保留 DateTimeOriginal', single.meta.DateTimeOriginal === '2024:06:15 14:30:00')
+  check('S1 导出保留 OffsetTimeOriginal', single.meta.OffsetTimeOriginal === '+08:00', String(single.meta.OffsetTimeOriginal))
   check('S1 导出 Orientation 为 1', single.meta.Orientation === 1)
   check('S1 导出不含 GPS', !hasGps(single.meta))
   check(
@@ -398,8 +409,6 @@ try {
     approxColor(pixelAt(single.pixels, 2, single.pixels.height - 2), [247, 239, 226]),
     String(pixelAt(single.pixels, 2, single.pixels.height - 2)),
   )
-  check('S1 ZIP 由同源 Worker 生成', workerUrls.length > 0 && workerUrls.every((url) => url.startsWith(BASE)))
-
   // ---------- S1b: refresh clears photos, keeps preferences ----------
   await page.waitForTimeout(400)
   await page.reload({ waitUntil: 'load' })
@@ -432,10 +441,8 @@ try {
   await page.waitForTimeout(400)
   check('S2 手动输入日期后可创建', !(await page.locator('[data-testid="create-button"]').isDisabled()))
   await page.click('[data-testid="create-button"]')
-  await page.waitForSelector('[data-testid="zip-link-1"]', { timeout: 90000 })
-  const dateOnlyZip = await downloadPart(page, 1)
-  const dateOnlyEntries = unzip(dateOnlyZip)
-  const dateOnly = await parseJpegBuffer(dateOnlyEntries[Object.keys(dateOnlyEntries)[0]])
+  const dateOnlyDownload = await downloadSinglePhoto(page)
+  const dateOnly = await parseJpegBuffer(dateOnlyDownload.bytes)
   check('S2 仅日期不编造拍摄时间', dateOnly.meta.DateTimeOriginal === undefined)
   check('S2 仅日期仍绘制日期信息条', dateOnly.pixels.height > 1200)
 
@@ -443,11 +450,8 @@ try {
   await page.fill('[data-testid="time-input"]', '09:15')
   await page.waitForTimeout(500)
   await page.click('[data-testid="create-button"]')
-  await page.waitForTimeout(300)
-  await page.waitForSelector('[data-testid="zip-link-1"]', { timeout: 90000 })
-  const manualZip = await downloadPart(page, 1)
-  const manualEntries = unzip(manualZip)
-  const manual = await parseJpegBuffer(manualEntries[Object.keys(manualEntries)[0]])
+  const manualDownload = await downloadSinglePhoto(page)
+  const manual = await parseJpegBuffer(manualDownload.bytes)
   check(
     'S2 手动日期+时间写入 EXIF',
     manual.meta.DateTimeOriginal === '2024:06:15 09:15:00',
@@ -464,10 +468,8 @@ try {
   await page.waitForTimeout(500)
   check('S2 关闭日期字段后可以创建', !(await page.locator('[data-testid="create-button"]').isDisabled()))
   await page.click('[data-testid="create-button"]')
-  await page.waitForSelector('[data-testid="zip-link-1"]', { timeout: 90000 })
-  const emptyZip = await downloadPart(page, 1)
-  const emptyEntries = unzip(emptyZip)
-  const empty = await parseJpegBuffer(emptyEntries[Object.keys(emptyEntries)[0]])
+  const emptyDownload = await downloadSinglePhoto(page)
+  const empty = await parseJpegBuffer(emptyDownload.bytes)
   check(
     'S2 无内容时不增加信息条',
     empty.pixels.width === 1600 && empty.pixels.height === 1200,
@@ -484,10 +486,8 @@ try {
   await page.fill('[data-testid="location-input"]', 'Willow Park')
   await page.waitForTimeout(600)
   await page.click('[data-testid="create-button"]')
-  await page.waitForSelector('[data-testid="zip-link-1"]', { timeout: 90000 })
-  const pngZip = await downloadPart(page, 1)
-  const pngEntries = unzip(pngZip)
-  const png = await parseJpegBuffer(pngEntries[Object.keys(pngEntries)[0]])
+  const pngDownload = await downloadSinglePhoto(page)
+  const png = await parseJpegBuffer(pngDownload.bytes)
   check('S3 导出 PNG 宽度 900 且带信息条', png.pixels.width === 900 && png.pixels.height > 700, `${png.pixels.width}×${png.pixels.height}`)
   check(
     'S3 透明区域填为白色',
@@ -530,10 +530,8 @@ try {
     (await page.locator('[data-testid="photo-notices"]').innerText()).includes('will not contain an invented capture time'),
   )
   await page.click('[data-testid="create-button"]')
-  await page.waitForSelector('[data-testid="zip-link-1"]', { timeout: 90000 })
-  const dateOnlyExifZip = await downloadPart(page, 1)
-  const dateOnlyExifEntries = unzip(dateOnlyExifZip)
-  const dateOnlyExif = await parseJpegBuffer(dateOnlyExifEntries[Object.keys(dateOnlyExifEntries)[0]])
+  const dateOnlyExifDownload = await downloadSinglePhoto(page)
+  const dateOnlyExif = await parseJpegBuffer(dateOnlyExifDownload.bytes)
   check('S5 仅日期 EXIF 不写入虚构时间', dateOnlyExif.meta.DateTimeOriginal === undefined)
   check('S5 仅日期 EXIF 仍显示日期条', dateOnlyExif.pixels.height > 1200)
 
@@ -566,10 +564,8 @@ try {
     `${heicPreview.w}×${heicPreview.h}`,
   )
   await page.click('[data-testid="create-button"]')
-  await page.waitForSelector('[data-testid="zip-link-1"]', { timeout: 120000 })
-  const heicZip = await downloadPart(page, 1)
-  const heicEntries = unzip(heicZip)
-  const heic = await parseJpegBuffer(heicEntries[Object.keys(heicEntries)[0]])
+  const heicDownload = await downloadSinglePhoto(page)
+  const heic = await parseJpegBuffer(heicDownload.bytes)
   check('S6 HEIC 导出保留日期', heic.meta.DateTimeOriginal === '2024:06:15 14:30:00')
   check('S6 HEIC 导出移除 GPS', !hasGps(heic.meta))
   check('S6 HEIC 导出尺寸为 1200 宽', heic.pixels.width === 1200, `${heic.pixels.width}×${heic.pixels.height}`)
@@ -620,6 +616,10 @@ try {
   check(
     'S7 100 张分为 4 个 ZIP 链接',
     (await page.locator('[data-testid^="zip-link-"]').count()) === 4,
+  )
+  check(
+    'S7 批量 ZIP 由同源 Worker 生成',
+    workerUrls.length > 0 && workerUrls.every((url) => url.startsWith(BASE)),
   )
   const exportDone = await page.locator('[data-testid="export-done"]').innerText()
   check('S7 导出汇总为全部完成', exportDone.includes('All 100 photos are ready'), exportDone.split('\n')[0])

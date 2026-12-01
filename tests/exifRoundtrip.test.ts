@@ -9,7 +9,12 @@ import { describe, expect, it } from 'vitest'
 import jpeg from 'jpeg-js'
 import piexif from 'piexifjs'
 import exifr from 'exifr'
-import { buildExportExifDump, isValidExifDateTimeString } from '@/features/exif/exifWrite'
+import {
+  buildExportExifDump,
+  isValidExifDateTimeString,
+  isValidOffsetTimeOriginal,
+  OFFSET_TIME_ORIGINAL_TAG,
+} from '@/features/exif/exifWrite'
 import { RAW_EXIF_OPTIONS } from '@/features/exif/readMetadata'
 
 function makeJpeg(width: number, height: number): Buffer {
@@ -46,6 +51,7 @@ describe('JPEG export EXIF round trip', () => {
       Exif: {
         [piexif.ExifIFD.DateTimeOriginal]: '2024:06:15 14:30:00',
         [piexif.ExifIFD.BodySerialNumber]: 'SERIAL-123',
+        [OFFSET_TIME_ORIGINAL_TAG]: '+08:00',
       },
       GPS: {
         [piexif.GPSIFD.GPSLatitudeRef]: 'N',
@@ -58,6 +64,7 @@ describe('JPEG export EXIF round trip', () => {
 
     const sourceParsed = await parseRaw(source)
     expect(sourceParsed?.DateTimeOriginal).toBe('2024:06:15 14:30:00')
+    expect(sourceParsed?.OffsetTimeOriginal).toBe('+08:00')
     expect(sourceParsed?.latitude).toBeCloseTo(35.0116, 3)
     expect(sourceParsed?.Make).toBe('Apple')
 
@@ -67,8 +74,11 @@ describe('JPEG export EXIF round trip', () => {
     const payload = buildExportExifDump({
       includeDateTime: true,
       exifDateTime: '2024:06:15 14:30:00',
+      offsetTimeOriginal:
+        typeof sourceParsed?.OffsetTimeOriginal === 'string' ? sourceParsed.OffsetTimeOriginal : undefined,
     })
     expect(payload.dateTimeOriginalWritten).toBe(true)
+    expect(payload.offsetTimeOriginalWritten).toBe(true)
     expect(payload.bytes).toBeTruthy()
 
     const exported = insertExif(exportedPixels, payload.bytes as string)
@@ -80,6 +90,7 @@ describe('JPEG export EXIF round trip', () => {
 
     const parsed = await parseRaw(exported)
     expect(parsed?.DateTimeOriginal).toBe('2024:06:15 14:30:00')
+    expect(parsed?.OffsetTimeOriginal).toBe('+08:00')
     expect(parsed?.Orientation).toBe(1)
     expect(parsed?.latitude).toBeUndefined()
     expect(parsed?.longitude).toBeUndefined()
@@ -98,6 +109,25 @@ describe('JPEG export EXIF round trip', () => {
     expect(parsed?.DateTimeOriginal).toBeUndefined()
     expect(parsed?.Orientation).toBe(1)
     expect(payload.notes.join(' ')).toContain('no capture time was invented')
+  })
+
+  it('does not write an offset when the source only has a date', async () => {
+    const payload = buildExportExifDump({ includeDateTime: false, offsetTimeOriginal: '+08:00' })
+    const parsed = await parseRaw(insertExif(makeJpeg(80, 60), payload.bytes as string))
+    expect(payload.offsetTimeOriginalWritten).toBe(false)
+    expect(parsed?.OffsetTimeOriginal).toBeUndefined()
+  })
+
+  it('refuses to write an invalid timezone offset', async () => {
+    const payload = buildExportExifDump({
+      includeDateTime: true,
+      exifDateTime: '2024:06:15 14:30:00',
+      offsetTimeOriginal: '+25:99',
+    })
+    expect(payload.offsetTimeOriginalWritten).toBe(false)
+    expect(payload.notes.join(' ')).toContain('not valid EXIF form')
+    const parsed = await parseRaw(insertExif(makeJpeg(80, 60), payload.bytes as string))
+    expect(parsed?.OffsetTimeOriginal).toBeUndefined()
   })
 
   it('refuses to write an invalid date value', async () => {
@@ -126,5 +156,13 @@ describe('JPEG export EXIF round trip', () => {
     expect(isValidExifDateTimeString('2024:02:30 14:30:00')).toBe(false)
     expect(isValidExifDateTimeString('2024:06:15 24:00:00')).toBe(false)
     expect(isValidExifDateTimeString('2024-06-15 14:30:00')).toBe(false)
+  })
+
+  it('validates EXIF OffsetTimeOriginal strings', () => {
+    expect(isValidOffsetTimeOriginal('+08:00')).toBe(true)
+    expect(isValidOffsetTimeOriginal('-05:30')).toBe(true)
+    expect(isValidOffsetTimeOriginal('+15:00')).toBe(false)
+    expect(isValidOffsetTimeOriginal('08:00')).toBe(false)
+    expect(isValidOffsetTimeOriginal(undefined)).toBe(false)
   })
 })

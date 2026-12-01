@@ -10,6 +10,7 @@ import EditorPanel from '@/app/components/EditorPanel'
 import ExportPanel from '@/app/components/ExportPanel'
 import type {
   ExportFailure,
+  ExportFile,
   ExportState,
   ImportState,
   PhotoKind,
@@ -64,6 +65,7 @@ const INITIAL_EXPORT: ExportState = {
   succeeded: 0,
   failed: 0,
   currentFile: '',
+  files: [],
   parts: [],
   failures: [],
 }
@@ -736,6 +738,7 @@ export default function App() {
       currentFile: selected[0].fileName,
     })
 
+    const files: ExportFile[] = []
     const parts: ZipPart[] = []
     const failures: ExportFailure[] = []
     let base = 0
@@ -775,6 +778,7 @@ export default function App() {
             const result = await exportStampedJpeg(rendered.canvas, snapshot.jpegQuality, {
               dateMode,
               expectedExifDateTime,
+              sourceHadOffset: item.photo.metadata.rawOffsetTimeOriginal,
             })
             const verification = await verifyExportedJpeg(
               result.blob,
@@ -826,28 +830,36 @@ export default function App() {
       }
 
       if (successes.length > 0) {
-        try {
-          const zipBlob = await createGroupZip(successes)
-          const url = URL.createObjectURL(zipBlob)
+        // PRD §10.3: a single photo is a direct JPEG, not a one-item ZIP.
+        if (selected.length === 1 && successes.length === 1) {
+          const url = URL.createObjectURL(successes[0].blob)
           exportUrlsRef.current.push(url)
-          parts.push({
-            name: plan.name,
-            url,
-            count: successes.length,
-            bytes: zipBlob.size,
-          })
-        } catch (error) {
-          for (const success of successes) {
-            failures.push({
-              fileName: success.name,
-              message: t('app.exportZipTooBig', { error: errorMessage(error) }),
+          files.push({ name: successes[0].name, url, bytes: successes[0].blob.size })
+        } else {
+          try {
+            const zipBlob = await createGroupZip(successes)
+            const url = URL.createObjectURL(zipBlob)
+            exportUrlsRef.current.push(url)
+            parts.push({
+              name: plan.name,
+              url,
+              count: successes.length,
+              bytes: zipBlob.size,
             })
+          } catch (error) {
+            for (const success of successes) {
+              failures.push({
+                fileName: success.name,
+                message: t('app.exportZipTooBig', { error: errorMessage(error) }),
+              })
+            }
           }
         }
       }
 
       setExportState((state) => ({
         ...state,
+        files: [...files],
         parts: [...parts],
         failures: [...failures],
       }))
@@ -856,11 +868,12 @@ export default function App() {
     }
 
     const aborted = controller.signal.aborted
-    const succeeded = parts.reduce((sum, part) => sum + part.count, 0)
+    const succeeded = files.length + parts.reduce((sum, part) => sum + part.count, 0)
     setExportState((state) => ({
       ...state,
       status: aborted ? 'canceled' : 'done',
       currentFile: '',
+      files,
       parts,
       failures,
       succeeded,

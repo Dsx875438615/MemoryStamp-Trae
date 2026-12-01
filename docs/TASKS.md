@@ -65,8 +65,8 @@
 | BASE-MOBILE | P0 | iPhone/Android、原生 Safari HEIC、Edge | TODO | TEST_CASES §5；需真实设备 |
 | BASE-HIGHRES | P0 | 48MP/50MB、100 张高清与内存 | TODO | T025、原 PRD、FEASIBILITY §8；现有批量仅 640×480 |
 | BASE-HEIC | P1 | 分离公网首次下载与解码耗时，优化体验 | TODO | e2e-online.txt 73,311 ms；目标先测后定，不降低原阈值 |
-| BASE-GAP | P0 | 核对 PRD/实现/证据差异：单张直接 JPEG vs ZIP、日期排序、取消流程、偏好和隐私文字、OffsetTimeOriginal | IN_PROGRESS | 本轮已核实：排序缺失和隐私文案不实已修复；取消队列、导出冻结、偏好范围、OffsetTimeOriginal 语义有测试覆盖；单张直接 JPEG、EXIF 时间回写仍与 PRD §10 不同，属已确认产品决策差异，需用户决定是否调整 PRD 或实现，不擅自改需求 |
+| BASE-GAP | P0 | 核对并修复 PRD/实现差异：单张直接 JPEG、日期排序、取消流程、偏好和隐私文字、OffsetTimeOriginal | VERIFIED | 用户 2026-12-01 确认按 PRD 执行：单张直接下载 JPEG（多张仍 ZIP）、OffsetTimeOriginal 原样写入；排序、隐私文案已修复；`tests/exifRoundtrip.test.ts`、产品 E2E 与地理 E2E 回读验证 |
 | BASE-DEPLOY | P0 | Cloudflare 根路径线上、实机与 D001–D010 验收 | TODO | GitHub Pages 已上线；Cloudflare 未实际部署 |
 | BASE-LICENSE | P0 | HEIC WASM 许可与示例素材来源复核 | TODO | DEPENDENCIES / FEASIBILITY §7；正式上线前 |
 
-顺序建议：BASE-GAP 剩余两项为产品决策差异，待用户确认后再动 PRD 或导出/EXIF 实现；BASE-MOBILE / GPS-DEVICE / BASE-HIGHRES / BASE-DEPLOY 需真实设备、样本或 Cloudflare 账号，不能由自动化替代。未批准的专项不自动开始开发。任务完成时附实际文件、测试命令/结果、commit（提交后填写或链接）和阻塞；不覆盖旧日志。
+顺序建议：BASE-GAP 已按 PRD 完成；BASE-MOBILE / GPS-DEVICE / BASE-HIGHRES / BASE-DEPLOY 需真实设备、样本或 Cloudflare 账号，不能由自动化替代。未批准的专项不自动开始开发。任务完成时附实际文件、测试命令/结果、commit（提交后填写或链接）和阻塞；不覆盖旧日志。
