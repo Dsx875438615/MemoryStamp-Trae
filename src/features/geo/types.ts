@@ -1,6 +1,18 @@
 export type GeoStatus = 'idle' | 'loading' | 'suggested' | 'needs_confirmation'
   | 'no_match' | 'missing_gps' | 'invalid_gps' | 'unavailable'
 
+export type GeoAvailability = 'off' | 'loading' | 'ready' | 'unavailable'
+
+export type GeoBatchState = {
+  status: 'idle' | 'loading' | 'running' | 'done' | 'error'
+  total: number
+  done: number
+  suggested: number
+  needsConfirmation: number
+  noMatch: number
+  failed: number
+}
+
 export type PlaceCandidate = {
   geonameId?: number
   city?: string

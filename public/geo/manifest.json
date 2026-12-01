@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "rulesVersion": "2026-11-30.v1",
-  "activeDataset": null,
+  "activeDataset": "cities5000",
   "datasets": {
     "cities5000": {
       "datasetVersion": "2026-11-30-cities5000-v1",

@@ -1,12 +1,14 @@
 import { DEFAULT_STAMP_SETTINGS, type StampSettings } from '@/features/stamp/content'
 import type { DateFormatId, TimeFormatId } from '@/features/date/displayDate'
 import type { TemplateId } from '@/features/render/templates'
+import type { LocationFormat } from '@/features/geo/types'
 
 export const PREFERENCES_KEY = 'memorystamp.preferences.v1'
 
 const TEMPLATE_IDS: TemplateId[] = ['minimal-white', 'warm-diary', 'dark-film']
 const DATE_FORMATS: DateFormatId[] = ['month-d-year', 'day-month-year', 'iso', 'month-short']
 const TIME_FORMATS: TimeFormatId[] = ['12h', '24h']
+const LOCATION_FORMATS: LocationFormat[] = ['city_country', 'city_only', 'country_only', 'custom']
 
 function bool(value: unknown, fallback: boolean): boolean {
   return typeof value === 'boolean' ? value : fallback
@@ -31,6 +33,9 @@ export function normalizePreferences(value: unknown): StampSettings {
   const timeFormat = TIME_FORMATS.includes(source.timeFormat as TimeFormatId)
     ? (source.timeFormat as TimeFormatId)
     : DEFAULT_STAMP_SETTINGS.timeFormat
+  const locationFormat = LOCATION_FORMATS.includes(source.locationFormat as LocationFormat)
+    ? (source.locationFormat as LocationFormat)
+    : DEFAULT_STAMP_SETTINGS.locationFormat
   const ageFormat = source.ageFormat === 'short' ? 'short' : 'long'
   const quality =
     typeof source.jpegQuality === 'number' && source.jpegQuality >= 0.6 && source.jpegQuality <= 1
@@ -52,6 +57,7 @@ export function normalizePreferences(value: unknown): StampSettings {
     dateFormat,
     timeFormat,
     ageFormat,
+    locationFormat,
     jpegQuality: quality,
   }
 }

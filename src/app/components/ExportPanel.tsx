@@ -1,4 +1,5 @@
 import type { ExportState } from '@/app/types'
+import type { GeoBatchState } from '@/features/geo/types'
 import { formatBytes } from '@/utils/fileRules'
 
 interface ExportPanelProps {
@@ -11,6 +12,12 @@ interface ExportPanelProps {
   onCreate: () => void
   onCancel: () => void
   disabledReason: string | null
+  geoBatch: GeoBatchState
+  detectablePhotos: number
+  applicableSuggestions: number
+  onDetectAll: () => void
+  onCancelDetection: () => void
+  onApplySuggestions: () => void
 }
 
 export default function ExportPanel({
@@ -23,10 +30,17 @@ export default function ExportPanel({
   onCreate,
   onCancel,
   disabledReason,
+  geoBatch,
+  detectablePhotos,
+  applicableSuggestions,
+  onDetectAll,
+  onCancelDetection,
+  onApplySuggestions,
 }: ExportPanelProps) {
   const running = state.status === 'running'
   const percent = state.total > 0 ? Math.round((state.completed / state.total) * 100) : 0
   const parts = state.parts
+  const geoBusy = geoBatch.status === 'loading' || geoBatch.status === 'running'
 
   return (
     <section className="card overflow-hidden" aria-labelledby="export-heading">
@@ -71,6 +85,60 @@ export default function ExportPanel({
         <p className="mt-1 text-[11px] leading-relaxed text-muted">
           Higher quality means larger files. Exports are re-encoded JPEGs, not lossless copies.
         </p>
+
+        {detectablePhotos > 0 ? (
+          <div className="mt-4 rounded-xl border border-line/70 bg-paper/40 p-3" data-testid="geo-batch">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">Location suggestions</p>
+            <p className="mt-1 text-xs leading-relaxed text-ink" data-testid="geo-batch-summary">
+              {geoBatch.status === 'error'
+                ? 'Location data unavailable. You can still export without place suggestions.'
+                : geoBatch.status === 'loading'
+                  ? 'Loading offline place data…'
+                  : geoBatch.status === 'running'
+                    ? `Location suggestions: ${geoBatch.done} / ${geoBatch.total}`
+                    : geoBatch.status === 'done'
+                      ? `Location suggestions: ${geoBatch.suggested} / ${geoBatch.total}`
+                      : `${detectablePhotos} photo${detectablePhotos === 1 ? '' : 's'} have GPS. Detect places once, then accept only the ones you want.`}
+            </p>
+            {geoBatch.status === 'running' || geoBatch.status === 'done' ? (
+              <p className="mt-1 text-[11px] leading-relaxed text-muted" data-testid="geo-batch-breakdown">
+                {geoBatch.suggested} suggested
+                {geoBatch.needsConfirmation ? ` · ${geoBatch.needsConfirmation} need review` : ''}
+                {geoBatch.noMatch ? ` · ${geoBatch.noMatch} no nearby city` : ''}
+                {geoBatch.failed ? ` · ${geoBatch.failed} failed` : ''}
+              </p>
+            ) : null}
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="btn text-xs"
+                data-testid="geo-detect-all"
+                disabled={geoBusy || running}
+                onClick={onDetectAll}
+              >
+                {geoBatch.status === 'done' ? 'Detect again' : 'Detect places'}
+              </button>
+              {geoBusy ? (
+                <button type="button" className="btn text-xs text-muted" onClick={onCancelDetection}>
+                  Cancel
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className="btn text-xs"
+                data-testid="geo-apply-suggestions"
+                disabled={applicableSuggestions === 0 || geoBusy || running}
+                onClick={onApplySuggestions}
+              >
+                Apply suggestions ({applicableSuggestions})
+              </button>
+            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-muted">
+              Apply suggestions only fills selected photos that are still unset and confirmed-safe. Photos you typed
+              or hid are never overwritten.
+            </p>
+          </div>
+        ) : null}
 
         <button
           type="button"

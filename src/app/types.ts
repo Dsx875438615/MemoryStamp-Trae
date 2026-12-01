@@ -1,5 +1,6 @@
 import type { PhotoMetadata } from '@/features/exif/readMetadata'
 import type { HeicDecoderKind } from '@/features/heic/decodeHeic'
+import type { PhotoLocation } from '@/features/geo/types'
 
 export type PhotoKind = 'jpeg' | 'png' | 'heic'
 
@@ -24,7 +25,8 @@ export interface PhotoRecord {
   thumbnailUrl: string
   editedDate: string
   editedTime: string
-  locationLabel: string
+  /** Single source of truth for the place shown on this photo. */
+  location: PhotoLocation
   selectedForExport: boolean
   decoder?: HeicDecoderKind
 }

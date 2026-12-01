@@ -1,9 +1,13 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import type { PhotoRecord } from '@/app/types'
 import type { StampNotice, StampSettings } from '@/features/stamp/content'
 import { DATE_FORMAT_LABELS, type DateFormatId } from '@/features/date/displayDate'
 import { TEMPLATE_LIST, type TemplateId } from '@/features/render/templates'
 import { getOrientationTransform, orientationLabel } from '@/features/render/orientation'
+import { formatLocation } from '@/features/geo/location-format'
+import { hideLocation, resetLocation, setManualLocation, useSuggestion } from '@/features/geo/photoLocation'
+import type { GeoAvailability, PhotoLocation } from '@/features/geo/types'
+import type { LocationFormat } from '@/features/geo/types'
 import { formatBytes } from '@/utils/fileRules'
 
 interface EditorPanelProps {
@@ -12,8 +16,11 @@ interface EditorPanelProps {
   effectiveTime?: string
   settings: StampSettings
   notices: StampNotice[]
+  geoAvailability: GeoAvailability
   onSettings: (patch: Partial<StampSettings>) => void
-  onPhoto: (patch: Partial<Pick<PhotoRecord, 'editedDate' | 'editedTime' | 'locationLabel'>>) => void
+  onPhoto: (patch: Partial<Pick<PhotoRecord, 'editedDate' | 'editedTime'>>) => void
+  onLocation: (next: PhotoLocation) => void
+  onDetect: () => void
   onResetDate: () => void
 }
 
@@ -71,12 +78,28 @@ export default function EditorPanel({
   effectiveTime,
   settings,
   notices,
+  geoAvailability,
   onSettings,
   onPhoto,
+  onLocation,
+  onDetect,
   onResetDate,
 }: EditorPanelProps) {
   const [revealGps, setRevealGps] = useState(false)
+  const locationInputRef = useRef<HTMLInputElement>(null)
   const metadata = photo.metadata
+  const location = photo.location
+  const result = location.result
+  const gps = metadata.gps
+  const suggestionLabel = result?.candidate ? formatLocation(result.candidate, 'city_country') : undefined
+  const acceptedLabel = location.acceptedCandidate
+    ? formatLocation(
+        location.acceptedCandidate,
+        settings.locationFormat === 'custom' ? 'city_country' : settings.locationFormat,
+      ) ?? formatLocation(location.acceptedCandidate, 'city_country')
+    : undefined
+  const manualLabel = location.choice === 'manual' ? location.manualLabel?.trim() : undefined
+  const effectiveShown = Boolean(manualLabel || location.choice === 'accepted')
   const transform = getOrientationTransform(photo.renderOrientation, photo.rawWidth, photo.rawHeight)
   const dateFromCamera = metadata.status === 'valid' && Boolean(metadata.parsedDate)
   const dateState = photo.editedDate
@@ -147,20 +170,203 @@ export default function EditorPanel({
           </button>
         ) : null}
 
-        <div className="mt-3">
+        <div className="mt-3 rounded-xl border border-line/70 bg-paper/40 p-3">
           <FieldLabel htmlFor="photo-location">Place (optional)</FieldLabel>
           <input
             id="photo-location"
+            ref={locationInputRef}
             className="field"
             placeholder="Kyoto, Japan"
             maxLength={120}
             data-testid="location-input"
-            value={photo.locationLabel}
-            onChange={(event) => onPhoto({ locationLabel: event.target.value })}
+            value={manualLabel ?? ''}
+            onChange={(event) => onLocation(setManualLocation(location, event.target.value))}
           />
           <p className="mt-1 text-[11px] leading-relaxed text-muted">
-            Type the place yourself. Turn on “Location” below to show it.
+            Type a place yourself, or detect one from this photo&apos;s GPS. Nothing is sent anywhere.
           </p>
+
+          <div className="mt-2" aria-live="polite" data-testid="geo-status">
+            {!gps ? (
+              <p className="text-xs leading-relaxed text-muted">No GPS data in this photo. Enter a place manually.</p>
+            ) : location.choice === 'hidden' ? (
+              <div>
+                <p className="text-xs leading-relaxed text-muted">Location is hidden for this photo.</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {result?.candidate ? (
+                    <button
+                      type="button"
+                      className="btn text-xs"
+                      data-testid="geo-reset"
+                      onClick={() => onLocation(resetLocation(location))}
+                    >
+                      Reset to suggestion
+                    </button>
+                  ) : null}
+                  <button type="button" className="btn text-xs" data-testid="detect-place" onClick={onDetect}>
+                    Detect nearby places
+                  </button>
+                </div>
+              </div>
+            ) : effectiveShown ? (
+              <div>
+                <p className="text-xs font-medium text-ink" data-testid="geo-applied">
+                  {manualLabel ? `Using “${manualLabel}”` : `Using nearby place: ${acceptedLabel}`}
+                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-muted">
+                  {settings.showLocation
+                    ? 'Location will appear on your exported photo.'
+                    : 'Turn on Location below to show it on the photo.'}
+                </p>
+                {location.choice === 'accepted' ? (
+                  <div className="mt-2">
+                    <FieldLabel htmlFor="location-format">Place format</FieldLabel>
+                    <select
+                      id="location-format"
+                      className="field"
+                      data-testid="location-format"
+                      value={settings.locationFormat}
+                      onChange={(event) =>
+                        onSettings({ locationFormat: event.target.value as LocationFormat })
+                      }
+                    >
+                      <option value="city_country">City, Country</option>
+                      <option value="city_only">City only</option>
+                      <option value="country_only">Country only</option>
+                    </select>
+                  </div>
+                ) : null}
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className="btn text-xs"
+                    data-testid="geo-hide"
+                    onClick={() => onLocation(hideLocation(location))}
+                  >
+                    Hide
+                  </button>
+                  <button
+                    type="button"
+                    className="btn text-xs"
+                    data-testid="geo-reset"
+                    onClick={() => onLocation(resetLocation(location))}
+                  >
+                    Reset to suggestion
+                  </button>
+                </div>
+              </div>
+            ) : result?.status === 'loading' ? (
+              <p className="text-xs leading-relaxed text-muted">Loading offline place data…</p>
+            ) : result?.status === 'unavailable' || geoAvailability === 'unavailable' ? (
+              <div>
+                <p className="text-xs leading-relaxed text-amber-800">
+                  Location data unavailable. You can still enter a place.
+                </p>
+                <button type="button" className="btn mt-2 text-xs" data-testid="detect-place" onClick={onDetect}>
+                  Retry
+                </button>
+              </div>
+            ) : result?.status === 'suggested' && suggestionLabel ? (
+              <div>
+                <p className="text-xs font-medium text-ink" data-testid="geo-suggestion">
+                  Nearby place suggestion: {suggestionLabel}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className="btn-accent text-xs"
+                    data-testid="geo-use-suggestion"
+                    onClick={() => onLocation(useSuggestion(location))}
+                  >
+                    Use suggestion
+                  </button>
+                  <button
+                    type="button"
+                    className="btn text-xs"
+                    data-testid="geo-edit"
+                    onClick={() => locationInputRef.current?.focus()}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="btn text-xs"
+                    data-testid="geo-hide"
+                    onClick={() => onLocation(hideLocation(location))}
+                  >
+                    Hide
+                  </button>
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-muted">
+                  This is a nearby place suggestion, not an exact address.
+                </p>
+              </div>
+            ) : result?.status === 'needs_confirmation' && suggestionLabel ? (
+              <div>
+                <p className="text-xs font-medium text-ink" data-testid="geo-suggestion">
+                  We couldn&apos;t confirm the nearby place. Please review.
+                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-muted">
+                  Closest match: {suggestionLabel}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className="btn text-xs"
+                    data-testid="geo-use-suggestion"
+                    onClick={() => onLocation(useSuggestion(location))}
+                  >
+                    Use this place
+                  </button>
+                  <button
+                    type="button"
+                    className="btn text-xs"
+                    data-testid="geo-edit"
+                    onClick={() => locationInputRef.current?.focus()}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="btn text-xs"
+                    data-testid="geo-hide"
+                    onClick={() => onLocation(hideLocation(location))}
+                  >
+                    Hide
+                  </button>
+                </div>
+              </div>
+            ) : result?.status === 'invalid_gps' ? (
+              <p className="text-xs leading-relaxed text-amber-800">This photo has invalid GPS data.</p>
+            ) : result?.status === 'missing_gps' ? (
+              <p className="text-xs leading-relaxed text-muted">No GPS data in this photo. Enter a place manually.</p>
+            ) : result?.status === 'no_match' ? (
+              <div>
+                <p className="text-xs leading-relaxed text-muted" data-testid="geo-suggestion">
+                  No nearby city found.
+                  {result.candidate?.countryName ? ` Country: ${result.candidate.countryName}.` : ''}
+                </p>
+                <button type="button" className="btn mt-2 text-xs" data-testid="detect-place" onClick={onDetect}>
+                  Detect nearby places
+                </button>
+              </div>
+            ) : (
+              <div>
+                <p className="text-xs leading-relaxed text-muted">
+                  Detect a nearby place from this photo&apos;s GPS. Data is downloaded once and stays on your device.
+                </p>
+                <button
+                  type="button"
+                  className="btn mt-2 text-xs"
+                  data-testid="detect-place"
+                  disabled={geoAvailability === 'loading'}
+                  onClick={onDetect}
+                >
+                  {geoAvailability === 'loading' ? 'Loading offline place data…' : 'Detect nearby places'}
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
         {notices.length > 0 ? (
@@ -232,7 +438,7 @@ export default function EditorPanel({
             checked={settings.showLocation}
             onChange={(value) => onSettings({ showLocation: value })}
             label="Location"
-            hint="Only the place you type. No map lookup."
+            hint="Your chosen place. Nothing is looked up online."
             testId="toggle-show-location"
           />
           <Switch

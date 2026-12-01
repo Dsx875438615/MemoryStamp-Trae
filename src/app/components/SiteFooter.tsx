@@ -34,6 +34,16 @@ export default function SiteFooter() {
                 Privacy
               </a>
             </li>
+            <li>
+              <a
+                className="transition hover:text-accent"
+                href={`${BASE}geo/2026-11-30-cities5000-v1/NOTICE.txt`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Data sources &amp; credits
+              </a>
+            </li>
           </ul>
         </div>
         <div>

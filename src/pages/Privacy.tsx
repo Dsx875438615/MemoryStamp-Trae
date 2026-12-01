@@ -45,6 +45,7 @@ export default function Privacy() {
                   'The HTML, CSS and JavaScript of this site',
                   'The example photos shown on the home page',
                   'A small HEIC decoder, only if you open a HEIC photo and your browser cannot decode it natively',
+                  'A public place-name dataset, only after you tap “Detect nearby places”',
                 ].map((item) => (
                   <li key={item} className="flex gap-2.5">
                     <span className="text-sage">✓</span>

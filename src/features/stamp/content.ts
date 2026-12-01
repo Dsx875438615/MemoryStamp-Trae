@@ -1,5 +1,6 @@
 import type { StampTextGroup } from '@/features/render/layout'
 import type { TemplateId } from '@/features/render/templates'
+import type { LocationFormat } from '@/features/geo/types'
 import {
   computeBabyAge,
   formatBabyAge,
@@ -40,6 +41,7 @@ export interface StampSettings {
   dateFormat: DateFormatId
   timeFormat: TimeFormatId
   ageFormat: 'long' | 'short'
+  locationFormat: LocationFormat
   jpegQuality: number
 }
 
@@ -58,6 +60,7 @@ export const DEFAULT_STAMP_SETTINGS: StampSettings = {
   dateFormat: 'month-d-year',
   timeFormat: '12h',
   ageFormat: 'long',
+  locationFormat: 'city_country',
   jpegQuality: 0.92,
 }
 

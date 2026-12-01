@@ -43,12 +43,20 @@ describe('preferences', () => {
       babyBirthDate: '2024-06-15',
       nickname: 'Emma',
       jpegQuality: 0.8,
+      locationFormat: 'city_only' as const,
     }
     savePreferences(settings, storage)
     expect(loadPreferences(storage)).toEqual(settings)
     const raw = storage.getItem(PREFERENCES_KEY) ?? ''
     expect(raw).not.toContain('photo')
     expect(raw).not.toContain('EXIF')
+  })
+
+  it('normalizes the place format preference', () => {
+    expect(normalizePreferences({ locationFormat: 'country_only' }).locationFormat).toBe('country_only')
+    expect(normalizePreferences({ locationFormat: 'nope' }).locationFormat).toBe(
+      DEFAULT_STAMP_SETTINGS.locationFormat,
+    )
   })
 
   it('ignores malformed or out-of-range values', () => {

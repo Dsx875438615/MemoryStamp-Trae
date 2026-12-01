@@ -34,6 +34,16 @@ import { exportStampedJpeg, verifyExportedJpeg, type DateWriteMode } from '@/fea
 import { createGroupZip } from '@/features/export/zipExport'
 import { assignUniqueExportNames, planZipParts } from '@/features/batch/names'
 import { defaultConcurrency, runQueue } from '@/features/batch/queue'
+import { GeoAbortError, GeoClient } from '@/features/geo/geoClient'
+import { effectiveLocation } from '@/features/geo/location-format'
+import {
+  acceptGeoResult,
+  countBatchApplicable,
+  isBatchApplicable,
+  requestLocation,
+  useSuggestion,
+} from '@/features/geo/photoLocation'
+import type { GeoAvailability, GeoBatchState, PhotoLocation } from '@/features/geo/types'
 import { buildExifDateTime, isValidDateInput } from '@/utils/exifDate'
 import { canvasToBlob, releaseCanvas } from '@/utils/canvas'
 
@@ -54,6 +64,16 @@ const INITIAL_EXPORT: ExportState = {
   currentFile: '',
   parts: [],
   failures: [],
+}
+
+const INITIAL_GEO_BATCH: GeoBatchState = {
+  status: 'idle',
+  total: 0,
+  done: 0,
+  suggested: 0,
+  needsConfirmation: 0,
+  noMatch: 0,
+  failed: 0,
 }
 
 let photoCounter = 0
@@ -88,13 +108,13 @@ function effectiveTimeOf(photo: PhotoRecord): string | undefined {
   return photo.metadata.hasTime ? photo.metadata.parsedTime : undefined
 }
 
-function sourceOf(photo: PhotoRecord): StampSource {
+function sourceOf(photo: PhotoRecord, settings: StampSettings): StampSource {
   const manual = isValidDateInput(photo.editedDate)
   return {
     effectiveDate: effectiveDateOf(photo),
     effectiveTime: effectiveTimeOf(photo),
     dateOrigin: manual ? 'manual' : photo.metadata.status === 'valid' ? 'exif' : 'none',
-    locationLabel: photo.locationLabel,
+    locationLabel: effectiveLocation(photo.location, settings.showLocation, settings.locationFormat),
     gps: photo.metadata.gps,
   }
 }
@@ -146,7 +166,7 @@ async function loadPhotoRecord(file: File, kind: PhotoKind): Promise<PhotoRecord
       thumbnailUrl,
       editedDate: '',
       editedTime: '',
-      locationLabel: '',
+      location: { choice: 'unset' },
       selectedForExport: true,
       decoder,
     }
@@ -221,6 +241,8 @@ export default function App() {
   const [previewBusy, setPreviewBusy] = useState(false)
   const [previewError, setPreviewError] = useState<string | null>(null)
   const [previewFrame, setPreviewFrame] = useState(0)
+  const [geoAvailability, setGeoAvailability] = useState<GeoAvailability>('off')
+  const [geoBatch, setGeoBatch] = useState<GeoBatchState>(INITIAL_GEO_BATCH)
 
   const fileInputRef = useRef<HTMLInputElement>(null)
   const photosRef = useRef<PhotoRecord[]>([])
@@ -230,6 +252,9 @@ export default function App() {
   const exportUrlsRef = useRef<string[]>([])
   const importingRef = useRef(false)
   const abortRef = useRef<AbortController | null>(null)
+  const geoClientRef = useRef<GeoClient | null>(null)
+  const geoReadyRef = useRef<Promise<GeoClient> | null>(null)
+  const geoBatchTokenRef = useRef(0)
 
   useEffect(() => {
     photosRef.current = photos
@@ -241,6 +266,7 @@ export default function App() {
 
   useEffect(() => {
     return () => {
+      geoClientRef.current?.dispose()
       previewBitmapRef.current?.close()
       if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
       for (const url of exportUrlsRef.current) URL.revokeObjectURL(url)
@@ -249,7 +275,10 @@ export default function App() {
   }, [])
 
   const current = useMemo(() => photos.find((photo) => photo.id === currentId) ?? null, [photos, currentId])
-  const currentSource = useMemo(() => (current ? sourceOf(current) : null), [current])
+  const currentSource = useMemo(
+    () => (current ? sourceOf(current, settings) : null),
+    [current, settings],
+  )
   const resolved = useMemo(
     () => (current && currentSource ? resolveStampContent(currentSource, settings) : null),
     [current, currentSource, settings],
@@ -267,7 +296,7 @@ export default function App() {
       showTime: settings.showTime,
       effectiveTime: currentSource.effectiveTime,
       showLocation: settings.showLocation,
-      locationLabel: current.locationLabel,
+      locationLabel: current ? effectiveLocation(current.location, true, settings.locationFormat) : undefined,
       showBabyAge: settings.showBabyAge,
       babyBirthDate: settings.babyBirthDate,
       effectiveDate: currentSource.effectiveDate,
@@ -413,11 +442,179 @@ export default function App() {
   )
 
   function updatePhoto(
-    patch: Partial<Pick<PhotoRecord, 'editedDate' | 'editedTime' | 'locationLabel'>>,
+    patch: Partial<Pick<PhotoRecord, 'editedDate' | 'editedTime'>>,
   ) {
     if (!current) return
     setPhotos((previous) =>
       previous.map((photo) => (photo.id === current.id ? { ...photo, ...patch } : photo)),
+    )
+  }
+
+  function updateLocation(next: PhotoLocation) {
+    if (!current) return
+    setPhotos((previous) =>
+      previous.map((photo) => (photo.id === current.id ? { ...photo, location: next } : photo)),
+    )
+  }
+
+  function geoClientPromise(): Promise<GeoClient> {
+    if (geoReadyRef.current) return geoReadyRef.current
+    const client = new GeoClient(import.meta.env.BASE_URL)
+    geoClientRef.current = client
+    const promise = client
+      .enable()
+      .then(() => {
+        setGeoAvailability('ready')
+        return client
+      })
+      .catch((error: unknown) => {
+        if (geoReadyRef.current === promise) geoReadyRef.current = null
+        if (geoClientRef.current === client) geoClientRef.current = null
+        client.dispose()
+        setGeoAvailability('unavailable')
+        throw error
+      })
+    geoReadyRef.current = promise
+    return promise
+  }
+
+  async function detectPlacesFor(photo: PhotoRecord): Promise<void> {
+    const gps = photo.metadata.gps
+    if (!gps) return
+    const requestId = (photo.location.requestId ?? 0) + 1
+    setGeoAvailability((previous) => (previous === 'ready' ? previous : 'loading'))
+    setPhotos((previous) =>
+      previous.map((item) =>
+        item.id === photo.id ? { ...item, location: requestLocation(item.location, requestId) } : item,
+      ),
+    )
+    try {
+      const client = await geoClientPromise()
+      const result = await client.detect(gps.latitude, gps.longitude)
+      setPhotos((previous) =>
+        previous.map((item) =>
+          item.id === photo.id
+            ? { ...item, location: acceptGeoResult(item.location, requestId, result) }
+            : item,
+        ),
+      )
+    } catch (error) {
+      if (error instanceof GeoAbortError) return
+      setGeoAvailability('unavailable')
+      setPhotos((previous) =>
+        previous.map((item) =>
+          item.id === photo.id
+            ? {
+                ...item,
+                location: acceptGeoResult(item.location, requestId, {
+                  status: 'unavailable',
+                  reasonCode: 'worker_unavailable',
+                }),
+              }
+            : item,
+        ),
+      )
+    }
+  }
+
+  async function detectAllPlaces(): Promise<void> {
+    if (geoBatch.status === 'running' || geoBatch.status === 'loading') return
+    const targets = photosRef.current.filter((photo) => photo.metadata.gps)
+    if (!targets.length) return
+    const token = geoBatchTokenRef.current + 1
+    geoBatchTokenRef.current = token
+    setGeoBatch({ ...INITIAL_GEO_BATCH, status: 'loading', total: targets.length })
+    let client: GeoClient
+    try {
+      client = await geoClientPromise()
+    } catch {
+      setGeoBatch((previous) => ({ ...previous, status: 'error' }))
+      return
+    }
+    if (geoBatchTokenRef.current !== token) return
+    setGeoBatch((previous) => ({ ...previous, status: 'running' }))
+
+    let suggested = 0
+    let needsConfirmation = 0
+    let noMatch = 0
+    let failed = 0
+
+    for (const photo of targets) {
+      if (geoBatchTokenRef.current !== token) break
+      const gps = photo.metadata.gps
+      if (!gps) continue
+      const requestId = (photo.location.requestId ?? 0) + 1
+      setPhotos((previous) =>
+        previous.map((item) =>
+          item.id === photo.id ? { ...item, location: requestLocation(item.location, requestId) } : item,
+        ),
+      )
+      try {
+        const result = await client.detect(gps.latitude, gps.longitude)
+        if (result.status === 'suggested') suggested += 1
+        else if (result.status === 'needs_confirmation') needsConfirmation += 1
+        else if (result.status === 'no_match') noMatch += 1
+        setPhotos((previous) =>
+          previous.map((item) =>
+            item.id === photo.id
+              ? { ...item, location: acceptGeoResult(item.location, requestId, result) }
+              : item,
+          ),
+        )
+      } catch (error) {
+        if (error instanceof GeoAbortError) break
+        failed += 1
+        setPhotos((previous) =>
+          previous.map((item) =>
+            item.id === photo.id
+              ? {
+                  ...item,
+                  location: acceptGeoResult(item.location, requestId, {
+                    status: 'unavailable',
+                    reasonCode: 'worker_unavailable',
+                  }),
+                }
+              : item,
+          ),
+        )
+      }
+      setGeoBatch((previous) => ({
+        ...previous,
+        done: previous.done + 1,
+        suggested,
+        needsConfirmation,
+        noMatch,
+        failed,
+      }))
+    }
+
+    if (geoBatchTokenRef.current === token) {
+      setGeoBatch((previous) => ({
+        ...previous,
+        status: 'done',
+        suggested,
+        needsConfirmation,
+        noMatch,
+        failed,
+      }))
+    }
+  }
+
+  function cancelPlaceDetection() {
+    geoBatchTokenRef.current += 1
+    geoClientRef.current?.cancelAll()
+    setGeoBatch((previous) =>
+      previous.status === 'loading' || previous.status === 'running'
+        ? { ...previous, status: 'idle' }
+        : previous,
+    )
+  }
+
+  function applyPlaceSuggestions() {
+    setPhotos((previous) =>
+      previous.map((photo) =>
+        isBatchApplicable(photo) ? { ...photo, location: useSuggestion(photo.location) } : photo,
+      ),
     )
   }
 
@@ -466,6 +663,12 @@ export default function App() {
 
   function clearAll() {
     abortRef.current?.abort()
+    geoBatchTokenRef.current += 1
+    geoClientRef.current?.dispose()
+    geoClientRef.current = null
+    geoReadyRef.current = null
+    setGeoAvailability('off')
+    setGeoBatch(INITIAL_GEO_BATCH)
     for (const photo of photosRef.current) URL.revokeObjectURL(photo.thumbnailUrl)
     previewBitmapRef.current?.close()
     previewBitmapRef.current = null
@@ -483,6 +686,11 @@ export default function App() {
   }
 
   const selectedPhotos = useMemo(() => photos.filter((photo) => photo.selectedForExport), [photos])
+  const applicableSuggestions = useMemo(() => countBatchApplicable(photos), [photos])
+  const detectablePhotos = useMemo(
+    () => photos.filter((photo) => Boolean(photo.metadata.gps)).length,
+    [photos],
+  )
   const missingDatePhotos = useMemo(
     () => (settings.showDate ? selectedPhotos.filter((photo) => !effectiveDateOf(photo)) : []),
     [selectedPhotos, settings.showDate],
@@ -536,7 +744,7 @@ export default function App() {
         async (item) => {
           setExportState((state) => ({ ...state, currentFile: item.photo.fileName }))
           const decoded = await decodePhoto(item.photo)
-          const source = sourceOf(item.photo)
+          const source = sourceOf(item.photo, snapshot)
           const content = resolveStampContent(source, snapshot)
           let rendered
           try {
@@ -807,8 +1015,13 @@ export default function App() {
                   effectiveTime={currentSource?.effectiveTime}
                   settings={settings}
                   notices={notices}
+                  geoAvailability={geoAvailability}
                   onSettings={updateSettings}
                   onPhoto={updatePhoto}
+                  onLocation={updateLocation}
+                  onDetect={() => {
+                    void detectPlacesFor(current)
+                  }}
                   onResetDate={() => updatePhoto({ editedDate: '', editedTime: '' })}
                 />
               ) : null}
@@ -825,6 +1038,14 @@ export default function App() {
                 onCreate={handleCreate}
                 onCancel={() => abortRef.current?.abort()}
                 disabledReason={exportDisabledReason}
+                geoBatch={geoBatch}
+                detectablePhotos={detectablePhotos}
+                applicableSuggestions={applicableSuggestions}
+                onDetectAll={() => {
+                  void detectAllPlaces()
+                }}
+                onCancelDetection={cancelPlaceDetection}
+                onApplySuggestions={applyPlaceSuggestions}
               />
             </div>
           </div>
