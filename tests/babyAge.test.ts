@@ -73,4 +73,11 @@ describe('formatBabyAge', () => {
     expect(formatBabyAge({ years: 0, months: 0, days: 0, totalDays: 0 })).toBe('Day 0')
     expect(formatBabyAge({ years: 0, months: 0, days: 0, totalDays: 0 }, 'short')).toBe('Day 0')
   })
+
+  it('formats Chinese output without changing the age math', () => {
+    expect(formatBabyAge(age, 'long', 'zh-CN')).toBe('2岁4个月3天')
+    expect(formatBabyAge(age, 'short', 'zh-CN')).toBe('2岁4月3天')
+    expect(formatBabyAge({ years: 1, months: 0, days: 1, totalDays: 366 }, 'long', 'zh-CN')).toBe('1岁1天')
+    expect(formatBabyAge({ years: 0, months: 0, days: 0, totalDays: 0 }, 'long', 'zh-CN')).toBe('第0天')
+  })
 })

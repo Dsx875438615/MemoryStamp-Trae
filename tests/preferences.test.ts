@@ -72,6 +72,15 @@ describe('preferences', () => {
     expect(normalized.dateFormat).toBe(DEFAULT_STAMP_SETTINGS.dateFormat)
   })
 
+  it('persists the output language preference', () => {
+    const storage = new MemoryStorage()
+    savePreferences({ ...DEFAULT_STAMP_SETTINGS, outputLang: 'zh-CN' }, storage)
+    expect(loadPreferences(storage).outputLang).toBe('zh-CN')
+    expect(normalizePreferences({ outputLang: 'fr' }).outputLang).toBe(
+      DEFAULT_STAMP_SETTINGS.outputLang,
+    )
+  })
+
   it('survives corrupted JSON', () => {
     const storage = new MemoryStorage()
     storage.setItem(PREFERENCES_KEY, '{not-json')

@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { PhotoRecord } from '@/app/types'
 import type { StampNotice, StampSettings } from '@/features/stamp/content'
-import { DATE_FORMAT_LABELS, type DateFormatId } from '@/features/date/displayDate'
+import { DATE_FORMAT_LABELS, type DateFormatId, type OutputLang } from '@/features/date/displayDate'
 import { TEMPLATE_LIST, type TemplateId } from '@/features/render/templates'
 import { getOrientationTransform, orientationLabel } from '@/features/render/orientation'
 import { formatLocation } from '@/features/geo/location-format'
@@ -565,6 +565,20 @@ export default function EditorPanel({
                 </select>
               </div>
             ) : null}
+            <div className="mb-3">
+              <FieldLabel htmlFor="output-lang">{t('editor.outputLang')}</FieldLabel>
+              <select
+                id="output-lang"
+                className="field"
+                data-testid="output-lang"
+                value={settings.outputLang}
+                onChange={(event) => onSettings({ outputLang: event.target.value as OutputLang })}
+              >
+                <option value="en">{t('editor.outputEnglish')}</option>
+                <option value="zh-CN">{t('editor.outputChinese')}</option>
+              </select>
+              <p className="mt-1 text-[11px] leading-relaxed text-muted">{t('editor.outputLangHint')}</p>
+            </div>
             <Switch
               checked={settings.timeFormat === '12h'}
               onChange={(value) => onSettings({ timeFormat: value ? '12h' : '24h' })}

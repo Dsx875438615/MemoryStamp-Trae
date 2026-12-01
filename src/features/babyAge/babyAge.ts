@@ -120,8 +120,22 @@ function plural(value: number, unit: string): string {
 }
 
 /** "2 Years, 4 Months, 3 Days" or "2Y 4M 3D". Birth day is "Day 0". */
-export function formatBabyAge(age: BabyAge, style: 'long' | 'short' = 'long'): string {
-  if (age.years === 0 && age.months === 0 && age.days === 0) return 'Day 0'
+export function formatBabyAge(
+  age: BabyAge,
+  style: 'long' | 'short' = 'long',
+  lang: 'en' | 'zh-CN' = 'en',
+): string {
+  if (age.years === 0 && age.months === 0 && age.days === 0) {
+    return lang === 'zh-CN' ? '第0天' : 'Day 0'
+  }
+
+  if (lang === 'zh-CN') {
+    const parts: string[] = []
+    if (age.years) parts.push(`${age.years}岁`)
+    if (age.months) parts.push(style === 'short' ? `${age.months}月` : `${age.months}个月`)
+    if (age.days) parts.push(`${age.days}天`)
+    return parts.join('')
+  }
 
   if (style === 'short') {
     const parts: string[] = []

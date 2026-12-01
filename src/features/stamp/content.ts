@@ -11,6 +11,7 @@ import {
   formatDisplayDate,
   formatDisplayTime,
   type DateFormatId,
+  type OutputLang,
   type TimeFormatId,
 } from '@/features/date/displayDate'
 
@@ -42,6 +43,8 @@ export interface StampSettings {
   timeFormat: TimeFormatId
   ageFormat: 'long' | 'short'
   locationFormat: LocationFormat
+  /** Language of the words on the photo; the UI language is independent. */
+  outputLang: OutputLang
   jpegQuality: number
 }
 
@@ -61,6 +64,7 @@ export const DEFAULT_STAMP_SETTINGS: StampSettings = {
   timeFormat: '12h',
   ageFormat: 'long',
   locationFormat: 'city_country',
+  outputLang: 'en',
   jpegQuality: 0.92,
 }
 
@@ -105,20 +109,21 @@ export function resolveStampContent(source: StampSource, settings: StampSettings
   const dateMissing = settings.showDate && !hasDate
   const { age, error: ageError } = resolveAge(source, settings)
 
+  const outputLang = settings.outputLang
   if (settings.showDate && source.effectiveDate) {
-    let primary = formatDisplayDate(source.effectiveDate, settings.dateFormat)
+    let primary = formatDisplayDate(source.effectiveDate, settings.dateFormat, outputLang)
     if (settings.showTime && source.effectiveTime) {
-      const time = formatDisplayTime(source.effectiveTime, settings.timeFormat)
+      const time = formatDisplayTime(source.effectiveTime, settings.timeFormat, outputLang)
       if (time) primary = `${primary} · ${time}`
     }
     groups.push({ text: primary, role: 'primary' })
   } else if (!settings.showDate && settings.showTime && source.effectiveTime) {
-    const time = formatDisplayTime(source.effectiveTime, settings.timeFormat)
+    const time = formatDisplayTime(source.effectiveTime, settings.timeFormat, outputLang)
     if (time) groups.push({ text: time, role: 'primary' })
   }
 
   if (age) {
-    groups.push({ text: formatBabyAge(age, settings.ageFormat), role: 'primary' })
+    groups.push({ text: formatBabyAge(age, settings.ageFormat, outputLang), role: 'primary' })
   }
 
   const location = clean(source.locationLabel)

@@ -1,5 +1,6 @@
 import { DEFAULT_STAMP_SETTINGS, type StampSettings } from '@/features/stamp/content'
-import type { DateFormatId, TimeFormatId } from '@/features/date/displayDate'
+import type { DateFormatId, OutputLang, TimeFormatId } from '@/features/date/displayDate'
+import { OUTPUT_LANGS } from '@/features/date/displayDate'
 import type { TemplateId } from '@/features/render/templates'
 import type { LocationFormat } from '@/features/geo/types'
 
@@ -37,6 +38,9 @@ export function normalizePreferences(value: unknown): StampSettings {
     ? (source.locationFormat as LocationFormat)
     : DEFAULT_STAMP_SETTINGS.locationFormat
   const ageFormat = source.ageFormat === 'short' ? 'short' : 'long'
+  const outputLang = OUTPUT_LANGS.includes(source.outputLang as OutputLang)
+    ? (source.outputLang as OutputLang)
+    : DEFAULT_STAMP_SETTINGS.outputLang
   const quality =
     typeof source.jpegQuality === 'number' && source.jpegQuality >= 0.6 && source.jpegQuality <= 1
       ? source.jpegQuality
@@ -58,6 +62,7 @@ export function normalizePreferences(value: unknown): StampSettings {
     timeFormat,
     ageFormat,
     locationFormat,
+    outputLang,
     jpegQuality: quality,
   }
 }

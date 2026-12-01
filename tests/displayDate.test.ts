@@ -19,4 +19,19 @@ describe('formatDisplayDate', () => {
     expect(formatDisplayTime('12:00:00', '12h')).toBe('12:00 PM')
     expect(formatDisplayTime('14:30:00', '24h')).toBe('14:30')
   })
+
+  it('formats dates and times in Chinese when the output language is zh-CN', () => {
+    expect(formatDisplayDate('2024-06-15', 'month-d-year', 'zh-CN')).toBe('2024年6月15日')
+    expect(formatDisplayDate('2024-06-15', 'day-month-year', 'zh-CN')).toBe('2024年6月15日')
+    expect(formatDisplayDate('2024-06-15', 'month-short', 'zh-CN')).toBe('2024年6月15日')
+    expect(formatDisplayDate('2024-06-15', 'iso', 'zh-CN')).toBe('2024-06-15')
+    expect(formatDisplayTime('14:30:00', '12h', 'zh-CN')).toBe('下午2:30')
+    expect(formatDisplayTime('00:05:00', '12h', 'zh-CN')).toBe('上午12:05')
+    expect(formatDisplayTime('14:30:00', '24h', 'zh-CN')).toBe('14:30')
+  })
+
+  it('keeps the default output language English', () => {
+    expect(formatDisplayDate('2024-06-15')).toBe('June 15, 2024')
+    expect(formatDisplayTime('09:32:00')).toBe('9:32 AM')
+  })
 })
