@@ -1,0 +1,97 @@
+{
+  "dataset": "cities5000",
+  "version": "2026-11-30-cities5000-v1",
+  "sourceRows": 70143,
+  "acceptedBeforeAliases": 64728,
+  "rejectedFeatureCodes": {
+    "PPLX": 5372,
+    "PPLW": 6,
+    "PPLQ": 15,
+    "PPLH": 12,
+    "PPLCH": 1,
+    "STLMT": 9
+  },
+  "rejectionReasons": {
+    "feature_code": 5415
+  },
+  "aliasRows": 19255227,
+  "relevantPreferredEnglishRows": 9500,
+  "nameSources": {
+    "preferred_english": 5013,
+    "geonames_main": 59715,
+    "ascii_fallback": 0
+  },
+  "validRows": 64728,
+  "usedAdmin1Mappings": 3778,
+  "missingAdmin1Mappings": 36,
+  "boundaryPolygons": 4569,
+  "boundaryLines": 7980,
+  "unmappedCountryShapes": [
+    {
+      "name": "Dhekelia",
+      "ADM0_A3": "ESB",
+      "ISO_A2": "-99"
+    },
+    {
+      "name": "Somaliland",
+      "ADM0_A3": "SOL",
+      "ISO_A2": "-99"
+    },
+    {
+      "name": "USNB Guantanamo Bay",
+      "ADM0_A3": "USG",
+      "ISO_A2": "-99"
+    },
+    {
+      "name": "N. Cyprus",
+      "ADM0_A3": "CYN",
+      "ISO_A2": "-99"
+    },
+    {
+      "name": "Cyprus U.N. Buffer Zone",
+      "ADM0_A3": "CNM",
+      "ISO_A2": "-99"
+    },
+    {
+      "name": "Siachen Glacier",
+      "ADM0_A3": "KAS",
+      "ISO_A2": "-99"
+    },
+    {
+      "name": "Akrotiri",
+      "ADM0_A3": "WSB",
+      "ISO_A2": "-99"
+    },
+    {
+      "name": "Southern Patagonian Ice Field",
+      "ADM0_A3": "SPI",
+      "ISO_A2": "-99"
+    },
+    {
+      "name": "Bir Tawil",
+      "ADM0_A3": "BRT",
+      "ISO_A2": "-99"
+    },
+    {
+      "name": "Spratly Is.",
+      "ADM0_A3": "PGA",
+      "ISO_A2": "-99"
+    },
+    {
+      "name": "Bajo Nuevo Bank",
+      "ADM0_A3": "BJN",
+      "ISO_A2": "-99"
+    },
+    {
+      "name": "Serranilla Bank",
+      "ADM0_A3": "SER",
+      "ISO_A2": "-99"
+    },
+    {
+      "name": "Scarborough Reef",
+      "ADM0_A3": "SCR",
+      "ISO_A2": "-99"
+    }
+  ],
+  "simplificationToleranceDegrees": 0.002
+}

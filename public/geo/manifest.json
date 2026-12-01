@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "rulesVersion": "2026-11-30.v1",
+  "activeDataset": null,
+  "datasets": {
+    "cities5000": {
+      "datasetVersion": "2026-11-30-cities5000-v1",
+      "rowCounts": {
+        "sourceRows": 70143,
+        "validRows": 64728,
+        "rejectedRows": 5415
+      },
+      "sourceSnapshots": {
+        "cities5000.zip": {
+          "name": "cities5000.zip",
+          "url": "https://download.geonames.org/export/dump/cities5000.zip",
+          "role": "GeoNames complete cities5000 snapshot",
+          "downloadedAtUtc": "2026-11-30T14:53:19.534Z",
+          "lastModified": "Mon, 30 Nov 2026 02:49:17 GMT",
+          "etag": "\"577a7c-6617574bd7aab\"",
+          "bytes": 5732988,
+          "sha256": "14ff6de7293f62baf0290e14dc33a840226ba24b2502a4e54a0e91cb7b33113c"
+        },
+        "cities1000.zip": {
+          "name": "cities1000.zip",
+          "url": "https://download.geonames.org/export/dump/cities1000.zip",
+          "role": "GeoNames complete cities1000 snapshot",
+          "downloadedAtUtc": "2026-11-30T14:53:19.590Z",
+          "lastModified": "Mon, 30 Nov 2026 02:49:17 GMT",
+          "etag": "\"a97fb2-6617574bd7aab\"",
+          "bytes": 11108274,
+          "sha256": "cca5718aca0a8aae9f864f44f9230b7821a91d37c7e3e82189b54d6c94531a67"
+        },
+        "countryInfo.txt": {
+          "name": "countryInfo.txt",
+          "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+          "role": "GeoNames ISO country names and mappings",
+          "downloadedAtUtc": "2026-11-30T14:53:19.591Z",
+          "lastModified": "Mon, 30 Nov 2026 02:54:35 GMT",
+          "etag": "\"7d70-6617587acc270\"",
+          "bytes": 32112,
+          "sha256": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04"
+        },
+        "admin1CodesASCII.txt": {
+          "name": "admin1CodesASCII.txt",
+          "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+          "role": "GeoNames first-order administrative division names",
+          "downloadedAtUtc": "2026-11-30T14:53:19.593Z",
+          "lastModified": "Mon, 30 Nov 2026 02:49:17 GMT",
+          "etag": "\"25013-6617574bd7e93\"",
+          "bytes": 151571,
+          "sha256": "2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3"
+        },
+        "alternateNamesV2.zip": {
+          "name": "alternateNamesV2.zip",
+          "url": "https://download.geonames.org/export/dump/alternateNamesV2.zip",
+          "role": "GeoNames language-tagged alternate names",
+          "downloadedAtUtc": "2026-12-01T01:21:47.596Z",
+          "lastModified": "Mon, 30 Nov 2026 02:54:17 GMT",
+          "etag": "\"c3b4a04-661758693e468\"",
+          "bytes": 205212164,
+          "sha256": "9dc8b37bbf83de6b1fafef52590ae1f04c22475d6cbff1838ee6207ec16d20dd"
+        },
+        "featureCodes_en.txt": {
+          "name": "featureCodes_en.txt",
+          "url": "https://download.geonames.org/export/dump/featureCodes_en.txt",
+          "role": "GeoNames official feature code definitions",
+          "downloadedAtUtc": "2026-12-01T01:21:47.600Z",
+          "lastModified": "Mon, 30 Nov 2026 02:39:49 GMT",
+          "etag": "\"e512-6617552e11a78\"",
+          "bytes": 58642,
+          "sha256": "d44f129c1cffdeabf759c99fe7ea5b84f615c7f3e7366fb76ccf990f408f6af7"
+        },
+        "geonames-readme.txt": {
+          "name": "geonames-readme.txt",
+          "url": "https://download.geonames.org/export/dump/readme.txt",
+          "role": "GeoNames format and CC BY 4.0 notice",
+          "downloadedAtUtc": "2026-12-01T01:21:47.604Z",
+          "lastModified": "Mon, 30 Nov 2026 02:39:49 GMT",
+          "etag": "\"228b-6617552ddbf25\"",
+          "bytes": 8843,
+          "sha256": "b1957379b6c1242c700c98ac9a8aa0a09f56c3c0a50ee72175527005f48ef2c5"
+        },
+        "ne_10m_admin_0_countries.zip": {
+          "name": "ne_10m_admin_0_countries.zip",
+          "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+          "role": "Natural Earth 1:10m country polygons",
+          "downloadedAtUtc": "2026-12-01T01:21:47.613Z",
+          "lastModified": "Fri, 13 May 2022 05:36:40 GMT",
+          "etag": "\"0bc33f3e6f9ab457917430e57f6122a9\"",
+          "bytes": 4930492,
+          "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6"
+        },
+        "ne_10m_admin_0_boundary_lines_land.zip": {
+          "name": "ne_10m_admin_0_boundary_lines_land.zip",
+          "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_boundary_lines_land.zip",
+          "role": "Natural Earth 1:10m land boundary lines",
+          "downloadedAtUtc": "2026-12-01T01:21:47.615Z",
+          "lastModified": "Fri, 13 May 2022 05:37:14 GMT",
+          "etag": "\"90681f32f65784160e931bf92ba68a9a\"",
+          "bytes": 1036202,
+          "sha256": "16ead035f539c8b6c23650c5845d86ad3556553e7456bdf9b4730210f26aacbe"
+        },
+        "ne_10m_admin_0_disputed_areas.zip": {
+          "name": "ne_10m_admin_0_disputed_areas.zip",
+          "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_disputed_areas.zip",
+          "role": "Natural Earth 1:10m disputed area polygons",
+          "downloadedAtUtc": "2026-12-01T01:21:47.617Z",
+          "lastModified": "Fri, 13 May 2022 05:36:15 GMT",
+          "etag": "\"075917236d8076d989ab8af0c7e61c9c\"",
+          "bytes": 215221,
+          "sha256": "a250c1cf8ab68898399928a1fa1d5c242eb4de6335cb51a7f7a7f12a9f3c8438"
+        }
+      },
+      "files": {
+        "places.bin": {
+          "path": "geo/2026-11-30-cities5000-v1/places.bin",
+          "rawBytes": 2435972,
+          "gzipBytes": 1483141,
+          "sha256": "25d33bb4185fc2c37dfa8c38072fcaa72c2e9847723ba8e6d98f6efe67aa96ec"
+        },
+        "countries.json": {
+          "path": "geo/2026-11-30-cities5000-v1/countries.json",
+          "rawBytes": 160800,
+          "gzipBytes": 39386,
+          "sha256": "f27f4e07b468db423cbd85fca3cdf031e8d09502ece9ee3800c05b927231f8aa"
+        },
+        "boundaries.bin": {
+          "path": "geo/2026-11-30-cities5000-v1/boundaries.bin",
+          "rawBytes": 4230360,
+          "gzipBytes": 3477236,
+          "sha256": "3f1d90338d52441badb0d18ab02357f54b094d169f4024bf7b084a860a5e598b"
+        },
+        "NOTICE.txt": {
+          "path": "geo/2026-11-30-cities5000-v1/NOTICE.txt",
+          "rawBytes": 1311,
+          "sha256": "6d903a1e2f3b3f7b91ef14a635c9af78795371ef30b5ea09bd2b31f04256932d"
+        }
+      },
+      "dataReport": "geo/2026-11-30-cities5000-v1/data-report.json"
+    },
+    "cities1000": {
+      "datasetVersion": "2026-11-30-cities1000-v1",
+      "rowCounts": {
+        "sourceRows": 172190,
+        "validRows": 162346,
+        "rejectedRows": 9844
+      },
+      "sourceSnapshots": {
+        "cities5000.zip": {
+          "name": "cities5000.zip",
+          "url": "https://download.geonames.org/export/dump/cities5000.zip",
+          "role": "GeoNames complete cities5000 snapshot",
+          "downloadedAtUtc": "2026-11-30T14:53:19.534Z",
+          "lastModified": "Mon, 30 Nov 2026 02:49:17 GMT",
+          "etag": "\"577a7c-6617574bd7aab\"",
+          "bytes": 5732988,
+          "sha256": "14ff6de7293f62baf0290e14dc33a840226ba24b2502a4e54a0e91cb7b33113c"
+        },
+        "cities1000.zip": {
+          "name": "cities1000.zip",
+          "url": "https://download.geonames.org/export/dump/cities1000.zip",
+          "role": "GeoNames complete cities1000 snapshot",
+          "downloadedAtUtc": "2026-11-30T14:53:19.590Z",
+          "lastModified": "Mon, 30 Nov 2026 02:49:17 GMT",
+          "etag": "\"a97fb2-6617574bd7aab\"",
+          "bytes": 11108274,
+          "sha256": "cca5718aca0a8aae9f864f44f9230b7821a91d37c7e3e82189b54d6c94531a67"
+        },
+        "countryInfo.txt": {
+          "name": "countryInfo.txt",
+          "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+          "role": "GeoNames ISO country names and mappings",
+          "downloadedAtUtc": "2026-11-30T14:53:19.591Z",
+          "lastModified": "Mon, 30 Nov 2026 02:54:35 GMT",
+          "etag": "\"7d70-6617587acc270\"",
+          "bytes": 32112,
+          "sha256": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04"
+        },
+        "admin1CodesASCII.txt": {
+          "name": "admin1CodesASCII.txt",
+          "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+          "role": "GeoNames first-order administrative division names",
+          "downloadedAtUtc": "2026-11-30T14:53:19.593Z",
+          "lastModified": "Mon, 30 Nov 2026 02:49:17 GMT",
+          "etag": "\"25013-6617574bd7e93\"",
+          "bytes": 151571,
+          "sha256": "2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3"
+        },
+        "alternateNamesV2.zip": {
+          "name": "alternateNamesV2.zip",
+          "url": "https://download.geonames.org/export/dump/alternateNamesV2.zip",
+          "role": "GeoNames language-tagged alternate names",
+          "downloadedAtUtc": "2026-12-01T01:21:47.596Z",
+          "lastModified": "Mon, 30 Nov 2026 02:54:17 GMT",
+          "etag": "\"c3b4a04-661758693e468\"",
+          "bytes": 205212164,
+          "sha256": "9dc8b37bbf83de6b1fafef52590ae1f04c22475d6cbff1838ee6207ec16d20dd"
+        },
+        "featureCodes_en.txt": {
+          "name": "featureCodes_en.txt",
+          "url": "https://download.geonames.org/export/dump/featureCodes_en.txt",
+          "role": "GeoNames official feature code definitions",
+          "downloadedAtUtc": "2026-12-01T01:21:47.600Z",
+          "lastModified": "Mon, 30 Nov 2026 02:39:49 GMT",
+          "etag": "\"e512-6617552e11a78\"",
+          "bytes": 58642,
+          "sha256": "d44f129c1cffdeabf759c99fe7ea5b84f615c7f3e7366fb76ccf990f408f6af7"
+        },
+        "geonames-readme.txt": {
+          "name": "geonames-readme.txt",
+          "url": "https://download.geonames.org/export/dump/readme.txt",
+          "role": "GeoNames format and CC BY 4.0 notice",
+          "downloadedAtUtc": "2026-12-01T01:21:47.604Z",
+          "lastModified": "Mon, 30 Nov 2026 02:39:49 GMT",
+          "etag": "\"228b-6617552ddbf25\"",
+          "bytes": 8843,
+          "sha256": "b1957379b6c1242c700c98ac9a8aa0a09f56c3c0a50ee72175527005f48ef2c5"
+        },
+        "ne_10m_admin_0_countries.zip": {
+          "name": "ne_10m_admin_0_countries.zip",
+          "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+          "role": "Natural Earth 1:10m country polygons",
+          "downloadedAtUtc": "2026-12-01T01:21:47.613Z",
+          "lastModified": "Fri, 13 May 2022 05:36:40 GMT",
+          "etag": "\"0bc33f3e6f9ab457917430e57f6122a9\"",
+          "bytes": 4930492,
+          "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6"
+        },
+        "ne_10m_admin_0_boundary_lines_land.zip": {
+          "name": "ne_10m_admin_0_boundary_lines_land.zip",
+          "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_boundary_lines_land.zip",
+          "role": "Natural Earth 1:10m land boundary lines",
+          "downloadedAtUtc": "2026-12-01T01:21:47.615Z",
+          "lastModified": "Fri, 13 May 2022 05:37:14 GMT",
+          "etag": "\"90681f32f65784160e931bf92ba68a9a\"",
+          "bytes": 1036202,
+          "sha256": "16ead035f539c8b6c23650c5845d86ad3556553e7456bdf9b4730210f26aacbe"
+        },
+        "ne_10m_admin_0_disputed_areas.zip": {
+          "name": "ne_10m_admin_0_disputed_areas.zip",
+          "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_disputed_areas.zip",
+          "role": "Natural Earth 1:10m disputed area polygons",
+          "downloadedAtUtc": "2026-12-01T01:21:47.617Z",
+          "lastModified": "Fri, 13 May 2022 05:36:15 GMT",
+          "etag": "\"075917236d8076d989ab8af0c7e61c9c\"",
+          "bytes": 215221,
+          "sha256": "a250c1cf8ab68898399928a1fa1d5c242eb4de6335cb51a7f7a7f12a9f3c8438"
+        }
+      },
+      "files": {
+        "places.bin": {
+          "path": "geo/2026-11-30-cities1000-v1/places.bin",
+          "rawBytes": 6180149,
+          "gzipBytes": 3586724,
+          "sha256": "9b67de5547ef8eb0cb3df5b081f6aa582ff51c6373b5282098909938c83fd56a"
+        },
+        "countries.json": {
+          "path": "geo/2026-11-30-cities1000-v1/countries.json",
+          "rawBytes": 162702,
+          "gzipBytes": 39863,
+          "sha256": "511109f8e2b3f4d0480a6d6b95c4e5f8f0b8a38cfaaac8f95ea4112381d2574b"
+        },
+        "boundaries.bin": {
+          "path": "geo/2026-11-30-cities1000-v1/boundaries.bin",
+          "rawBytes": 4230360,
+          "gzipBytes": 3477236,
+          "sha256": "3f1d90338d52441badb0d18ab02357f54b094d169f4024bf7b084a860a5e598b"
+        },
+        "NOTICE.txt": {
+          "path": "geo/2026-11-30-cities1000-v1/NOTICE.txt",
+          "rawBytes": 1311,
+          "sha256": "6d903a1e2f3b3f7b91ef14a635c9af78795371ef30b5ea09bd2b31f04256932d"
+        }
+      },
+      "dataReport": "geo/2026-11-30-cities1000-v1/data-report.json"
+    }
+  },
+  "generatedAtUtc": "2026-12-01T01:24:45.080Z",
+  "simplificationToleranceDegrees": 0.002
+}

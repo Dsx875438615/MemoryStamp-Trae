@@ -1,0 +1,27 @@
+MemoryStamp offline place data
+
+GeoNames
+https://www.geonames.org/
+https://download.geonames.org/export/dump/
+Licensed under Creative Commons Attribution 4.0 (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+GeoNames data is provided as-is without warranty of accuracy, timeliness or completeness.
+This distribution filters modern populated-place feature codes, joins fixed country/admin1 mappings, and selects preferred non-historical English aliases where available. It does not imply endorsement by GeoNames.
+
+Natural Earth
+https://www.naturalearthdata.com/
+Natural Earth vector data is in the public domain.
+https://www.naturalearthdata.com/about/terms-of-use/
+Country polygons, disputed areas and land boundary lines are simplified conservative cartographic references, not legal boundary evidence.
+Boundary policy: https://www.naturalearthdata.com/about/disputed-boundaries-policy/
+Made with Natural Earth. No endorsement is implied.
+
+Source snapshots and transformations
+Snapshot label: 2026-11-30
+Ring/line simplification tolerance: 0.002 degrees
+Exact upstream SHA-256 values are recorded in manifest.json and docs/GPS_DATA_SOURCES.md.
+
+Runtime dependencies
+KDBush and geokdbush: ISC License, copyright Vladimir Agafonkin.
+https://github.com/mourner/kdbush
+https://github.com/mourner/geokdbush
