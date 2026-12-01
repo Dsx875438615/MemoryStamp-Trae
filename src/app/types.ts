@@ -28,6 +28,8 @@ export interface PhotoRecord {
   /** Single source of truth for the place shown on this photo. */
   location: PhotoLocation
   selectedForExport: boolean
+  /** True for bundled demo photos: shown with a sample badge, never claimed as EXIF/GPS. */
+  isSample?: boolean
   decoder?: HeicDecoderKind
 }
 

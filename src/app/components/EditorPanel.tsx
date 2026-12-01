@@ -4,6 +4,7 @@ import type { PhotoRecord } from '@/app/types'
 import type { StampNotice, StampSettings } from '@/features/stamp/content'
 import { DATE_FORMAT_LABELS, type DateFormatId, type OutputLang } from '@/features/date/displayDate'
 import { TEMPLATE_LIST, type TemplateId } from '@/features/render/templates'
+import { SCENE_PRESETS, type ScenePreset } from '@/features/stamp/presets'
 import { getOrientationTransform, orientationLabel } from '@/features/render/orientation'
 import { formatLocation } from '@/features/geo/location-format'
 import { hideLocation, resetLocation, setManualLocation, useSuggestion } from '@/features/geo/photoLocation'
@@ -23,6 +24,8 @@ interface EditorPanelProps {
   onLocation: (next: PhotoLocation) => void
   onDetect: () => void
   onResetDate: () => void
+  onScene: (preset: ScenePreset) => void
+  activeScene: ScenePreset | null
 }
 
 function Switch({
@@ -110,6 +113,8 @@ export default function EditorPanel({
   onLocation,
   onDetect,
   onResetDate,
+  onScene,
+  activeScene,
 }: EditorPanelProps) {
   const { t } = useTranslation()
   const [revealGps, setRevealGps] = useState(false)
@@ -137,10 +142,39 @@ export default function EditorPanel({
 
   return (
     <div className="space-y-4">
+      <section className="card p-5" data-testid="scene-panel">
+        <h2 className="font-serif text-xl">{t('editor.sceneTitle')}</h2>
+        <p className="mt-0.5 text-xs leading-relaxed text-muted">{t('editor.sceneSub')}</p>
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          {SCENE_PRESETS.map((preset) => {
+            const active = activeScene === preset
+            return (
+              <button
+                key={preset}
+                type="button"
+                data-testid={`preset-${preset}`}
+                aria-pressed={active}
+                onClick={() => onScene(preset)}
+                className={`rounded-xl border px-2 py-2 text-[11px] font-semibold transition ${
+                  active
+                    ? 'border-accent bg-[#f3eadd] text-ink'
+                    : 'border-line bg-white text-muted hover:border-accent/50'
+                }`}
+              >
+                {t(`scene.${preset}`)}
+              </button>
+            )
+          })}
+        </div>
+      </section>
+
       <section className="card p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-serif text-xl">{t('editor.thisPhoto')}</h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="font-serif text-xl">{t('editor.thisPhoto')}</h2>
+              <span className="chip border-line bg-paper text-muted">{t('editor.scopeThis')}</span>
+            </div>
             <p className="mt-0.5 truncate text-xs text-muted" title={photo.fileName}>
               {photo.fileName}
             </p>
@@ -398,7 +432,10 @@ export default function EditorPanel({
       </section>
 
       <section className="card p-5">
-        <h2 className="font-serif text-xl">{t('editor.styleTitle')}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="font-serif text-xl">{t('editor.styleTitle')}</h2>
+          <span className="chip border-line bg-paper text-muted">{t('editor.scopeAll')}</span>
+        </div>
         <p className="mt-0.5 text-xs text-muted">{t('editor.styleSub')}</p>
 
         <div className="mt-4 grid grid-cols-3 gap-2">
@@ -545,7 +582,7 @@ export default function EditorPanel({
           ) : null}
         </div>
 
-        <details className="mt-3 rounded-lg border border-line/70 bg-paper/60 px-3 py-2">
+        <details className="mt-3 rounded-lg border border-line/70 bg-paper/60 px-3 py-2" data-testid="more-options">
           <summary className="cursor-pointer text-xs font-semibold text-ink">{t('editor.moreOptions')}</summary>
           <div className="mt-2">
             {!settings.showBabyAge ? (

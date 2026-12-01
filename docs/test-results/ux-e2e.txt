@@ -1,0 +1,38 @@
+MemoryStamp CR-004 UX acceptance — 2026-12-01T08:17:33.326Z
+Base: http://127.0.0.1:4173/
+Result: 30 PASS / 0 FAIL / 2 NOT_TESTED (total 32)
+
+PASS  UX-001 清空偏好后英文首屏、导入按钮、格式与隐私说明，无强制注册/生日 — lang=en; h1="The days go by fast. Keep them close."
+PASS  UX-002 主按钮、桌面拖拽、取消文件选择保持状态 — picker=true; cancelKeepsState=true; dropEvent=true
+PASS  UX-003 试用 1 张示例进入同一工作台，明确示例身份并可导出有效 JPEG — badge=1; bytes=192028
+PASS  UX-004 试用 3 张示例产生独立记录与可批量导出的 ZIP — count="3 photos· 3 selected"; zip entries=3
+PASS  UX-005 先选宝宝场景再导入时预设生效，且不自动导入真实照片 — {"toggle-show-date":true,"toggle-show-time":false,"toggle-show-location":false,"toggle-show-baby-age":true}
+PASS  UX-006 单张两栏/多张三栏自动切换，已存设置与其余记录不丢失 — singleRail=true; batchRail=1; templateKept=true
+PASS  UX-007 预览与勾选独立，空选择禁用批量导出 — before="3 of 3 selected · JPEG · 25 photos per ZIP" after="2 of 3 selected · JPEG · 25 photos per ZIP" disabled=true
+PASS  UX-008 同名文件独立 ID、排序、相邻切换与清空确认 — thumbs=2; sort=date-desc; confirm=true
+PASS  UX-009 连续切换三场景，四字段符合矩阵且非目标输入不重置 — true,false,false,false / true,false,false,true / true,false,true,false; nicknameKept=true
+PASS  UX-010 3 场景 × 3 模板共 9 组合均可预览，字段与样式独立 — combos=9/9
+PASS  UX-011 同一生日按各自拍摄日期独立计算（年龄日历算法单测回归） — dates=2024-06-15, 2024-05-05, 2024-04-27; unit: tests/babyAge.test.ts
+PASS  UX-012 编辑 A 的日期后 B 与原始 EXIF 不被覆盖 — B manual date=""; B raw="2024:06:15 14:30:00"
+PASS  UX-013 高级折叠、质量/日期格式/输出语言设置保存，默认质量 0.92 — quality=0.92; outputLang=zh-CN→zh-CN
+PASS  UX-014 原图/水印预览可切换且不影响导出，快速切换不显示过期渲染 — originalMode=original; stampedExport=48419B
+PASS  UX-015 中文 UI + 英文输出、英文 UI + 中文输出两种组合独立 — zh-CN/en → en/zh-CN
+PASS  UX-016 导入/编辑期间切换界面语言不刷新、不丢照片与设置 — photos=1→1; lang=zh-CN; count="1 张照片· 已选 1 张"
+PASS  UX-017 GPS 未接受时地点不输出、导出不含 GPS EXIF — gpsTags=0
+PASS  UX-018 无 EXIF、生日晚于拍摄日时明确提示，不伪造日期或年龄 — missingDate=This photo has no capture date in its EXIF. T; futureBirthday=This photo has a calendar date but no time. The stamp shows the date, 
+PASS  UX-019 单张直接 JPEG、尺寸/方向正确、安全时间保留且 GPS 剥离 — 1200×1748; offset=+08:00
+PASS  UX-020 部分选中时 ZIP 只含所选，当前 JPEG 操作独立于批量勾选 — zip entries=2/2; currentName=ux-001_memorystamp.jpg
+PASS  UX-021 100 张既有测试集产生 4 个 ZIP、各 25 张（高清验收仍属 BASE-HIGHRES） — zipLinks=4
+PASS  UX-022 混合损坏/不支持文件时成功者保留、具体失败提示且应用继续可用 — failures="notes.txt — This file type is not supported. Choose JPEG, PNG, HEIC, or HEIF pho"
+PASS  UX-023 导出中防重复触发、可取消、统计真实 — disabledDuringRun=true; progress=1; done=true
+PASS  UX-024 完成态展示结果与链接，可继续编辑或确认后开始新会话 — links=1; actions=1/1
+PASS  UX-025 透明 PNG 与长中英文字段导出不裁切、不乱码，信息条自适应 — output=900×840
+PASS  UX-026 320/390/768/1280px 无页面级横向溢出 — 320:0 390:0 768:0 1280:0
+PASS  UX-027 手机短屏与横屏底部主要操作可触达、无遮挡 — sticky=true; create=true; landscapeOverflow=true
+PASS  UX-028 键盘 Tab 可聚焦主要控件，控件带语义标签、可见焦点与空格切换状态 — focusables=10; ring=10; aria-checked false→true; role=switch; labelledSelects=true
+PASS  UX-029 导入/示例/GPS/导出全过程仅同源请求，不外发敏感内容 — requests=197; external=0; badResponses=0
+PASS  UX-030 根路径资源加载无关键 404（子路径构建由独立命令复核） — badResponses=0
+NOT_TESTED  UX-031 实际 iPhone Safari / Android Chrome 核心流程 — BLOCKED：沙箱无真实设备；不使用模拟视口冒充实机
+NOT_TESTED  UX-032 10 名目标用户 5 秒理解度与 60 秒导出抽测 — NOT_TESTED：未组织用户调研，不伪造样本与成功率
+
+Temp artifacts: C:\Users\Blade\AppData\Local\Temp\memorystamp-ux-e2e-GOKB3M

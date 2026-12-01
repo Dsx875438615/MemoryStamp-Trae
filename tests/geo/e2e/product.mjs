@@ -152,6 +152,8 @@ try {
   })
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true })
   const page = await context.newPage()
+  // Clearing photos now asks for confirmation; accept it to keep reset semantics.
+  page.on('dialog', (dialog) => dialog.accept())
   page.on('request', (request) => allRequests.push(request.url()))
   page.on('pageerror', (error) => pageErrors.push(error.message))
   page.on('worker', (worker) => workerUrls.push(worker.url()))

@@ -5,7 +5,8 @@
 MemoryStamp 是一个面向海外家庭用户的照片纪念工具。它为照片底部增加一条不遮挡主体的纪念信息栏，写入拍摄日期、地点、宝宝年龄、昵称或一句小注记，并导出新的 JPEG / 分组 ZIP。所有照片处理都在浏览器本地完成，不上传、不注册、不付费。
 
 - 线上地址（GitHub Pages）：<https://dsx875438615.github.io/MemoryStamp-Trae/>
-- 界面默认英文，可切换简体中文（`EN / 中` 或 `?lang=zh-CN`）；水印输出默认英文。详见 [CR-002](docs/changes/CR-002-I18N.md)。
+- 界面默认英文，可切换简体中文（`EN / 中` 或 `?lang=zh-CN`）；水印输出默认英文，并可在高级设置独立切换为英文/中文。详见 [CR-002](docs/changes/CR-002-I18N.md)。
+- 首页可直接「试用 1 张 / 3 张示例」，或先选日期水印 / 宝宝成长 / 旅行纪念场景再导入；单张与批量共用同一工作台。详见 [CR-004](docs/changes/CR-004-UX-Optimization.md)。
 - 版本：V1.0.0
 
 ![首页](docs/screenshots/product-home-desktop.png)
@@ -18,7 +19,10 @@ MemoryStamp 是一个面向海外家庭用户的照片纪念工具。它为照�
 
 ## 1. 产品能力（V1.0）
 
-- 单张或最多 100 张批量导入：JPG / JPEG、PNG、HEIC / HEIF。
+- 单张或最多 100 张批量导入：JPG / JPEG、PNG、HEIC / HEIF；首页提供同源内置示例，明确标识为演示数据。
+- 单张为「预览 + 设置」两栏，两张及以上自动切换为「照片列表 + 预览 + 设置」三栏，不重建编辑会话。
+- 场景预设只改显示字段（日期/时间/地点/宝宝年龄），视觉模板只改样式，二者独立；三种模板保持不变。
+- 「下载当前照片 JPEG」与「打包所选照片 ZIP」是两个独立操作，当前照片即使未勾选也可单独导出。
 - 每张照片独立保存日期、时间、地点；全局共享模板、生日、昵称、注记与 JPEG 质量。
 - 离线地点建议：从照片 GPS 本地生成英文附近地点，默认不加载数据，用户主动检测、接受后才进入水印；手工地点始终优先。
 - 三种模板：Minimal White、Warm Diary、Dark Film。
@@ -75,13 +79,24 @@ npm run test:geo:e2e     # 离线 GPS 专项浏览器测试
 npm run context:export   # 生成白名单上下文 ZIP + MANIFEST（输出在 context-export/）
 ```
 
+CR-004 UX 专项（先构建，再跑验收与截图）：
+
+```bash
+npm run build -- --emptyOutDir false
+E2E_BROWSER_CHANNEL=chrome node tests/ux/e2e.mjs
+E2E_BROWSER_CHANNEL=chrome node tests/ux/screenshots.mjs --label=after
+```
+
+结果写入 `docs/test-results/ux-e2e.txt`，截图写入 `docs/screenshots/ux-after-*.png`。
+
 E2E 默认使用 Playwright 自带 Chromium；若本机已安装 Chrome/Edge 而未安装 Playwright 浏览器，可设置 `E2E_BROWSER_CHANNEL=chrome` 或 `msedge` 后再运行测试脚本。子路径构建使用 `VITE_BASE_PATH=MemoryStamp-Trae`（`vite.config.ts` 会自动补首尾斜杠）；若某个 shell 会重写以 `/` 开头的环境变量值，请使用这种裸仓库名写法。
 
 当前结果（2026-12-01 接手复验）：
 
 - 类型检查、文档检查：通过。
-- 单元 / 集成测试：**196 / 196 通过**；双时区各 196 / 196。
-- 产品 E2E：本机 Chrome 通道根路径与 `/MemoryStamp-Trae/` 子路径各 **92 / 92 通过**；历史记录另含 GitHub Pages 线上结果，见 [test-results](docs/test-results)。
+- 单元 / 集成测试：**204 / 204 通过**；双时区（Asia/Shanghai、America/Los_Angeles）各 204 / 204。
+- 产品 E2E：本机 Chrome 通道根路径与 `/MemoryStamp-Trae/` 子路径各 **92 / 92 通过**；离线地理 E2E **26 / 26**。
+- CR-004 UX 验收：**30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-001–030 自动化通过；UX-031 真机、UX-032 用户抽测如实未测），见 [ux-e2e.txt](docs/test-results/ux-e2e.txt)。
 - 线上地址：<https://dsx875438615.github.io/MemoryStamp-Trae/>（线上 E2E 结果见历史日志，本轮未重新部署）。
 - 构建：`npm run build` 通过；主包约 449 KB（gzip 150 KB），HEIC WASM 为懒加载块。
 - 证据：[docs/test-results](docs/test-results)、[docs/TEST_CASES.md](docs/TEST_CASES.md)。
@@ -115,15 +130,17 @@ src/
     decode/             JPEG/PNG 解码（先剥离方向再自行旋转）
     babyAge/            日历年龄算法
     render/             方向矩阵、布局与 Canvas 渲染
-    stamp/              文案、日期来源与英文提示
+    stamp/              文案、日期来源、输出语言与场景预设（presets.ts）
     export/             JPEG 导出、校验、分组 ZIP
     batch/              25 张分组、命名去重、并发队列
-    import/             文件计划、缩略图
-    settings/           仅样式偏好的 localStorage
+    import/             文件计划、缩略图、内置示例（samples.ts）
+    settings/           仅样式偏好（含 outputLang）的 localStorage
   workers/              ZIP Worker
 tests/
   fixtures/             非隐私测试样本（含真实 HEIC）
   e2e/product.mjs       产品级真实浏览器测试
+  ux/e2e.mjs            CR-004 UX-001–032 验收脚本
+  ux/screenshots.mjs    改造前后截图脚本
 docs/                   可行性、测试用例、部署、依赖、截图与结果
 ```
 

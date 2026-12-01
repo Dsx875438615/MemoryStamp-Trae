@@ -8,6 +8,7 @@ import { ClosingCall, HowStrip, PrivacyBand } from '@/app/components/MarketingSe
 import PhotoStrip from '@/app/components/PhotoStrip'
 import EditorPanel from '@/app/components/EditorPanel'
 import ExportPanel from '@/app/components/ExportPanel'
+import SceneStrip from '@/app/components/SceneStrip'
 import type {
   ExportFailure,
   ExportFile,
@@ -32,6 +33,8 @@ import {
   type StampSettings,
   type StampSource,
 } from '@/features/stamp/content'
+import { applyScenePreset, DEFAULT_SCENE, matchScenePreset, type ScenePreset } from '@/features/stamp/presets'
+import { loadSamples, type SampleSpec } from '@/features/import/samples'
 import { loadPreferences, savePreferences, browserStorage } from '@/features/settings/preferences'
 import { exportStampedJpeg, verifyExportedJpeg, type DateWriteMode } from '@/features/export/exportJpeg'
 import { createGroupZip } from '@/features/export/zipExport'
@@ -241,10 +244,13 @@ export default function App() {
   const [photos, setPhotos] = useState<PhotoRecord[]>([])
   const [currentId, setCurrentId] = useState<string | null>(null)
   const [sortMode, setSortMode] = useState<PhotoSortMode>('import')
+  const [pendingPreset, setPendingPreset] = useState<ScenePreset>(DEFAULT_SCENE)
+  const [previewOriginal, setPreviewOriginal] = useState(false)
   const [settings, setSettings] = useState<StampSettings>(() => loadPreferences(browserStorage()))
   const [importState, setImportState] = useState<ImportState>(INITIAL_IMPORT)
   const [exportState, setExportState] = useState<ExportState>(INITIAL_EXPORT)
   const [previewImage, setPreviewImage] = useState<{ id: string; url: string; width: number; height: number } | null>(null)
+  const [originalImage, setOriginalImage] = useState<{ id: string; url: string } | null>(null)
   const [previewBusy, setPreviewBusy] = useState(false)
   const [previewError, setPreviewError] = useState<string | null>(null)
   const [previewFrame, setPreviewFrame] = useState(0)
@@ -256,6 +262,7 @@ export default function App() {
   const previewBitmapRef = useRef<ImageBitmap | null>(null)
   const decodedPhotoIdRef = useRef<string | null>(null)
   const previewUrlRef = useRef<string | null>(null)
+  const originalUrlRef = useRef<string | null>(null)
   const exportUrlsRef = useRef<string[]>([])
   const importingRef = useRef(false)
   const abortRef = useRef<AbortController | null>(null)
@@ -276,6 +283,7 @@ export default function App() {
       geoClientRef.current?.dispose()
       previewBitmapRef.current?.close()
       if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
+      if (originalUrlRef.current) URL.revokeObjectURL(originalUrlRef.current)
       for (const url of exportUrlsRef.current) URL.revokeObjectURL(url)
       for (const photo of photosRef.current) URL.revokeObjectURL(photo.thumbnailUrl)
     }
@@ -325,7 +333,7 @@ export default function App() {
     setPreviewError(null)
 
     decodePhoto(record)
-      .then((decoded) => {
+      .then(async (decoded) => {
         if (cancelled) {
           decoded.bitmap.close()
           return
@@ -335,6 +343,29 @@ export default function App() {
         decodedPhotoIdRef.current = currentId
         setPreviewBusy(false)
         setPreviewFrame((value) => value + 1)
+        // A clean copy for the "original / stamped" toggle. Groups are empty, so
+        // rendering only applies the EXIF orientation — the export is untouched.
+        try {
+          const plain = renderStampedPhoto({
+            bitmap: decoded.bitmap,
+            orientation: record.renderOrientation,
+            groups: [],
+            template: 'minimal-white',
+            maxWidth: 1500,
+          })
+          try {
+            const blob = await canvasToBlob(plain.canvas, 'image/jpeg', 0.9)
+            if (cancelled) return
+            if (originalUrlRef.current) URL.revokeObjectURL(originalUrlRef.current)
+            const url = URL.createObjectURL(blob)
+            originalUrlRef.current = url
+            setOriginalImage({ id: currentId, url })
+          } finally {
+            releaseCanvas(plain.canvas)
+          }
+        } catch {
+          if (!cancelled) setOriginalImage(null)
+        }
       })
       .catch((error) => {
         if (cancelled) return
@@ -396,7 +427,7 @@ export default function App() {
     input.click()
   }, [])
 
-  const handleImport = useCallback(async (files: File[]) => {
+  const handleImport = useCallback(async (files: File[], sampleSpecs?: Array<SampleSpec | undefined>) => {
     if (!files.length || importingRef.current) return
     importingRef.current = true
     const plan = planImport(photosRef.current.length, files)
@@ -423,6 +454,15 @@ export default function App() {
       setImportState((state) => ({ ...state, currentFile: entry.file.name }))
       try {
         const record = await loadPhotoRecord(entry.file, entry.kind)
+        const spec = sampleSpecs?.[index]
+        if (spec) {
+          // Demonstration values for a bundled sample photo. `isSample` keeps the
+          // UI honest: these dates and places are not EXIF or GPS results.
+          record.isSample = true
+          record.editedDate = spec.date
+          record.editedTime = spec.time
+          record.location = { choice: 'manual', manualLabel: spec.place }
+        }
         setPhotos((previous) => [...previous, record])
         setCurrentId((previous) => previous ?? record.id)
       } catch (error) {
@@ -448,6 +488,44 @@ export default function App() {
     },
     [handleImport],
   )
+
+  /** Switch scene: only the four visible-field switches change. */
+  function chooseScene(preset: ScenePreset) {
+    setPendingPreset(preset)
+    setSettings((previous) => applyScenePreset(previous, preset))
+  }
+
+  /** Load bundled examples into the same workspace with clearly labelled demo data. */
+  const handleTrySamples = useCallback(
+    async (count: number, preset: ScenePreset) => {
+      if (importingRef.current) return
+      setPendingPreset(preset)
+      setSettings((previous) => applyScenePreset(previous, preset))
+      try {
+        const loaded = await loadSamples(count, preset)
+        await handleImport(
+          loaded.map((entry) => entry.file),
+          loaded.map((entry) => entry.spec),
+        )
+      } catch (error) {
+        setImportState({
+          active: false,
+          total: 0,
+          done: 0,
+          currentFile: '',
+          failures: [{ fileName: t('app.sampleLoadFailed'), message: errorMessage(error) }],
+        })
+      }
+    },
+    [handleImport, t],
+  )
+
+  /** Clearing loses edits, so it is always confirmed first. */
+  function requestClearAll() {
+    if (!photos.length) return
+    if (typeof window !== 'undefined' && !window.confirm(t('app.clearConfirm'))) return
+    clearAll()
+  }
 
   function updatePhoto(
     patch: Partial<Pick<PhotoRecord, 'editedDate' | 'editedTime'>>,
@@ -664,7 +742,12 @@ export default function App() {
         URL.revokeObjectURL(previewUrlRef.current)
         previewUrlRef.current = null
       }
+      if (originalUrlRef.current) {
+        URL.revokeObjectURL(originalUrlRef.current)
+        originalUrlRef.current = null
+      }
       setPreviewImage(null)
+      setOriginalImage(null)
     }
     clearExportResults()
   }
@@ -685,7 +768,13 @@ export default function App() {
       URL.revokeObjectURL(previewUrlRef.current)
       previewUrlRef.current = null
     }
+    if (originalUrlRef.current) {
+      URL.revokeObjectURL(originalUrlRef.current)
+      originalUrlRef.current = null
+    }
     setPreviewImage(null)
+    setOriginalImage(null)
+    setPreviewOriginal(false)
     setPreviewError(null)
     setPhotos([])
     setCurrentId(null)
@@ -694,6 +783,8 @@ export default function App() {
   }
 
   const selectedPhotos = useMemo(() => photos.filter((photo) => photo.selectedForExport), [photos])
+  const isBatch = photos.length > 1
+  const scenePreset = useMemo(() => matchScenePreset(settings), [settings])
   const applicableSuggestions = useMemo(() => countBatchApplicable(photos), [photos])
   const detectablePhotos = useMemo(
     () => photos.filter((photo) => Boolean(photo.metadata.gps)).length,
@@ -715,15 +806,24 @@ export default function App() {
             ? t('app.needsDate', { count: missingDatePhotos.length })
             : null
 
-  async function handleCreate() {
+  // The current-photo JPEG is independent from the batch selection (UX-R02).
+  const currentDisabledReason =
+    exportState.status === 'running'
+      ? null
+      : !current
+        ? t('app.chooseAtLeastOne')
+        : settings.showDate && !effectiveDateOf(current)
+          ? t('app.needsDate', { count: 1 })
+          : null
+
+  async function handleExport(targets: PhotoRecord[]) {
     if (exportState.status === 'running') return
-    const selected = photos.filter((photo) => photo.selectedForExport)
-    if (!selected.length) return
-    if (settings.showDate && selected.some((photo) => !effectiveDateOf(photo))) return
+    if (!targets.length) return
+    if (settings.showDate && targets.some((photo) => !effectiveDateOf(photo))) return
 
     const snapshot = { ...settings }
-    const names = assignUniqueExportNames(selected.map((photo) => photo.fileName))
-    const items = selected.map((photo, index) => ({ photo, name: names[index] }))
+    const names = assignUniqueExportNames(targets.map((photo) => photo.fileName))
+    const items = targets.map((photo, index) => ({ photo, name: names[index] }))
     const plans = planZipParts(items)
 
     abortRef.current?.abort()
@@ -734,8 +834,8 @@ export default function App() {
     setExportState({
       ...INITIAL_EXPORT,
       status: 'running',
-      total: selected.length,
-      currentFile: selected[0].fileName,
+      total: targets.length,
+      currentFile: targets[0].fileName,
     })
 
     const files: ExportFile[] = []
@@ -831,7 +931,7 @@ export default function App() {
 
       if (successes.length > 0) {
         // PRD §10.3: a single photo is a direct JPEG, not a one-item ZIP.
-        if (selected.length === 1 && successes.length === 1) {
+        if (targets.length === 1 && successes.length === 1) {
           const url = URL.createObjectURL(successes[0].blob)
           exportUrlsRef.current.push(url)
           files.push({ name: successes[0].name, url, bytes: successes[0].blob.size })
@@ -878,12 +978,24 @@ export default function App() {
       failures,
       succeeded,
       failed: failures.length,
-      completed: aborted ? state.completed : selected.length,
+      completed: aborted ? state.completed : targets.length,
     }))
     abortRef.current = null
   }
 
+  /** Batch export: only the photos explicitly ticked for export. */
+  function handleCreate() {
+    void handleExport(photos.filter((photo) => photo.selectedForExport))
+  }
+
+  /** Single export of the current photo, even when it is not ticked (UX-R02). */
+  function handleExportCurrent() {
+    void handleExport(current ? [current] : [])
+  }
+
   const shownPreview = current && previewImage?.id === current.id ? previewImage : null
+  const shownOriginal = current && originalImage?.id === current.id ? originalImage : null
+  const displayImage = previewOriginal && shownOriginal ? shownOriginal : shownPreview
   const allSelected = photos.length > 0 && photos.every((photo) => photo.selectedForExport)
 
   return (
@@ -912,9 +1024,29 @@ export default function App() {
 
       {photos.length === 0 ? (
         <main>
-          <Hero onChoose={openPicker} onFiles={handleImport} busy={importState.active} />
+          <Hero
+            onChoose={openPicker}
+            onFiles={handleImport}
+            onTry={(count) => {
+              void handleTrySamples(count, pendingPreset)
+            }}
+            busy={importState.active}
+          />
+          <div className="mt-16">
+            <SceneStrip
+              pendingPreset={pendingPreset}
+              onScene={chooseScene}
+              onTry={(preset) => {
+                void handleTrySamples(1, preset)
+              }}
+            />
+          </div>
           <div className="mt-20">
-            <ExampleGallery />
+            <ExampleGallery
+              onTry={(count) => {
+                void handleTrySamples(count, pendingPreset)
+              }}
+            />
           </div>
           <div className="mt-20">
             <HowStrip />
@@ -953,7 +1085,7 @@ export default function App() {
               <button
                 type="button"
                 className="btn text-xs text-muted"
-                onClick={clearAll}
+                onClick={requestClearAll}
                 data-testid="clear-all"
               >
                 {t('app.clearAll')}
@@ -961,24 +1093,72 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_390px]">
-            <section className="card order-1 p-4 sm:p-5">
+          <div
+            className={`mt-5 grid gap-5 ${
+              isBatch
+                ? 'xl:grid-cols-[200px_minmax(0,1fr)_400px]'
+                : 'lg:grid-cols-[minmax(0,1fr)_400px]'
+            }`}
+          >
+            {isBatch ? (
+              <aside className="card order-1 p-3 xl:order-none xl:row-span-2" data-testid="photo-rail">
+                <div className="mb-2 flex items-center justify-between">
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+                    {t('app.yourPhotos')}
+                  </h2>
+                  <span className="text-[11px] text-muted">{photos.length}</span>
+                </div>
+                <PhotoStrip
+                  variant="rail"
+                  photos={sortedPhotos}
+                  currentId={currentId}
+                  showDate={settings.showDate}
+                  onSelect={setCurrentId}
+                  onToggle={toggleSelection}
+                />
+              </aside>
+            ) : null}
+
+            <section className={`card p-4 sm:p-5 ${isBatch ? 'order-2 xl:order-none' : 'order-1'}`}>
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <h2 className="font-serif text-xl">{t('app.preview')}</h2>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="font-serif text-xl">{t('app.preview')}</h2>
+                    {current?.isSample ? (
+                      <span className="chip border-sky-200 bg-sky-50 text-sky-700" data-testid="sample-badge">
+                        {t('app.sampleBadge')}
+                      </span>
+                    ) : null}
+                  </div>
                   <p className="truncate text-xs text-muted" data-testid="current-filename">
                     {current?.fileName ?? t('app.noPhotoSelected')}
                     {shownPreview ? ` · ${shownPreview.width} × ${shownPreview.height} px` : ''}
                   </p>
+                  {current?.isSample ? (
+                    <p className="mt-1 text-[11px] leading-relaxed text-muted" data-testid="sample-note">
+                      {t('app.sampleNote')}
+                    </p>
+                  ) : null}
                 </div>
-                <button
-                  type="button"
-                  className="btn text-xs text-muted"
-                  onClick={removeCurrent}
-                  data-testid="remove-photo"
-                >
-                  {t('app.removeThisPhoto')}
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    className="btn text-xs"
+                    data-testid="preview-original-toggle"
+                    aria-pressed={previewOriginal}
+                    onClick={() => setPreviewOriginal((value) => !value)}
+                  >
+                    {previewOriginal ? t('app.previewStamped') : t('app.previewOriginal')}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn text-xs text-muted"
+                    onClick={removeCurrent}
+                    data-testid="remove-photo"
+                  >
+                    {t('app.removeThisPhoto')}
+                  </button>
+                </div>
               </div>
 
               {previewError ? (
@@ -988,11 +1168,12 @@ export default function App() {
               ) : null}
 
               <div className="relative mt-3 flex min-h-[280px] items-center justify-center overflow-hidden rounded-2xl bg-[#efe9df] p-2 sm:min-h-[360px] sm:p-4">
-                {shownPreview ? (
+                {displayImage ? (
                   <img
-                    src={shownPreview.url}
-                    alt={`Preview of ${current?.fileName ?? 'photo'} with its memory stamp`}
+                    src={displayImage.url}
+                    alt={`Preview of ${current?.fileName ?? 'photo'}`}
                     data-testid="preview-image"
+                    data-preview-mode={previewOriginal && shownOriginal ? 'original' : 'stamped'}
                     className={`max-h-[64vh] w-auto max-w-full rounded-md shadow-[0_18px_40px_-24px_rgba(38,34,25,0.6)] transition-opacity ${
                       previewBusy ? 'opacity-50' : 'opacity-100'
                     }`}
@@ -1010,21 +1191,21 @@ export default function App() {
                 ) : null}
               </div>
 
-              <div className="mt-3">
-                <div className="mb-2 flex items-center justify-end gap-2 text-[11px] text-muted">
-                  <label htmlFor="photo-sort">{t('app.sortLabel')}</label>
-                  <select
-                    id="photo-sort"
-                    data-testid="photo-sort"
-                    className="rounded-md border border-line bg-white px-2 py-1 text-[11px] text-ink"
-                    value={sortMode}
-                    onChange={(event) => setSortMode(event.target.value as PhotoSortMode)}
-                  >
-                    <option value="import">{t('app.sortImport')}</option>
-                    <option value="date-asc">{t('app.sortDateAsc')}</option>
-                    <option value="date-desc">{t('app.sortDateDesc')}</option>
-                  </select>
-                </div>
+              <div className="mt-3 mb-2 flex items-center justify-end gap-2 text-[11px] text-muted">
+                <label htmlFor="photo-sort">{t('app.sortLabel')}</label>
+                <select
+                  id="photo-sort"
+                  data-testid="photo-sort"
+                  className="rounded-md border border-line bg-white px-2 py-1 text-[11px] text-ink"
+                  value={sortMode}
+                  onChange={(event) => setSortMode(event.target.value as PhotoSortMode)}
+                >
+                  <option value="import">{t('app.sortImport')}</option>
+                  <option value="date-asc">{t('app.sortDateAsc')}</option>
+                  <option value="date-desc">{t('app.sortDateDesc')}</option>
+                </select>
+              </div>
+              <div className={isBatch ? 'xl:hidden' : ''}>
                 <PhotoStrip
                   photos={sortedPhotos}
                   currentId={currentId}
@@ -1036,7 +1217,7 @@ export default function App() {
               <p className="mt-1 text-[11px] leading-relaxed text-muted">{t('app.photoStripHint')}</p>
             </section>
 
-            <div className="order-2 lg:row-span-2">
+            <div className={isBatch ? 'order-3 xl:order-none' : 'order-2 lg:row-span-2'}>
               {current ? (
                 <EditorPanel
                   photo={current}
@@ -1052,11 +1233,13 @@ export default function App() {
                     void detectPlacesFor(current)
                   }}
                   onResetDate={() => updatePhoto({ editedDate: '', editedTime: '' })}
+                  onScene={chooseScene}
+                  activeScene={scenePreset}
                 />
               ) : null}
             </div>
 
-            <div className="order-3">
+            <div className={isBatch ? 'order-4 xl:order-none xl:col-start-2' : 'order-3'}>
               <ExportPanel
                 state={exportState}
                 selectedCount={selectedPhotos.length}
@@ -1075,6 +1258,11 @@ export default function App() {
                 }}
                 onCancelDetection={cancelPlaceDetection}
                 onApplySuggestions={applyPlaceSuggestions}
+                currentFileName={current?.fileName}
+                currentDisabledReason={currentDisabledReason}
+                onExportCurrent={handleExportCurrent}
+                onContinue={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                onNewTask={requestClearAll}
               />
             </div>
           </div>

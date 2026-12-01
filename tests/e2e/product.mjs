@@ -270,6 +270,8 @@ try {
     acceptDownloads: true,
   })
   const page = await context.newPage()
+  // Clearing photos now asks for confirmation; accept it so reset semantics hold.
+  page.on('dialog', (dialog) => dialog.accept())
   page.on('request', (request) => allRequests.push(request.url()))
   page.on('pageerror', (error) => pageErrors.push(error.message))
   page.on('console', (message) => {
@@ -661,6 +663,7 @@ try {
     acceptDownloads: true,
   })
   const mobile = await mobileContext.newPage()
+  mobile.on('dialog', (dialog) => dialog.accept())
   mobile.on('request', (request) => allRequests.push(request.url()))
   mobile.on('pageerror', (error) => pageErrors.push(`mobile: ${error.message}`))
   await gotoPage(mobile, BASE)

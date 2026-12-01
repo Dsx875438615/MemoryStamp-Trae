@@ -23,10 +23,11 @@ const HERO_SMALL: ExampleCard = {
 interface HeroProps {
   onChoose: () => void
   onFiles: (files: File[]) => void
+  onTry: (count: number) => void
   busy?: boolean
 }
 
-export default function Hero({ onChoose, onFiles, busy }: HeroProps) {
+export default function Hero({ onChoose, onFiles, onTry, busy }: HeroProps) {
   const { t } = useTranslation()
   const [dragging, setDragging] = useState(false)
 
@@ -92,6 +93,28 @@ export default function Hero({ onChoose, onFiles, busy }: HeroProps) {
             </span>
           </div>
           <p className="mt-3 text-xs text-muted">{t('hero.supportedFormats')}</p>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              className="btn text-xs"
+              data-testid="try-one-example"
+              onClick={() => onTry(1)}
+              disabled={busy}
+            >
+              {t('hero.tryOne')}
+            </button>
+            <button
+              type="button"
+              className="btn text-xs"
+              data-testid="try-three-examples"
+              onClick={() => onTry(3)}
+              disabled={busy}
+            >
+              {t('hero.tryThree')}
+            </button>
+          </div>
+          <p className="mt-2 max-w-md text-[11px] leading-relaxed text-muted">{t('hero.sampleNote')}</p>
         </div>
 
         <div className="relative mx-auto w-full max-w-[520px]">

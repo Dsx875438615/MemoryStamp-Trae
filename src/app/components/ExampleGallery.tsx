@@ -82,7 +82,7 @@ export const GALLERY: ExampleCard[] = [
   },
 ]
 
-export default function ExampleGallery() {
+export default function ExampleGallery({ onTry }: { onTry?: (count: number) => void }) {
   const { t } = useTranslation()
 
   return (
@@ -108,6 +108,30 @@ export default function ExampleGallery() {
           />
         ))}
       </div>
+
+      {onTry ? (
+        <>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              className="btn text-sm"
+              data-testid="gallery-try-one"
+              onClick={() => onTry(1)}
+            >
+              {t('hero.tryOne')}
+            </button>
+            <button
+              type="button"
+              className="btn-accent text-sm"
+              data-testid="gallery-try-three"
+              onClick={() => onTry(3)}
+            >
+              {t('hero.tryThree')}
+            </button>
+          </div>
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">{t('hero.sampleNote')}</p>
+        </>
+      ) : null}
     </section>
   )
 }

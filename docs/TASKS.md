@@ -1,7 +1,7 @@
 # MemoryStamp 任务与进展
 
 - 更新日期：2026-12-01
-- 版本：V1.0.0（含 CR-003 GPS 离线地点专项）
+- 版本：V1.0.0（含 CR-003 GPS 离线地点专项、CR-004 产品 UI 与交互优化）
 
 ## 历史基线：原报告已完成（未在本轮重跑）
 
@@ -54,8 +54,8 @@
 |---|---|---|---|---|
 | WF-001 | P0 | CR-001 文档治理合并至真实工作区 | IMPLEMENTED | overlay 21 文件逐文件合并；`npm run docs:check` 通过；提交后由 WORKFLOW_VALIDATION 记录推送 |
 | WF-002 | P1 | 精简上下文导出及自动校验；依赖 WF-001 | VERIFIED | `scripts/context-export.mjs`、`npm run context:export`；白名单 + MANIFEST + 脱敏拒绝；`tests/contextExport.test.ts` 3/3；语义演练 WF-05/06/08/09 仍未测 |
-| I18N-PLAN | P0 | 中英文国际化；CR-002 | RELEASED | 2542870 已发布双语 UI；本轮修正 zh `hero.subhead`、复数插值、隐私文案；`tests/i18n.test.ts` 5/5 |
-| I18N-DICT | P1 | 双语键集 / 空值 / 插值一致性自动校验（I18N-019） | VERIFIED | `tests/i18n.test.ts` 纳入 `npm test`；196/196 通过 |
+| I18N-PLAN | P0 | 中英文国际化；CR-002 | RELEASED | `2542870` 已发布双语 UI；`597d408` 作为 CR-004 前置补齐 I18N-011 输出语言开关并安全保存，24 项全部 VERIFIED；`tests/i18n.test.ts` 5/5、`tests/outputLang.test.ts` 4/4 |
+| I18N-DICT | P1 | 双语键集 / 空值 / 插值一致性自动校验（I18N-019） | VERIFIED | `tests/i18n.test.ts` 纳入 `npm test`；CR-004 新增 `scene` / `hero` / `app` / `editor` / `export` 命名空间后键集仍一致；204/204 通过 |
 | SORT-PHOTOS | P1 | PRD §6.2 照片列表排序（导入 / 日期升降 / 无日期靠后） | VERIFIED | `src/features/import/sortPhotos.ts` + App 选择入口；`tests/sortPhotos.test.ts` 3/3 |
 | TZ-CROSS | P1 | `test:tz` 跨平台命令；Windows 下原 `TZ=...` 语法失败 | VERIFIED | `scripts/run-tz.mjs`；Asia/Shanghai 与 America/Los_Angeles 各 196/196 |
 | GPS-PLAN | P1 | GPS 离线地点识别专项；CR-003 | RELEASED | 全量数据、PoC、集成、26 地理 E2E；GitHub Pages 与 Trae 站点已部署；单测总数现为 196/196 |
@@ -66,7 +66,8 @@
 | BASE-HIGHRES | P0 | 48MP/50MB、100 张高清与内存 | TODO | T025、原 PRD、FEASIBILITY §8；现有批量仅 640×480 |
 | BASE-HEIC | P1 | 分离公网首次下载与解码耗时，优化体验 | TODO | e2e-online.txt 73,311 ms；目标先测后定，不降低原阈值 |
 | BASE-GAP | P0 | 核对并修复 PRD/实现差异：单张直接 JPEG、日期排序、取消流程、偏好和隐私文字、OffsetTimeOriginal | VERIFIED | 用户 2026-12-01 确认按 PRD 执行：单张直接下载 JPEG（多张仍 ZIP）、OffsetTimeOriginal 原样写入；排序、隐私文案已修复；`tests/exifRoundtrip.test.ts`、产品 E2E 根/子路径各 92/92、地理 E2E 26/26 回读验证 |
+| UX-OPT | P0 | CR-004 产品 UI 与交互优化（UX-R01–R06，新增验收 UX-001–032） | VERIFIED | 首页示例与场景卡片、单/批量共享工作台、三栏 rail、原图切换、当前 JPEG 独立导出、清空确认、高级设置层级、移动端 sticky、导出异常与完成态；修复桌面多张时排序控件被隐藏的真实缺陷。UX 自动化 **30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-031 真机、UX-032 用户抽测如实未测）；`docs/test-results/ux-e2e.txt`、`docs/screenshots/ux-baseline-*.png` 与 `ux-after-*.png`；原产品 E2E 92/92、地理 E2E 26/26 回归通过 |
 | BASE-DEPLOY | P0 | Cloudflare 根路径线上、实机与 D001–D010 验收 | TODO | GitHub Pages 已上线；Cloudflare 未实际部署 |
 | BASE-LICENSE | P0 | HEIC WASM 许可与示例素材来源复核 | TODO | DEPENDENCIES / FEASIBILITY §7；正式上线前 |
 
-顺序建议：BASE-GAP 已按 PRD 完成；BASE-MOBILE / GPS-DEVICE / BASE-HIGHRES / BASE-DEPLOY 需真实设备、样本或 Cloudflare 账号，不能由自动化替代。未批准的专项不自动开始开发。任务完成时附实际文件、测试命令/结果、commit（提交后填写或链接）和阻塞；不覆盖旧日志。
+顺序建议：BASE-GAP 已按 PRD 完成；UX-OPT 自动化与文档已验收，但**不关闭**任何历史发布门槛。BASE-MOBILE / GPS-DEVICE / BASE-HIGHRES / BASE-DEPLOY / BASE-LICENSE 需真实设备、样本或 Cloudflare 账号，不能由自动化或「原型已认可」替代；CR-004 的 UX-031 / UX-032 同样保持未测。未批准的专项不自动开始开发。任务完成时附实际文件、测试命令/结果、commit（提交后填写或链接）和阻塞；不覆盖旧日志。

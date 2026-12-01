@@ -19,6 +19,11 @@ interface ExportPanelProps {
   onDetectAll: () => void
   onCancelDetection: () => void
   onApplySuggestions: () => void
+  currentFileName?: string
+  currentDisabledReason: string | null
+  onExportCurrent: () => void
+  onContinue: () => void
+  onNewTask: () => void
 }
 
 export default function ExportPanel({
@@ -37,6 +42,10 @@ export default function ExportPanel({
   onDetectAll,
   onCancelDetection,
   onApplySuggestions,
+  currentDisabledReason,
+  onExportCurrent,
+  onContinue,
+  onNewTask,
 }: ExportPanelProps) {
   const { t } = useTranslation()
   const running = state.status === 'running'
@@ -135,26 +144,60 @@ export default function ExportPanel({
           </div>
         ) : null}
 
-        <button
-          type="button"
-          className="btn-accent mt-4 w-full justify-center py-3 text-base"
-          data-testid="create-button"
-          onClick={onCreate}
-          disabled={Boolean(disabledReason) || running}
-        >
-          {running
-            ? t('export.createRunning', { completed: state.completed, total: state.total })
-            : state.total === 1
-              ? t('export.createOne')
-              : state.total > 1
-                ? t('export.createOther', { count: selectedCount || state.total })
+        {totalCount > 1 ? (
+          <>
+            <button
+              type="button"
+              className="btn mt-4 w-full justify-center py-2.5 text-sm"
+              data-testid="create-current"
+              onClick={onExportCurrent}
+              disabled={Boolean(currentDisabledReason) || running}
+            >
+              {t('export.currentJpeg')}
+            </button>
+            {currentDisabledReason && !running ? (
+              <p className="mt-1 text-[11px] leading-relaxed text-amber-800" data-testid="current-disabled-reason">
+                {currentDisabledReason}
+              </p>
+            ) : null}
+            <button
+              type="button"
+              className="btn-accent mt-3 w-full justify-center py-3 text-base"
+              data-testid="create-button"
+              onClick={onCreate}
+              disabled={Boolean(disabledReason) || running}
+            >
+              {running
+                ? t('export.createRunning', { completed: state.completed, total: state.total })
+                : t('export.createZip', { count: selectedCount })}
+            </button>
+            <p className="mt-1 text-[11px] leading-relaxed text-muted">{t('export.currentHint')}</p>
+            {disabledReason && !running ? (
+              <p className="mt-2 text-xs leading-relaxed text-amber-800" data-testid="export-disabled-reason">
+                {disabledReason}
+              </p>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              className="btn-accent mt-4 w-full justify-center py-3 text-base"
+              data-testid="create-button"
+              onClick={onCreate}
+              disabled={Boolean(disabledReason) || running}
+            >
+              {running
+                ? t('export.createRunning', { completed: state.completed, total: state.total })
                 : t('export.createOne')}
-        </button>
-        {disabledReason && !running ? (
-          <p className="mt-2 text-xs leading-relaxed text-amber-800" data-testid="export-disabled-reason">
-            {disabledReason}
-          </p>
-        ) : null}
+            </button>
+            {disabledReason && !running ? (
+              <p className="mt-2 text-xs leading-relaxed text-amber-800" data-testid="export-disabled-reason">
+                {disabledReason}
+              </p>
+            ) : null}
+          </>
+        )}
 
         {running ? (
           <div className="mt-4" data-testid="export-progress">
@@ -236,6 +279,19 @@ export default function ExportPanel({
               ))}
             </ul>
             <p className="mt-2 text-[11px] leading-relaxed text-muted">{t('export.phoneDownloadHint')}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button type="button" className="btn text-xs" data-testid="export-continue" onClick={onContinue}>
+                {t('export.continueEditing')}
+              </button>
+              <button
+                type="button"
+                className="btn text-xs text-muted"
+                data-testid="export-new-task"
+                onClick={onNewTask}
+              >
+                {t('export.newTask')}
+              </button>
+            </div>
           </div>
         ) : null}
 

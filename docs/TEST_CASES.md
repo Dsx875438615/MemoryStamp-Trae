@@ -1,12 +1,14 @@
 # MemoryStamp 测试用例与执行状态
 
-- 更新日期：2026-12-01
-- 执行环境：Playwright Chromium 159.0.8154.6（desktop + 390×844 手机模拟），Node 24.1.0
-- 单元 / 集成测试：**196 / 196 通过**（双时区各 196 / 196；2026-12-01 接手复验）
-- 产品 E2E：**92 / 92 通过**（本轮本机 Chrome 根路径；历史记录另含子路径与 GitHub Pages 线上）
-- 离线地理专项：单元/数据测试并入 196 项；地理 E2E 本轮复跑结果见 `docs/test-results/geo-e2e.txt`
+- 更新日期：2026-12-01（CR-004 后复核）
+- 执行环境：本机 Chrome 通道（`E2E_BROWSER_CHANNEL=chrome`；Playwright 自带 Chromium 未安装），desktop + 390×844 / 844×390 模拟视口，Node 24.1.0。模拟视口**不等于**真机。
+- 单元 / 集成测试：**204 / 204 通过**（含 `outputLang.test.ts` 4 项；双时区复跑见本轮 HANDOVER）
+- 产品 E2E：**92 / 92 通过**（本轮本机 Chrome 根路径与子路径；线上另列）
+- 离线地理专项：地理 E2E **26 / 26 通过**
+- CR-004 UX 验收：**30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-001–030 自动化通过；UX-031 真机、UX-032 用户抽测如实未测）
 - 线上地址：https://dsx875438615.github.io/MemoryStamp-Trae/
-- 结果文件：[test-results/e2e-latest.txt](test-results/e2e-latest.txt)、[test-results/geo-e2e.txt](test-results/geo-e2e.txt)
+- 结果文件：[test-results/e2e-latest.txt](test-results/e2e-latest.txt)、[test-results/geo-e2e.txt](test-results/geo-e2e.txt)、[test-results/ux-e2e.txt](test-results/ux-e2e.txt)
+- 截图：`docs/screenshots/ux-baseline-*.png`（改造前）与 `ux-after-*.png`（改造后）
 - GPS 专项记录：[GPS_TEST_CASES.md](GPS_TEST_CASES.md)、[GPS_FEASIBILITY.md](GPS_FEASIBILITY.md)、[GPS_DATA_SOURCES.md](GPS_DATA_SOURCES.md)
 
 状态含义：
@@ -61,6 +63,10 @@
 | 内容与提示 | `tests/stampContent.test.ts` | 英文日期、年龄、坐标、空字段、日期来源提示 |
 | EXIF 往返 | `tests/exifRoundtrip.test.ts` | 日期重写、日期-only、无效值、方向 |
 | 模板/布局 | `tests/layout.test.ts` | 换行、字体缩放、空内容 |
+| 输出语言（CR-002 补齐） | `tests/outputLang.test.ts` | 默认英文输出、中文日期/时间/年龄、手工文本与地名不翻译、UI 与输出语言独立 |
+| 场景预设 | `src/features/stamp/presets.ts` + UX E2E | 三预设四开关矩阵、切换不重置手工值、模板独立 |
+| CR-004 UX 矩阵 | `tests/ux/e2e.mjs` | UX-001–032；实测记录写 `docs/test-results/ux-e2e.txt` |
+| CR-004 截图 | `tests/ux/screenshots.mjs` | 英文/中文首页、单张、批量、手机改造前后对照 |
 
 ## 3. 真实浏览器 E2E 场景
 
@@ -85,9 +91,21 @@ npm ci
 npm run typecheck
 npm test
 npm run test:tz
-npm run build
-npm run test:e2e
+npm run build -- --emptyOutDir false    # Windows 工作区避免 Vite 批量删除触发保护
+E2E_BROWSER_CHANNEL=chrome npm run test:e2e
+E2E_BROWSER_CHANNEL=chrome npm run test:geo:e2e
+npm run docs:check
 ```
+
+CR-004 UX 专项（需先构建）：
+
+```bash
+npm run build -- --emptyOutDir false
+E2E_BROWSER_CHANNEL=chrome node tests/ux/e2e.mjs          # 写 docs/test-results/ux-e2e.txt
+E2E_BROWSER_CHANNEL=chrome node tests/ux/screenshots.mjs --label=after
+```
+
+子路径构建用裸仓库名（`VITE_BASE_PATH=MemoryStamp-Trae`）；本工作区 shell 会重写以 `/` 开头的值。
 
 子路径（GitHub Pages）验证：
 
@@ -130,6 +148,7 @@ Android Chrome：
 ## 6. 新增专项验收入口
 
 - 双平台 D001–D010：[PRD §13.4](PRD.md)。
-- 国际化 I18N-001–024：[CR-002](changes/CR-002-I18N.md)；当前未实施，状态见 [TASKS](TASKS.md) 的 I18N-PLAN。
+- 国际化 I18N-001–024：[CR-002](changes/CR-002-I18N.md)；**已批准并 RELEASED**（提交 `2542870`），I18N-011 输出语言于 2026-12-01 作为 CR-004 前置补齐并验收（提交 `597d408`），24 项全部 VERIFIED。
 - 离线 GPS G001–G052：[CR-003](changes/CR-003-GPS-Offline.md)；实际结果见 [GPS_TEST_CASES](GPS_TEST_CASES.md)。
 - 文档治理 WF-01–15：[CR-001](changes/CR-001-AI-Workflow.md)，实际状态见 [WORKFLOW_VALIDATION](WORKFLOW_VALIDATION.md)。
+- 产品 UX-001–032：[CR-004 §5](changes/CR-004-UX-Optimization.md)；自动化 30 项通过，UX-031（真机 iPhone Safari / Android Chrome）与 UX-032（10 名目标用户抽测）**未执行，如实标 NOT_TESTED**，不得以模拟视口或伪造样本替代。
