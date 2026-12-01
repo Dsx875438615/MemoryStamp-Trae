@@ -5,7 +5,7 @@
 | ID | 文件 | 类型 | 决策状态 | 授权边界 | 任务 |
 |---|---|---|---|---|---|
 | CR-001 | [AI-Workflow](CR-001-AI-Workflow.md) | PROCESS/QUALITY | APPROVED | 本轮文档治理；已合并至真实工作区 | WF-001 |
-| CR-002 | [I18N](CR-002-I18N.md) | PRODUCT/TECH/QUALITY | PROPOSED | 双语目标已记录；代码核查为未实施，未批准扩大范围 | I18N-PLAN |
+| CR-002 | [I18N](CR-002-I18N.md) | PRODUCT/TECH/QUALITY | APPROVED | 用户批准 2026-12-01；i18next+react-i18next；默认英文；?lang/URL/localStorage/手动切换 | I18N-PLAN→RELEASED |
 | CR-003 | [GPS-Offline](CR-003-GPS-Offline.md) | PRODUCT/TECH/QUALITY | APPROVED | 用户确认方案；已完成 PoC、集成、回归与部署 | GPS-PLAN |
 
 新 CR 从 CR-004 起查重分配；如实际仓库已有并行 CR，先核对并重新映射，不覆盖。原 PRD 的已批准基线不人为伪造历史 CR 编号。详细模板：[TEMPLATE](TEMPLATE.md)。

@@ -1,5 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
+import '@/i18n/i18n'
 import App from '@/app/App'
 import HowItWorks from '@/pages/HowItWorks'
 import Privacy from '@/pages/Privacy'

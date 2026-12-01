@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { PhotoRecord } from '@/app/types'
 
 interface PhotoStripProps {
@@ -15,6 +16,8 @@ export default function PhotoStrip({
   onSelect,
   onToggle,
 }: PhotoStripProps) {
+  const { t } = useTranslation()
+
   return (
     <div className="relative">
       <div className="flex snap-x gap-2.5 overflow-x-auto pb-2 [scrollbar-width:thin]">
@@ -46,7 +49,7 @@ export default function PhotoStrip({
               </button>
               <button
                 type="button"
-                aria-label={photo.selectedForExport ? 'Exclude from export' : 'Include in export'}
+                aria-label={photo.selectedForExport ? t('photoStrip.excludeExport') : t('photoStrip.includeExport')}
                 aria-pressed={photo.selectedForExport}
                 data-testid={`select-${index}`}
                 onClick={() => onToggle(photo.id)}
@@ -60,7 +63,7 @@ export default function PhotoStrip({
               </button>
               {needsDate ? (
                 <span className="absolute inset-x-1 bottom-1 rounded bg-amber-100/95 px-1 py-0.5 text-center text-[9px] font-semibold text-amber-800">
-                  Needs date
+                  {t('photoStrip.needsDate')}
                 </span>
               ) : null}
             </div>

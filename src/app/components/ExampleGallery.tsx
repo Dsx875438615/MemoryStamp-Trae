@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { TemplateId } from '@/features/render/templates'
 import { TEMPLATES } from '@/features/render/templates'
 
@@ -82,19 +83,18 @@ export const GALLERY: ExampleCard[] = [
 ]
 
 export default function ExampleGallery() {
+  const { t } = useTranslation()
+
   return (
     <section className="mx-auto max-w-6xl px-4 sm:px-6" aria-labelledby="examples-heading">
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-          Made to be kept
+          {t('exampleGallery.eyebrow')}
         </p>
         <h2 id="examples-heading" className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">
-          The little details, kept close.
+          {t('exampleGallery.title')}
         </h2>
-        <p className="mt-3 text-base leading-relaxed text-muted">
-          A date, a place, and a season of growing. Three quiet styles, sized for the
-          photo — never stamped across it.
-        </p>
+        <p className="mt-3 text-base leading-relaxed text-muted">{t('exampleGallery.sub')}</p>
       </div>
 
       <div className="mt-12 grid gap-6 sm:grid-cols-3 sm:gap-5">

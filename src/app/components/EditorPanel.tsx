@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { PhotoRecord } from '@/app/types'
 import type { StampNotice, StampSettings } from '@/features/stamp/content'
 import { DATE_FORMAT_LABELS, type DateFormatId } from '@/features/date/displayDate'
@@ -72,6 +73,31 @@ function FieldLabel({ children, htmlFor }: { children: ReactNode; htmlFor?: stri
   )
 }
 
+function TranslatedNotice({ notice }: { notice: StampNotice }) {
+  const { t } = useTranslation()
+  // Extract optional raw date from invalid_date message so the translated version can interpolate it.
+  let rawValue: string | undefined
+  if (notice.code === 'invalid_date') {
+    const match = notice.message.match(/"([^"]+)"/)
+    rawValue = match?.[1]
+  }
+  const key = `notices.${notice.code}`
+  // useT returns the key when the key is missing — we compare to decide fallback.
+  const translated = t(key, { value: rawValue })
+  const text = translated !== key ? translated : notice.message
+  return (
+    <p
+      className={`rounded-lg border px-3 py-2 text-xs leading-relaxed ${
+        notice.level === 'warning'
+          ? 'border-amber-200 bg-amber-50 text-amber-800'
+          : 'border-line bg-paper text-muted'
+      }`}
+    >
+      {text}
+    </p>
+  )
+}
+
 export default function EditorPanel({
   photo,
   effectiveDate,
@@ -85,6 +111,7 @@ export default function EditorPanel({
   onDetect,
   onResetDate,
 }: EditorPanelProps) {
+  const { t } = useTranslation()
   const [revealGps, setRevealGps] = useState(false)
   const locationInputRef = useRef<HTMLInputElement>(null)
   const metadata = photo.metadata
@@ -103,17 +130,17 @@ export default function EditorPanel({
   const transform = getOrientationTransform(photo.renderOrientation, photo.rawWidth, photo.rawHeight)
   const dateFromCamera = metadata.status === 'valid' && Boolean(metadata.parsedDate)
   const dateState = photo.editedDate
-    ? { label: 'Your date', tone: 'border-sky-200 bg-sky-50 text-sky-700' }
+    ? { label: t('editor.yourDate'), tone: 'border-sky-200 bg-sky-50 text-sky-700' }
     : dateFromCamera
-      ? { label: 'From camera', tone: 'border-emerald-200 bg-emerald-50 text-emerald-700' }
-      : { label: 'Needs a date', tone: 'border-amber-200 bg-amber-50 text-amber-800' }
+      ? { label: t('editor.fromCamera'), tone: 'border-emerald-200 bg-emerald-50 text-emerald-700' }
+      : { label: t('editor.needsDateChip'), tone: 'border-amber-200 bg-amber-50 text-amber-800' }
 
   return (
     <div className="space-y-4">
       <section className="card p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-serif text-xl">This photo</h2>
+            <h2 className="font-serif text-xl">{t('editor.thisPhoto')}</h2>
             <p className="mt-0.5 truncate text-xs text-muted" title={photo.fileName}>
               {photo.fileName}
             </p>
@@ -125,7 +152,7 @@ export default function EditorPanel({
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
           <div>
-            <FieldLabel htmlFor="photo-date">Date on this photo</FieldLabel>
+            <FieldLabel htmlFor="photo-date">{t('editor.dateLabel')}</FieldLabel>
             <input
               id="photo-date"
               type="date"
@@ -138,14 +165,16 @@ export default function EditorPanel({
             />
             <p className="mt-1 text-[11px] leading-relaxed text-muted">
               {photo.editedDate
-                ? 'Using the date you entered.'
+                ? t('editor.dateUsingManual')
                 : dateFromCamera
-                  ? `Camera date: ${metadata.parsedDate}${metadata.parsedTime ? ` ${metadata.parsedTime}` : ''}`
-                  : 'No camera date was found. Add one if you want a date on the stamp.'}
+                  ? t('editor.dateFromCameraPrefix', {
+                      value: `${metadata.parsedDate}${metadata.parsedTime ? ` ${metadata.parsedTime}` : ''}`,
+                    })
+                  : t('editor.dateNoCamera')}
             </p>
           </div>
           <div>
-            <FieldLabel htmlFor="photo-time">Time (optional)</FieldLabel>
+            <FieldLabel htmlFor="photo-time">{t('editor.timeLabel')}</FieldLabel>
             <input
               id="photo-time"
               type="time"
@@ -157,41 +186,37 @@ export default function EditorPanel({
               onChange={(event) => onPhoto({ editedTime: event.target.value })}
             />
             <p className="mt-1 text-[11px] leading-relaxed text-muted">
-              {effectiveTime
-                ? 'Only a real or entered time is used.'
-                : 'No trustworthy time for this photo.'}
+              {effectiveTime ? t('editor.timeReal') : t('editor.timeNone')}
             </p>
           </div>
         </div>
 
         {photo.editedDate || photo.editedTime ? (
           <button type="button" className="btn mt-1 w-full text-xs" onClick={onResetDate}>
-            Use the camera date again
+            {t('editor.useCameraDateAgain')}
           </button>
         ) : null}
 
         <div className="mt-3 rounded-xl border border-line/70 bg-paper/40 p-3">
-          <FieldLabel htmlFor="photo-location">Place (optional)</FieldLabel>
+          <FieldLabel htmlFor="photo-location">{t('editor.placeLabel')}</FieldLabel>
           <input
             id="photo-location"
             ref={locationInputRef}
             className="field"
-            placeholder="Kyoto, Japan"
+            placeholder={t('editor.placePlaceholder')}
             maxLength={120}
             data-testid="location-input"
             value={manualLabel ?? ''}
             onChange={(event) => onLocation(setManualLocation(location, event.target.value))}
           />
-          <p className="mt-1 text-[11px] leading-relaxed text-muted">
-            Type a place yourself, or detect one from this photo&apos;s GPS. Nothing is sent anywhere.
-          </p>
+          <p className="mt-1 text-[11px] leading-relaxed text-muted">{t('editor.placeHint')}</p>
 
           <div className="mt-2" aria-live="polite" data-testid="geo-status">
             {!gps ? (
-              <p className="text-xs leading-relaxed text-muted">No GPS data in this photo. Enter a place manually.</p>
+              <p className="text-xs leading-relaxed text-muted">{t('editor.noGps')}</p>
             ) : location.choice === 'hidden' ? (
               <div>
-                <p className="text-xs leading-relaxed text-muted">Location is hidden for this photo.</p>
+                <p className="text-xs leading-relaxed text-muted">{t('editor.locationHidden')}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {result?.candidate ? (
                     <button
@@ -200,27 +225,27 @@ export default function EditorPanel({
                       data-testid="geo-reset"
                       onClick={() => onLocation(resetLocation(location))}
                     >
-                      Reset to suggestion
+                      {t('editor.resetToSuggestion')}
                     </button>
                   ) : null}
                   <button type="button" className="btn text-xs" data-testid="detect-place" onClick={onDetect}>
-                    Detect nearby places
+                    {t('editor.detectNearby')}
                   </button>
                 </div>
               </div>
             ) : effectiveShown ? (
               <div>
                 <p className="text-xs font-medium text-ink" data-testid="geo-applied">
-                  {manualLabel ? `Using “${manualLabel}”` : `Using nearby place: ${acceptedLabel}`}
+                  {manualLabel
+                    ? t('editor.usingManual', { value: manualLabel })
+                    : t('editor.usingSuggested', { value: acceptedLabel })}
                 </p>
                 <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                  {settings.showLocation
-                    ? 'Location will appear on your exported photo.'
-                    : 'Turn on Location below to show it on the photo.'}
+                  {settings.showLocation ? t('editor.locationShownExport') : t('editor.locationHiddenExport')}
                 </p>
                 {location.choice === 'accepted' ? (
                   <div className="mt-2">
-                    <FieldLabel htmlFor="location-format">Place format</FieldLabel>
+                    <FieldLabel htmlFor="location-format">{t('editor.placeFormat')}</FieldLabel>
                     <select
                       id="location-format"
                       className="field"
@@ -230,9 +255,9 @@ export default function EditorPanel({
                         onSettings({ locationFormat: event.target.value as LocationFormat })
                       }
                     >
-                      <option value="city_country">City, Country</option>
-                      <option value="city_only">City only</option>
-                      <option value="country_only">Country only</option>
+                      <option value="city_country">{t('editor.formatCityCountry')}</option>
+                      <option value="city_only">{t('editor.formatCityOnly')}</option>
+                      <option value="country_only">{t('editor.formatCountryOnly')}</option>
                     </select>
                   </div>
                 ) : null}
@@ -243,7 +268,7 @@ export default function EditorPanel({
                     data-testid="geo-hide"
                     onClick={() => onLocation(hideLocation(location))}
                   >
-                    Hide
+                    {t('editor.hide')}
                   </button>
                   <button
                     type="button"
@@ -251,25 +276,23 @@ export default function EditorPanel({
                     data-testid="geo-reset"
                     onClick={() => onLocation(resetLocation(location))}
                   >
-                    Reset to suggestion
+                    {t('editor.resetToSuggestion')}
                   </button>
                 </div>
               </div>
             ) : result?.status === 'loading' ? (
-              <p className="text-xs leading-relaxed text-muted">Loading offline place data…</p>
+              <p className="text-xs leading-relaxed text-muted">{t('editor.loadingOfflinePlace')}</p>
             ) : result?.status === 'unavailable' || geoAvailability === 'unavailable' ? (
               <div>
-                <p className="text-xs leading-relaxed text-amber-800">
-                  Location data unavailable. You can still enter a place.
-                </p>
+                <p className="text-xs leading-relaxed text-amber-800">{t('editor.locationUnavailable')}</p>
                 <button type="button" className="btn mt-2 text-xs" data-testid="detect-place" onClick={onDetect}>
-                  Retry
+                  {t('editor.retry')}
                 </button>
               </div>
             ) : result?.status === 'suggested' && suggestionLabel ? (
               <div>
                 <p className="text-xs font-medium text-ink" data-testid="geo-suggestion">
-                  Nearby place suggestion: {suggestionLabel}
+                  {t('editor.nearbySuggestion', { value: suggestionLabel })}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <button
@@ -278,7 +301,7 @@ export default function EditorPanel({
                     data-testid="geo-use-suggestion"
                     onClick={() => onLocation(useSuggestion(location))}
                   >
-                    Use suggestion
+                    {t('editor.useSuggestion')}
                   </button>
                   <button
                     type="button"
@@ -286,7 +309,7 @@ export default function EditorPanel({
                     data-testid="geo-edit"
                     onClick={() => locationInputRef.current?.focus()}
                   >
-                    Edit
+                    {t('editor.edit')}
                   </button>
                   <button
                     type="button"
@@ -294,20 +317,18 @@ export default function EditorPanel({
                     data-testid="geo-hide"
                     onClick={() => onLocation(hideLocation(location))}
                   >
-                    Hide
+                    {t('editor.hide')}
                   </button>
                 </div>
-                <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                  This is a nearby place suggestion, not an exact address.
-                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-muted">{t('editor.suggestionNotExact')}</p>
               </div>
             ) : result?.status === 'needs_confirmation' && suggestionLabel ? (
               <div>
                 <p className="text-xs font-medium text-ink" data-testid="geo-suggestion">
-                  We couldn&apos;t confirm the nearby place. Please review.
+                  {t('editor.needReview')}
                 </p>
                 <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                  Closest match: {suggestionLabel}
+                  {t('editor.closestMatch', { value: suggestionLabel })}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <button
@@ -316,7 +337,7 @@ export default function EditorPanel({
                     data-testid="geo-use-suggestion"
                     onClick={() => onLocation(useSuggestion(location))}
                   >
-                    Use this place
+                    {t('editor.useThisPlace')}
                   </button>
                   <button
                     type="button"
@@ -324,7 +345,7 @@ export default function EditorPanel({
                     data-testid="geo-edit"
                     onClick={() => locationInputRef.current?.focus()}
                   >
-                    Edit
+                    {t('editor.edit')}
                   </button>
                   <button
                     type="button"
@@ -332,29 +353,27 @@ export default function EditorPanel({
                     data-testid="geo-hide"
                     onClick={() => onLocation(hideLocation(location))}
                   >
-                    Hide
+                    {t('editor.hide')}
                   </button>
                 </div>
               </div>
             ) : result?.status === 'invalid_gps' ? (
-              <p className="text-xs leading-relaxed text-amber-800">This photo has invalid GPS data.</p>
+              <p className="text-xs leading-relaxed text-amber-800">{t('editor.invalidGps')}</p>
             ) : result?.status === 'missing_gps' ? (
-              <p className="text-xs leading-relaxed text-muted">No GPS data in this photo. Enter a place manually.</p>
+              <p className="text-xs leading-relaxed text-muted">{t('editor.noGps')}</p>
             ) : result?.status === 'no_match' ? (
               <div>
                 <p className="text-xs leading-relaxed text-muted" data-testid="geo-suggestion">
-                  No nearby city found.
-                  {result.candidate?.countryName ? ` Country: ${result.candidate.countryName}.` : ''}
+                  {t('editor.noNearbyCity')}
+                  {result.candidate?.countryName ? ` ${t('editor.countryPrefix', { value: result.candidate.countryName })}` : ''}
                 </p>
                 <button type="button" className="btn mt-2 text-xs" data-testid="detect-place" onClick={onDetect}>
-                  Detect nearby places
+                  {t('editor.detectNearby')}
                 </button>
               </div>
             ) : (
               <div>
-                <p className="text-xs leading-relaxed text-muted">
-                  Detect a nearby place from this photo&apos;s GPS. Data is downloaded once and stays on your device.
-                </p>
+                <p className="text-xs leading-relaxed text-muted">{t('editor.detectIntro')}</p>
                 <button
                   type="button"
                   className="btn mt-2 text-xs"
@@ -362,7 +381,7 @@ export default function EditorPanel({
                   disabled={geoAvailability === 'loading'}
                   onClick={onDetect}
                 >
-                  {geoAvailability === 'loading' ? 'Loading offline place data…' : 'Detect nearby places'}
+                  {geoAvailability === 'loading' ? t('editor.loadingOfflinePlace') : t('editor.detectNearby')}
                 </button>
               </div>
             )}
@@ -372,28 +391,20 @@ export default function EditorPanel({
         {notices.length > 0 ? (
           <div className="mt-4 space-y-2" data-testid="photo-notices">
             {notices.map((notice) => (
-              <p
-                key={notice.code}
-                className={`rounded-lg border px-3 py-2 text-xs leading-relaxed ${
-                  notice.level === 'warning'
-                    ? 'border-amber-200 bg-amber-50 text-amber-800'
-                    : 'border-line bg-paper text-muted'
-                }`}
-              >
-                {notice.message}
-              </p>
+              <TranslatedNotice key={`${notice.code}-${notice.message}`} notice={notice} />
             ))}
           </div>
         ) : null}
       </section>
 
       <section className="card p-5">
-        <h2 className="font-serif text-xl">Style</h2>
-        <p className="mt-0.5 text-xs text-muted">The bar sits below the photo. Nothing is covered.</p>
+        <h2 className="font-serif text-xl">{t('editor.styleTitle')}</h2>
+        <p className="mt-0.5 text-xs text-muted">{t('editor.styleSub')}</p>
 
         <div className="mt-4 grid grid-cols-3 gap-2">
           {TEMPLATE_LIST.map((template) => {
             const active = settings.template === template.id
+            const labelKey = `templateLabels.${template.id}`
             return (
               <button
                 key={template.id}
@@ -412,8 +423,10 @@ export default function EditorPanel({
                   <span className="h-1 w-9 rounded-full" style={{ background: template.primary }} />
                   <span className="h-0.5 w-6 rounded-full" style={{ background: template.secondary }} />
                 </span>
-                <span className="block text-[11px] font-semibold leading-tight text-ink">{template.label}</span>
-                <span className="mt-0.5 block text-[10px] leading-tight text-muted">{template.description}</span>
+                <span className="block text-[11px] font-semibold leading-tight text-ink">{t(labelKey)}</span>
+                <span className="mt-0.5 block text-[10px] leading-tight text-muted">
+                  {t(`${labelKey}-desc`)}
+                </span>
               </button>
             )
           })}
@@ -423,34 +436,34 @@ export default function EditorPanel({
           <Switch
             checked={settings.showDate}
             onChange={(value) => onSettings({ showDate: value })}
-            label="Date"
-            hint="Uses the camera date, or the date you entered."
+            label={t('editor.toggleDate')}
+            hint={t('editor.toggleDateHint')}
             testId="toggle-show-date"
           />
           <Switch
             checked={settings.showTime}
             onChange={(value) => onSettings({ showTime: value })}
-            label="Time"
-            hint={effectiveTime ? 'A trustworthy time is available.' : 'No time will be shown until one exists.'}
+            label={t('editor.toggleTime')}
+            hint={effectiveTime ? t('editor.toggleTimeHintAvailable') : t('editor.toggleTimeHintUnavailable')}
             testId="toggle-show-time"
           />
           <Switch
             checked={settings.showLocation}
             onChange={(value) => onSettings({ showLocation: value })}
-            label="Location"
-            hint="Your chosen place. Nothing is looked up online."
+            label={t('editor.toggleLocation')}
+            hint={t('editor.toggleLocationHint')}
             testId="toggle-show-location"
           />
           <Switch
             checked={settings.showBabyAge}
             onChange={(value) => onSettings({ showBabyAge: value })}
-            label="Baby age"
-            hint="Calculated from the birthday and the photo date."
+            label={t('editor.toggleBabyAge')}
+            hint={t('editor.toggleBabyAgeHint')}
             testId="toggle-show-baby-age"
           />
           {settings.showBabyAge ? (
             <div className="py-2 pl-0">
-              <FieldLabel htmlFor="baby-birthday">Birthday</FieldLabel>
+              <FieldLabel htmlFor="baby-birthday">{t('editor.birthday')}</FieldLabel>
               <input
                 id="baby-birthday"
                 type="date"
@@ -461,7 +474,7 @@ export default function EditorPanel({
               />
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <div>
-                  <FieldLabel htmlFor="age-format">Age style</FieldLabel>
+                  <FieldLabel htmlFor="age-format">{t('editor.ageStyle')}</FieldLabel>
                   <select
                     id="age-format"
                     className="field"
@@ -470,12 +483,12 @@ export default function EditorPanel({
                       onSettings({ ageFormat: event.target.value === 'short' ? 'short' : 'long' })
                     }
                   >
-                    <option value="long">2 Years, 4 Months</option>
-                    <option value="short">2Y 4M</option>
+                    <option value="long">{t('editor.ageLong')}</option>
+                    <option value="short">{t('editor.ageShort')}</option>
                   </select>
                 </div>
                 <div>
-                  <FieldLabel htmlFor="date-format">Date style</FieldLabel>
+                  <FieldLabel htmlFor="date-format">{t('editor.dateStyle')}</FieldLabel>
                   <select
                     id="date-format"
                     className="field"
@@ -495,15 +508,15 @@ export default function EditorPanel({
           <Switch
             checked={settings.showNickname}
             onChange={(value) => onSettings({ showNickname: value })}
-            label="Name"
-            hint="A name or nickname for your little one."
+            label={t('editor.toggleName')}
+            hint={t('editor.toggleNameHint')}
             testId="toggle-show-nickname"
           />
           {settings.showNickname ? (
             <div className="pb-3">
               <input
                 className="field"
-                placeholder="Emma"
+                placeholder={t('editor.nicknamePlaceholder')}
                 maxLength={40}
                 data-testid="nickname-input"
                 value={settings.nickname}
@@ -514,15 +527,15 @@ export default function EditorPanel({
           <Switch
             checked={settings.showNote}
             onChange={(value) => onSettings({ showNote: value })}
-            label="Note"
-            hint="A few words for this moment."
+            label={t('editor.toggleNote')}
+            hint={t('editor.toggleNoteHint')}
             testId="toggle-show-note"
           />
           {settings.showNote ? (
             <div className="pb-3">
               <input
                 className="field"
-                placeholder="First trip to the sea"
+                placeholder={t('editor.notePlaceholder')}
                 maxLength={160}
                 data-testid="note-input"
                 value={settings.customNote}
@@ -533,11 +546,11 @@ export default function EditorPanel({
         </div>
 
         <details className="mt-3 rounded-lg border border-line/70 bg-paper/60 px-3 py-2">
-          <summary className="cursor-pointer text-xs font-semibold text-ink">More options</summary>
+          <summary className="cursor-pointer text-xs font-semibold text-ink">{t('editor.moreOptions')}</summary>
           <div className="mt-2">
             {!settings.showBabyAge ? (
               <div className="mb-3">
-                <FieldLabel htmlFor="date-format-more">Date style</FieldLabel>
+                <FieldLabel htmlFor="date-format-more">{t('editor.dateStyle')}</FieldLabel>
                 <select
                   id="date-format-more"
                   className="field"
@@ -555,19 +568,15 @@ export default function EditorPanel({
             <Switch
               checked={settings.timeFormat === '12h'}
               onChange={(value) => onSettings({ timeFormat: value ? '12h' : '24h' })}
-              label="12-hour time"
-              hint="Turn off for 24-hour time."
+              label={t('editor.toggle12h')}
+              hint={t('editor.toggle12hHint')}
               testId="toggle-time-format"
             />
             <Switch
               checked={settings.showCoordinates}
               onChange={(value) => onSettings({ showCoordinates: value })}
-              label="Exact GPS coordinates"
-              hint={
-                photo.metadata.gps
-                  ? 'Off by default. Coordinates are printed only when you turn this on.'
-                  : 'This photo has no GPS coordinates.'
-              }
+              label={t('editor.toggleGps')}
+              hint={photo.metadata.gps ? t('editor.toggleGpsHintOn') : t('editor.toggleGpsHintNone')}
               testId="toggle-show-coordinates"
             />
           </div>
@@ -575,53 +584,49 @@ export default function EditorPanel({
       </section>
 
       <details className="card px-5 py-3" data-testid="advanced-info">
-        <summary className="cursor-pointer text-sm font-semibold text-ink">
-          Photo details &amp; EXIF
-        </summary>
+        <summary className="cursor-pointer text-sm font-semibold text-ink">{t('editor.advancedInfo')}</summary>
         <dl className="mt-3 space-y-0 text-sm">
-          <Row label="File">{photo.fileName}</Row>
-          <Row label="Type">
+          <Row label={t('editor.rowFile')}>{photo.fileName}</Row>
+          <Row label={t('editor.rowType')}>
             {photo.kind.toUpperCase()} · {formatBytes(photo.size)}
           </Row>
-          <Row label="Decoded">
+          <Row label={t('editor.rowDecoded')}>
             <span data-testid="decoded-size">
               {photo.rawWidth} × {photo.rawHeight} px
             </span>
           </Row>
-          <Row label="Orientation">
+          <Row label={t('editor.rowOrientation')}>
             {orientationLabel(photo.renderOrientation)}
-            {transform.swapAxes
-              ? ` · upright ${transform.outputWidth} × ${transform.outputHeight} px`
-              : ''}
+            {transform.swapAxes ? ` · upright ${transform.outputWidth} × ${transform.outputHeight} px` : ''}
           </Row>
-          <Row label="DateTimeOriginal">
+          <Row label={t('editor.rowDateTimeOriginal')}>
             {metadata.rawDateTimeOriginal ? (
               <span className="font-mono text-[12px]" data-testid="raw-datetime">
                 {metadata.rawDateTimeOriginal}
               </span>
             ) : (
-              <span className="text-muted">Not provided — no date was invented</span>
+              <span className="text-muted">{t('editor.rowNotProvided')}</span>
             )}
           </Row>
-          <Row label="Offset">
-            {metadata.rawOffsetTimeOriginal ?? <span className="text-muted">Not provided</span>}
+          <Row label={t('editor.rowOffset')}>
+            {metadata.rawOffsetTimeOriginal ?? <span className="text-muted">{t('editor.rowNotProvidedShort')}</span>}
           </Row>
-          <Row label="Camera">
+          <Row label={t('editor.rowCamera')}>
             {[metadata.cameraMake, metadata.cameraModel].filter(Boolean).join(' ') || (
-              <span className="text-muted">Not provided</span>
+              <span className="text-muted">{t('editor.rowNotProvidedShort')}</span>
             )}
           </Row>
-          <Row label="GPS">
+          <Row label={t('editor.rowGps')}>
             {metadata.gps ? (
               <span>
-                <span className="text-muted">Present · hidden by default</span>
+                <span className="text-muted">{t('editor.rowGpsPresent')}</span>
                 <button
                   type="button"
                   className="ml-2 rounded border border-line px-2 py-0.5 text-[11px] font-medium hover:border-accent/60"
                   data-testid="gps-reveal"
                   onClick={() => setRevealGps((value) => !value)}
                 >
-                  {revealGps ? 'Hide' : 'Show'}
+                  {revealGps ? t('editor.rowGpsHide') : t('editor.rowGpsShow')}
                 </button>
                 {revealGps ? (
                   <span className="mt-1 block font-mono text-[12px]" data-testid="gps-value">
@@ -630,14 +635,17 @@ export default function EditorPanel({
                 ) : null}
               </span>
             ) : (
-              <span className="text-muted">None</span>
+              <span className="text-muted">{t('editor.rowGpsNone')}</span>
             )}
           </Row>
-          {photo.decoder ? <Row label="HEIC decoder">{photo.decoder === 'wasm' ? 'Browser WASM' : 'Built-in browser decoder'}</Row> : null}
+          {photo.decoder ? (
+            <Row label={t('editor.rowHeicDecoder')}>
+              {photo.decoder === 'wasm' ? t('editor.rowHeicWasm') : t('editor.rowHeicNative')}
+            </Row>
+          ) : null}
         </dl>
         <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-[11px] leading-relaxed text-muted">
-          File modified time and dates in filenames are never treated as capture dates. GPS
-          stays in this tab and is removed from every export unless you explicitly print it.
+          {t('editor.exifDisclaimer')}
         </p>
       </details>
     </div>

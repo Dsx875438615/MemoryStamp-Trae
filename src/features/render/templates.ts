@@ -21,7 +21,7 @@ export const TEMPLATES: Record<TemplateId, TemplateStyle> = {
     primary: '#2b2b2b',
     secondary: '#8b8b8b',
     divider: '#ececec',
-    fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif',
+    fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif',
     letterSpacing: 0.2,
   },
   'warm-diary': {
@@ -32,7 +32,7 @@ export const TEMPLATES: Record<TemplateId, TemplateStyle> = {
     primary: '#57402c',
     secondary: '#a08a73',
     divider: '#e8d9c4',
-    fontFamily: 'Georgia, "Iowan Old Style", "Times New Roman", serif',
+    fontFamily: 'Georgia, "Iowan Old Style", "Times New Roman", "PingFang SC", "Songti SC", "Microsoft YaHei", "Noto Serif CJK SC", serif',
     letterSpacing: 0.3,
   },
   'dark-film': {
@@ -43,7 +43,7 @@ export const TEMPLATES: Record<TemplateId, TemplateStyle> = {
     primary: '#f4f1ea',
     secondary: '#a39c90',
     divider: '#333333',
-    fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif',
+    fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif',
     letterSpacing: 0.6,
   },
 }

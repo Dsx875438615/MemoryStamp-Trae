@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { GALLERY, StampedExample, type ExampleCard } from '@/app/components/ExampleGallery'
 
 const HERO_MAIN: ExampleCard = {
@@ -26,6 +27,7 @@ interface HeroProps {
 }
 
 export default function Hero({ onChoose, onFiles, busy }: HeroProps) {
+  const { t } = useTranslation()
   const [dragging, setDragging] = useState(false)
 
   return (
@@ -47,15 +49,14 @@ export default function Hero({ onChoose, onFiles, busy }: HeroProps) {
         <div className="relative z-10">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            For the photos you keep
+            {t('hero.badge')}
           </p>
           <h1 className="mt-5 font-serif text-[40px] leading-[1.05] tracking-tight text-ink sm:text-[54px] lg:text-[60px]">
-            The days go by fast.
-            <span className="block text-accent">Keep them close.</span>
+            {t('hero.headline1')}
+            <span className="block text-accent">{t('hero.headline2')}</span>
           </h1>
           <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-muted sm:text-lg">
-            Add the date, the place, and how your little one grew — right on the photo.
-            Free, no sign-up, and everything stays in your browser.
+            {t('hero.subhead')}
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -66,7 +67,7 @@ export default function Hero({ onChoose, onFiles, busy }: HeroProps) {
               onClick={onChoose}
               disabled={busy}
             >
-              {busy ? 'Opening photos…' : 'Choose Photos'}
+              {busy ? t('hero.opening') : t('hero.choose')}
               <span aria-hidden className="transition group-hover:translate-x-0.5">
                 →
               </span>
@@ -75,24 +76,22 @@ export default function Hero({ onChoose, onFiles, busy }: HeroProps) {
               href={`${import.meta.env.BASE_URL}how-it-works/`}
               className="inline-flex items-center justify-center rounded-full border border-line bg-white/60 px-5 py-3 text-sm font-medium text-ink transition hover:border-accent/50 hover:bg-white"
             >
-              See how it works
+              {t('hero.seeHow')}
             </a>
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-muted">
             <span className="inline-flex items-center gap-1.5">
-              <span className="text-sage">✓</span> Free
+              <span className="text-sage">✓</span> {t('hero.bulletFree')}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="text-sage">✓</span> No sign-up
+              <span className="text-sage">✓</span> {t('hero.bulletNoSignup')}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="text-sage">✓</span> Photos stay on your device
+              <span className="text-sage">✓</span> {t('hero.bulletPrivate')}
             </span>
           </div>
-          <p className="mt-3 text-xs text-muted">
-            JPG, PNG &amp; HEIC · Up to 100 photos at once · or drop them here
-          </p>
+          <p className="mt-3 text-xs text-muted">{t('hero.supportedFormats')}</p>
         </div>
 
         <div className="relative mx-auto w-full max-w-[520px]">

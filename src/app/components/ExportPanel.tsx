@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { ExportState } from '@/app/types'
 import type { GeoBatchState } from '@/features/geo/types'
 import { formatBytes } from '@/utils/fileRules'
@@ -37,6 +38,7 @@ export default function ExportPanel({
   onCancelDetection,
   onApplySuggestions,
 }: ExportPanelProps) {
+  const { t } = useTranslation()
   const running = state.status === 'running'
   const percent = state.total > 0 ? Math.round((state.completed / state.total) * 100) : 0
   const parts = state.parts
@@ -47,16 +49,14 @@ export default function ExportPanel({
       <div className="border-b border-line/70 bg-[#fbf8f2] px-5 py-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 id="export-heading" className="font-serif text-xl">
-              Create your photos
-            </h2>
+            <h2 id="export-heading" className="font-serif text-xl">{t('export.title')}</h2>
             <p className="mt-1 text-xs text-muted" data-testid="export-summary">
-              {selectedCount} of {totalCount} selected · JPEG · 25 photos per ZIP
+              {t('export.summary', { selected: selectedCount, total: totalCount })}
             </p>
           </div>
           {missingDates > 0 ? (
             <span className="chip border-amber-200 bg-amber-50 text-amber-800" data-testid="needs-date-count">
-              {missingDates} need a date
+              {t('export.needDate', { count: missingDates })}
             </span>
           ) : null}
         </div>
@@ -65,11 +65,9 @@ export default function ExportPanel({
       <div className="px-5 py-4">
         <div className="flex items-center justify-between gap-3">
           <label htmlFor="quality" className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
-            JPEG quality
+            {t('export.jpegQuality')}
           </label>
-          <span className="text-xs font-medium text-ink" data-testid="quality-value">
-            {quality.toFixed(2)}
-          </span>
+          <span className="text-xs font-medium text-ink" data-testid="quality-value">{quality.toFixed(2)}</span>
         </div>
         <input
           id="quality"
@@ -82,30 +80,30 @@ export default function ExportPanel({
           onChange={(event) => onQuality(Number(event.target.value))}
           className="mt-2 w-full accent-[#a96b4f]"
         />
-        <p className="mt-1 text-[11px] leading-relaxed text-muted">
-          Higher quality means larger files. Exports are re-encoded JPEGs, not lossless copies.
-        </p>
+        <p className="mt-1 text-[11px] leading-relaxed text-muted">{t('export.qualityHint')}</p>
 
         {detectablePhotos > 0 ? (
           <div className="mt-4 rounded-xl border border-line/70 bg-paper/40 p-3" data-testid="geo-batch">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">Location suggestions</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+              {t('export.locationSuggestions')}
+            </p>
             <p className="mt-1 text-xs leading-relaxed text-ink" data-testid="geo-batch-summary">
               {geoBatch.status === 'error'
-                ? 'Location data unavailable. You can still export without place suggestions.'
+                ? t('export.geoError')
                 : geoBatch.status === 'loading'
-                  ? 'Loading offline place data…'
+                  ? t('export.geoLoading')
                   : geoBatch.status === 'running'
-                    ? `Location suggestions: ${geoBatch.done} / ${geoBatch.total}`
+                    ? t('export.geoRunning', { done: geoBatch.done, total: geoBatch.total })
                     : geoBatch.status === 'done'
-                      ? `Location suggestions: ${geoBatch.suggested} / ${geoBatch.total}`
-                      : `${detectablePhotos} photo${detectablePhotos === 1 ? '' : 's'} have GPS. Detect places once, then accept only the ones you want.`}
+                      ? t('export.geoDone', { suggested: geoBatch.suggested, total: geoBatch.total })
+                      : t('export.geoAvailable', { count: detectablePhotos })}
             </p>
             {geoBatch.status === 'running' || geoBatch.status === 'done' ? (
               <p className="mt-1 text-[11px] leading-relaxed text-muted" data-testid="geo-batch-breakdown">
-                {geoBatch.suggested} suggested
-                {geoBatch.needsConfirmation ? ` · ${geoBatch.needsConfirmation} need review` : ''}
-                {geoBatch.noMatch ? ` · ${geoBatch.noMatch} no nearby city` : ''}
-                {geoBatch.failed ? ` · ${geoBatch.failed} failed` : ''}
+                {t('export.geoSuggested', { count: geoBatch.suggested })}
+                {geoBatch.needsConfirmation ? ` · ${t('export.geoNeedReview', { count: geoBatch.needsConfirmation })}` : ''}
+                {geoBatch.noMatch ? ` · ${t('export.geoNoCity', { count: geoBatch.noMatch })}` : ''}
+                {geoBatch.failed ? ` · ${t('export.geoFailed', { count: geoBatch.failed })}` : ''}
               </p>
             ) : null}
             <div className="mt-2 flex flex-wrap gap-2">
@@ -116,11 +114,11 @@ export default function ExportPanel({
                 disabled={geoBusy || running}
                 onClick={onDetectAll}
               >
-                {geoBatch.status === 'done' ? 'Detect again' : 'Detect places'}
+                {geoBatch.status === 'done' ? t('export.detectAgain') : t('export.detectPlaces')}
               </button>
               {geoBusy ? (
                 <button type="button" className="btn text-xs text-muted" onClick={onCancelDetection}>
-                  Cancel
+                  {t('export.cancel')}
                 </button>
               ) : null}
               <button
@@ -130,13 +128,10 @@ export default function ExportPanel({
                 disabled={applicableSuggestions === 0 || geoBusy || running}
                 onClick={onApplySuggestions}
               >
-                Apply suggestions ({applicableSuggestions})
+                {t('export.applySuggestions', { count: applicableSuggestions })}
               </button>
             </div>
-            <p className="mt-1 text-[11px] leading-relaxed text-muted">
-              Apply suggestions only fills selected photos that are still unset and confirmed-safe. Photos you typed
-              or hid are never overwritten.
-            </p>
+            <p className="mt-1 text-[11px] leading-relaxed text-muted">{t('export.applyHint')}</p>
           </div>
         ) : null}
 
@@ -147,7 +142,13 @@ export default function ExportPanel({
           onClick={onCreate}
           disabled={Boolean(disabledReason) || running}
         >
-          {running ? `Creating ${state.completed} of ${state.total}…` : `Create ${selectedCount || ''} photo${selectedCount === 1 ? '' : 's'}`}
+          {running
+            ? t('export.createRunning', { completed: state.completed, total: state.total })
+            : state.total === 1
+              ? t('export.createOne')
+              : state.total > 1
+                ? t('export.createOther', { count: selectedCount || state.total })
+                : t('export.createOne')}
         </button>
         {disabledReason && !running ? (
           <p className="mt-2 text-xs leading-relaxed text-amber-800" data-testid="export-disabled-reason">
@@ -159,7 +160,7 @@ export default function ExportPanel({
           <div className="mt-4" data-testid="export-progress">
             <div className="flex items-center justify-between text-xs text-muted">
               <span className="truncate pr-3" data-testid="export-current-file">
-                {state.currentFile || 'Preparing…'}
+                {state.currentFile || t('export.preparing')}
               </span>
               <span className="shrink-0 font-medium text-ink">{percent}%</span>
             </div>
@@ -171,11 +172,11 @@ export default function ExportPanel({
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] text-muted">
               <span data-testid="export-stats">
-                {state.completed} of {state.total} · {state.succeeded} created
-                {state.failed ? ` · ${state.failed} failed` : ''}
+                {t('export.exportedOf', { completed: state.completed, total: state.total, succeeded: state.succeeded })}
+                {state.failed ? ` · ${t('export.failedOf', { count: state.failed })}` : ''}
               </span>
               <button type="button" className="underline underline-offset-2 hover:text-ink" onClick={onCancel}>
-                Cancel
+                {t('export.cancel')}
               </button>
             </div>
           </div>
@@ -186,9 +187,9 @@ export default function ExportPanel({
             <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
               {state.succeeded === state.total
                 ? state.total === 1
-                  ? 'Your photo is ready.'
-                  : `All ${state.total} photos are ready.`
-                : `${state.succeeded} of ${state.total} photos are ready.`}
+                  ? t('export.allReady_one')
+                  : t('export.allReady_other', { count: state.total })
+                : t('export.partialReady', { succeeded: state.succeeded, total: state.total })}
             </p>
             <ul className="mt-3 space-y-2">
               {parts.map((part, index) => (
@@ -208,27 +209,23 @@ export default function ExportPanel({
                     data-testid={`zip-link-${index + 1}`}
                     className="btn px-3 py-1.5 text-xs"
                   >
-                    Download
+                    {t('export.download')}
                   </a>
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-[11px] leading-relaxed text-muted">
-              On phones, download each ZIP separately if the browser blocks multiple files.
-            </p>
+            <p className="mt-2 text-[11px] leading-relaxed text-muted">{t('export.phoneDownloadHint')}</p>
           </div>
         ) : null}
 
         {state.status === 'canceled' ? (
-          <p className="mt-4 rounded-lg border border-line bg-paper px-3 py-2 text-sm text-muted">
-            Export canceled. Any finished ZIP files above are still available.
-          </p>
+          <p className="mt-4 rounded-lg border border-line bg-paper px-3 py-2 text-sm text-muted">{t('export.canceled')}</p>
         ) : null}
 
         {state.failures.length > 0 ? (
           <div className="mt-4" data-testid="export-failures">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-red-700">
-              Could not create {state.failures.length} photo{state.failures.length === 1 ? '' : 's'}
+              {t('export.couldNotCreate', { count: state.failures.length })}
             </p>
             <ul className="mt-2 space-y-1">
               {state.failures.map((failure) => (
@@ -241,8 +238,7 @@ export default function ExportPanel({
         ) : null}
 
         <p className="mt-4 border-t border-line/70 pt-3 text-[11px] leading-relaxed text-muted">
-          Every export is checked before it is packed: the date is re-read, orientation is
-          reset, and GPS and camera details are left out.
+          {t('export.checkNote')}
         </p>
       </div>
     </section>

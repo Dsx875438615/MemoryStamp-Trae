@@ -1,35 +1,33 @@
+import { useTranslation } from 'react-i18next'
 import SiteHeader from '@/app/components/SiteHeader'
 import SiteFooter from '@/app/components/SiteFooter'
 
 const BASE = import.meta.env.BASE_URL
 
 export default function Privacy() {
+  const { t } = useTranslation()
+
   return (
     <div className="min-h-screen">
       <SiteHeader />
       <main>
         <section className="mx-auto max-w-4xl px-4 pb-8 pt-14 sm:px-6 sm:pt-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Privacy</p>
-          <h1 className="mt-4 font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl">
-            Your photos never leave your device.
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            MemoryStamp is a static website. There is no photo server, no account system and no
-            analytics script. Everything you see here happens inside your browser tab.
-          </p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{t('privacy.eyebrow')}</p>
+          <h1 className="mt-4 font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl">{t('privacy.title')}</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{t('privacy.sub')}</p>
         </section>
 
         <section className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="card p-6">
-              <h2 className="font-serif text-xl">Stays on your device</h2>
+              <h2 className="font-serif text-xl">{t('privacy.staysDeviceTitle')}</h2>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
                 {[
-                  'The photo bytes you choose',
-                  'EXIF capture dates and camera details',
-                  'GPS coordinates, if present',
-                  'Your typed places, names and notes',
-                  'The stamped preview and exported files',
+                  t('privacy.devicePhotoBytes'),
+                  t('privacy.deviceExif'),
+                  t('privacy.deviceGps'),
+                  t('privacy.deviceTyped'),
+                  t('privacy.deviceStamped'),
                 ].map((item) => (
                   <li key={item} className="flex gap-2.5">
                     <span className="text-sage">✓</span>
@@ -39,13 +37,13 @@ export default function Privacy() {
               </ul>
             </div>
             <div className="card p-6">
-              <h2 className="font-serif text-xl">What the page downloads</h2>
+              <h2 className="font-serif text-xl">{t('privacy.downloadsTitle')}</h2>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
                 {[
-                  'The HTML, CSS and JavaScript of this site',
-                  'The example photos shown on the home page',
-                  'A small HEIC decoder, only if you open a HEIC photo and your browser cannot decode it natively',
-                  'A public place-name dataset, only after you tap “Detect nearby places”',
+                  t('privacy.downloadHtml'),
+                  t('privacy.downloadExamples'),
+                  t('privacy.downloadHeic'),
+                  t('privacy.downloadGeo'),
                 ].map((item) => (
                   <li key={item} className="flex gap-2.5">
                     <span className="text-sage">✓</span>
@@ -53,25 +51,22 @@ export default function Privacy() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 rounded-lg bg-paper px-3 py-2 text-xs leading-relaxed text-muted">
-                These are ordinary static files from the same site. No photo data is included
-                in those requests.
-              </p>
+              <p className="mt-4 rounded-lg bg-paper px-3 py-2 text-xs leading-relaxed text-muted">{t('privacy.downloadsNote')}</p>
             </div>
           </div>
         </section>
 
         <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
           <div className="rounded-[28px] border border-line/70 bg-white/60 p-6 sm:p-9">
-            <h2 className="font-serif text-2xl sm:text-3xl">What we do not do</h2>
+            <h2 className="font-serif text-2xl sm:text-3xl">{t('privacy.notDoTitle')}</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {[
-                ['No photo uploads', 'There is no endpoint that accepts image bytes.'],
-                ['No accounts', 'We do not ask for an email, name or password.'],
-                ['No analytics', 'No third-party tracking pixels or session recording.'],
-                ['No advertising', 'No ad network is loaded.'],
-                ['No cookies for tracking', 'Only local style preferences are stored.'],
-                ['No cloud storage', 'Closing the tab removes your photos from the page.'],
+                [t('privacy.notUploadTitle'), t('privacy.notUploadBody')],
+                [t('privacy.notAccountsTitle'), t('privacy.notAccountsBody')],
+                [t('privacy.notAnalyticsTitle'), t('privacy.notAnalyticsBody')],
+                [t('privacy.notAdsTitle'), t('privacy.notAdsBody')],
+                [t('privacy.notCookiesTitle'), t('privacy.notCookiesBody')],
+                [t('privacy.notCloudTitle'), t('privacy.notCloudBody')],
               ].map(([title, body]) => (
                 <div key={title} className="flex gap-3">
                   <span className="mt-0.5 text-accent">—</span>
@@ -86,31 +81,17 @@ export default function Privacy() {
         </section>
 
         <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-          <h2 className="font-serif text-2xl sm:text-3xl">Saved preferences</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            Your template, toggles, birthday, name, note and JPEG quality are saved in this
-            browser’s local storage so the next visit feels familiar. Photos are not saved there.
-            You can remove the preferences at any time by clearing site data in your browser.
-          </p>
-          <h2 className="mt-8 font-serif text-2xl sm:text-3xl">Exported files</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            Exports are new JPEG files created on your device. GPS and camera identifiers are
-            removed by default. A complete, trustworthy capture date can be written back into the
-            new file so it still sorts correctly in photo apps. The original file is never changed.
-          </p>
-          <h2 className="mt-8 font-serif text-2xl sm:text-3xl">Questions about privacy</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            This project deliberately has no contact form and no server that receives personal
-            data. If you are auditing the code, the full source and the browser tests are part of
-            the project repository.
-          </p>
+          <h2 className="font-serif text-2xl sm:text-3xl">{t('privacy.savedPrefsTitle')}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted">{t('privacy.savedPrefsBody')}</p>
+          <h2 className="mt-8 font-serif text-2xl sm:text-3xl">{t('privacy.exportedFilesTitle')}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted">{t('privacy.exportedFilesBody')}</p>
+          <h2 className="mt-8 font-serif text-2xl sm:text-3xl">{t('privacy.questionsTitle')}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted">{t('privacy.questionsBody')}</p>
         </section>
 
         <section className="mx-auto max-w-3xl px-4 pb-8 pt-6 text-center sm:px-6">
-          <a href={BASE} className="btn-accent px-6 py-3 text-base">
-            Choose Photos
-          </a>
-          <p className="mt-3 text-xs text-muted">Free · No sign-up · Photos stay on your device</p>
+          <a href={BASE} className="btn-accent px-6 py-3 text-base">{t('hero.choose')}</a>
+          <p className="mt-3 text-xs text-muted">{t('closingCall.foot')}</p>
         </section>
       </main>
       <SiteFooter />

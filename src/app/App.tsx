@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import SiteHeader from '@/app/components/SiteHeader'
 import SiteFooter from '@/app/components/SiteFooter'
 import Hero from '@/app/components/Hero'
@@ -184,6 +185,7 @@ function ImportBanner({
   state: ImportState
   onDismiss: () => void
 }) {
+  const { t } = useTranslation()
   const percent = state.total > 0 ? Math.round((state.done / state.total) * 100) : 0
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6">
@@ -193,10 +195,10 @@ function ImportBanner({
             <div className="flex items-center justify-between gap-3 text-sm">
               <span className="min-w-0 truncate text-ink" data-testid="import-current">
                 {state.done >= state.total && state.total > 0
-                  ? 'Finishing up…'
+                  ? t('app.importFinishing')
                   : state.currentFile
-                    ? `Reading ${state.currentFile}`
-                    : 'Reading photos…'}
+                    ? t('app.importReading', { fileName: state.currentFile })
+                    : t('app.importReadingGeneric')}
               </span>
               <span className="shrink-0 text-xs font-medium text-muted">
                 {state.done} / {state.total}
@@ -209,10 +211,10 @@ function ImportBanner({
         ) : (
           <div className="flex items-start justify-between gap-3">
             <p className="text-sm text-ink">
-              {state.failures.length} file{state.failures.length === 1 ? '' : 's'} could not be added.
+              {t('app.importFailures', { count: state.failures.length })}
             </p>
             <button type="button" className="text-xs text-muted underline underline-offset-2" onClick={onDismiss}>
-              Dismiss
+              {t('app.dismiss')}
             </button>
           </div>
         )}
@@ -232,6 +234,7 @@ function ImportBanner({
 }
 
 export default function App() {
+  const { t } = useTranslation()
   const [photos, setPhotos] = useState<PhotoRecord[]>([])
   const [currentId, setCurrentId] = useState<string | null>(null)
   const [settings, setSettings] = useState<StampSettings>(() => loadPreferences(browserStorage()))
@@ -700,13 +703,11 @@ export default function App() {
     exportState.status === 'running'
       ? null
       : photos.length === 0
-        ? 'Choose at least one photo.'
+        ? t('app.chooseAtLeastOne')
         : selectedPhotos.length === 0
-          ? 'Select at least one photo to create.'
+          ? t('app.selectAtLeastOneExport')
           : missingDatePhotos.length > 0
-            ? missingDatePhotos.length === 1
-              ? '1 selected photo needs a date. Add a date, or turn the date field off.'
-              : `${missingDatePhotos.length} selected photos need a date. Add a date, or turn the date field off.`
+            ? t('app.needsDate', { count: missingDatePhotos.length })
             : null
 
   async function handleCreate() {
@@ -836,7 +837,7 @@ export default function App() {
           for (const success of successes) {
             failures.push({
               fileName: success.name,
-              message: `The ZIP could not be created: ${errorMessage(error)}`,
+              message: t('app.exportZipTooBig', { error: errorMessage(error) }),
             })
           }
         }
@@ -913,17 +914,17 @@ export default function App() {
         <main className="mx-auto max-w-6xl px-4 pb-28 pt-6 sm:px-6 md:pb-16">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Your photos</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{t('app.yourPhotos')}</p>
               <h1 className="mt-1 font-serif text-3xl leading-tight" data-testid="photo-count">
-                {photos.length} photo{photos.length === 1 ? '' : 's'}
+                {t('app.photoCount', { count: photos.length })}
                 <span className="ml-2 text-base font-normal text-muted">
-                  · {selectedPhotos.length} selected
+                  · {t('app.selected', { count: selectedPhotos.length })}
                 </span>
               </h1>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className="btn" onClick={openPicker} data-testid="add-photos">
-                + Add photos
+                {t('app.addPhotos')}
               </button>
               <button
                 type="button"
@@ -931,7 +932,7 @@ export default function App() {
                 onClick={() => setAllSelected(!allSelected)}
                 data-testid="toggle-select-all"
               >
-                {allSelected ? 'Deselect all' : 'Select all'}
+                {allSelected ? t('app.deselectAll') : t('app.selectAll')}
               </button>
               <button
                 type="button"
@@ -939,7 +940,7 @@ export default function App() {
                 onClick={clearAll}
                 data-testid="clear-all"
               >
-                Clear all
+                {t('app.clearAll')}
               </button>
             </div>
           </div>
@@ -948,9 +949,9 @@ export default function App() {
             <section className="card order-1 p-4 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <h2 className="font-serif text-xl">Preview</h2>
+                  <h2 className="font-serif text-xl">{t('app.preview')}</h2>
                   <p className="truncate text-xs text-muted" data-testid="current-filename">
-                    {current?.fileName ?? 'No photo selected'}
+                    {current?.fileName ?? t('app.noPhotoSelected')}
                     {shownPreview ? ` · ${shownPreview.width} × ${shownPreview.height} px` : ''}
                   </p>
                 </div>
@@ -960,7 +961,7 @@ export default function App() {
                   onClick={removeCurrent}
                   data-testid="remove-photo"
                 >
-                  Remove this photo
+                  {t('app.removeThisPhoto')}
                 </button>
               </div>
 
@@ -983,12 +984,12 @@ export default function App() {
                 ) : (
                   <div className="flex flex-col items-center gap-2 text-sm text-muted" data-testid="preview-busy">
                     <span className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent" />
-                    Preparing preview…
+                    {t('app.preparingPreview')}
                   </div>
                 )}
                 {previewBusy && shownPreview ? (
                   <span className="absolute bottom-3 right-3 rounded-full bg-black/55 px-3 py-1 text-[11px] text-white">
-                    Loading photo…
+                    {t('app.loadingPhoto')}
                   </span>
                 ) : null}
               </div>
@@ -1002,9 +1003,7 @@ export default function App() {
                   onToggle={toggleSelection}
                 />
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                Tap a photo to preview it. The small square controls whether it is included in the ZIP.
-              </p>
+              <p className="mt-1 text-[11px] leading-relaxed text-muted">{t('app.photoStripHint')}</p>
             </section>
 
             <div className="order-2 lg:row-span-2">
@@ -1062,16 +1061,14 @@ export default function App() {
           <div className="mx-auto flex max-w-6xl items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium text-ink">
-                {selectedPhotos.length} selected
+                {t('app.selected', { count: selectedPhotos.length })}
               </p>
               <p className={`truncate text-[11px] ${missingDatePhotos.length ? 'text-amber-800' : 'text-muted'}`}>
                 {missingDatePhotos.length
-                  ? missingDatePhotos.length === 1
-                    ? '1 needs a date'
-                    : `${missingDatePhotos.length} need a date`
+                  ? t('app.mobileNeedsDate', { count: missingDatePhotos.length })
                   : exportState.status === 'running'
-                    ? `Creating ${exportState.completed} of ${exportState.total}…`
-                    : 'Ready when you are'}
+                    ? t('app.mobileCreating', { completed: exportState.completed, total: exportState.total })
+                    : t('app.mobileReady')}
               </p>
             </div>
             <button
@@ -1081,7 +1078,7 @@ export default function App() {
               onClick={handleCreate}
               disabled={Boolean(exportDisabledReason) || exportState.status === 'running'}
             >
-              {exportState.status === 'running' ? 'Creating…' : 'Create photos'}
+              {exportState.status === 'running' ? t('export.createRunning', { completed: exportState.completed, total: exportState.total }) : t('app.mobileCreate')}
             </button>
           </div>
         </div>
