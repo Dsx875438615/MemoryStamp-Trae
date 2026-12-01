@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "frozenBeforeDatasetComparison": true,
+  "generatedAtUtc": "2026-12-01T01:32:53.990Z",
+  "sourceBasis": "Natural Earth public reference features only; no GeoNames city centre or resolver output is used for expectations",
+  "rows": 200,
+  "holdoutRows": 80,
+  "categoryCounts": {
+    "major_city": 70,
+    "town_suburb": 45,
+    "rural_nature": 25,
+    "border_disputed": 20,
+    "coast_island": 20,
+    "ocean_polar_dateline": 20
+  },
+  "countries": 88,
+  "continents": [
+    "AF",
+    "AN",
+    "AS",
+    "EU",
+    "NA",
+    "OC",
+    "SA"
+  ],
+  "sha256": "792e0f38525c19a4f88251cfa8f27e7b821d8eaae84066ec732ae2f782050dae",
+  "localScriptNames": [
+    {
+      "city": "Tokyo",
+      "name": "東京",
+      "language": "ja",
+      "url": "https://en.wikipedia.org/wiki/Tokyo"
+    },
+    {
+      "city": "Shanghai",
+      "name": "上海",
+      "language": "zh",
+      "url": "https://en.wikipedia.org/wiki/Shanghai"
+    },
+    {
+      "city": "Athens",
+      "name": "Αθήνα",
+      "language": "el",
+      "url": "https://en.wikipedia.org/wiki/Athens"
+    },
+    {
+      "city": "Cairo",
+      "name": "القاهرة",
+      "language": "ar",
+      "url": "https://en.wikipedia.org/wiki/Cairo"
+    }
+  ],
+  "sourceSnapshots": {
+    "ne_10m_populated_places_simple.zip": {
+      "name": "ne_10m_populated_places_simple.zip",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_populated_places_simple.zip",
+      "role": "Natural Earth independent public reference locations",
+      "downloadedAtUtc": "2026-12-01T01:21:47.619Z",
+      "lastModified": "Fri, 13 May 2022 23:17:31 GMT",
+      "etag": "\"c7a0795944cff9b4d077f6b4943c23fe\"",
+      "bytes": 652145,
+      "sha256": "2963ee08f7743f13f37d5243acd77a2f7a510e26a36c7e04b920f1b381f2b251"
+    },
+    "ne_10m_geography_regions_points.zip": {
+      "name": "ne_10m_geography_regions_points.zip",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_geography_regions_points.zip",
+      "role": "Natural Earth independent geographic region reference locations",
+      "downloadedAtUtc": "2026-12-01T01:21:47.627Z",
+      "lastModified": "Wed, 08 Dec 2021 00:47:02 GMT",
+      "etag": "\"8ed3a84db2d2878556e2baf69fc03e36\"",
+      "bytes": 87372,
+      "sha256": "2cf54b21fc684f0f7023886379c7ae9c5c716d8bd4c3ead19050f3a7f53e4f7d"
+    },
+    "ne_10m_geography_regions_elevation_points.zip": {
+      "name": "ne_10m_geography_regions_elevation_points.zip",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_geography_regions_elevation_points.zip",
+      "role": "Natural Earth independent mountain and natural reference locations",
+      "downloadedAtUtc": "2026-12-01T01:21:47.620Z",
+      "lastModified": "Wed, 08 Dec 2021 00:47:03 GMT",
+      "etag": "\"7abc60e80278d70a2dcfe68d3cd20487\"",
+      "bytes": 240144,
+      "sha256": "c7465b5df43045c3b639ab26ce61128273c2391b597074077a55f06fe63e1c99"
+    },
+    "ne_10m_admin_0_countries.zip": {
+      "name": "ne_10m_admin_0_countries.zip",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+      "role": "Natural Earth 1:10m country polygons",
+      "downloadedAtUtc": "2026-12-01T01:21:47.613Z",
+      "lastModified": "Fri, 13 May 2022 05:36:40 GMT",
+      "etag": "\"0bc33f3e6f9ab457917430e57f6122a9\"",
+      "bytes": 4930492,
+      "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "generatedAtUtc": "2026-12-01T01:39:41.074Z",
+  "reports": [
+    {
+      "dataset": "cities5000",
+      "datasetVersion": "2026-11-30-cities5000-v1",
+      "compared": 500,
+      "attempts": 1932,
+      "maximumDistanceErrorKm": 0,
+      "passed": true
+    },
+    {
+      "dataset": "cities1000",
+      "datasetVersion": "2026-11-30-cities1000-v1",
+      "compared": 500,
+      "attempts": 1934,
+      "maximumDistanceErrorKm": 0,
+      "passed": true
+    }
+  ]
+}

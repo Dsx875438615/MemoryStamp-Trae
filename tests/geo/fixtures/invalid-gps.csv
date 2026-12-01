@@ -1,0 +1,30 @@
+id,lat,lon,expectedStatus,referenceNotes
+missing_both,undefined,undefined,missing_gps,Both EXIF fields absent
+missing_latitude,undefined,2.2945,missing_gps,Latitude absent
+missing_longitude,48.8584,undefined,missing_gps,Longitude absent
+null_latitude,null,2.2945,missing_gps,Null treated as absent
+null_longitude,48.8584,null,missing_gps,Null treated as absent
+nan_latitude,NaN,2.2945,invalid_gps,Non-finite latitude
+nan_longitude,48.8584,NaN,invalid_gps,Non-finite longitude
+positive_infinity,Infinity,2.2945,invalid_gps,Positive infinity
+negative_infinity,-Infinity,2.2945,invalid_gps,Negative infinity
+empty_latitude,empty,2.2945,invalid_gps,Empty string must not become zero
+empty_longitude,48.8584,empty,invalid_gps,Empty string must not become zero
+whitespace_latitude,whitespace,2.2945,invalid_gps,Whitespace must not become zero
+numeric_string_latitude,string_48.8584,2.2945,invalid_gps,Numeric strings are not numbers
+numeric_string_longitude,48.8584,string_2.2945,invalid_gps,Numeric strings are not numbers
+nonnumeric_latitude,text,2.2945,invalid_gps,Nonnumeric text
+nonnumeric_longitude,48.8584,text,invalid_gps,Nonnumeric text
+boolean_latitude,true,2.2945,invalid_gps,Boolean is not a coordinate
+boolean_longitude,48.8584,false,invalid_gps,Boolean is not a coordinate
+array_latitude,array,2.2945,invalid_gps,Array is not a scalar coordinate
+object_longitude,48.8584,object,invalid_gps,Object is not a scalar coordinate
+latitude_above_maximum,91,2.2945,invalid_gps,Latitude above 90
+latitude_below_minimum,-91,2.2945,invalid_gps,Latitude below minus 90
+longitude_above_maximum,48.8584,181,invalid_gps,Longitude above 180
+longitude_below_minimum,48.8584,-181,invalid_gps,Longitude below minus 180
+zero_zero_placeholder,0,0,needs_confirmation,Valid numeric origin but unsafe common placeholder
+zero_latitude_valid,0,2.2945,valid,Single zero coordinate is valid
+zero_longitude_valid,48.8584,0,valid,Single zero coordinate is valid
+north_pole_antimeridian_valid,90,180,valid,Inclusive latitude and longitude maxima
+south_pole_antimeridian_valid,-90,-180,valid,Inclusive latitude and longitude minima

@@ -1,0 +1,1685 @@
+{
+  "generatedAtUtc": "2026-12-01T01:39:21.795Z",
+  "selectionPolicy": "Tune only: 5/15/30 km; require country errors 0, distance-rule violations 0, accuracy >= 0.95, major-city coverage >= 0.90 and town coverage >= 0.70; prefer 15, then 5, then 30. Evaluate only the selected threshold on the frozen holdout.",
+  "exonymTolerance": "Major city and coast rows require a name match or a same-country metro alias within 5 km with population >= 5000; town/suburb rows accept any same-country settlement within the distance rule, as the PRD allows.",
+  "accuracyCandidate": "cities5000",
+  "performanceSelectionPending": true,
+  "reports": [
+    {
+      "dataset": "cities5000",
+      "datasetVersion": "2026-11-30-cities5000-v1",
+      "rows": 64728,
+      "rawBytes": 6827132,
+      "gzipBytes": 4999763,
+      "tuning": [
+        {
+          "thresholdKm": 5,
+          "summary": {
+            "all": {
+              "total": 120,
+              "matchable": 78,
+              "suggestions": 70,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 2,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": 1,
+              "coverage": 0.8974358974358975
+            },
+            "byCategory": {
+              "major_city": {
+                "total": 42,
+                "matchable": 40,
+                "suggestions": 34,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 0.85
+              },
+              "town_suburb": {
+                "total": 27,
+                "matchable": 26,
+                "suggestions": 24,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 0.9230769230769231
+              },
+              "rural_nature": {
+                "total": 15,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 2,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              },
+              "border_disputed": {
+                "total": 12,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              },
+              "coast_island": {
+                "total": 12,
+                "matchable": 12,
+                "suggestions": 12,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 1
+              },
+              "ocean_polar_dateline": {
+                "total": 12,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              }
+            }
+          },
+          "errors": [
+            {
+              "id": "major_city_068",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "CA"
+              ],
+              "acceptableCities": [
+                "Toronto"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "CA",
+                "countryName": "Canada"
+              },
+              "countryError": false
+            },
+            {
+              "id": "major_city_059",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "FK"
+              ],
+              "acceptableCities": [
+                "Stanley"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "disputed_area",
+              "countryError": false
+            },
+            {
+              "id": "major_city_004",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "DZ"
+              ],
+              "acceptableCities": [
+                "Algiers",
+                "El Djazacr"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "DZ",
+                "countryName": "Algeria"
+              },
+              "countryError": false
+            },
+            {
+              "id": "major_city_001",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "CI"
+              ],
+              "acceptableCities": [
+                "Abidjan"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "CI",
+                "countryName": "Ivory Coast"
+              },
+              "countryError": false
+            },
+            {
+              "id": "major_city_052",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "BO"
+              ],
+              "acceptableCities": [
+                "Santa Cruz",
+                "Santa Cruz de La Sierra"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "BO",
+                "countryName": "Bolivia"
+              },
+              "countryError": false
+            },
+            {
+              "id": "major_city_041",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "IN"
+              ],
+              "acceptableCities": [
+                "Mumbai",
+                "Bombay"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "IN",
+                "countryName": "India"
+              },
+              "countryError": false
+            },
+            {
+              "id": "town_suburb_045",
+              "category": "town_suburb",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "CW"
+              ],
+              "acceptableCities": [
+                "Willemstad"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "CW",
+                "countryName": "Curacao"
+              },
+              "countryError": false
+            },
+            {
+              "id": "town_suburb_030",
+              "category": "town_suburb",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "AQ"
+              ],
+              "acceptableCities": [
+                "McMurdo Station",
+                "USA"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "AQ",
+                "countryName": "Antarctica"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_004",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "AG"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 3576311,
+                "city": "Codrington",
+                "countryCode": "AG",
+                "countryName": "Antigua and Barbuda",
+                "distanceKm": 4.158600216967584,
+                "region": "Barbuda",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_011",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "AI"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 3573374,
+                "city": "The Valley",
+                "countryCode": "AI",
+                "countryName": "Anguilla",
+                "distanceKm": 0.7434055131022435,
+                "region": "The Valley",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            }
+          ],
+          "passesTuningGate": false
+        },
+        {
+          "thresholdKm": 15,
+          "summary": {
+            "all": {
+              "total": 120,
+              "matchable": 78,
+              "suggestions": 75,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 2,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": 1,
+              "coverage": 0.9615384615384616
+            },
+            "byCategory": {
+              "major_city": {
+                "total": 42,
+                "matchable": 40,
+                "suggestions": 39,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 0.975
+              },
+              "town_suburb": {
+                "total": 27,
+                "matchable": 26,
+                "suggestions": 24,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 0.9230769230769231
+              },
+              "rural_nature": {
+                "total": 15,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 2,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              },
+              "border_disputed": {
+                "total": 12,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              },
+              "coast_island": {
+                "total": 12,
+                "matchable": 12,
+                "suggestions": 12,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 1
+              },
+              "ocean_polar_dateline": {
+                "total": 12,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              }
+            }
+          },
+          "errors": [
+            {
+              "id": "major_city_059",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "FK"
+              ],
+              "acceptableCities": [
+                "Stanley"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "disputed_area",
+              "countryError": false
+            },
+            {
+              "id": "town_suburb_045",
+              "category": "town_suburb",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "CW"
+              ],
+              "acceptableCities": [
+                "Willemstad"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "distant_small_settlement",
+              "candidate": {
+                "geonameId": 13308488,
+                "city": "Bandabou",
+                "countryCode": "CW",
+                "countryName": "Curacao",
+                "distanceKm": 9.33859306736424
+              },
+              "countryError": false
+            },
+            {
+              "id": "town_suburb_030",
+              "category": "town_suburb",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "AQ"
+              ],
+              "acceptableCities": [
+                "McMurdo Station",
+                "USA"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "AQ",
+                "countryName": "Antarctica"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_004",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "AG"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 3576311,
+                "city": "Codrington",
+                "countryCode": "AG",
+                "countryName": "Antigua and Barbuda",
+                "distanceKm": 4.158600216967584,
+                "region": "Barbuda",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_011",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "AI"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 3573374,
+                "city": "The Valley",
+                "countryCode": "AI",
+                "countryName": "Anguilla",
+                "distanceKm": 0.7434055131022435,
+                "region": "The Valley",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            }
+          ],
+          "passesTuningGate": true
+        },
+        {
+          "thresholdKm": 30,
+          "summary": {
+            "all": {
+              "total": 120,
+              "matchable": 78,
+              "suggestions": 75,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 2,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": 1,
+              "coverage": 0.9615384615384616
+            },
+            "byCategory": {
+              "major_city": {
+                "total": 42,
+                "matchable": 40,
+                "suggestions": 39,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 0.975
+              },
+              "town_suburb": {
+                "total": 27,
+                "matchable": 26,
+                "suggestions": 24,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 0.9230769230769231
+              },
+              "rural_nature": {
+                "total": 15,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 2,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              },
+              "border_disputed": {
+                "total": 12,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              },
+              "coast_island": {
+                "total": 12,
+                "matchable": 12,
+                "suggestions": 12,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 1
+              },
+              "ocean_polar_dateline": {
+                "total": 12,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              }
+            }
+          },
+          "errors": [
+            {
+              "id": "major_city_059",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "FK"
+              ],
+              "acceptableCities": [
+                "Stanley"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "disputed_area",
+              "countryError": false
+            },
+            {
+              "id": "town_suburb_045",
+              "category": "town_suburb",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "CW"
+              ],
+              "acceptableCities": [
+                "Willemstad"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "distant_small_settlement",
+              "candidate": {
+                "geonameId": 3513090,
+                "city": "Willemstad",
+                "countryCode": "CW",
+                "countryName": "Curacao",
+                "distanceKm": 16.910973839254865
+              },
+              "countryError": false
+            },
+            {
+              "id": "town_suburb_030",
+              "category": "town_suburb",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "AQ"
+              ],
+              "acceptableCities": [
+                "McMurdo Station",
+                "USA"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "AQ",
+                "countryName": "Antarctica"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_004",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "AG"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 3576311,
+                "city": "Codrington",
+                "countryCode": "AG",
+                "countryName": "Antigua and Barbuda",
+                "distanceKm": 4.158600216967584,
+                "region": "Barbuda",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_011",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "AI"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 3573374,
+                "city": "The Valley",
+                "countryCode": "AI",
+                "countryName": "Anguilla",
+                "distanceKm": 0.7434055131022435,
+                "region": "The Valley",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            }
+          ],
+          "passesTuningGate": true
+        }
+      ],
+      "selectedThresholdKm": 15,
+      "holdout": {
+        "thresholdKm": 15,
+        "summary": {
+          "all": {
+            "total": 80,
+            "matchable": 49,
+            "suggestions": 47,
+            "countryErrors": 0,
+            "distanceRuleViolations": 0,
+            "unsafeMatches": 3,
+            "verifiedUnsafeMatches": 0,
+            "accuracy": 1,
+            "coverage": 0.9591836734693877
+          },
+          "byCategory": {
+            "major_city": {
+              "total": 28,
+              "matchable": 25,
+              "suggestions": 25,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 0,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": 1,
+              "coverage": 1
+            },
+            "town_suburb": {
+              "total": 18,
+              "matchable": 15,
+              "suggestions": 14,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 0,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": 1,
+              "coverage": 0.9333333333333333
+            },
+            "rural_nature": {
+              "total": 10,
+              "matchable": 0,
+              "suggestions": 0,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 3,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": null,
+              "coverage": null
+            },
+            "border_disputed": {
+              "total": 8,
+              "matchable": 0,
+              "suggestions": 0,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 0,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": null,
+              "coverage": null
+            },
+            "coast_island": {
+              "total": 8,
+              "matchable": 8,
+              "suggestions": 8,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 0,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": 1,
+              "coverage": 1
+            },
+            "ocean_polar_dateline": {
+              "total": 8,
+              "matchable": 1,
+              "suggestions": 0,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 0,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": null,
+              "coverage": 0
+            }
+          }
+        },
+        "errors": [
+          {
+            "id": "town_suburb_014",
+            "category": "town_suburb",
+            "split": "holdout",
+            "expectedBehavior": "suggested_city",
+            "expectedCountries": [
+              "AU"
+            ],
+            "acceptableCities": [
+              "Cranbourne"
+            ],
+            "status": "needs_confirmation",
+            "reasonCode": "distant_small_settlement",
+            "candidate": {
+              "geonameId": 2166143,
+              "city": "Frankston East",
+              "countryCode": "AU",
+              "countryName": "Australia",
+              "distanceKm": 13.651337949532703,
+              "region": "Victoria",
+              "regionSource": "candidate_admin1"
+            },
+            "countryError": false
+          },
+          {
+            "id": "rural_nature_015",
+            "category": "rural_nature",
+            "split": "holdout",
+            "expectedBehavior": "needs_confirmation",
+            "expectedCountries": [
+              "BH"
+            ],
+            "acceptableCities": [],
+            "status": "suggested",
+            "candidate": {
+              "geonameId": 290269,
+              "city": "Dār Kulayb",
+              "countryCode": "BH",
+              "countryName": "Bahrain",
+              "distanceKm": 5.597754798623447,
+              "region": "Southern Governorate",
+              "regionSource": "candidate_admin1"
+            },
+            "countryError": false
+          },
+          {
+            "id": "rural_nature_018",
+            "category": "rural_nature",
+            "split": "holdout",
+            "expectedBehavior": "needs_confirmation",
+            "expectedCountries": [
+              "AS"
+            ],
+            "acceptableCities": [],
+            "status": "suggested",
+            "candidate": {
+              "geonameId": 5881165,
+              "city": "Ta`ū",
+              "countryCode": "AS",
+              "countryName": "American Samoa",
+              "distanceKm": 3.3264070194399435,
+              "region": "Manu'a",
+              "regionSource": "candidate_admin1"
+            },
+            "countryError": false
+          },
+          {
+            "id": "ocean_polar_dateline_020",
+            "category": "ocean_polar_dateline",
+            "split": "holdout",
+            "expectedBehavior": "suggested_city",
+            "expectedCountries": [
+              "RU"
+            ],
+            "acceptableCities": [
+              "Zvëzdnyj",
+              "Zvezdnyj",
+              "Zvezdnyy"
+            ],
+            "status": "needs_confirmation",
+            "reasonCode": "no_nearby_city",
+            "candidate": {
+              "countryCode": "RU",
+              "countryName": "Russia"
+            },
+            "countryError": false
+          }
+        ],
+        "passesHoldoutGate": true
+      },
+      "decision": "accuracy_candidate_pending_performance"
+    },
+    {
+      "dataset": "cities1000",
+      "datasetVersion": "2026-11-30-cities1000-v1",
+      "rows": 162346,
+      "rawBytes": 10573211,
+      "gzipBytes": 7103823,
+      "tuning": [
+        {
+          "thresholdKm": 5,
+          "summary": {
+            "all": {
+              "total": 120,
+              "matchable": 78,
+              "suggestions": 71,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 3,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": 1,
+              "coverage": 0.9102564102564102
+            },
+            "byCategory": {
+              "major_city": {
+                "total": 42,
+                "matchable": 40,
+                "suggestions": 34,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 0.85
+              },
+              "town_suburb": {
+                "total": 27,
+                "matchable": 26,
+                "suggestions": 25,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 0.9615384615384616
+              },
+              "rural_nature": {
+                "total": 15,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 3,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              },
+              "border_disputed": {
+                "total": 12,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              },
+              "coast_island": {
+                "total": 12,
+                "matchable": 12,
+                "suggestions": 12,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 1
+              },
+              "ocean_polar_dateline": {
+                "total": 12,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              }
+            }
+          },
+          "errors": [
+            {
+              "id": "major_city_068",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "CA"
+              ],
+              "acceptableCities": [
+                "Toronto"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "CA",
+                "countryName": "Canada"
+              },
+              "countryError": false
+            },
+            {
+              "id": "major_city_059",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "FK"
+              ],
+              "acceptableCities": [
+                "Stanley"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "disputed_area",
+              "countryError": false
+            },
+            {
+              "id": "major_city_004",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "DZ"
+              ],
+              "acceptableCities": [
+                "Algiers",
+                "El Djazacr"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "DZ",
+                "countryName": "Algeria"
+              },
+              "countryError": false
+            },
+            {
+              "id": "major_city_001",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "CI"
+              ],
+              "acceptableCities": [
+                "Abidjan"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "CI",
+                "countryName": "Ivory Coast"
+              },
+              "countryError": false
+            },
+            {
+              "id": "major_city_052",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "BO"
+              ],
+              "acceptableCities": [
+                "Santa Cruz",
+                "Santa Cruz de La Sierra"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "BO",
+                "countryName": "Bolivia"
+              },
+              "countryError": false
+            },
+            {
+              "id": "major_city_041",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "IN"
+              ],
+              "acceptableCities": [
+                "Mumbai",
+                "Bombay"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "IN",
+                "countryName": "India"
+              },
+              "countryError": false
+            },
+            {
+              "id": "town_suburb_030",
+              "category": "town_suburb",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "AQ"
+              ],
+              "acceptableCities": [
+                "McMurdo Station",
+                "USA"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "AQ",
+                "countryName": "Antarctica"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_004",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "AG"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 13590583,
+                "city": "Barbuda Parish",
+                "countryCode": "AG",
+                "countryName": "Antigua and Barbuda",
+                "distanceKm": 1.3639783451866794,
+                "region": "Barbuda",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_011",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "AI"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 3573374,
+                "city": "The Valley",
+                "countryCode": "AI",
+                "countryName": "Anguilla",
+                "distanceKm": 0.7434055131022435,
+                "region": "The Valley",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_008",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "BR"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 3403966,
+                "city": "Cajueiro",
+                "countryCode": "BR",
+                "countryName": "Brazil",
+                "distanceKm": 0.9314904967672608,
+                "region": "Rio Grande do Norte",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            }
+          ],
+          "passesTuningGate": false
+        },
+        {
+          "thresholdKm": 15,
+          "summary": {
+            "all": {
+              "total": 120,
+              "matchable": 78,
+              "suggestions": 76,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 3,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": 1,
+              "coverage": 0.9743589743589743
+            },
+            "byCategory": {
+              "major_city": {
+                "total": 42,
+                "matchable": 40,
+                "suggestions": 39,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 0.975
+              },
+              "town_suburb": {
+                "total": 27,
+                "matchable": 26,
+                "suggestions": 25,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 0.9615384615384616
+              },
+              "rural_nature": {
+                "total": 15,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 3,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              },
+              "border_disputed": {
+                "total": 12,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              },
+              "coast_island": {
+                "total": 12,
+                "matchable": 12,
+                "suggestions": 12,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 1
+              },
+              "ocean_polar_dateline": {
+                "total": 12,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              }
+            }
+          },
+          "errors": [
+            {
+              "id": "major_city_059",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "FK"
+              ],
+              "acceptableCities": [
+                "Stanley"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "disputed_area",
+              "countryError": false
+            },
+            {
+              "id": "town_suburb_030",
+              "category": "town_suburb",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "AQ"
+              ],
+              "acceptableCities": [
+                "McMurdo Station",
+                "USA"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "AQ",
+                "countryName": "Antarctica"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_004",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "AG"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 13590583,
+                "city": "Barbuda Parish",
+                "countryCode": "AG",
+                "countryName": "Antigua and Barbuda",
+                "distanceKm": 1.3639783451866794,
+                "region": "Barbuda",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_011",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "AI"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 3573374,
+                "city": "The Valley",
+                "countryCode": "AI",
+                "countryName": "Anguilla",
+                "distanceKm": 0.7434055131022435,
+                "region": "The Valley",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_008",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "BR"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 3403966,
+                "city": "Cajueiro",
+                "countryCode": "BR",
+                "countryName": "Brazil",
+                "distanceKm": 0.9314904967672608,
+                "region": "Rio Grande do Norte",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            }
+          ],
+          "passesTuningGate": true
+        },
+        {
+          "thresholdKm": 30,
+          "summary": {
+            "all": {
+              "total": 120,
+              "matchable": 78,
+              "suggestions": 76,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 3,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": 1,
+              "coverage": 0.9743589743589743
+            },
+            "byCategory": {
+              "major_city": {
+                "total": 42,
+                "matchable": 40,
+                "suggestions": 39,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 0.975
+              },
+              "town_suburb": {
+                "total": 27,
+                "matchable": 26,
+                "suggestions": 25,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 0.9615384615384616
+              },
+              "rural_nature": {
+                "total": 15,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 3,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              },
+              "border_disputed": {
+                "total": 12,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              },
+              "coast_island": {
+                "total": 12,
+                "matchable": 12,
+                "suggestions": 12,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": 1,
+                "coverage": 1
+              },
+              "ocean_polar_dateline": {
+                "total": 12,
+                "matchable": 0,
+                "suggestions": 0,
+                "countryErrors": 0,
+                "distanceRuleViolations": 0,
+                "unsafeMatches": 0,
+                "verifiedUnsafeMatches": 0,
+                "accuracy": null,
+                "coverage": null
+              }
+            }
+          },
+          "errors": [
+            {
+              "id": "major_city_059",
+              "category": "major_city",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "FK"
+              ],
+              "acceptableCities": [
+                "Stanley"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "disputed_area",
+              "countryError": false
+            },
+            {
+              "id": "town_suburb_030",
+              "category": "town_suburb",
+              "split": "tune",
+              "expectedBehavior": "suggested_city",
+              "expectedCountries": [
+                "AQ"
+              ],
+              "acceptableCities": [
+                "McMurdo Station",
+                "USA"
+              ],
+              "status": "needs_confirmation",
+              "reasonCode": "no_nearby_city",
+              "candidate": {
+                "countryCode": "AQ",
+                "countryName": "Antarctica"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_004",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "AG"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 13590583,
+                "city": "Barbuda Parish",
+                "countryCode": "AG",
+                "countryName": "Antigua and Barbuda",
+                "distanceKm": 1.3639783451866794,
+                "region": "Barbuda",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_011",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "AI"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 3573374,
+                "city": "The Valley",
+                "countryCode": "AI",
+                "countryName": "Anguilla",
+                "distanceKm": 0.7434055131022435,
+                "region": "The Valley",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            },
+            {
+              "id": "rural_nature_008",
+              "category": "rural_nature",
+              "split": "tune",
+              "expectedBehavior": "needs_confirmation",
+              "expectedCountries": [
+                "BR"
+              ],
+              "acceptableCities": [],
+              "status": "suggested",
+              "candidate": {
+                "geonameId": 3403966,
+                "city": "Cajueiro",
+                "countryCode": "BR",
+                "countryName": "Brazil",
+                "distanceKm": 0.9314904967672608,
+                "region": "Rio Grande do Norte",
+                "regionSource": "candidate_admin1"
+              },
+              "countryError": false
+            }
+          ],
+          "passesTuningGate": true
+        }
+      ],
+      "selectedThresholdKm": 15,
+      "holdout": {
+        "thresholdKm": 15,
+        "summary": {
+          "all": {
+            "total": 80,
+            "matchable": 49,
+            "suggestions": 47,
+            "countryErrors": 0,
+            "distanceRuleViolations": 0,
+            "unsafeMatches": 3,
+            "verifiedUnsafeMatches": 0,
+            "accuracy": 1,
+            "coverage": 0.9591836734693877
+          },
+          "byCategory": {
+            "major_city": {
+              "total": 28,
+              "matchable": 25,
+              "suggestions": 25,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 0,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": 1,
+              "coverage": 1
+            },
+            "town_suburb": {
+              "total": 18,
+              "matchable": 15,
+              "suggestions": 14,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 0,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": 1,
+              "coverage": 0.9333333333333333
+            },
+            "rural_nature": {
+              "total": 10,
+              "matchable": 0,
+              "suggestions": 0,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 3,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": null,
+              "coverage": null
+            },
+            "border_disputed": {
+              "total": 8,
+              "matchable": 0,
+              "suggestions": 0,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 0,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": null,
+              "coverage": null
+            },
+            "coast_island": {
+              "total": 8,
+              "matchable": 8,
+              "suggestions": 8,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 0,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": 1,
+              "coverage": 1
+            },
+            "ocean_polar_dateline": {
+              "total": 8,
+              "matchable": 1,
+              "suggestions": 0,
+              "countryErrors": 0,
+              "distanceRuleViolations": 0,
+              "unsafeMatches": 0,
+              "verifiedUnsafeMatches": 0,
+              "accuracy": null,
+              "coverage": 0
+            }
+          }
+        },
+        "errors": [
+          {
+            "id": "town_suburb_014",
+            "category": "town_suburb",
+            "split": "holdout",
+            "expectedBehavior": "suggested_city",
+            "expectedCountries": [
+              "AU"
+            ],
+            "acceptableCities": [
+              "Cranbourne"
+            ],
+            "status": "needs_confirmation",
+            "reasonCode": "distant_small_settlement",
+            "candidate": {
+              "geonameId": 2166143,
+              "city": "Frankston East",
+              "countryCode": "AU",
+              "countryName": "Australia",
+              "distanceKm": 13.651337949532703,
+              "region": "Victoria",
+              "regionSource": "candidate_admin1"
+            },
+            "countryError": false
+          },
+          {
+            "id": "rural_nature_015",
+            "category": "rural_nature",
+            "split": "holdout",
+            "expectedBehavior": "needs_confirmation",
+            "expectedCountries": [
+              "BH"
+            ],
+            "acceptableCities": [],
+            "status": "suggested",
+            "candidate": {
+              "geonameId": 290269,
+              "city": "Dār Kulayb",
+              "countryCode": "BH",
+              "countryName": "Bahrain",
+              "distanceKm": 5.597754798623447,
+              "region": "Southern Governorate",
+              "regionSource": "candidate_admin1"
+            },
+            "countryError": false
+          },
+          {
+            "id": "rural_nature_018",
+            "category": "rural_nature",
+            "split": "holdout",
+            "expectedBehavior": "needs_confirmation",
+            "expectedCountries": [
+              "AS"
+            ],
+            "acceptableCities": [],
+            "status": "suggested",
+            "candidate": {
+              "geonameId": 5881165,
+              "city": "Ta`ū",
+              "countryCode": "AS",
+              "countryName": "American Samoa",
+              "distanceKm": 3.3264070194399435,
+              "region": "Manu'a",
+              "regionSource": "candidate_admin1"
+            },
+            "countryError": false
+          },
+          {
+            "id": "ocean_polar_dateline_020",
+            "category": "ocean_polar_dateline",
+            "split": "holdout",
+            "expectedBehavior": "suggested_city",
+            "expectedCountries": [
+              "RU"
+            ],
+            "acceptableCities": [
+              "Zvëzdnyj",
+              "Zvezdnyj",
+              "Zvezdnyy"
+            ],
+            "status": "needs_confirmation",
+            "reasonCode": "no_nearby_city",
+            "candidate": {
+              "countryCode": "RU",
+              "countryName": "Russia"
+            },
+            "countryError": false
+          }
+        ],
+        "passesHoldoutGate": true
+      },
+      "decision": "accuracy_candidate_pending_performance"
+    }
+  ]
+}

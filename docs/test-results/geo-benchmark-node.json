@@ -1,0 +1,180 @@
+{
+  "generatedAtUtc": "2026-12-01T01:39:30.941Z",
+  "environment": {
+    "node": "v24.1.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8582C",
+    "totalMemoryBytes": 6264782848
+  },
+  "reports": [
+    {
+      "dataset": "cities5000",
+      "datasetVersion": "2026-11-30-cities5000-v1",
+      "rows": 64728,
+      "rawBytes": 6827132,
+      "gzipBytes": 4999763,
+      "coldP95": null,
+      "initP95": 80.46090200000003,
+      "queryP95": 1.5765419999997903,
+      "batchP95": 74.1823290000001,
+      "peakMemory": 89.91015625,
+      "retainedHeapMiB": 12.079490661621094,
+      "memoryGate": "retained heap after forced GC; peak RSS is diagnostic",
+      "initRounds": [
+        80.46090200000003,
+        55.72462699999983,
+        57.16626199999996,
+        57.29054199999996,
+        55.92783300000019,
+        59.73745699999972,
+        53.581858999999895,
+        76.37259800000038,
+        55.33408899999995,
+        52.868171000000075,
+        56.679341999999906,
+        55.872395000000324,
+        87.62681500000008,
+        51.62678400000004,
+        47.55820399999993,
+        52.30506500000001,
+        47.04641900000024,
+        79.33381599999984,
+        47.88372500000014,
+        46.94380600000022
+      ],
+      "batchRoundsMs": [
+        114.72769500000004,
+        53.639858000000004,
+        72.85122799999999,
+        74.1823290000001,
+        66.77073799999994,
+        54.69809600000008,
+        56.873811999999816,
+        51.493406999999934,
+        47.11397699999998,
+        49.144064999999955,
+        44.191051000000016,
+        48.57880699999987,
+        50.300044999999955,
+        51.19140800000014,
+        50.63825799999995,
+        53.85742100000016,
+        49.09833600000002,
+        48.80842899999993,
+        48.480534000000034,
+        43.46752700000002
+      ],
+      "querySamples": 2000,
+      "reuseRounds": [
+        {
+          "round": 1,
+          "cacheSize": 100
+        },
+        {
+          "round": 2,
+          "cacheSize": 100
+        },
+        {
+          "round": 3,
+          "cacheSize": 100
+        },
+        {
+          "round": 4,
+          "cacheSize": 100
+        },
+        {
+          "round": 5,
+          "cacheSize": 100
+        }
+      ],
+      "staticBudgetPassed": true,
+      "desktopCorePassed": true,
+      "measurementScope": "Node desktop surrogate: warm filesystem reads, SHA-verified fixed artifacts, decode and index; no network, browser Worker or UI. Memory is sampled RSS delta, not a browser peak measurement."
+    },
+    {
+      "dataset": "cities1000",
+      "datasetVersion": "2026-11-30-cities1000-v1",
+      "rows": 162346,
+      "rawBytes": 10573211,
+      "gzipBytes": 7103823,
+      "coldP95": null,
+      "initP95": 212.90679400000045,
+      "queryP95": 1.3586999999997715,
+      "batchP95": 56.2708090000001,
+      "peakMemory": 16.625,
+      "retainedHeapMiB": 62.54279327392578,
+      "memoryGate": "retained heap after forced GC; peak RSS is diagnostic",
+      "initRounds": [
+        161.53449999999975,
+        197.56357800000023,
+        130.18507799999952,
+        161.94166899999982,
+        153.28324799999973,
+        140.51623199999995,
+        150.8104600000006,
+        231.42984400000023,
+        161.21430000000055,
+        132.831639,
+        212.90679400000045,
+        152.31794900000023,
+        161.05858399999943,
+        153.95598400000017,
+        143.06709799999953,
+        185.30047599999943,
+        133.75381800000014,
+        196.7382720000005,
+        139.32126299999982,
+        135.87895900000058
+      ],
+      "batchRoundsMs": [
+        78.55671299999995,
+        51.11652499999991,
+        52.68390100000033,
+        56.0613800000001,
+        54.007350999999744,
+        56.19230000000016,
+        55.394722,
+        51.25035200000002,
+        55.683196999999836,
+        56.2708090000001,
+        51.721857999999884,
+        56.22666999999956,
+        49.32398899999953,
+        50.29844799999955,
+        51.38122199999998,
+        46.67204200000015,
+        48.97424899999987,
+        47.06412199999977,
+        43.61601200000041,
+        41.31130099999973
+      ],
+      "querySamples": 2000,
+      "reuseRounds": [
+        {
+          "round": 1,
+          "cacheSize": 100
+        },
+        {
+          "round": 2,
+          "cacheSize": 100
+        },
+        {
+          "round": 3,
+          "cacheSize": 100
+        },
+        {
+          "round": 4,
+          "cacheSize": 100
+        },
+        {
+          "round": 5,
+          "cacheSize": 100
+        }
+      ],
+      "staticBudgetPassed": false,
+      "desktopCorePassed": false,
+      "measurementScope": "Node desktop surrogate: warm filesystem reads, SHA-verified fixed artifacts, decode and index; no network, browser Worker or UI. Memory is sampled RSS delta, not a browser peak measurement."
+    }
+  ]
+}
