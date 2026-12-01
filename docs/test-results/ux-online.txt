@@ -1,0 +1,14 @@
+MemoryStamp CR-004 online smoke — 2026-12-01T08:32:26.583Z
+Base: https://dsx875438615.github.io/MemoryStamp-Trae/
+Result: 10 PASS / 0 FAIL (total 10)
+
+PASS  ONLINE-01 线上首页返回 200 且主按钮可用 — status=200
+PASS  ONLINE-02 三种场景卡片与两种示例入口在线上可见 — cards=3/3; try=2/2
+PASS  ONLINE-03 中文界面在线上生效且文案已本地化 — lang=zh-CN; h1=日子过得太快。把它们留在身边。
+PASS  ONLINE-04 试用示例进入同一工作台、示例身份与场景预设可见 — badge=true; scenePanel=true; presets=3/3
+PASS  ONLINE-05 单张两栏布局且排序控件可见 — rail=0; sort=true
+PASS  ONLINE-06 高级设置内输出语言开关在线上可用 — output-lang=true
+PASS  ONLINE-07 追加至 3 张后三栏布局、排序与双导出操作可用 — rail=true; sort=true; current=true; zip=true
+PASS  ONLINE-08 原图/水印预览切换在线上可用 — toggle=true
+PASS  ONLINE-09 帮助页与隐私页在线上可访问 — help=200; privacy=200
+PASS  ONLINE-10 全过程仅同源请求且无资源 404/5xx — requests=36; external=0; bad=0

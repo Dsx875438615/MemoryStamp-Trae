@@ -66,7 +66,7 @@
 | BASE-HIGHRES | P0 | 48MP/50MB、100 张高清与内存 | TODO | T025、原 PRD、FEASIBILITY §8；现有批量仅 640×480 |
 | BASE-HEIC | P1 | 分离公网首次下载与解码耗时，优化体验 | TODO | e2e-online.txt 73,311 ms；目标先测后定，不降低原阈值 |
 | BASE-GAP | P0 | 核对并修复 PRD/实现差异：单张直接 JPEG、日期排序、取消流程、偏好和隐私文字、OffsetTimeOriginal | VERIFIED | 用户 2026-12-01 确认按 PRD 执行：单张直接下载 JPEG（多张仍 ZIP）、OffsetTimeOriginal 原样写入；排序、隐私文案已修复；`tests/exifRoundtrip.test.ts`、产品 E2E 根/子路径各 92/92、地理 E2E 26/26 回读验证 |
-| UX-OPT | P0 | CR-004 产品 UI 与交互优化（UX-R01–R06，新增验收 UX-001–032） | VERIFIED | 首页示例与场景卡片、单/批量共享工作台、三栏 rail、原图切换、当前 JPEG 独立导出、清空确认、高级设置层级、移动端 sticky、导出异常与完成态；修复桌面多张时排序控件被隐藏的真实缺陷。UX 自动化 **30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-031 真机、UX-032 用户抽测如实未测）；`docs/test-results/ux-e2e.txt`、`docs/screenshots/ux-baseline-*.png` 与 `ux-after-*.png`；原产品 E2E 92/92、地理 E2E 26/26 回归通过 |
+| UX-OPT | P0 | CR-004 产品 UI 与交互优化（UX-R01–R06，新增验收 UX-001–032） | VERIFIED | 首页示例与场景卡片、单/批量共享工作台、三栏 rail、原图切换、当前 JPEG 独立导出、清空确认、高级设置层级、移动端 sticky、导出异常与完成态；修复桌面多张时排序控件被隐藏的真实缺陷。UX 自动化 **30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-031 真机、UX-032 用户抽测如实未测）；`docs/test-results/ux-e2e.txt`、`ux-online.txt`、`docs/screenshots/ux-baseline-*.png` 与 `ux-after-*.png`；原产品 E2E 根/子路径/线上各 92/92、地理 E2E 26/26 回归通过；提交 `64f7130` 已推送，Pages 部署 run 46607144542 成功 |
 | BASE-DEPLOY | P0 | Cloudflare 根路径线上、实机与 D001–D010 验收 | TODO | GitHub Pages 已上线；Cloudflare 未实际部署 |
 | BASE-LICENSE | P0 | HEIC WASM 许可与示例素材来源复核 | TODO | DEPENDENCIES / FEASIBILITY §7；正式上线前 |
 

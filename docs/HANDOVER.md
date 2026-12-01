@@ -2,7 +2,7 @@
 
 - 仓库：`C:/Users/Blade/WorkBuddy/spaces/2026_12_01_14-25-33/MemoryStamp-Trae`；分支 `main`，跟踪 `origin/main`。
 - 基线：`2542870`（CR-002 双语 UI 发布）。CR-004 前置成果已单独提交并推送：`597d408 feat(i18n): 补齐 CR-002 I18N-011 输出语言（CR-004 前置）`。
-- 本轮 CR-004 的父提交即 `597d408`；本轮最终提交 SHA 不在本文档内预写，请以 `git log -1` 复核。
+- 本轮 CR-004 的父提交为 `597d408`，实施提交为 `64f7130`（已推送 `origin/main`）；之后另有一次文档补记提交，最终 SHA 以 `git log -1` 复核。
 - 工作区来源：从唯一主仓库克隆，未重新初始化；保留所有未提交成果，未强推、未丢弃修改。
 - 用户 2026-12-01 正式批准 CR-004，并确认已实际体验、认可 `MemoryStamp_UX_Prototype_v0.1.html` 的页面设计与交互方向。原型只作视觉/交互参考，**没有**替换生产代码。
 
@@ -50,8 +50,12 @@
 | `E2E_BROWSER_CHANNEL=chrome node tests/geo/e2e/product.mjs` | **26 / 26** |
 | `E2E_BROWSER_CHANNEL=chrome node tests/ux/e2e.mjs` | **30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-001–030） |
 | `node tests/ux/screenshots.mjs --label=after` | 6 张改造后截图 |
+| 线上产品 E2E（`E2E_BASE_URL=https://dsx875438615.github.io/MemoryStamp-Trae/`） | **92 / 92** |
+| 线上 CR-004 专项 `node tests/ux/online.mjs` | **10 / 10** |
 
-证据：`docs/test-results/ux-e2e.txt`、`e2e-latest.txt`、`geo-e2e.txt`；截图 `docs/screenshots/ux-baseline-*.png`（改造前）与 `ux-after-*.png`（改造后），另 `product-*.png` 由产品 E2E 重新采集。本机未安装 Playwright 自带 Chromium，统一走 Chrome 通道；模拟视口不冒充实机。
+GitHub Actions `Deploy to GitHub Pages`（run 46607144542，head `64f7130`）`completed / success`；线上首页 200，资源哈希 `assets/main-BOBwjTeS.js` 与本地子路径构建一致，确认部署即本轮代码。线上专项覆盖场景卡片、示例身份、两/三栏布局、排序控件、输出语言、双导出操作、原图切换、中英文界面、帮助/隐私页与同源请求。
+
+证据：`docs/test-results/ux-e2e.txt`、`ux-online.txt`、`e2e-latest.txt`、`geo-e2e.txt`；截图 `docs/screenshots/ux-baseline-*.png`（改造前）与 `ux-after-*.png`（改造后），另 `product-*.png` 由产品 E2E 重新采集。本机未安装 Playwright 自带 Chromium，统一走 Chrome 通道；模拟视口不冒充实机。
 
 Windows 工作区注意：构建须用 `npm run build -- --emptyOutDir false`；子路径用裸仓库名 `VITE_BASE_PATH=MemoryStamp-Trae`；行尾由 `.gitattributes` 统一 LF。
 
@@ -70,7 +74,7 @@ Windows 工作区注意：构建须用 `npm run build -- --emptyOutDir false`；
 
 ## 下一步
 
-1. 在 GitHub Pages 线上地址复验首页示例、场景预设、单/批量工作台与导出，收集用户视觉反馈。
+1. 线上自动化复验已完成（92/92 + 10/10）；请产品负责人在 GitHub Pages 实际体验视觉与交互并反馈差异。
 2. 安排真机 iPhone Safari / Android Chrome 与 UX-032 用户抽测；未通过前不宣称全面正式验收。
 3. 高清批量、HEIC 许可、Cloudflare 部署与 D001–D010 线上验收按原 PRD 门槛单独推进。
 4. 任何新范围（含新增模板、账号、支付、云存储）先走 CR 流程，不直接改 PRD。

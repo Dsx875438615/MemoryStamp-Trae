@@ -6,8 +6,9 @@
 - 产品 E2E：**92 / 92 通过**（本轮本机 Chrome 根路径与子路径；线上另列）
 - 离线地理专项：地理 E2E **26 / 26 通过**
 - CR-004 UX 验收：**30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-001–030 自动化通过；UX-031 真机、UX-032 用户抽测如实未测）
+- GitHub Pages 线上验收：产品 E2E **92 / 92**、CR-004 专项 **10 / 10**；部署 run 46607144542（head `64f7130`）成功
 - 线上地址：https://dsx875438615.github.io/MemoryStamp-Trae/
-- 结果文件：[test-results/e2e-latest.txt](test-results/e2e-latest.txt)、[test-results/geo-e2e.txt](test-results/geo-e2e.txt)、[test-results/ux-e2e.txt](test-results/ux-e2e.txt)
+- 结果文件：[test-results/e2e-latest.txt](test-results/e2e-latest.txt)、[test-results/geo-e2e.txt](test-results/geo-e2e.txt)、[test-results/ux-e2e.txt](test-results/ux-e2e.txt)、[test-results/ux-online.txt](test-results/ux-online.txt)
 - 截图：`docs/screenshots/ux-baseline-*.png`（改造前）与 `ux-after-*.png`（改造后）
 - GPS 专项记录：[GPS_TEST_CASES.md](GPS_TEST_CASES.md)、[GPS_FEASIBILITY.md](GPS_FEASIBILITY.md)、[GPS_DATA_SOURCES.md](GPS_DATA_SOURCES.md)
 
@@ -67,6 +68,7 @@
 | 场景预设 | `src/features/stamp/presets.ts` + UX E2E | 三预设四开关矩阵、切换不重置手工值、模板独立 |
 | CR-004 UX 矩阵 | `tests/ux/e2e.mjs` | UX-001–032；实测记录写 `docs/test-results/ux-e2e.txt` |
 | CR-004 截图 | `tests/ux/screenshots.mjs` | 英文/中文首页、单张、批量、手机改造前后对照 |
+| CR-004 线上专项 | `tests/ux/online.mjs` | GitHub Pages 10 项冒烟：场景卡片、示例身份、两/三栏、输出语言、双导出、原图切换、双语、同源请求 |
 
 ## 3. 真实浏览器 E2E 场景
 
@@ -103,6 +105,12 @@ CR-004 UX 专项（需先构建）：
 npm run build -- --emptyOutDir false
 E2E_BROWSER_CHANNEL=chrome node tests/ux/e2e.mjs          # 写 docs/test-results/ux-e2e.txt
 E2E_BROWSER_CHANNEL=chrome node tests/ux/screenshots.mjs --label=after
+```
+
+线上 CR-004 专项：
+
+```bash
+E2E_BROWSER_CHANNEL=chrome node tests/ux/online.mjs   # 写 docs/test-results/ux-online.txt
 ```
 
 子路径构建用裸仓库名（`VITE_BASE_PATH=MemoryStamp-Trae`）；本工作区 shell 会重写以 `/` 开头的值。

@@ -85,9 +85,10 @@ CR-004 UX 专项（先构建，再跑验收与截图）：
 npm run build -- --emptyOutDir false
 E2E_BROWSER_CHANNEL=chrome node tests/ux/e2e.mjs
 E2E_BROWSER_CHANNEL=chrome node tests/ux/screenshots.mjs --label=after
+E2E_BROWSER_CHANNEL=chrome node tests/ux/online.mjs   # GitHub Pages 线上专项
 ```
 
-结果写入 `docs/test-results/ux-e2e.txt`，截图写入 `docs/screenshots/ux-after-*.png`。
+结果写入 `docs/test-results/ux-e2e.txt` 与 `ux-online.txt`，截图写入 `docs/screenshots/ux-after-*.png`。
 
 E2E 默认使用 Playwright 自带 Chromium；若本机已安装 Chrome/Edge 而未安装 Playwright 浏览器，可设置 `E2E_BROWSER_CHANNEL=chrome` 或 `msedge` 后再运行测试脚本。子路径构建使用 `VITE_BASE_PATH=MemoryStamp-Trae`（`vite.config.ts` 会自动补首尾斜杠）；若某个 shell 会重写以 `/` 开头的环境变量值，请使用这种裸仓库名写法。
 
@@ -97,6 +98,7 @@ E2E 默认使用 Playwright 自带 Chromium；若本机已安装 Chrome/Edge 而
 - 单元 / 集成测试：**204 / 204 通过**；双时区（Asia/Shanghai、America/Los_Angeles）各 204 / 204。
 - 产品 E2E：本机 Chrome 通道根路径与 `/MemoryStamp-Trae/` 子路径各 **92 / 92 通过**；离线地理 E2E **26 / 26**。
 - CR-004 UX 验收：**30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-001–030 自动化通过；UX-031 真机、UX-032 用户抽测如实未测），见 [ux-e2e.txt](docs/test-results/ux-e2e.txt)。
+- GitHub Pages 线上复验：产品 E2E **92 / 92**、CR-004 线上专项 **10 / 10**（[ux-online.txt](docs/test-results/ux-online.txt)）；部署 run 46607144542 成功。
 - 线上地址：<https://dsx875438615.github.io/MemoryStamp-Trae/>（线上 E2E 结果见历史日志，本轮未重新部署）。
 - 构建：`npm run build` 通过；主包约 449 KB（gzip 150 KB），HEIC WASM 为懒加载块。
 - 证据：[docs/test-results](docs/test-results)、[docs/TEST_CASES.md](docs/TEST_CASES.md)。
