@@ -9,6 +9,7 @@
 import { chromium } from 'playwright'
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import jpeg from 'jpeg-js'
 import exifr from 'exifr'
@@ -20,7 +21,7 @@ const BASE_ORIGIN = new URL(BASE).origin
 const FIXTURES = path.resolve('tests/fixtures')
 const SHOTS = path.resolve('docs/screenshots')
 const RESULTS_DIR = path.resolve('docs/test-results')
-const TMP = fs.mkdtempSync('/tmp/memorystamp-geo-e2e-')
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'memorystamp-geo-e2e-'))
 
 fs.mkdirSync(SHOTS, { recursive: true })
 fs.mkdirSync(RESULTS_DIR, { recursive: true })
@@ -112,8 +113,8 @@ async function ensureServer() {
     throw new Error('dist/index.html is missing. Run `npm run build` first.')
   }
   const child = spawn(
-    process.platform === 'win32' ? 'npx.cmd' : 'npx',
-    ['vite', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'],
+    process.execPath,
+    [path.resolve('node_modules/vite/bin/vite.js'), 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'],
     { cwd: process.cwd(), stdio: 'ignore' },
   )
   for (let attempt = 0; attempt < 80; attempt++) {
@@ -136,7 +137,10 @@ const workerUrls = []
 
 try {
   server = await ensureServer()
-  const browser = await chromium.launch({ headless: true })
+  const browser = await chromium.launch({
+    headless: true,
+    ...(process.env.E2E_BROWSER_CHANNEL ? { channel: process.env.E2E_BROWSER_CHANNEL } : {}),
+  })
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true })
   const page = await context.newPage()
   page.on('request', (request) => allRequests.push(request.url()))

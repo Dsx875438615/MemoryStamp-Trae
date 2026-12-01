@@ -23,5 +23,5 @@ function checkUnique(list,label,states,index){const seen=new Set(); for(const ro
 const taskIds=checkUnique(tasks,'task',['TODO','IN_PROGRESS','BLOCKED','IMPLEMENTED','VERIFIED','RELEASED'],2)
 checkUnique(cr,'CR',['PROPOSED','APPROVED','REJECTED','DEFERRED','SUPERSEDED'],3)
 for(const row of cr){const text=read('docs/changes/'+row[2]);if(!text.trim())errors.push(`Empty CR ${row[1]}`)}
-for(const line of content.get('docs/changes/INDEX.md').split('\n').filter(x=>/^\| CR-\d+ /.test(x))){const id=line.match(/\|\s*([A-Z][A-Z0-9-]+)\s*\|$/)?.[1];if(!id||!taskIds.has(id))errors.push(`Missing CR task ${id}`)}
+for(const line of content.get('docs/changes/INDEX.md').split('\n').filter(x=>/^\| CR-\d+ /.test(x))){const cell=line.split('|').at(-2)?.trim()??'';const id=cell.match(/^([A-Z][A-Z0-9-]+)/)?.[1];if(!id||!taskIds.has(id))errors.push(`Missing CR task ${id??cell}`)}
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1}else{console.log(`PASS: ${docs.length} canonical documents, ${cr.length} CRs, ${tasks.length} task rows; local links checked. Semantic approval and test evidence require human review.`)}

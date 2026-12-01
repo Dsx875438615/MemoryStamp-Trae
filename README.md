@@ -5,7 +5,7 @@
 MemoryStamp 是一个面向海外家庭用户的照片纪念工具。它为照片底部增加一条不遮挡主体的纪念信息栏，写入拍摄日期、地点、宝宝年龄、昵称或一句小注记，并导出新的 JPEG / 分组 ZIP。所有照片处理都在浏览器本地完成，不上传、不注册、不付费。
 
 - 线上地址（GitHub Pages）：<https://dsx875438615.github.io/MemoryStamp-Trae/>
-- 基线产品文案：全站英文；双语目标见 [CR-002](docs/changes/CR-002-I18N.md)，截至 2026-12-01 尚未实现。
+- 界面默认英文，可切换简体中文（`EN / 中` 或 `?lang=zh-CN`）；水印输出默认英文。详见 [CR-002](docs/changes/CR-002-I18N.md)。
 - 版本：V1.0.0
 
 ![首页](docs/screenshots/product-home-desktop.png)
@@ -14,7 +14,7 @@ MemoryStamp 是一个面向海外家庭用户的照片纪念工具。它为照�
 
 ## 项目上下文与协作
 
-开发及产品讨论先读 [CONTEXT.md](CONTEXT.md)，再按任务查阅 [AGENTS.md](AGENTS.md)、[PRD](docs/PRD.md)、[TASKS](docs/TASKS.md) 和 [HANDOVER](docs/HANDOVER.md)。以下 V1.0 能力及测试结果为 2026-11-30 基线记录，不代表新增 CR 已实现或通过。
+开发及产品讨论先读 [CONTEXT.md](CONTEXT.md)，再按任务查阅 [AGENTS.md](AGENTS.md)、[PRD](docs/PRD.md)、[TASKS](docs/TASKS.md) 和 [HANDOVER](docs/HANDOVER.md)。以下 V1.0 能力为基线记录；当前状态以 [TASKS](docs/TASKS.md) / [HANDOVER](docs/HANDOVER.md) 为准。
 
 ## 1. 产品能力（V1.0）
 
@@ -66,20 +66,24 @@ npm run preview
 ## 5. 测试
 
 ```bash
-npm run docs:check  # 文档链接、编号及状态基础检查
-npm run typecheck   # TypeScript 严格检查
-npm test            # Vitest 单元 / 集成测试
-npm run test:tz     # 两个时区各跑一遍日期相关测试
-npm run test:e2e    # 自动构建 + Playwright Chromium 真实浏览器测试
+npm run docs:check       # 文档链接、编号及状态基础检查
+npm run typecheck        # TypeScript 严格检查
+npm test                 # Vitest 单元 / 集成测试（含双语字典与上下文导出）
+npm run test:tz          # 两个时区各跑一遍全部测试（跨平台）
+npm run test:e2e         # 自动构建 + Playwright 真实浏览器测试
+npm run test:geo:e2e     # 离线 GPS 专项浏览器测试
+npm run context:export   # 生成白名单上下文 ZIP + MANIFEST（输出在 context-export/）
 ```
 
-当前结果（2026-11-30）：
+E2E 默认使用 Playwright 自带 Chromium；若本机已安装 Chrome/Edge 而未安装 Playwright 浏览器，可设置 `E2E_BROWSER_CHANNEL=chrome` 或 `msedge` 后再运行测试脚本。子路径构建使用 `VITE_BASE_PATH=MemoryStamp-Trae`（`vite.config.ts` 会自动补首尾斜杠）；若某个 shell 会重写以 `/` 开头的环境变量值，请使用这种裸仓库名写法。
 
-- 类型检查：通过。
-- 单元 / 集成测试：**101 / 101 通过**。
-- 真实浏览器 E2E：**91 / 91 通过**（桌面 1440px + 手机 390×844 模拟；根路径、`/MemoryStamp-Trae/` 子路径与 GitHub Pages 线上地址各 91 项）。
-- 线上地址：<https://dsx875438615.github.io/MemoryStamp-Trae/>（2026-11-30 线上 E2E 91/91）。
-- 构建：`npm run build` 通过；主包约 349 KB（gzip 116 KB），HEIC WASM 为 2.04 MB 的懒加载块。
+当前结果（2026-12-01 接手复验）：
+
+- 类型检查、文档检查：通过。
+- 单元 / 集成测试：**193 / 193 通过**；双时区各 193 / 193。
+- 产品 E2E：本机 Chrome 通道根路径与 `/MemoryStamp-Trae/` 子路径各 **91 / 91 通过**；历史记录另含 GitHub Pages 线上 91 项，见 [test-results](docs/test-results)。
+- 线上地址：<https://dsx875438615.github.io/MemoryStamp-Trae/>（线上 E2E 结果见历史日志，本轮未重新部署）。
+- 构建：`npm run build` 通过；主包约 449 KB（gzip 150 KB），HEIC WASM 为懒加载块。
 - 证据：[docs/test-results](docs/test-results)、[docs/TEST_CASES.md](docs/TEST_CASES.md)。
 
 E2E 实际执行的内容包括（不是“代码写完”的声明）：

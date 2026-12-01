@@ -37,8 +37,8 @@
 | WF-07 | PARTIAL | 状态定义与证据分离；仍需一次完整模拟验收 |
 | WF-08 | NOT_TESTED | 新工具独立恢复演练未执行 |
 | WF-09 | NOT_TESTED | 真实未提交状态冲突演练未执行 |
-| WF-10 | NOT_IMPLEMENTED | 精简上下文导出列为 WF-002；当前使用 GitHub Download ZIP |
-| WF-11 | NOT_TESTED | 导出脚本及伪造秘密防护测试未执行 |
+| WF-10 | PASS | `npm run context:export` 生成白名单 ZIP + MANIFEST，记录分支/HEAD/脏状态、文件 SHA-256 与缺失项；`tests/contextExport.test.ts` 核对内容 |
+| WF-11 | PASS | `tests/contextExport.test.ts` 用临时伪造凭证验证拒绝导出，日志不输出秘密值；样例未进入仓库 |
 | WF-12 | PASS | 业务源码、public、Vite 配置未改；根路径与子路径构建通过 |
 | WF-13 | PASS | 本轮实际执行 typecheck、Vitest、双时区、产品 E2E、地理 E2E |
 | WF-14 | PASS | 真实 Git 工作区提交并推送（提交后由 `git log` 复核） |
@@ -58,3 +58,16 @@
 - 未执行：`npm ci` 全 clean checkout、Cloudflare 实际部署、真实 iPhone/Android、Safari/Edge、48MP/50MB 高清批量、浏览器冷下载性能。
 
 静态校验不是语义审查，也不替代真机与双平台验收。历史日志不得当作本轮结果；本文件只记录本轮实际命令与输出。
+
+## 2026-12-01 接手复验（Windows 工作区）
+
+- 环境：Node v24.14.0、npm 10.9.7、本机 Google Chrome 通道；Playwright 自带 Chromium 未安装，故使用 `E2E_BROWSER_CHANNEL=chrome`。未做真机测试。
+- `npm ci`、`npm run typecheck`、`npm run docs:check`：退出 0；文档校验从 13 个任务行更新为 16 个。
+- `npm test`：193/193；`npm run test:tz`：两个时区各 193/193（原 `TZ=...` 语法在 Windows 失败，已改为 `scripts/run-tz.mjs`）。
+- `npm run build` 与 `VITE_BASE_PATH=/MemoryStamp-Trae/ npm run build`：均通过。
+- `E2E_BROWSER_CHANNEL=chrome node tests/e2e/product.mjs`：根路径 91/91。
+- `VITE_BASE_PATH=MemoryStamp-Trae npm run build` + `E2E_BASE_URL=http://127.0.0.1:4175/MemoryStamp-Trae/ node tests/e2e/product.mjs`：子路径 91/91。本 shell 会重写以 `/` 开头的 VITE_BASE_PATH 值，故用裸仓库名。
+- `E2E_BROWSER_CHANNEL=chrome node tests/geo/e2e/product.mjs`：25/25。
+- `npm run context:export`：21 个白名单文件 + MANIFEST，ZIP 生成成功；`tests/contextExport.test.ts` 3/3 覆盖白名单、缺失项、伪造凭证拒绝。
+- 本轮未执行：Playwright 自带 Chromium 路径、GitHub Pages 线上重新部署、Cloudflare、真机 Safari/Edge、48MP/50MB 高清批量、G047–G050。
+

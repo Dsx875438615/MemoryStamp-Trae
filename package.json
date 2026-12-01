@@ -10,7 +10,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:tz": "TZ=Asia/Shanghai vitest run && TZ=America/Los_Angeles vitest run",
+    "test:tz": "node scripts/run-tz.mjs",
     "test:e2e": "npm run build && node tests/e2e/product.mjs",
     "fixtures": "node scripts/make-fixtures.mjs",
     "geo:download": "node scripts/geo/download-data.mjs",
@@ -22,6 +22,7 @@
     "test:geo:e2e": "npm run build && node tests/geo/e2e/product.mjs",
     "bench:geo": "NODE_OPTIONS=--expose-gc node node_modules/vitest/vitest.mjs run tests/geo/unit/benchmark.test.ts --testTimeout=240000",
     "docs:check": "node scripts/check-docs.mjs",
+    "context:export": "node scripts/context-export.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

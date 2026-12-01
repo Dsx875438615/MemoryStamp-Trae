@@ -2,9 +2,9 @@
 
 - 更新日期：2026-12-01
 - 执行环境：Playwright Chromium 159.0.8154.6（desktop + 390×844 手机模拟），Node 24.1.0
-- 单元 / 集成测试：**183 / 183 通过**（双时区）
-- 产品 E2E：**91 / 91 通过**（根路径与 GitHub Pages 线上）
-- 离线地理专项：单元/数据测试并入 183 项；地理 E2E **25 / 25 通过**（根路径、`/MemoryStamp-Trae/` 子路径与 GitHub Pages 线上各一次）
+- 单元 / 集成测试：**193 / 193 通过**（双时区各 193 / 193；2026-12-01 接手复验）
+- 产品 E2E：**91 / 91 通过**（本轮本机 Chrome 根路径与子路径；历史记录另含 GitHub Pages 线上）
+- 离线地理专项：单元/数据测试并入 193 项；地理 E2E **25 / 25 通过**（本轮本机 Chrome 根路径复跑；历史记录含子路径与线上）
 - 线上地址：https://dsx875438615.github.io/MemoryStamp-Trae/
 - 结果文件：[test-results/e2e-latest.txt](test-results/e2e-latest.txt)、[test-results/geo-e2e.txt](test-results/geo-e2e.txt)
 - GPS 专项记录：[GPS_TEST_CASES.md](GPS_TEST_CASES.md)、[GPS_FEASIBILITY.md](GPS_FEASIBILITY.md)、[GPS_DATA_SOURCES.md](GPS_DATA_SOURCES.md)

@@ -11,6 +11,7 @@
 import { chromium } from 'playwright'
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import jpeg from 'jpeg-js'
 import piexif from 'piexifjs'
@@ -27,7 +28,7 @@ const HEIC_DECODE_BUDGET_MS = IS_LOCAL ? 30000 : 180000
 const FIXTURES = path.resolve('tests/fixtures')
 const SHOTS = path.resolve('docs/screenshots')
 const RESULTS_DIR = path.resolve('docs/test-results')
-const TMP = fs.mkdtempSync('/tmp/memorystamp-product-e2e-')
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'memorystamp-product-e2e-'))
 const BATCH_DIR = path.join(TMP, 'batch')
 
 fs.mkdirSync(SHOTS, { recursive: true })
@@ -209,7 +210,7 @@ async function gotoPage(page, url) {
 }
 
 async function ensureServer() {
-  if (process.env.E2E_BASE_URL) return null
+  if (!IS_LOCAL) return null
   try {
     const response = await fetch(BASE)
     if (response.ok) return null
@@ -219,10 +220,15 @@ async function ensureServer() {
   if (!fs.existsSync(path.resolve('dist/index.html'))) {
     throw new Error('dist/index.html is missing. Run `npm run build` first.')
   }
+  const parsed = new URL(BASE)
+  const port = parsed.port || '4173'
+  // normalizeBase() in vite.config.ts adds the leading/trailing slash. Passing
+  // a bare segment also avoids shells that rewrite absolute-looking env values.
+  const basePath = parsed.pathname === '/' ? '' : parsed.pathname.replace(/^\/+|\/+$/g, '')
   const child = spawn(
-    process.platform === 'win32' ? 'npx.cmd' : 'npx',
-    ['vite', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'],
-    { cwd: process.cwd(), stdio: 'ignore' },
+    process.execPath,
+    [path.resolve('node_modules/vite/bin/vite.js'), 'preview', '--host', '127.0.0.1', '--port', port, '--strictPort'],
+    { cwd: process.cwd(), stdio: 'ignore', env: { ...process.env, VITE_BASE_PATH: basePath } },
   )
   for (let attempt = 0; attempt < 80; attempt++) {
     await sleep(250)
@@ -234,7 +240,7 @@ async function ensureServer() {
     }
   }
   child.kill('SIGTERM')
-  throw new Error('The preview server did not start on port 4173.')
+  throw new Error(`The preview server did not start on ${BASE}.`)
 }
 
 let server = null
@@ -246,7 +252,10 @@ const workerUrls = []
 try {
   server = await ensureServer()
 
-  const browser = await chromium.launch({ headless: true })
+  const browser = await chromium.launch({
+    headless: true,
+    ...(process.env.E2E_BROWSER_CHANNEL ? { channel: process.env.E2E_BROWSER_CHANNEL } : {}),
+  })
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     acceptDownloads: true,

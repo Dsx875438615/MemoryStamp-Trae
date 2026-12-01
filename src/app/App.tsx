@@ -17,6 +17,7 @@ import type {
   ZipPart,
 } from '@/app/types'
 import { planImport } from '@/features/import/importPlan'
+import { sortPhotos, type PhotoSortMode } from '@/features/import/sortPhotos'
 import { createThumbnailUrl } from '@/features/import/thumbnail'
 import { readHeicPhotoMetadata, readPhotoMetadata } from '@/features/exif/readMetadata'
 import { decodeHeicBytes } from '@/features/heic/decodeHeic'
@@ -237,6 +238,7 @@ export default function App() {
   const { t } = useTranslation()
   const [photos, setPhotos] = useState<PhotoRecord[]>([])
   const [currentId, setCurrentId] = useState<string | null>(null)
+  const [sortMode, setSortMode] = useState<PhotoSortMode>('import')
   const [settings, setSettings] = useState<StampSettings>(() => loadPreferences(browserStorage()))
   const [importState, setImportState] = useState<ImportState>(INITIAL_IMPORT)
   const [exportState, setExportState] = useState<ExportState>(INITIAL_EXPORT)
@@ -278,6 +280,7 @@ export default function App() {
   }, [])
 
   const current = useMemo(() => photos.find((photo) => photo.id === currentId) ?? null, [photos, currentId])
+  const sortedPhotos = useMemo(() => sortPhotos(photos, sortMode, effectiveDateOf), [photos, sortMode])
   const currentSource = useMemo(
     () => (current ? sourceOf(current, settings) : null),
     [current, settings],
@@ -995,8 +998,22 @@ export default function App() {
               </div>
 
               <div className="mt-3">
+                <div className="mb-2 flex items-center justify-end gap-2 text-[11px] text-muted">
+                  <label htmlFor="photo-sort">{t('app.sortLabel')}</label>
+                  <select
+                    id="photo-sort"
+                    data-testid="photo-sort"
+                    className="rounded-md border border-line bg-white px-2 py-1 text-[11px] text-ink"
+                    value={sortMode}
+                    onChange={(event) => setSortMode(event.target.value as PhotoSortMode)}
+                  >
+                    <option value="import">{t('app.sortImport')}</option>
+                    <option value="date-asc">{t('app.sortDateAsc')}</option>
+                    <option value="date-desc">{t('app.sortDateDesc')}</option>
+                  </select>
+                </div>
                 <PhotoStrip
-                  photos={photos}
+                  photos={sortedPhotos}
                   currentId={currentId}
                   showDate={settings.showDate}
                   onSelect={setCurrentId}
