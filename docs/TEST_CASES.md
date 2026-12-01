@@ -60,7 +60,7 @@
 | 文件规则 | `tests/fileRules.test.ts` | HEIC 接受、MIME 匹配、大小、导出命名 |
 | 内容与提示 | `tests/stampContent.test.ts` | 英文日期、年龄、坐标、空字段、日期来源提示 |
 | EXIF 往返 | `tests/exifRoundtrip.test.ts` | 日期重写、日期-only、无效值、方向 |
-| 模板/布局 | `tests/templateLayout.test.ts` | 换行、字体缩放、空内容 |
+| 模板/布局 | `tests/layout.test.ts` | 换行、字体缩放、空内容 |
 
 ## 3. 真实浏览器 E2E 场景
 
@@ -126,3 +126,10 @@ Android Chrome：
 4. 记录设备型号、Android 版本、Chrome 版本。
 
 任何失败都应记录为“未通过”，不能用“代码已支持”替代。
+
+## 6. 新增专项验收入口
+
+- 双平台 D001–D010：[PRD §13.4](PRD.md)。
+- 国际化 I18N-001–024：[CR-002](changes/CR-002-I18N.md)；当前未实施，状态见 [TASKS](TASKS.md) 的 I18N-PLAN。
+- 离线 GPS G001–G052：[CR-003](changes/CR-003-GPS-Offline.md)；实际结果见 [GPS_TEST_CASES](GPS_TEST_CASES.md)。
+- 文档治理 WF-01–15：[CR-001](changes/CR-001-AI-Workflow.md)，实际状态见 [WORKFLOW_VALIDATION](WORKFLOW_VALIDATION.md)。

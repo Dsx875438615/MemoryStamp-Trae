@@ -1,5 +1,5 @@
-MemoryStamp product E2E — 2026-12-01T02:05:49.518Z
-Base: https://dsx875438615.github.io/MemoryStamp-Trae/
+MemoryStamp product E2E — 2026-12-01T02:15:26.920Z
+Base: http://127.0.0.1:4173/
 Result: 91/91 checks passed
 
 PASS  S0 首页返回 200 — 200
@@ -58,7 +58,7 @@ PASS  S5 接受仅日期 EXIF
 PASS  S5 提示不会写入时间
 PASS  S5 仅日期 EXIF 不写入虚构时间
 PASS  S5 仅日期 EXIF 仍显示日期条
-PASS  S6 真实 HEIC 在 180 秒内完成首次解码（含下载解码器） — 20114 ms
+PASS  S6 真实 HEIC 在 30 秒内完成首次解码（含下载解码器） — 1189 ms
 PASS  S6 真实 HEIC 可导入并预览
 PASS  S6 HEIC 的 EXIF 日期被读取
 PASS  S6 HEIC 由 WASM 解码器解码
@@ -66,12 +66,12 @@ PASS  S6 HEIC 像素已按容器方向摆正（1200×1600 + 信息条） — 120
 PASS  S6 HEIC 导出保留日期
 PASS  S6 HEIC 导出移除 GPS
 PASS  S6 HEIC 导出尺寸为 1200 宽 — 1200×1707
-PASS  S7 100 张导入在 120 秒内完成 — 2079 ms
+PASS  S7 100 张导入在 120 秒内完成 — 2091 ms
 PASS  S7 一次导入 100 张照片 — 100 photos· 100 selected
 PASS  S7 默认全选
-PASS  S7 导入后 JS 堆保持在合理范围 — 9.1 MB
+PASS  S7 导入后 JS 堆保持在合理范围 — 8.6 MB
 PASS  S7 超过 100 张时拒绝额外文件
-PASS  S7 100 张导出在 300 秒内完成 — 1371 ms
+PASS  S7 100 张导出在 300 秒内完成 — 1341 ms
 PASS  S7 导出后 JS 堆仍保持受控 — 8.2 MB
 PASS  S7 100 张分为 4 个 ZIP 链接
 PASS  S7 导出汇总为全部完成 — All 100 photos are ready.
@@ -90,9 +90,9 @@ PASS  S8 手机工作台无横向溢出
 PASS  S8 手机端预览在设置之前 — preview 297.5, settings 1034.34375
 PASS  S8 手机端可完成导出
 PASS  S8 手机端 ZIP 中 GPS 已移除
-PASS  S9 没有任何请求离开当前站点 — 107 个同源请求
+PASS  S9 没有任何请求离开当前站点 — 103 个同源请求
 PASS  S9 没有 HTTP 资源错误 — all resources loaded
 PASS  S9 没有未捕获的页面错误 — none
 
-Temp artifacts: /tmp/memorystamp-product-e2e-NTiW9m
+Temp artifacts: /tmp/memorystamp-product-e2e-oxk3xk
 Screenshots: /workspace/memorystamp/docs/screenshots

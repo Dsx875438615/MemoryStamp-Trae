@@ -5,17 +5,22 @@
 MemoryStamp 是一个面向海外家庭用户的照片纪念工具。它为照片底部增加一条不遮挡主体的纪念信息栏，写入拍摄日期、地点、宝宝年龄、昵称或一句小注记，并导出新的 JPEG / 分组 ZIP。所有照片处理都在浏览器本地完成，不上传、不注册、不付费。
 
 - 线上地址（GitHub Pages）：<https://dsx875438615.github.io/MemoryStamp-Trae/>
-- 产品文案：全站英文
+- 基线产品文案：全站英文；双语目标见 [CR-002](docs/changes/CR-002-I18N.md)，截至 2026-12-01 尚未实现。
 - 版本：V1.0.0
 
 ![首页](docs/screenshots/product-home-desktop.png)
 
 ---
 
+## 项目上下文与协作
+
+开发及产品讨论先读 [CONTEXT.md](CONTEXT.md)，再按任务查阅 [AGENTS.md](AGENTS.md)、[PRD](docs/PRD.md)、[TASKS](docs/TASKS.md) 和 [HANDOVER](docs/HANDOVER.md)。以下 V1.0 能力及测试结果为 2026-11-30 基线记录，不代表新增 CR 已实现或通过。
+
 ## 1. 产品能力（V1.0）
 
 - 单张或最多 100 张批量导入：JPG / JPEG、PNG、HEIC / HEIF。
 - 每张照片独立保存日期、时间、地点；全局共享模板、生日、昵称、注记与 JPEG 质量。
+- 离线地点建议：从照片 GPS 本地生成英文附近地点，默认不加载数据，用户主动检测、接受后才进入水印；手工地点始终优先。
 - 三种模板：Minimal White、Warm Diary、Dark Film。
 - 底部信息栏：按原图像素宽度渲染，自动换行、缩放，不覆盖照片主体。
 - 宝宝年龄：按日历周年计算年 / 月 / 天，支持月末与 2 月 29 日边界。
@@ -44,7 +49,7 @@ React 18 + TypeScript + Vite 6 + Tailwind CSS 3；`exifr` 读取 EXIF，`piexifj
 环境：Node.js 20+（CI 使用 Node 20；本地验证使用 Node 24.1.0）。
 
 ```bash
-cd memorystamp
+# 先在终端进入现有项目目录
 npm ci
 npm run dev
 ```
@@ -61,6 +66,7 @@ npm run preview
 ## 5. 测试
 
 ```bash
+npm run docs:check  # 文档链接、编号及状态基础检查
 npm run typecheck   # TypeScript 严格检查
 npm test            # Vitest 单元 / 集成测试
 npm run test:tz     # 两个时区各跑一遍日期相关测试
@@ -133,6 +139,6 @@ docs/                   可行性、测试用例、部署、依赖、截图与�
 
 这些项目不会被标记为“已通过”。实机验收步骤见 [docs/TEST_CASES.md](docs/TEST_CASES.md)。
 
-## 10. V1.0 不做
+## 10. 基线 V1.0 范围（当前以 PRD 为准）
 
-账号、支付、云存储、AI 生成、PDF 相册、地图逆地理编码、跨设备同步。核心功能不依赖后端。
+账号、支付、云存储、AI 生成、PDF 相册、地图逆地理编码、跨设备同步。核心功能不依赖后端。离线 GPS 已按 [CR-003](docs/changes/CR-003-GPS-Offline.md) 验收并集成，见 [GPS_FEASIBILITY](docs/GPS_FEASIBILITY.md)。

@@ -21,6 +21,7 @@
     "test:geo:accuracy": "vitest run tests/geo/unit/accuracy.test.ts",
     "test:geo:e2e": "npm run build && node tests/geo/e2e/product.mjs",
     "bench:geo": "NODE_OPTIONS=--expose-gc node node_modules/vitest/vitest.mjs run tests/geo/unit/benchmark.test.ts --testTimeout=240000",
+    "docs:check": "node scripts/check-docs.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

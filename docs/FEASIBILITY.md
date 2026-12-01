@@ -150,7 +150,7 @@ Build        Vite 6.0.3，根路径 / 与 /MemoryStamp-Trae/ 子路径各构建�
 
 | 项目 | 状态 | 影响 | 建议 |
 |---|---|---|---|
-| iPhone Safari 实机 | 未测试 | 选择、HEIC、下载可能受浏览器限制 | 用真机按 TEST_CASES 第 9 节验收 |
+| iPhone Safari 实机 | 未测试 | 选择、HEIC、下载可能受浏览器限制 | 用真机按 TEST_CASES 第 5 节验收 |
 | Android Chrome 实机 | 未测试 | 同上 | 用真机验收 |
 | Safari 原生 HEIC | 未测试 | 尚未证明原生路径可用 | 有 Mac/iOS 后实测；失败时 WASM 兜底 |
 | Edge 单独实机 | 未测试 | 与 Chromium 同内核，风险低 | 手动跑一次核心流程 |
