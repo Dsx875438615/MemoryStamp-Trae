@@ -55,17 +55,17 @@
 | WF-001 | P0 | CR-001 文档治理合并至真实工作区 | IMPLEMENTED | overlay 21 文件逐文件合并；`npm run docs:check` 通过；提交后由 WORKFLOW_VALIDATION 记录推送 |
 | WF-002 | P1 | 精简上下文导出及自动校验；依赖 WF-001 | VERIFIED | `scripts/context-export.mjs`、`npm run context:export`；白名单 + MANIFEST + 脱敏拒绝；`tests/contextExport.test.ts` 3/3；语义演练 WF-05/06/08/09 仍未测 |
 | I18N-PLAN | P0 | 中英文国际化；CR-002 | RELEASED | 2542870 已发布双语 UI；本轮修正 zh `hero.subhead`、复数插值、隐私文案；`tests/i18n.test.ts` 5/5 |
-| I18N-DICT | P1 | 双语键集 / 空值 / 插值一致性自动校验（I18N-019） | VERIFIED | `tests/i18n.test.ts` 纳入 `npm test`；193/193 通过 |
+| I18N-DICT | P1 | 双语键集 / 空值 / 插值一致性自动校验（I18N-019） | VERIFIED | `tests/i18n.test.ts` 纳入 `npm test`；196/196 通过 |
 | SORT-PHOTOS | P1 | PRD §6.2 照片列表排序（导入 / 日期升降 / 无日期靠后） | VERIFIED | `src/features/import/sortPhotos.ts` + App 选择入口；`tests/sortPhotos.test.ts` 3/3 |
-| TZ-CROSS | P1 | `test:tz` 跨平台命令；Windows 下原 `TZ=...` 语法失败 | VERIFIED | `scripts/run-tz.mjs`；Asia/Shanghai 与 America/Los_Angeles 各 193/193 |
-| GPS-PLAN | P1 | GPS 离线地点识别专项；CR-003 | RELEASED | 全量数据、PoC、集成、25 地理 E2E；GitHub Pages 与 Trae 站点已部署；单测总数现为 193/193 |
+| TZ-CROSS | P1 | `test:tz` 跨平台命令；Windows 下原 `TZ=...` 语法失败 | VERIFIED | `scripts/run-tz.mjs`；Asia/Shanghai 与 America/Los_Angeles 各 196/196 |
+| GPS-PLAN | P1 | GPS 离线地点识别专项；CR-003 | RELEASED | 全量数据、PoC、集成、26 地理 E2E；GitHub Pages 与 Trae 站点已部署；单测总数现为 196/196 |
 | GPS-DATA | P1 | GeoNames 双库数据、许可与选型 | VERIFIED | cities5000 选定；gzip 4.77 MiB；国家错误 0；见 GPS_FEASIBILITY/GPS_DATA_SOURCES |
 | GPS-INTEG | P1 | Worker、建议/手工/开关/批量/导出 | VERIFIED | 根路径、子路径、线上地理 E2E 25/25；导出无 GPS |
 | GPS-DEVICE | P1 | 真机与跨浏览器 GPS 验收 | TODO | G047–G050；需 iPhone/Android、Safari/Edge 与手机性能 |
 | BASE-MOBILE | P0 | iPhone/Android、原生 Safari HEIC、Edge | TODO | TEST_CASES §5；需真实设备 |
 | BASE-HIGHRES | P0 | 48MP/50MB、100 张高清与内存 | TODO | T025、原 PRD、FEASIBILITY §8；现有批量仅 640×480 |
 | BASE-HEIC | P1 | 分离公网首次下载与解码耗时，优化体验 | TODO | e2e-online.txt 73,311 ms；目标先测后定，不降低原阈值 |
-| BASE-GAP | P0 | 核对并修复 PRD/实现差异：单张直接 JPEG、日期排序、取消流程、偏好和隐私文字、OffsetTimeOriginal | VERIFIED | 用户 2026-12-01 确认按 PRD 执行：单张直接下载 JPEG（多张仍 ZIP）、OffsetTimeOriginal 原样写入；排序、隐私文案已修复；`tests/exifRoundtrip.test.ts`、产品 E2E 与地理 E2E 回读验证 |
+| BASE-GAP | P0 | 核对并修复 PRD/实现差异：单张直接 JPEG、日期排序、取消流程、偏好和隐私文字、OffsetTimeOriginal | VERIFIED | 用户 2026-12-01 确认按 PRD 执行：单张直接下载 JPEG（多张仍 ZIP）、OffsetTimeOriginal 原样写入；排序、隐私文案已修复；`tests/exifRoundtrip.test.ts`、产品 E2E 根/子路径各 92/92、地理 E2E 26/26 回读验证 |
 | BASE-DEPLOY | P0 | Cloudflare 根路径线上、实机与 D001–D010 验收 | TODO | GitHub Pages 已上线；Cloudflare 未实际部署 |
 | BASE-LICENSE | P0 | HEIC WASM 许可与示例素材来源复核 | TODO | DEPENDENCIES / FEASIBILITY §7；正式上线前 |
 
