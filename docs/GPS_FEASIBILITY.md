@@ -108,4 +108,5 @@
 
 - 阶段 A/B/C 已完成并有提交记录：数据流水线与双库产物、独立参考样本、准确率/性能/选型。
 - 阶段 D 已集成 Geo Worker、建议/手工/显示开关/批量/水印导出，并通过原产品回归与根路径/子路径 E2E。
-- 线上 GitHub Pages 与真实手机验证见 `docs/GPS_TEST_CASES.md` 的 G048–G049 状态；未实测项不得视为通过。
+- GitHub Pages 部署成功（run `46557858760`），线上 https://dsx875438615.github.io/MemoryStamp-Trae/ 地理 E2E 25/25、产品 E2E 91/91。Cloudflare 未实际部署；真实手机与 Safari/Edge 仍未测试。
+- 线上 GitHub Pages 与真实手机验证见 `docs/GPS_TEST_CASES.md` 的 G048–G050 状态；未实测项不得视为通过。

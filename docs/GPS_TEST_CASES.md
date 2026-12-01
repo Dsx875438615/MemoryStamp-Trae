@@ -6,7 +6,8 @@
 - 规则版本：`2026-11-30.v1`
 - 环境：Node v24.1.0 / Linux x64；Playwright Chromium 159.0.8154.6（headless，1440×1000 与 390×844 模拟）
 - 命令：`npm run test:tz`、`npm run test:geo`、`node tests/geo/e2e/product.mjs`、`node tests/e2e/product.mjs`、`npm run build`、`VITE_BASE_PATH=/MemoryStamp-Trae/ npm run build`
-- 汇总：单元/集成 **183/183**（双时区）；离线地理 E2E **25/25**（根路径与子路径各一次）；原产品 E2E **91/91**。
+- 汇总：单元/集成 **183/183**（双时区）；离线地理 E2E **25/25**（根路径、子路径与 GitHub Pages 线上各一次）；原产品 E2E **91/91**（根路径与线上）。
+- 线上地址：https://dsx875438615.github.io/MemoryStamp-Trae/
 
 状态：**通过** = 有断言的实际执行结果；**部分通过** = 部分路径实测、其余未测；**未测试** = 无环境；**不适用** = P1 未实现。
 
@@ -72,10 +73,10 @@
 | G046 | 部分通过 | 页脚新增 Data sources & credits，隐私页增加“仅在点击检测后下载公共地名数据”；键盘/屏幕阅读器未单独自动化。 |
 | G047 | 部分通过 | Chromium 159 桌面与手机模拟通过；Edge/Safari 未运行。 |
 | G048 | 未测试 | 无真实 iPhone/Android 设备。 |
-| G049 | 部分通过 | 根路径与 `VITE_BASE_PATH=/MemoryStamp-Trae/` 构建均通过，子路径地理 E2E 25/25；Cloudflare 未实际部署。GitHub Pages 线上验证见提交后的部署记录。 |
+| G049 | 通过 | 根路径与 `VITE_BASE_PATH=/MemoryStamp-Trae/` 构建均通过；GitHub Pages 部署 run `46557858760` 成功，线上 `https://dsx875438615.github.io/MemoryStamp-Trae/` 地理 E2E 25/25、产品 E2E 91/91。Cloudflare 未实际部署，仅完成根路径构建验证。 |
 | G050 | 部分通过 | Node 桌面代理：初始化 p95 86.8 ms、单查 1.50 ms、批量 73.3 ms、保留堆 12.2 MiB，5 轮复用无崩溃；浏览器冷下载、主线程长任务、真机内存未测。 |
 | G051 | 部分通过 | 本机构建/测试通过；未从全新 clean checkout 执行 `npm ci` 流水线。 |
-| G052 | 通过 | 原产品 Vitest 183/183（双时区）；产品 E2E 91/91（根路径）；原有手工地点、日期、年龄、EXIF、ZIP、手机模拟与同源隐私检查全部通过。 |
+| G052 | 通过 | 原产品 Vitest 183/183（双时区）；产品 E2E 91/91（根路径与 GitHub Pages 线上）；原有手工地点、日期、年龄、EXIF、ZIP、手机模拟与同源隐私检查全部通过。 |
 
 ## 10. 未通过/阻塞项
 
