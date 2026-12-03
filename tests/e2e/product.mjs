@@ -372,16 +372,16 @@ try {
     !(await page.textContent('body')).includes('before the birthday'),
   )
 
-  await page.click('[data-testid="template-warm-diary"]')
+  await page.click('[data-testid="template-diary"]')
   await page.waitForTimeout(700)
-  for (const template of ['minimal-white', 'warm-diary', 'dark-film']) {
+  for (const template of ['signature', 'diary', 'cinema']) {
     await page.click(`[data-testid="template-${template}"]`)
     check(
       `S1 模板 ${template} 可切换`,
       (await page.locator(`[data-testid="template-${template}"]`).getAttribute('aria-pressed')) === 'true',
     )
   }
-  await page.click('[data-testid="template-warm-diary"]')
+  await page.click('[data-testid="template-diary"]')
   await page.waitForTimeout(700)
   await page.screenshot({ path: path.join(SHOTS, 'product-editor-desktop.png'), fullPage: true })
 
@@ -408,7 +408,7 @@ try {
   )
   check(
     'S1 Warm Diary 信息条背景色正确',
-    approxColor(pixelAt(single.pixels, 2, single.pixels.height - 2), [247, 239, 226]),
+    approxColor(pixelAt(single.pixels, 2, single.pixels.height - 2), [243, 232, 216]),
     String(pixelAt(single.pixels, 2, single.pixels.height - 2)),
   )
   // ---------- S1b: refresh clears photos, keeps preferences ----------
@@ -419,7 +419,7 @@ try {
   await page.waitForSelector('[data-testid="preview-image"]', { timeout: 60000 })
   check(
     'S1b 刷新后保留模板偏好',
-    (await page.locator('[data-testid="template-warm-diary"]').getAttribute('aria-pressed')) === 'true',
+    (await page.locator('[data-testid="template-diary"]').getAttribute('aria-pressed')) === 'true',
   )
   check(
     'S1b 刷新后保留显示字段偏好',
