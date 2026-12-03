@@ -230,12 +230,29 @@
     "exifDisclaimer": "File modified time and dates in filenames are never treated as capture dates. GPS stays in this tab and is removed from every export unless you explicitly print it."
   },
   "templateLabels": {
-    "minimal-white": "Minimal White",
-    "minimal-white-desc": "Clean. Any photo.",
-    "warm-diary": "Warm Diary",
-    "warm-diary-desc": "Serif, cream paper.",
-    "dark-film": "Dark Film",
-    "dark-film-desc": "Moody, black bar."
+    "signature": "Signature",
+    "signature-desc": "Professional split column with date and details.",
+    "gallery": "Gallery",
+    "gallery-desc": "Serif subtitle, centered, framed edges.",
+    "instant": "Instant",
+    "instant-desc": "Handwritten caption, wide bottom bar like a Polaroid.",
+    "diary": "Diary",
+    "diary-desc": "Warm cream paper, italic serif with a subtle rule.",
+    "cinema": "Cinema",
+    "cinema-desc": "Moody black with top border and centered bar.",
+    "milestone": "Milestone",
+    "milestone-desc": "Big age number, small unit, centered.",
+    "postcard": "Postcard",
+    "postcard-desc": "Travel title first, subtitle below.",
+    "retro": "Retro Date",
+    "retro-desc": "Date in corner, 70s film dot style."
+  },
+  "editorColor": {
+    "title": "Color",
+    "current": "Current",
+    "choose": "Choose a color",
+    "restoreDefault": "Restore default",
+    "retroHint": "Retro Date only changes the dot color; the original colors of the photo are never touched."
   },
   "export": {
     "title": "Create your photos",

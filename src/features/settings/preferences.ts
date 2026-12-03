@@ -1,12 +1,11 @@
 import { DEFAULT_STAMP_SETTINGS, type StampSettings } from '@/features/stamp/content'
 import type { DateFormatId, OutputLang, TimeFormatId } from '@/features/date/displayDate'
 import { OUTPUT_LANGS } from '@/features/date/displayDate'
-import type { TemplateId } from '@/features/render/templates'
+import { normalizeTemplateId, TEMPLATE_IDS, type TemplateId, isValidHexColor } from '@/features/render/templates'
 import type { LocationFormat } from '@/features/geo/types'
 
 export const PREFERENCES_KEY = 'memorystamp.preferences.v1'
 
-const TEMPLATE_IDS: TemplateId[] = ['minimal-white', 'warm-diary', 'dark-film']
 const DATE_FORMATS: DateFormatId[] = ['month-d-year', 'day-month-year', 'iso', 'month-short']
 const TIME_FORMATS: TimeFormatId[] = ['12h', '24h']
 const LOCATION_FORMATS: LocationFormat[] = ['city_country', 'city_only', 'country_only', 'custom']
@@ -19,15 +18,24 @@ function text(value: unknown, fallback: string): string {
   return typeof value === 'string' ? value.slice(0, 160) : fallback
 }
 
+function sanitizeColors(value: unknown): Partial<Record<TemplateId, string>> {
+  if (!value || typeof value !== 'object') return {}
+  const out: Partial<Record<TemplateId, string>> = {}
+  for (const id of TEMPLATE_IDS) {
+    const raw = (value as Record<string, unknown>)[id]
+    if (isValidHexColor(raw)) out[id] = raw
+  }
+  return out
+}
+
 /**
  * Only preferences are persisted. Photos, filenames, EXIF and GPS never touch
  * localStorage (spec §6.3, §11).
  */
-export function normalizePreferences(value: unknown): StampSettings {
+export function normalizePreferences(value: unknown): StampSettings & { templateColors: Partial<Record<TemplateId, string>> } {
   const source = value && typeof value === 'object' ? (value as Record<string, unknown>) : {}
-  const template = TEMPLATE_IDS.includes(source.template as TemplateId)
-    ? (source.template as TemplateId)
-    : DEFAULT_STAMP_SETTINGS.template
+  // 迁移：旧 ID 自动映射到新模板，损坏值回退 signature
+  const template = normalizeTemplateId(source.template)
   const dateFormat = DATE_FORMATS.includes(source.dateFormat as DateFormatId)
     ? (source.dateFormat as DateFormatId)
     : DEFAULT_STAMP_SETTINGS.dateFormat
@@ -64,24 +72,31 @@ export function normalizePreferences(value: unknown): StampSettings {
     locationFormat,
     outputLang,
     jpegQuality: quality,
+    templateColors: sanitizeColors((source as any).templateColors),
   }
 }
 
-export function loadPreferences(storage?: Storage): StampSettings {
-  if (!storage) return { ...DEFAULT_STAMP_SETTINGS }
+export function loadPreferences(storage?: Storage): StampSettings & { templateColors: Partial<Record<TemplateId, string>> } {
+  if (!storage) return { ...DEFAULT_STAMP_SETTINGS, templateColors: {} }
   try {
     const raw = storage.getItem(PREFERENCES_KEY)
-    if (!raw) return { ...DEFAULT_STAMP_SETTINGS }
+    if (!raw) return { ...DEFAULT_STAMP_SETTINGS, templateColors: {} }
     return normalizePreferences(JSON.parse(raw))
   } catch {
-    return { ...DEFAULT_STAMP_SETTINGS }
+    return { ...DEFAULT_STAMP_SETTINGS, templateColors: {} }
   }
 }
 
-export function savePreferences(settings: StampSettings, storage?: Storage): void {
+export function savePreferences(
+  settings: StampSettings,
+  storage?: Storage,
+  templateColors?: Partial<Record<TemplateId, string>>,
+): void {
   if (!storage) return
   try {
-    storage.setItem(PREFERENCES_KEY, JSON.stringify(settings))
+    const payload: Record<string, unknown> = { ...(settings as unknown as Record<string, unknown>) }
+    if (templateColors) payload.templateColors = templateColors
+    storage.setItem(PREFERENCES_KEY, JSON.stringify(payload))
   } catch {
     // Storage can be full or blocked (private mode); preferences are optional.
   }

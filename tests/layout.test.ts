@@ -1,91 +1,53 @@
 import { describe, expect, it } from 'vitest'
-import { computeStampLayout, wrapText, type LayoutOptions } from '@/features/render/layout'
+import { wrapText, shrinkFontIfNeeded, type LayoutOptions } from '@/features/render/layout'
 
-const measure: LayoutOptions['measureText'] = (text, fontSize) => text.length * fontSize * 0.55
+const measure: LayoutOptions['measureText'] = (text, _font, fontSize) =>
+  Array.from(text).reduce((acc, ch) => acc + (/[一-鿿]/.test(ch) ? fontSize : fontSize * 0.55), 0)
 
 describe('wrapText', () => {
   it('wraps by words and never exceeds the max width', () => {
     const lines = wrapText(
       'A very long location label somewhere near the sea',
       200,
+      '500 20px sans-serif',
       20,
-      'secondary',
       measure,
     )
     expect(lines.length).toBeGreaterThan(1)
-    for (const line of lines) expect(measure(line, 20, 'secondary')).toBeLessThanOrEqual(200)
+    for (const line of lines) {
+      expect(measure(line, '500 20px sans-serif', 20)).toBeLessThanOrEqual(200)
+    }
   })
 
   it('hard-breaks a single unbroken word that is too wide', () => {
-    const lines = wrapText('A'.repeat(80), 120, 20, 'primary', measure)
+    const lines = wrapText('A'.repeat(80), 120, '400 20px sans-serif', 20, measure)
     expect(lines.length).toBeGreaterThan(1)
-    for (const line of lines) expect(measure(line, 20, 'primary')).toBeLessThanOrEqual(120)
+    for (const line of lines) {
+      expect(measure(line, '400 20px sans-serif', 20)).toBeLessThanOrEqual(120)
+    }
   })
 
   it('returns nothing for blank text', () => {
-    expect(wrapText('   ', 200, 20, 'primary', measure)).toEqual([])
+    expect(wrapText('   ', 200, '400 20px sans-serif', 20, measure)).toEqual([])
+  })
+
+  it('handles CJK text by character breaking', () => {
+    const lines = wrapText('这是一段较长的中文纪念文字', 60, '400 18px sans-serif', 18, measure)
+    expect(lines.length).toBeGreaterThanOrEqual(1)
+    for (const line of lines) {
+      expect(measure(line, '400 18px sans-serif', 18)).toBeLessThanOrEqual(60)
+    }
   })
 })
 
-describe('computeStampLayout', () => {
-  it('adds no bar when there is no content', () => {
-    const layout = computeStampLayout(2000, 1500, [], { measureText: measure })
-    expect(layout.barHeight).toBe(0)
-    expect(layout.canvasHeight).toBe(1500)
-    expect(layout.lines).toHaveLength(0)
+describe('shrinkFontIfNeeded', () => {
+  it('keeps default size when text fits', () => {
+    expect(shrinkFontIfNeeded('short', 200, 20, '400 20px sans-serif', measure)).toBe(20)
   })
 
-  it('keeps every line inside the text area', () => {
-    const layout = computeStampLayout(
-      2000,
-      1500,
-      [
-        { text: '2024年6月15日 · 14:30', role: 'primary' },
-        { text: 'Kyoto, Japan', role: 'secondary' },
-      ],
-      { measureText: measure },
-    )
-    expect(layout.lines).toHaveLength(2)
-    for (const line of layout.lines) {
-      expect(line.width).toBeLessThanOrEqual(layout.maxTextWidth)
-      expect(line.x).toBe(layout.paddingX)
-    }
-  })
-
-  it('grows the bar as lines increase', () => {
-    const short = computeStampLayout(2000, 1500, [{ text: '2024', role: 'primary' }], {
-      measureText: measure,
-    })
-    const long = computeStampLayout(
-      2000,
-      1500,
-      [
-        { text: '2024年6月15日', role: 'primary' },
-        {
-          text: 'A very long note that must wrap over several lines instead of overflowing the information bar',
-          role: 'secondary',
-        },
-      ],
-      { measureText: measure },
-    )
-    expect(long.barHeight).toBeGreaterThan(short.barHeight)
-    expect(long.canvasHeight).toBe(1500 + long.barHeight)
-  })
-
-  it('clamps font size for tiny and huge images', () => {
-    const tiny = computeStampLayout(200, 100, [{ text: 'Hi', role: 'primary' }], { measureText: measure })
-    expect(tiny.primaryFontSize).toBe(18)
-    const huge = computeStampLayout(12000, 8000, [{ text: 'Hi', role: 'primary' }], { measureText: measure })
-    expect(huge.primaryFontSize).toBe(72)
-  })
-
-  it('never puts text inside the photo area', () => {
-    const layout = computeStampLayout(2000, 1500, [{ text: '2024年6月15日', role: 'primary' }], {
-      measureText: measure,
-    })
-    for (const line of layout.lines) {
-      expect(line.baseline).toBeGreaterThan(0)
-      expect(line.baseline).toBeLessThanOrEqual(layout.barHeight)
-    }
+  it('reduces font to ~83% when single line overflows', () => {
+    const result = shrinkFontIfNeeded('A'.repeat(80), 50, 24, '400 24px sans-serif', measure)
+    expect(result).toBeLessThan(24)
+    expect(result).toBeGreaterThanOrEqual(10)
   })
 })

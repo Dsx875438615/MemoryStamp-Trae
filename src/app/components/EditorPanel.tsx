@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { PhotoRecord } from '@/app/types'
 import type { StampNotice, StampSettings } from '@/features/stamp/content'
 import { DATE_FORMAT_LABELS, type DateFormatId, type OutputLang } from '@/features/date/displayDate'
-import { TEMPLATE_LIST, type TemplateId } from '@/features/render/templates'
+import { TEMPLATE_LIST, pickTextColors, PALETTE_COLORS, RETRO_PALETTE_COLORS, isValidHexColor, type TemplateId, TEMPLATES } from '@/features/render/templates'
 import { SCENE_PRESETS, type ScenePreset } from '@/features/stamp/presets'
 import { getOrientationTransform, orientationLabel } from '@/features/render/orientation'
 import { formatLocation } from '@/features/geo/location-format'
@@ -455,10 +455,10 @@ export default function EditorPanel({
               >
                 <span
                   className="mb-2 flex h-9 flex-col justify-end gap-1 rounded-md border border-black/5 px-2 pb-1.5"
-                  style={{ background: template.background }}
+                  style={{ background: template.defaultColor }}
                 >
-                  <span className="h-1 w-9 rounded-full" style={{ background: template.primary }} />
-                  <span className="h-0.5 w-6 rounded-full" style={{ background: template.secondary }} />
+                  <span className="h-1 w-9 rounded-full" style={{ background: pickTextColors(template.defaultColor).primary }} />
+                  <span className="h-0.5 w-6 rounded-full" style={{ background: pickTextColors(template.defaultColor).secondary }} />
                 </span>
                 <span className="block text-[11px] font-semibold leading-tight text-ink">{t(labelKey)}</span>
                 <span className="mt-0.5 block text-[10px] leading-tight text-muted">
@@ -467,6 +467,77 @@ export default function EditorPanel({
               </button>
             )
           })}
+        </div>
+
+        {/* CR-005 Color picker */}
+        <div className="mt-4 rounded-xl border border-line bg-white/60 p-3">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+              {t('editorColor.title')}
+            </p>
+            <button
+              type="button"
+              className="text-[11px] text-accent underline-offset-2 hover:underline"
+              onClick={() => {
+                const colors = { ...(settings.templateColors ?? {}) }
+                delete colors[settings.template]
+                onSettings({ templateColors: colors })
+              }}
+            >
+              {t('editorColor.restoreDefault')}
+            </button>
+          </div>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            {(() => {
+              const current =
+                settings.templateColors?.[settings.template] ?? TEMPLATES[settings.template].defaultColor
+              const palette = TEMPLATES[settings.template].kind === 'retro-overlay' ? RETRO_PALETTE_COLORS : PALETTE_COLORS
+              return (
+                <>
+                  {palette.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      aria-label={c}
+                      aria-pressed={current.toLowerCase() === c.toLowerCase()}
+                      onClick={() => {
+                        const colors = { ...(settings.templateColors ?? {}), [settings.template]: c }
+                        onSettings({ templateColors: colors })
+                      }}
+                      className={`h-7 w-7 rounded-full border transition ${
+                        current.toLowerCase() === c.toLowerCase() ? 'ring-2 ring-accent ring-offset-1' : 'border-line'
+                      }`}
+                      style={{ background: c }}
+                    />
+                  ))}
+                  <label className="flex items-center gap-1.5 text-[11px] text-muted">
+                    <span
+                      className="inline-block h-7 w-7 cursor-pointer rounded-full border border-line"
+                      style={{
+                        background: current,
+                      }}
+                    >
+                      <input
+                        type="color"
+                        className="h-full w-full cursor-pointer opacity-0"
+                        value={current}
+                        onChange={(e) => {
+                          const value = e.target.value
+                          if (!isValidHexColor(value)) return
+                          const colors = { ...(settings.templateColors ?? {}), [settings.template]: value }
+                          onSettings({ templateColors: colors })
+                        }}
+                      />
+                    </span>
+                    <span className="font-mono">{current}</span>
+                  </label>
+                </>
+              )
+            })()}
+          </div>
+          {TEMPLATES[settings.template].kind === 'retro-overlay' ? (
+            <p className="mt-2 text-[10px] leading-snug text-muted">{t('editorColor.retroHint')}</p>
+          ) : null}
         </div>
 
         <div className="mt-4 divide-y divide-line/70 border-t border-line/70">

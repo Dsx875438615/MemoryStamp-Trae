@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { TemplateId } from '@/features/render/templates'
-import { TEMPLATES } from '@/features/render/templates'
+import { TEMPLATES, pickTextColors } from '@/features/render/templates'
 
 export interface ExampleCard {
   src: string
@@ -21,6 +21,8 @@ export function StampedExample({
   priority?: boolean
 }) {
   const template = TEMPLATES[card.template]
+  const text = pickTextColors(template.defaultColor)
+  const font = template.fontFamilies.primary
   return (
     <figure
       className={`overflow-hidden rounded-[22px] bg-white shadow-[0_24px_60px_-32px_rgba(38,34,25,0.45)] ring-1 ring-black/[0.04] ${className}`}
@@ -36,15 +38,15 @@ export function StampedExample({
       </div>
       <figcaption
         className="px-5 py-4"
-        style={{ background: template.background, color: template.primary }}
+        style={{ background: template.defaultColor, color: text.primary }}
       >
-        <p className="text-[15px] leading-snug" style={{ fontFamily: template.fontFamily }}>
+        <p className="text-[15px] leading-snug" style={{ fontFamily: font }}>
           {card.date}
           {card.place ? ` · ${card.place}` : ''}
         </p>
         <p
           className="mt-1 text-[12.5px] leading-snug"
-          style={{ color: template.secondary, fontFamily: template.fontFamily }}
+          style={{ color: text.secondary, fontFamily: font }}
         >
           {card.detail}
         </p>
@@ -59,7 +61,7 @@ export const GALLERY: ExampleCard[] = [
   {
     src: `${BASE}examples/baby-morning.jpg`,
     alt: 'A smiling baby sitting on a bed in soft morning light',
-    template: 'warm-diary',
+    template: 'diary',
     date: 'June 15, 2024',
     place: 'Home',
     detail: '1 Year, 2 Months',
@@ -67,7 +69,7 @@ export const GALLERY: ExampleCard[] = [
   {
     src: `${BASE}examples/toddler-steps.jpg`,
     alt: 'A toddler taking first steps toward a parent in a sunlit room',
-    template: 'minimal-white',
+    template: 'signature',
     date: 'August 3, 2024',
     place: 'First steps',
     detail: '1 Year, 4 Months',
@@ -75,7 +77,7 @@ export const GALLERY: ExampleCard[] = [
   {
     src: `${BASE}examples/family-picnic.jpg`,
     alt: 'Parents and a newborn resting on a picnic blanket in a park',
-    template: 'dark-film',
+    template: 'cinema',
     date: 'May 5, 2024',
     place: 'Willow Park',
     detail: '1 Month, 8 Days',

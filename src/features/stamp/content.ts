@@ -46,10 +46,12 @@ export interface StampSettings {
   /** Language of the words on the photo; the UI language is independent. */
   outputLang: OutputLang
   jpegQuality: number
+  /** 每个模板各自覆盖的颜色（CR-005 颜色自定义）。 */
+  templateColors?: Partial<Record<TemplateId, string>>
 }
 
 export const DEFAULT_STAMP_SETTINGS: StampSettings = {
-  template: 'minimal-white',
+  template: 'signature',
   showDate: true,
   showTime: false,
   showLocation: false,

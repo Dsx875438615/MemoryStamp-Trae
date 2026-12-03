@@ -1,12 +1,5 @@
 /**
- * Watermark layout math. Pure functions only — the canvas renderer supplies
- * the real text measurement function, tests supply a deterministic fake.
- *
- * Invariants (spec §8.3):
- *  - the photo itself is never cropped or overlapped;
- *  - the bar grows with the number of wrapped lines;
- *  - no text line may extend past the horizontal padding;
- *  - font sizes scale with the image width and stay within readable bounds.
+ * 通用文本测量、换行与布局原语。不关心具体模板。
  */
 
 export type TextRole = 'primary' | 'secondary'
@@ -20,39 +13,17 @@ export interface PlacedTextLine {
   text: string
   role: TextRole
   fontSize: number
+  font: string
   x: number
   baseline: number
   width: number
-}
-
-export interface StampLayout {
-  width: number
-  photoHeight: number
-  barHeight: number
-  canvasHeight: number
-  paddingX: number
-  paddingY: number
-  primaryFontSize: number
-  secondaryFontSize: number
-  maxTextWidth: number
-  lines: PlacedTextLine[]
+  align: 'left' | 'center' | 'right'
 }
 
 export interface LayoutOptions {
-  /** Measure a single line with the final font applied. */
-  measureText: (text: string, fontSize: number, role: TextRole) => number
+  measureText: (text: string, font: string, fontSize: number) => number
   minPrimaryFontSize?: number
   maxPrimaryFontSize?: number
-  /** Hard cap on generated lines, to protect memory on pathological input. */
-  maxLines?: number
-}
-
-const DEFAULT_MIN_PRIMARY = 18
-const DEFAULT_MAX_PRIMARY = 72
-const DEFAULT_MAX_LINES = 24
-
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value))
 }
 
 function normalizeWhitespace(text: string): string {
@@ -60,14 +31,13 @@ function normalizeWhitespace(text: string): string {
 }
 
 /**
- * Word-wrap, with a character-level fallback for single words that are wider
- * than the available width (URLs, long unbroken strings, CJK runs).
+ * 词优先换行；单个长 word（CJK、URL、无空格串）按字符断。
  */
 export function wrapText(
   text: string,
   maxWidth: number,
+  font: string,
   fontSize: number,
-  role: TextRole,
   measureText: LayoutOptions['measureText'],
 ): string[] {
   const clean = normalizeWhitespace(text)
@@ -86,20 +56,17 @@ export function wrapText(
 
   for (const word of words) {
     const candidate = current ? `${current} ${word}` : word
-    if (measureText(candidate, fontSize, role) <= maxWidth) {
+    if (measureText(candidate, font, fontSize) <= maxWidth) {
       current = candidate
       continue
     }
 
-    if (current) {
-      pushCurrent()
-    }
+    if (current) pushCurrent()
 
-    // The word alone is too wide: hard-break it character by character.
     let chunk = ''
     for (const char of word) {
       const candidateChunk = chunk + char
-      if (measureText(candidateChunk, fontSize, role) > maxWidth && chunk) {
+      if (measureText(candidateChunk, font, fontSize) > maxWidth && chunk) {
         out.push(chunk)
         chunk = char
       } else {
@@ -113,84 +80,21 @@ export function wrapText(
   return out
 }
 
-export function computeStampLayout(
-  width: number,
-  photoHeight: number,
-  groups: StampTextGroup[],
-  options: LayoutOptions,
-): StampLayout {
-  const safeWidth = Math.max(1, Math.round(width))
-  const safePhotoHeight = Math.max(0, Math.round(photoHeight))
-
-  const minPrimary = options.minPrimaryFontSize ?? DEFAULT_MIN_PRIMARY
-  const maxPrimary = options.maxPrimaryFontSize ?? DEFAULT_MAX_PRIMARY
-  const primaryFontSize = Math.round(clamp(safeWidth * 0.03, minPrimary, maxPrimary))
-  const secondaryFontSize = Math.round(clamp(primaryFontSize * 0.6, 13, 44))
-
-  const paddingX = Math.round(clamp(safeWidth * 0.035, 20, 96))
-  const paddingY = Math.round(clamp(safeWidth * 0.024, 16, 72))
-  const maxTextWidth = Math.max(1, safeWidth - paddingX * 2)
-
-  const blocks = groups
-    .map((group) => {
-      const fontSize = group.role === 'primary' ? primaryFontSize : secondaryFontSize
-      const wrapped = wrapText(group.text, maxTextWidth, fontSize, group.role, options.measureText)
-      return { role: group.role, fontSize, wrapped }
-    })
-    .filter((block) => block.wrapped.length > 0)
-
-  if (blocks.length === 0) {
-    return {
-      width: safeWidth,
-      photoHeight: safePhotoHeight,
-      barHeight: 0,
-      canvasHeight: safePhotoHeight,
-      paddingX,
-      paddingY,
-      primaryFontSize,
-      secondaryFontSize,
-      maxTextWidth,
-      lines: [],
-    }
-  }
-
-  const maxLines = options.maxLines ?? DEFAULT_MAX_LINES
-  const gap = Math.round(secondaryFontSize * 0.5)
-
-  const lines: PlacedTextLine[] = []
-  let cursorY = paddingY
-
-  for (let blockIndex = 0; blockIndex < blocks.length; blockIndex++) {
-    if (lines.length >= maxLines) break
-    const block = blocks[blockIndex]
-    if (blockIndex > 0) cursorY += gap
-    const lineHeight = Math.round(block.fontSize * 1.35)
-    for (const text of block.wrapped) {
-      if (lines.length >= maxLines) break
-      lines.push({
-        text,
-        role: block.role,
-        fontSize: block.fontSize,
-        x: paddingX,
-        baseline: cursorY + Math.round(block.fontSize * 0.82),
-        width: options.measureText(text, block.fontSize, block.role),
-      })
-      cursorY += lineHeight
-    }
-  }
-
-  const barHeight = cursorY + paddingY
-
-  return {
-    width: safeWidth,
-    photoHeight: safePhotoHeight,
-    barHeight,
-    canvasHeight: safePhotoHeight + barHeight,
-    paddingX,
-    paddingY,
-    primaryFontSize,
-    secondaryFontSize,
-    maxTextWidth,
-    lines,
-  }
+/**
+ * 当长文字可能溢出时，先尝试把字号缩到默认的 83%，再换行。
+ */
+export function shrinkFontIfNeeded(
+  text: string,
+  maxWidth: number,
+  defaultFontSize: number,
+  font: string,
+  measureText: LayoutOptions['measureText'],
+  ratio = 0.83,
+): number {
+  const defaultWidth = measureText(text, font, defaultFontSize)
+  if (defaultWidth <= maxWidth) return defaultFontSize
+  const shrunk = Math.max(defaultFontSize * ratio, 10)
+  // 再看 83% 单行能否放下；能则直接返回，不能再换行处理
+  if (measureText(text, font, shrunk) <= maxWidth) return shrunk
+  return shrunk
 }

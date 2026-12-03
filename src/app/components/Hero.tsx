@@ -5,7 +5,7 @@ import { GALLERY, StampedExample, type ExampleCard } from '@/app/components/Exam
 const HERO_MAIN: ExampleCard = {
   src: GALLERY[0].src,
   alt: 'A smiling baby in warm morning light at home',
-  template: 'warm-diary',
+  template: 'diary',
   date: 'June 15, 2024',
   place: 'Home',
   detail: '1 Year, 2 Months',
@@ -14,7 +14,7 @@ const HERO_MAIN: ExampleCard = {
 const HERO_SMALL: ExampleCard = {
   src: `${import.meta.env.BASE_URL}examples/family-coast.jpg`,
   alt: 'Parents holding a baby at a coastal lookout at golden hour',
-  template: 'minimal-white',
+  template: 'signature',
   date: 'April 27, 2024',
   place: 'Big Sur, California',
   detail: '12 Days',

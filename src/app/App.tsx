@@ -26,6 +26,7 @@ import { decodeHeicBytes } from '@/features/heic/decodeHeic'
 import { decodeRasterFile } from '@/features/decode/decodeRaster'
 import { getOrientationTransform } from '@/features/render/orientation'
 import { renderStampedPhoto } from '@/features/render/renderStamp'
+import { TEMPLATES } from '@/features/render/templates'
 import {
   buildStampNotices,
   resolveStampContent,
@@ -350,7 +351,8 @@ export default function App() {
             bitmap: decoded.bitmap,
             orientation: record.renderOrientation,
             groups: [],
-            template: 'minimal-white',
+            template: 'signature',
+            color: '#FFFFFF',
             maxWidth: 1500,
           })
           try {
@@ -392,6 +394,7 @@ export default function App() {
           orientation: current.renderOrientation,
           groups: resolved.groups,
           template: settings.template,
+          color: settings.templateColors?.[settings.template] ?? TEMPLATES[settings.template].defaultColor,
           maxWidth: 1500,
         })
         try {
@@ -860,6 +863,7 @@ export default function App() {
               orientation: item.photo.renderOrientation,
               groups: content.groups,
               template: snapshot.template,
+              color: (snapshot.templateColors as any)?.[snapshot.template] ?? TEMPLATES[snapshot.template].defaultColor,
             })
           } finally {
             decoded.bitmap.close()

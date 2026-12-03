@@ -11,7 +11,8 @@ export async function createThumbnailUrl(
     bitmap,
     orientation,
     groups: [],
-    template: 'minimal-white',
+    template: 'signature',
+    color: '#FFFFFF',
     maxWidth,
   })
   try {

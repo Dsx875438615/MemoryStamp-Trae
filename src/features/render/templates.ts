@@ -1,55 +1,252 @@
-export type TemplateId = 'minimal-white' | 'warm-diary' | 'dark-film'
+/**
+ * CR-005 — 八种水印模板注册中心
+ *
+ * 旧 ID 迁移：
+ *   minimal-white  → signature
+ *   warm-diary     → diary
+ *   dark-film      → cinema
+ *
+ * 版式参数一律以短边 S = min(W, H) 的百分比给出。
+ * 底栏 paddingY 为下限，长文字会自动增高栏位。
+ */
 
-export interface TemplateStyle {
-  id: TemplateId
-  label: string
-  description: string
-  background: string
-  primary: string
-  secondary: string
-  divider: string
-  fontFamily: string
-  letterSpacing: number
-}
+export type TemplateId =
+  | 'signature'
+  | 'gallery'
+  | 'instant'
+  | 'diary'
+  | 'cinema'
+  | 'milestone'
+  | 'postcard'
+  | 'retro'
 
-export const TEMPLATES: Record<TemplateId, TemplateStyle> = {
-  'minimal-white': {
-    id: 'minimal-white',
-    label: 'Minimal White',
-    description: 'Clean and quiet',
-    background: '#ffffff',
-    primary: '#2b2b2b',
-    secondary: '#8b8b8b',
-    divider: '#ececec',
-    fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif',
-    letterSpacing: 0.2,
-  },
-  'warm-diary': {
-    id: 'warm-diary',
-    label: 'Warm Diary',
-    description: 'Soft and nostalgic',
-    background: '#f7efe2',
-    primary: '#57402c',
-    secondary: '#a08a73',
-    divider: '#e8d9c4',
-    fontFamily: 'Georgia, "Iowan Old Style", "Times New Roman", "PingFang SC", "Songti SC", "Microsoft YaHei", "Noto Serif CJK SC", serif',
-    letterSpacing: 0.3,
-  },
-  'dark-film': {
-    id: 'dark-film',
-    label: 'Dark Film',
-    description: 'Modern and cinematic',
-    background: '#191919',
-    primary: '#f4f1ea',
-    secondary: '#a39c90',
-    divider: '#333333',
-    fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif',
-    letterSpacing: 0.6,
-  },
-}
-
-export const TEMPLATE_LIST: TemplateStyle[] = [
-  TEMPLATES['minimal-white'],
-  TEMPLATES['warm-diary'],
-  TEMPLATES['dark-film'],
+export const TEMPLATE_IDS: TemplateId[] = [
+  'signature',
+  'gallery',
+  'instant',
+  'diary',
+  'cinema',
+  'milestone',
+  'postcard',
+  'retro',
 ]
+
+/** 仅用于偏好迁移的旧 ID 集合。 */
+const LEGACY_MAP: Readonly<Record<string, TemplateId>> = {
+  'minimal-white': 'signature',
+  'warm-diary': 'diary',
+  'dark-film': 'cinema',
+}
+
+export function normalizeTemplateId(value: unknown): TemplateId {
+  if (typeof value !== 'string') return 'signature'
+  if ((TEMPLATE_IDS as readonly string[]).includes(value)) return value as TemplateId
+  const mapped = LEGACY_MAP[value]
+  if (mapped) return mapped
+  return 'signature'
+}
+
+export type TemplateKind = 'outer-frame' | 'retro-overlay'
+
+export type FontRole = 'primary' | 'secondary' | 'diary-italic' | 'gallery-serif' | 'milestone-number' | 'milestone-unit' | 'milestone-secondary' | 'postcard-title' | 'postcard-secondary' | 'cinema-primary' | 'cinema-secondary' | 'instant-handwritten'
+
+export interface TemplateSpec {
+  id: TemplateId
+  kind: TemplateKind
+  /** 中文名（双语字典另有完整翻译，这里仅作元数据） */
+  labelZh: string
+  /** 默认背景色（Retro 为日期字色） */
+  defaultColor: string
+  /** 侧边/顶部外边距，为短边 S 的百分比；Retro 不使用 */
+  sidePaddingS?: number
+  topPaddingS?: number
+  /** 底栏高度下限，短边 S 的百分比；Retro 不使用 */
+  barMinHeightS?: number
+  /** 各角色字号为短边 S 的百分比。未列出的角色回退到 primary 或 secondary。 */
+  fontSizesS: Partial<Record<FontRole, number>> & { primary: number; secondary: number }
+  /** 各角色对应的字体栈 */
+  fontFamilies: Partial<Record<FontRole, string>> & { primary: string; secondary: string }
+  /** 底栏内边距（短边 S 百分比） */
+  paddingYS?: number
+  /** 是否启用左右双栏（Signature 特色） */
+  splitColumns?: boolean
+  /** 主辅文字默认自动反转（WCAG 对比度） */
+  autoContrastText?: boolean
+}
+
+const CJK_FALLBACK = '"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'
+const SERIF_CJK_FALLBACK = '"Songti SC", "Noto Serif CJK SC", serif'
+
+const SANS = `Lato, system-ui, -apple-system, "Segoe UI", Roboto, Arial, ${CJK_FALLBACK}`
+const SERIF = `"Noto Serif Georgia", Georgia, "Iowan Old Style", "Times New Roman", ${SERIF_CJK_FALLBACK}`
+const SANS_ITALIC = `"Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, ${CJK_FALLBACK}`
+const HANDWRITTEN = `"Comic Neue", "Comic Sans MS", cursive, ${CJK_FALLBACK}`
+
+export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
+  signature: {
+    id: 'signature',
+    kind: 'outer-frame',
+    labelZh: '专业摄影',
+    defaultColor: '#FFFFFF',
+    sidePaddingS: 0,
+    topPaddingS: 0,
+    barMinHeightS: 0.125,
+    fontSizesS: { primary: 0.049, secondary: 0.035 },
+    fontFamilies: { primary: SANS, secondary: SANS },
+    paddingYS: 0.02,
+    splitColumns: true,
+    autoContrastText: true,
+  },
+  gallery: {
+    id: 'gallery',
+    kind: 'outer-frame',
+    labelZh: '艺术画廊',
+    defaultColor: '#FFFFFF',
+    sidePaddingS: 0.075,
+    topPaddingS: 0.075,
+    barMinHeightS: 0.175,
+    fontSizesS: { primary: 0.052, secondary: 0.034 },
+    fontFamilies: { primary: SERIF, secondary: SERIF },
+    paddingYS: 0.022,
+    autoContrastText: true,
+  },
+  instant: {
+    id: 'instant',
+    kind: 'outer-frame',
+    labelZh: '经典相纸',
+    defaultColor: '#FFFCF4',
+    sidePaddingS: 0.035,
+    topPaddingS: 0.035,
+    barMinHeightS: 0.225,
+    fontSizesS: { primary: 0.069, secondary: 0.036 },
+    fontFamilies: { primary: HANDWRITTEN, secondary: SANS },
+    paddingYS: 0.028,
+    autoContrastText: true,
+  },
+  diary: {
+    id: 'diary',
+    kind: 'outer-frame',
+    labelZh: '温暖日记',
+    defaultColor: '#F3E8D8',
+    sidePaddingS: 0,
+    topPaddingS: 0,
+    barMinHeightS: 0.16,
+    fontSizesS: { primary: 0.06, secondary: 0.035 },
+    fontFamilies: { primary: SANS_ITALIC, secondary: SANS },
+    paddingYS: 0.022,
+    autoContrastText: true,
+  },
+  cinema: {
+    id: 'cinema',
+    kind: 'outer-frame',
+    labelZh: '黑色电影',
+    defaultColor: '#161616',
+    sidePaddingS: 0,
+    topPaddingS: 0.065,
+    barMinHeightS: 0.15,
+    fontSizesS: { primary: 0.05, secondary: 0.035 },
+    fontFamilies: { primary: SANS, secondary: SANS },
+    paddingYS: 0.022,
+    autoContrastText: true,
+  },
+  milestone: {
+    id: 'milestone',
+    kind: 'outer-frame',
+    labelZh: '成长时光',
+    defaultColor: '#F8F0E3',
+    sidePaddingS: 0,
+    topPaddingS: 0,
+    barMinHeightS: 0.205,
+    fontSizesS: { primary: 0.127, secondary: 0.045 },
+    fontFamilies: { primary: SANS, secondary: SANS },
+    paddingYS: 0.022,
+    autoContrastText: true,
+  },
+  postcard: {
+    id: 'postcard',
+    kind: 'outer-frame',
+    labelZh: '旅行明信片',
+    defaultColor: '#FFFFFF',
+    sidePaddingS: 0.025,
+    topPaddingS: 0.025,
+    barMinHeightS: 0.19,
+    fontSizesS: { primary: 0.078, secondary: 0.036 },
+    fontFamilies: { primary: SANS, secondary: SANS },
+    paddingYS: 0.025,
+    autoContrastText: true,
+  },
+  retro: {
+    id: 'retro',
+    kind: 'retro-overlay',
+    labelZh: '复古胶片',
+    defaultColor: '#FFAF45',
+    fontSizesS: { primary: 0.0, secondary: 0.0 },
+    fontFamilies: { primary: SANS, secondary: SANS },
+    autoContrastText: false,
+  },
+}
+
+export const TEMPLATE_LIST: TemplateSpec[] = TEMPLATE_IDS.map((id) => TEMPLATES[id])
+
+/** 精选背景色（七种外框模板共用）。 */
+export const PALETTE_COLORS = [
+  '#FFFFFF',
+  '#FFFCF4',
+  '#F3E8D8',
+  '#E3E4E6',
+  '#F3E1DF',
+  '#DFE8DC',
+  '#DCE7EF',
+  '#191919',
+] as const
+
+export const RETRO_PALETTE_COLORS = [
+  '#FFAF45',
+  '#FFFFFF',
+  '#191919',
+  '#F3E1DF',
+  '#E3E4E6',
+  '#DFE8DC',
+  '#DCE7EF',
+  '#F8F0E3',
+] as const
+
+export function isValidHexColor(value: unknown): value is string {
+  return typeof value === 'string' && /^#[0-9A-Fa-f]{6}$/.test(value)
+}
+
+/** 自动决定主辅文字颜色，使背景上相对亮度对比度 ≥ 4.5:1。 */
+export function pickTextColors(backgroundHex: string): { primary: string; secondary: string } {
+  const bg = parseHex(backgroundHex)
+  if (!bg) return { primary: '#161616', secondary: '#4a4a4a' }
+  const luminance = relativeLuminance(bg.r, bg.g, bg.b)
+  const light = luminance > 0.5
+  return light
+    ? { primary: '#161616', secondary: '#4a4a4a' }
+    : { primary: '#FAFAFA', secondary: '#B8B8B8' }
+}
+
+function parseHex(hex: string): { r: number; g: number; b: number } | null {
+  if (!isValidHexColor(hex)) return null
+  return {
+    r: parseInt(hex.slice(1, 3), 16),
+    g: parseInt(hex.slice(3, 5), 16),
+    b: parseInt(hex.slice(5, 7), 16),
+  }
+}
+
+function relativeLuminance(r: number, g: number, b: number): number {
+  const f = (c: number) => {
+    const s = c / 255
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4)
+  }
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+}
+
+/** 返回 Retro 点阵描边颜色（与字色相反）。 */
+export function retroStrokeColor(hex: string): string {
+  const parsed = parseHex(hex)
+  if (!parsed) return '#000000'
+  const lum = relativeLuminance(parsed.r, parsed.g, parsed.b)
+  return lum > 0.5 ? '#000000' : '#FFFFFF'
+}
