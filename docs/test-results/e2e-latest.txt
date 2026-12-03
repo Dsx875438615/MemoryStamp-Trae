@@ -1,5 +1,5 @@
-MemoryStamp product E2E — 2026-12-01T08:30:18.996Z
-Base: https://dsx875438615.github.io/MemoryStamp-Trae/
+MemoryStamp product E2E — 2026-12-03T07:45:27.209Z
+Base: http://127.0.0.1:4173/
 Result: 92/92 checks passed
 
 PASS  S0 首页返回 200 — 200
@@ -20,21 +20,21 @@ PASS  S1 DateTimeOriginal 原样显示
 PASS  S1 原始解码尺寸 1600×1200
 PASS  S1 GPS 默认隐藏
 PASS  S1 GPS 可按需展开
-PASS  S1 预览方向正确（1200 宽，信息条在照片下方） — 1200×1707
-PASS  S1 长文本增高信息条而不是溢出 — 1707 → 1819
+PASS  S1 预览方向正确（1200 宽，信息条在照片下方） — 1200×1750
+PASS  S1 长文本增高信息条而不是溢出 — 1750 → 1792
 PASS  S1 生日晚于拍摄日时明确提示
 PASS  S1 修正生日后可计算年龄
-PASS  S1 模板 minimal-white 可切换
-PASS  S1 模板 warm-diary 可切换
-PASS  S1 模板 dark-film 可切换
+PASS  S1 模板 signature 可切换
+PASS  S1 模板 diary 可切换
+PASS  S1 模板 cinema 可切换
 PASS  S1 单张直接下载 JPEG 而不是 ZIP — sample-date-gps-orientation6_memorystamp.jpg
-PASS  S1 导出像素宽 1200 且带底部信息条 — 1200×1849
+PASS  S1 导出像素宽 1200 且带底部信息条 — 1200×2040
 PASS  S1 导出保留 DateTimeOriginal
 PASS  S1 导出保留 OffsetTimeOriginal — +08:00
 PASS  S1 导出 Orientation 为 1
 PASS  S1 导出不含 GPS
 PASS  S1 导出不含相机/所有者信息
-PASS  S1 Warm Diary 信息条背景色正确 — 247,239,225
+PASS  S1 Warm Diary 信息条背景色正确 — 244,233,217
 PASS  S1b 刷新后照片清空
 PASS  S1b 刷新后保留模板偏好
 PASS  S1b 刷新后保留显示字段偏好
@@ -48,7 +48,7 @@ PASS  S2 手动日期+时间写入 EXIF — 2024:06:15 09:15:00
 PASS  S2 关闭日期字段后可以创建
 PASS  S2 无内容时不增加信息条 — 1600×1200
 PASS  S2 无内容时也不编造日期
-PASS  S3 导出 PNG 宽度 900 且带信息条 — 900×766
+PASS  S3 导出 PNG 宽度 900 且带信息条 — 900×812
 PASS  S3 透明区域填为白色 — 255,255,255
 PASS  S3 PNG 导出的 Orientation 为 1
 PASS  S4 损坏文件给出可读错误且不崩溃
@@ -58,21 +58,21 @@ PASS  S5 接受仅日期 EXIF
 PASS  S5 提示不会写入时间
 PASS  S5 仅日期 EXIF 不写入虚构时间
 PASS  S5 仅日期 EXIF 仍显示日期条
-PASS  S6 真实 HEIC 在 180 秒内完成首次解码（含下载解码器） — 14654 ms
+PASS  S6 真实 HEIC 在 30 秒内完成首次解码（含下载解码器） — 1214 ms
 PASS  S6 真实 HEIC 可导入并预览
 PASS  S6 HEIC 的 EXIF 日期被读取
 PASS  S6 HEIC 由 WASM 解码器解码
-PASS  S6 HEIC 像素已按容器方向摆正（1200×1600 + 信息条） — 1200×1707
+PASS  S6 HEIC 像素已按容器方向摆正（1200×1600 + 信息条） — 1200×1792
 PASS  S6 HEIC 导出保留日期
 PASS  S6 HEIC 导出移除 GPS
-PASS  S6 HEIC 导出尺寸为 1200 宽 — 1200×1707
-PASS  S7 100 张导入在 120 秒内完成 — 2271 ms
+PASS  S6 HEIC 导出尺寸为 1200 宽 — 1200×1792
+PASS  S7 100 张导入在 120 秒内完成 — 2897 ms
 PASS  S7 一次导入 100 张照片 — 100 photos· 100 selected
 PASS  S7 默认全选
-PASS  S7 导入后 JS 堆保持在合理范围 — 9.8 MB
+PASS  S7 导入后 JS 堆保持在合理范围 — 9.4 MB
 PASS  S7 超过 100 张时拒绝额外文件
-PASS  S7 100 张导出在 300 秒内完成 — 2963 ms
-PASS  S7 导出后 JS 堆仍保持受控 — 13.2 MB
+PASS  S7 100 张导出在 300 秒内完成 — 2434 ms
+PASS  S7 导出后 JS 堆仍保持受控 — 10.2 MB
 PASS  S7 100 张分为 4 个 ZIP 链接
 PASS  S7 批量 ZIP 由同源 Worker 生成
 PASS  S7 导出汇总为全部完成 — All 100 photos are ready.
@@ -88,12 +88,12 @@ PASS  S8 切换照片后仍显示各自的日期来源
 PASS  S8 切回后保留单张修改
 PASS  S8 手机端显示底部固定创建栏
 PASS  S8 手机工作台无横向溢出
-PASS  S8 手机端预览在设置之前 — preview 490, settings 1485.34375
+PASS  S8 手机端预览在设置之前 — preview 163, settings 1161.90625
 PASS  S8 手机端可完成导出
 PASS  S8 手机端 ZIP 中 GPS 已移除
 PASS  S9 没有任何请求离开当前站点 — 133 个同源请求
 PASS  S9 没有 HTTP 资源错误 — all resources loaded
 PASS  S9 没有未捕获的页面错误 — none
 
-Temp artifacts: C:\Users\Blade\AppData\Local\Temp\memorystamp-product-e2e-WTBfa1
-Screenshots: C:\Users\Blade\WorkBuddy\spaces\2026_12_01_14-25-33\MemoryStamp-Trae\docs\screenshots
+Temp artifacts: /tmp/memorystamp-product-e2e-id0khT
+Screenshots: /workspace/memorystamp/docs/screenshots

@@ -1,5 +1,16 @@
 # 更新日志
 
+## [Unreleased] — 2026-12-03
+
+### CR-005 八种水印模板与颜色自定义（用户 2026-12-03 批准）
+
+- 模板由三种替换为八种：Signature、Gallery、Instant、Diary、Cinema、Milestone、Postcard、Retro Date；版式参数统一按方向校正后短边 S 的百分比计算，底栏为最小高度并随内容增高。
+- 新增仅限颜色的自定义：外框模板精选背景色 + 任意不透明 `#RRGGBB` + 一键恢复默认；Retro 仅调整点阵字色并按字色自动反转描边。颜色按模板分别持久化，互不串色。
+- 旧偏好自动迁移：`minimal-white→signature`、`warm-diary→diary`、`dark-film→cinema`，未知 ID 回退 Signature；其他有效偏好保留。
+- 新增 `tests/template/e2e.mjs`（TM 专项 26 项）：八模板入口、迁移、颜色隔离与恢复、刷新持久化、非法 HEX、八模板真实导出。
+- 实测导出尺寸：signature 1200×1750、gallery 1380×1900、instant 1284×1912、diary 1200×1792、cinema 1200×1858、milestone 1200×1883、postcard 1260×1858、retro 1200×1600。
+- 未达标并登记为待修复（[CR-005](docs/changes/CR-005-Template-Design.md)）：Milestone 年龄优先级、Postcard 城市优先级、Retro 仅显示日期；字体未自托管、无许可清单；模板按钮尚未使用真实版式缩略。
+
 ## [Unreleased] — 2026-12-01
 
 - 界面双语（英文 / 简体中文）已发布；补全双语字典键集、复数插值与隐私文案校验。

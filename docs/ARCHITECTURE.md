@@ -14,4 +14,6 @@
 - 原图预览切换在 `App.tsx` 解码后额外生成 `groups: []` 的无水印预览 URL，只供 `<img>` 切换，导出路径仍走原有 `render`/`export` 管线；`requestClearAll` 与 `export-new-task` 前经 `window.confirm`。
 - `tests/ux/e2e.mjs` 为 UX-001–032 自动化验收，`tests/ux/screenshots.mjs` 产出改造前/后截图；E2E 统一使用 `E2E_BROWSER_CHANNEL=chrome`（本机未安装 Playwright 自带 Chromium）。
 - 无后端、数据库、在线地图调用；CR-002 双语 UI 已实现，I18N-011 输出语言开关已于 2026-12-01 补齐（提交 `597d408`）。候选路线见对应 CR。
+- CR-005 模板层：`features/render/templates.ts` 为唯一注册中心（`TEMPLATE_IDS`、`TemplateSpec`、`kind: 'outer-frame' | 'retro-overlay'`、按短边 S 百分比参数、色板、`normalizeTemplateId` 旧 ID 迁移、`pickTextColors` / `retroStrokeColor` 对比度与描边）。`renderStamp.ts` 单入口 `renderStampedPhoto()`，外框按模板分支计算 `photoRect` 与字幕行，Retro 独立走 `layoutRetro()` + `drawRetroDate()`（5×7 点阵）。`preferences.ts` 以 `templateColors` 白名单持久化分模板颜色，非法键 / 非法 HEX 丢弃。
+- CR-005 已知架构缺口：`StampTextGroup` 仍只有 `primary` / `secondary` 两角色，未带结构化字段语义，导致 Milestone 年龄优先、Postcard 城市优先、Retro 仅日期无法按 CR 实现；字体栈引用 Lato / `"Noto Serif Georgia"` / Comic Neue / Noto Sans 但仓库无字体文件与 NOTICE，实际回退系统字体。详见 [CR-005](changes/CR-005-Template-Design.md) §2。
 - 依赖及许可见 [DEPENDENCIES](DEPENDENCIES.md)；libheif LGPL 合规上线前需复核，不能仅凭独立懒加载断言完全合规。

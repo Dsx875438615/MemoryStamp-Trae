@@ -8,5 +8,6 @@
 | CR-002 | [I18N](CR-002-I18N.md) | PRODUCT/TECH/QUALITY | APPROVED | 用户批准 2026-12-01；i18next+react-i18next；默认英文；?lang/URL/localStorage/手动切换 | I18N-PLAN→RELEASED |
 | CR-003 | [GPS-Offline](CR-003-GPS-Offline.md) | PRODUCT/TECH/QUALITY | APPROVED | 用户确认方案；已完成 PoC、集成、回归与部署 | GPS-PLAN |
 | CR-004 | [UX-Optimization](CR-004-UX-Optimization.md) | PRODUCT/QUALITY | APPROVED | 用户 2026-12-01 批准 v1.0 全范围（UX-R01–R06 / UX-001–032）；原型只作视觉与交互参考，不替换生产代码；保留既有 EXIF/HEIC/GPS/年龄/原尺寸/100 张/分组 ZIP/隐私能力 | UX-OPT |
+| CR-005 | [Template-Design](CR-005-Template-Design.md) | PRODUCT/TECH/QUALITY | APPROVED | 用户 2026-12-03 批准；八模板替换三模板、旧偏好迁移、仅颜色自定义（精选色 / 任意不透明 HEX / 恢复默认）；不得新增字号/字体/边框/对齐/位置；保留全部既有能力；原型不替换生产代码 | TEMPLATE-005 |
 
-新 CR 从 CR-004 起查重分配；如实际仓库已有并行 CR，先核对并重新映射，不覆盖。原 PRD 的已批准基线不人为伪造历史 CR 编号。详细模板：[TEMPLATE](TEMPLATE.md)。
+新 CR 从 CR-006 起查重分配；如实际仓库已有并行 CR，先核对并重新映射，不覆盖。原 PRD 的已批准基线不人为伪造历史 CR 编号。详细模板：[TEMPLATE](TEMPLATE.md)。

@@ -17,5 +17,8 @@
 | D-013 | 单张与批量共用同一工作台，按数量自动切换两栏/三栏；「下载当前照片 JPEG」与「打包所选 ZIP」是两个独立操作 | APPROVED；CR-004 §3.2。解决原先批量勾选与当前预览混淆的问题；单张只出 JPEG，ZIP 仍按 25 张分组、只含所选 |
 | D-014 | 地点显示默认由「有值时显示」改为「关」，随默认日期场景；手工值/已接受地点仍由用户自行开启 | APPROVED；CR-004 §3.3 明确变更 PRD §8.1。降低未经确认的地点被写入导出的风险，不改变 GPS 建议须用户显式接受的约束 |
 | D-015 | 输出语言开关（`en` / `zh-CN`，默认 `en`）作为 CR-004 前置补齐，关闭 CR-002 遗留的 I18N-011 | APPROVED / RELEASED（提交 `597d408`）；用户要求「先完成当前国际化任务并安全保存开发成果后再开始 UI 优化」。UI 语言与输出语言四种组合独立，手工文本与自动英文地名不翻译 |
+| D-016 | 以八种正式模板（signature / gallery / instant / diary / cinema / milestone / postcard / retro）替换原三种；只开放颜色自定义（精选色、任意不透明 `#RRGGBB`、恢复当前模板默认），不新增字号 / 字体 / 边框 / 对齐 / 位置等视觉设置 | APPROVED；用户 2026-12-03 正式批准 CR-005。旧偏好 `minimal-white→signature`、`warm-diary→diary`、`dark-film→cinema`，未知回退 signature；`templateColors` 按模板分别持久化，不扩大照片 / GPS / EXIF 的保存范围。实测导出尺寸与 `W+2L / H+T+bar` 公式一致（见 CR-005 §1.2） |
+| D-017 | Retro 是唯一允许日期叠印的模板：W×H 保持原图、右下角 5×7 点阵、字色可调、描边自动反转；其他模板只做外框，不覆盖主体 | APPROVED；CR-005 §3.2 / §3.3。**当前实现未完全达标**：`layoutRetro()` 取首个 primary 文本，showTime 开启时会带入时间；已登记为 CR-005 D3 待修复 |
+| D-018 | CR-005 的「八模板 + 颜色」在结构化字段与字体落地前只记为 IMPLEMENTED，不记 VERIFIED / RELEASED；视觉认可不等于生产验收 | APPROVED；CR-005 §2–§3 实测发现 Milestone 年龄优先级、Postcard 城市优先级、Retro 仅日期三项不符，字体未自托管。用户规则与 CR 均禁止以视觉认可替代测试结论；修复后重新登记 |
 
 历史依据：[原 PRD](archive/PRD-v1.1-original.md)、[CR 索引](changes/INDEX.md)。后续重要决策追加编号、日期、批准范围、替代关系和证据；本表不记录开发完成率。
