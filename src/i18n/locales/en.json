@@ -252,7 +252,7 @@
     "current": "Current",
     "choose": "Choose a color",
     "restoreDefault": "Restore default",
-    "retroHint": "Retro Date only changes the dot color; the original colors of the photo are never touched."
+    "retroHint": "Retro Date only changes the dot color; the original colors of the photo are never touched. Only the date is printed; time, age, location, nickname, notes and coordinates are not shown."
   },
   "export": {
     "title": "Create your photos",

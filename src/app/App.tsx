@@ -29,6 +29,7 @@ import { renderStampedPhoto } from '@/features/render/renderStamp'
 import { TEMPLATES } from '@/features/render/templates'
 import {
   buildStampNotices,
+  filterGroupsForTemplate,
   resolveStampContent,
   type StampNotice,
   type StampSettings,
@@ -392,7 +393,7 @@ export default function App() {
         const rendered = renderStampedPhoto({
           bitmap,
           orientation: current.renderOrientation,
-          groups: resolved.groups,
+          groups: filterGroupsForTemplate(resolved.groups, settings.template),
           template: settings.template,
           color: settings.templateColors?.[settings.template] ?? TEMPLATES[settings.template].defaultColor,
           maxWidth: 1500,
@@ -861,7 +862,7 @@ export default function App() {
             rendered = renderStampedPhoto({
               bitmap: decoded.bitmap,
               orientation: item.photo.renderOrientation,
-              groups: content.groups,
+              groups: filterGroupsForTemplate(content.groups, snapshot.template),
               template: snapshot.template,
               color: (snapshot.templateColors as any)?.[snapshot.template] ?? TEMPLATES[snapshot.template].defaultColor,
             })

@@ -104,6 +104,10 @@ export function formatCoordinates(gps: { latitude: number; longitude: number }):
 /**
  * Build the visible lines. Empty fields contribute nothing — never a
  * placeholder and never the current date (spec §7.2, §8.1, §8.3).
+ *
+ * 每个 group 带 `field` 让模板层能按语义识别字段，不再靠 role 猜测。
+ * date + time 合并成同一个 primary group（field='date'）保持 Signature 等
+ * 模板左栏紧凑单行排版；模板层需要纯日期时自行剥离（Retro）。
  */
 export function resolveStampContent(source: StampSource, settings: StampSettings): ResolvedStamp {
   const groups: StampTextGroup[] = []
@@ -118,36 +122,50 @@ export function resolveStampContent(source: StampSource, settings: StampSettings
       const time = formatDisplayTime(source.effectiveTime, settings.timeFormat, outputLang)
       if (time) primary = `${primary} · ${time}`
     }
-    groups.push({ text: primary, role: 'primary' })
+    groups.push({ text: primary, role: 'primary', field: 'date' })
   } else if (!settings.showDate && settings.showTime && source.effectiveTime) {
     const time = formatDisplayTime(source.effectiveTime, settings.timeFormat, outputLang)
-    if (time) groups.push({ text: time, role: 'primary' })
+    if (time) groups.push({ text: time, role: 'primary', field: 'time' })
   }
 
   if (age) {
-    groups.push({ text: formatBabyAge(age, settings.ageFormat, outputLang), role: 'primary' })
+    groups.push({ text: formatBabyAge(age, settings.ageFormat, outputLang), role: 'primary', field: 'age' })
   }
 
   const location = clean(source.locationLabel)
   if (settings.showLocation && location) {
-    groups.push({ text: location, role: 'secondary' })
+    groups.push({ text: location, role: 'secondary', field: 'location' })
   }
 
   const nickname = clean(settings.nickname)
   if (settings.showNickname && nickname) {
-    groups.push({ text: nickname, role: 'secondary' })
+    groups.push({ text: nickname, role: 'secondary', field: 'nickname' })
   }
 
   const note = clean(settings.customNote)
   if (settings.showNote && note) {
-    groups.push({ text: note, role: 'secondary' })
+    groups.push({ text: note, role: 'secondary', field: 'note' })
   }
 
   if (settings.showCoordinates && source.gps) {
-    groups.push({ text: formatCoordinates(source.gps), role: 'secondary' })
+    groups.push({ text: formatCoordinates(source.gps), role: 'secondary', field: 'coordinates' })
   }
 
   return { groups, dateMissing, age, ageError }
+}
+
+/**
+ * 模板级语义过滤（CR-005 修复 D3）：
+ * - Retro 只保留 date 字段；其他字段（含 age / location / 昵称 / 坐标）一律
+ *   被忽略，确保叠印区只有日期。filter 之后仍保留 date + time 的合并文本，
+ *   Retro 渲染层再用 `split(' · ')[0]` 剥离时间。
+ * - 外框模板保留全部字段。
+ */
+export function filterGroupsForTemplate(groups: StampTextGroup[], template: TemplateId): StampTextGroup[] {
+  if (template === 'retro') {
+    return groups.filter((g) => g.field === 'date')
+  }
+  return groups
 }
 
 export type NoticeCode =

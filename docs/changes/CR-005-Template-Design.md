@@ -2,7 +2,7 @@
 
 - 类型：PRODUCT / TECH / QUALITY；优先级 P0；决策：**APPROVED**（用户 2026-12-03 正式批准，并确认已实际体验、认可模板 V0.3 视觉效果）。
 - 基线：`d8dccf5`（CR-004 之后）。实施提交：`dff3ba4`（模板与颜色）、`149210a`（E2E 适配）。
-- 实施状态：**IMPLEMENTED（部分验收）**。代码已实现八模板与颜色自定义并部署，但存在 4 项与 CR 明确的偏差、1 项字体阻塞；在偏差修复前不得记为 VERIFIED / RELEASED。
+- 实施状态：**IMPLEMENTED（D1-D4 已修复并有针对性自动化证据；D5 字体 / D6 缩略图仍未完成）**。代码已实现八模板 + 颜色自定义 + 结构化字段（`StampTextGroup.field`）；Milestone/Postcard/Retro 语义偏差均通过字段级布局与过滤修正；字体未自托管、模板按钮非真实版式缩略，真机与 64 样本人工复核未测，因此仍不记为完整 VERIFIED。
 - 设计依据（随开发包提供，未入库）：`MemoryStamp_CR-005_Template_Design_v1.0.md`、`MemoryStamp_Template_Design_Spec_v0.3.md`、`MemoryStamp_Template_Gallery_v0.3.html`、`MemoryStamp_Template_Samples_v0.3.zip`（64 张 JPEG）、`MemoryStamp_Template_Validation_v0.3.json`。参考文件仅作视觉基准，**未**作为生产代码复制。
 
 ## 1. 实施记录
@@ -14,6 +14,7 @@
 - **颜色自定义**：外框模板共用 `PALETTE_COLORS`（#FFFFFF、#FFFCF4、#F3E8D8、#E3E4E6、#F3E1DF、#DFE8DC、#DCE7EF、#191919），Retro 使用 `RETRO_PALETTE_COLORS`；`isValidHexColor` 白名单校验；`templateColors: Partial<Record<TemplateId, string>>` 分模板持久化；恢复默认仅删除该模板覆盖项。`EditorPanel.tsx` 提供精选色、原生 `<input type="color">` 与「恢复默认」。
 - **文字对比度**：`pickTextColors()` 以 WCAG 相对亮度自动选择深 / 浅文字；`retroStrokeColor()` 生成与字色相反的描边。
 - **统一渲染**：`renderStamp.ts` 单入口 `renderStampedPhoto()`，按 `spec.kind` 分派外框布局 / Retro 叠印；外框画布 `W+2L`、`H+T+barHeight`；Retro 保持 `W×H`。
+- **结构化字段与模板语义**：`StampTextGroup.field` 标记 date / time / age / location / nickname / note / coordinates；Milestone 只把 age 渲染为大数字，Postcard 只把 location 渲染为大标题，两者其余字段使用辅助字号；Retro 过滤非 date 字段并剥离 ` · 时间`，无日期时不叠印，双语提示明确其他字段不显示。预览与批量导出共用同一过滤入口。
 - **i18n**：en / zh `templateLabels` 更新为八模板；新增 `editorColor` 命名空间（title / current / choose / restoreDefault / retroHint）。
 - **图示与颜色缩略**：模板按钮以 `defaultColor` 为底色并显示主 / 辅文字色线，选中态 `aria-pressed`。
 
@@ -28,7 +29,7 @@
 | instant | 1284×1912 | 侧 / 顶 42 + 加厚底栏 270（22.5%） |
 | diary | 1200×1792 | 底栏 192（16%） |
 | cinema | 1200×1858 | 顶 78（6.5%）+ 底栏 180（15%） |
-| milestone | 1200×1883 | 底栏自适应增高（下限 246，实际 283） |
+| milestone | 1200×1846 | 无年龄时日期按辅助字号排版，底栏为下限 246（20.5% S） |
 | postcard | 1260×1858 | 侧 / 顶 30 + 底栏 228（19%） |
 | retro | 1200×1600 | 原图尺寸，仅右下角叠印 |
 
@@ -38,10 +39,10 @@
 
 | # | CR 要求 | 实际实现 | 证据 | 影响 |
 |---|---|---|---|---|
-| D1 | §3.2 Milestone「年龄数字优先，缺年龄时日期优先」 | 取**第一个 primary**（即日期）当作大数字，年龄变成小字 | `renderStamp.ts` `case 'milestone'`：`groups.find(g => g.role === 'primary')`；`content.ts` 先 push 日期再 push 年龄 | TM-009 失败 |
-| D2 | §3.2 Postcard「城市标题优先」 | 日期（primary）成为大标题，地点（secondary）为小字 | `renderStamp.ts` `case 'postcard'` 将 primary 映射 `postcard-title`；`content.ts` 地点固定 secondary | TM-010 失败 |
-| D3 | §3.2 Retro「只显示日期」 | primary 文本为「日期 · 时间」（showTime 开启时），或纯时间（showDate 关闭时） | `content.ts` 拼接 ` · ${time}`；`layoutRetro()` 直接取第一个 primary | TM-011 / TM-012 部分失败 |
-| D4 | §3.2 建议结构化字段（date / time / age / location / nickname / note / coordinates） | 仍只有 `primary` / `secondary` 两角色，无法表达字段语义 | `StampTextGroup.role` 仅两值 | D1–D3 的共同根因 |
+| D1 | §3.2 Milestone「年龄数字优先，缺年龄时日期优先」 | ✅ 已修复：只取 `field==='age'` 作为大数字；无年龄时日期与其他字段均用辅助字号 | `renderStamp.ts` Milestone 分支；`templates.ts` 明确 number / unit / secondary 字号；`tests/layout.test.ts` 直接断言有/无年龄两种布局 | TM-009 VERIFIED |
+| D2 | §3.2 Postcard「城市标题优先」 | ✅ 已修复：只取 `field==='location'` 作为大标题；无地点时日期不再占用标题字号 | `renderStamp.ts` Postcard 分支；`templates.ts` 明确 title / secondary 字号；`tests/layout.test.ts` 直接断言有/无地点两种布局 | TM-010 VERIFIED |
+| D3 | §3.2 Retro「只显示日期」 | ✅ 已修复：预览与导出先过滤为非 date 字段不进入 Retro，再剥离日期的 ` · 时间` 后缀；time-only / 无日期不叠印；双语提示已补 | `filterGroupsForTemplate()`、`layoutRetro()`；`tests/stampContent.test.ts` 与 `tests/layout.test.ts`；en / zh `editorColor.retroHint` | TM-011 / TM-012 VERIFIED |
+| D4 | §3.2 建议结构化字段（date / time / age / location / nickname / note / coordinates） | ✅ 已修复：`StampTextGroup.field` 表达语义，`role` 仅保留文字层级；date + time 仍合并为一个 date group 以维持 Signature 既有单行布局 | `layout.ts`、`content.ts`；`tests/stampContent.test.ts` 断言字段序列及 time-only | D1–D3 的共同根因已解除 |
 | D5 | §3.4 字体 Lato / Noto Serif / Comic Neue Italic，OFL 1.1、NOTICE、同源按需加载、不做第三方请求 | 字体栈引用了 `Lato`、`"Noto Serif Georgia"`（无效名，疑拼写合并）、`Comic Neue`、`Noto Sans`，但仓库**无任何字体文件**，实际全部回退系统字体；无许可清单 | `templates.ts` 字体常量；`find public -name '*.woff*'` 为空；`docs/DEPENDENCIES.md` 无字体条目 | TM-024 / TM-033 阻塞，视觉与 V0.3 不一致 |
 | D6 | §3.5 「8 个可辨识的真实版式缩略图」 | 模板按钮为色块 + 两条示意线，非真实版式缩略 | `EditorPanel.tsx` 模板按钮内 `h-9` 色块 | 属 UI 偏差，非阻塞导出 |
 
@@ -59,12 +60,12 @@
 | TM-006 | PARTIAL | 尺寸 1284×1912 已验证；手写短句视觉未做 |
 | TM-007 | PARTIAL | 尺寸 1200×1792 已验证；斜体 / 竖线视觉未做 |
 | TM-008 | PARTIAL | 尺寸 1200×1858 已验证；字幕观感未做 |
-| TM-009 | **FAIL** | D1：大数字渲染的是日期而非年龄 |
-| TM-010 | **FAIL** | D2：标题渲染的是日期而非城市 |
-| TM-011 | PARTIAL | 点阵日期可渲染、W×H=1200×1600 已验；但 showTime 会带入时间（D3） |
-| TM-012 | NOT_TESTED | 日期关闭 / 缺失与「其他字段不显示」提示未自动化 |
-| TM-013 | NOT_TESTED | Retro→外框切换后字段恢复未测 |
-| TM-014 | PARTIAL | `contentEmpty` 保留原图分支存在；双语文案与提示未测 |
+| TM-009 | VERIFIED | 布局单测：S=1200 时 age 数字 152px，单位 / 日期 54px；无 age 时日期与地点均 54px |
+| TM-010 | VERIFIED | 布局单测：S=1200 时 location 标题 94px、其余字段 43px；无 location 时日期与年龄均 43px |
+| TM-011 | VERIFIED | `layoutRetro()` 单测剥离时间后缀；模板 E2E 验证 W×H=1200×1600 |
+| TM-012 | VERIFIED | 过滤单测覆盖非日期字段与无 date；布局单测覆盖 time-only 不叠印；en / zh 均明确其他字段不显示 |
+| TM-013 | NOT_TESTED | Retro→外框切换后字段恢复的真实 UI 路径未专项自动化 |
+| TM-014 | PARTIAL | Retro `contentEmpty` 已有布局单测，双语提示已补；无日期预览 / 导出 UI 分支未专项复测 |
 | TM-015 | NOT_TESTED | 400 组布局矩阵未执行 |
 | TM-016 | PARTIAL | 方向 6 已验（1200×1600）；8 方向含镜像未覆盖 |
 | TM-017 | VERIFIED | 7 种外框尺寸与 `W+2L / H+T+bar` 公式一致 |
@@ -93,14 +94,15 @@
 | 命令 | 结果 |
 |---|---|
 | `npx tsc --noEmit` | 0 error |
-| `npm test` | 32 文件 / 205 项通过 |
+| `npx vitest run tests/layout.test.ts tests/stampContent.test.ts tests/i18n.test.ts` | **27/27 PASS**，含 D1-D3 布局与字段过滤专项 |
+| `npm test` | 32 文件 / **211 项通过** |
 | `node tests/template/e2e.mjs` | **26/26 PASS**，日志 `docs/test-results/template-e2e.txt` |
 | `node tests/e2e/product.mjs` | **92/92 PASS**，日志 `docs/test-results/e2e-latest.txt` |
 | `node tests/geo/e2e/product.mjs` | **25/26 PASS**（G032 布局行为变化） |
 | `npm run docs:check` | PASS |
-| `npm run build` | 成功：main 473.55 kB（gzip 156.85 kB） |
+| `npm run build` | 成功：main 477.39 kB（gzip 158.03 kB） |
 | Trae 站点 | `dep_6b111c7b1aecd2d92f457a67` 成功，https://37mvsvy0bnxxvg7sv0f.traesite.cn （仅自己可见） |
-| GitHub Pages | 推送 `dff3ba4`、`149210a` 触发 run 47059543667、47060593513 均成功 |
+| GitHub Pages（此前实施） | 推送 `dff3ba4`、`149210a` 触发 run 47059543667、47060593513 均成功；本轮 D1-D4 修复的部署结果以提交后的实际 run 为准 |
 
 ## 5. 未测与阻塞（不得以视觉认可替代）
 
@@ -109,11 +111,9 @@
 
 ## 6. 下一步（修复顺序建议）
 
-1. 为 `StampTextGroup` 增加结构化 `field`（date / time / age / location / nickname / note / coordinates），使 Milestone、Postcard、Retro 可按语义取字段（D1–D4）。
-2. Retro 仅取日期字段；关闭日期或无日期时不叠印，并补双语说明「其他字段不会出现在此模板」。
-3. 决定字体方案：提交 OFL 字体子集 + NOTICE 并修正 `"Noto Serif Georgia"`，或明确降级为系统字体并在 PRD / 验收中改写预期（D5）。
-4. 模板按钮改为真实版式缩略（D6）。
-5. 补齐 TM-003（48 张对照）、TM-015（布局矩阵）、TM-012 / 013 / 014 / 025 / 029 / 032。
+1. 决定字体方案：提交 OFL 字体子集 + NOTICE 并修正 `"Noto Serif Georgia"`，或明确降级为系统字体并在 PRD / 验收中改写预期（D5）。
+2. 模板按钮改为真实版式缩略（D6）。
+3. 补齐 TM-003（48 张对照）、TM-015（布局矩阵）、TM-013 / 014 / 025 / 029 / 032，以及真机、48MP / 50MB 与 64 样本人工复核。
 
 ## 7. 变更要求（摘录自正式 CR）
 

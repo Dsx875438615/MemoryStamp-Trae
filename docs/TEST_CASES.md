@@ -32,7 +32,7 @@
 | T008 | 只修改一张照片 | 通过 | E2E S8：切换照片后各自日期独立 |
 | T009 | 宝宝生日和年龄 | 通过 | 单测 + E2E S1 |
 | T010 | 月末、闰年边界 | 通过 | `tests/babyAge.test.ts` 5 个 PRD 用例 + 月末/闰年 |
-| T011 | 切换八种模板（CR-005 起） | 部分通过 | 模板 E2E：8 按钮、默认 signature、颜色隔离与恢复；Milestone / Postcard / Retro 语义优先级未达标（CR-005 D1–D3） |
+| T011 | 切换八种模板（CR-005 起） | 部分通过 | 模板 E2E：8 按钮、默认 signature、颜色隔离与恢复；D1-D4 已有字段过滤与 Milestone / Postcard / Retro 布局单测；完整视觉、真机与 64 样本验收仍未完成 |
 | T012 | 横/竖拍、EXIF 方向 | 通过 | E2E S1 Orientation 6；S6 HEIC 竖图；S7 每 10 张旋转 |
 | T013 | 超长英文文字 | 通过 | E2E S1：信息条从 1707 增高到 1819，不溢出 |
 | T014 | JPEG 导出 | 通过 | E2E S1/S3/S7；单张直接下载 JPEG，多张分组 ZIP；Node jpeg-js 解码 |
@@ -63,7 +63,7 @@
 | 文件规则 | `tests/fileRules.test.ts` | HEIC 接受、MIME 匹配、大小、导出命名 |
 | 内容与提示 | `tests/stampContent.test.ts` | 英文日期、年龄、坐标、空字段、日期来源提示 |
 | EXIF 往返 | `tests/exifRoundtrip.test.ts` | 日期重写、日期-only、无效值、方向 |
-| 模板/布局 | `tests/layout.test.ts` | 换行、字体缩放、空内容 |
+| 模板/布局 | `tests/layout.test.ts` | 换行、字体缩放、空内容；CR-005 D1-D3：Milestone 年龄 / 日期字号、Postcard 地点 / 日期字号、Retro 纯日期与 time-only 空内容 |
 | CR-005 模板与颜色 | `tests/template/e2e.mjs` | 8 模板入口、默认 signature、旧 ID 迁移、精选色、恢复默认、颜色隔离与刷新持久化、非法 HEX、8 模板真实导出尺寸；结果 `docs/test-results/template-e2e.txt` |
 | 输出语言（CR-002 补齐） | `tests/outputLang.test.ts` | 默认英文输出、中文日期/时间/年龄、手工文本与地名不翻译、UI 与输出语言独立 |
 | 场景预设 | `src/features/stamp/presets.ts` + UX E2E | 三预设四开关矩阵、切换不重置手工值、模板独立 |
@@ -161,4 +161,4 @@ Android Chrome：
 - 离线 GPS G001–G052：[CR-003](changes/CR-003-GPS-Offline.md)；实际结果见 [GPS_TEST_CASES](GPS_TEST_CASES.md)。
 - 文档治理 WF-01–15：[CR-001](changes/CR-001-AI-Workflow.md)，实际状态见 [WORKFLOW_VALIDATION](WORKFLOW_VALIDATION.md)。
 - 产品 UX-001–032：[CR-004 §5](changes/CR-004-UX-Optimization.md)；自动化 30 项通过，UX-031（真机 iPhone Safari / Android Chrome）与 UX-032（10 名目标用户抽测）**未执行，如实标 NOT_TESTED**，不得以模拟视口或伪造样本替代。
-- 模板与颜色 TM-001–036：[CR-005 §3](changes/CR-005-Template-Design.md)。自动化入口 `tests/template/e2e.mjs`（真实构建 + Chromium），本轮 26/26 通过；逐项状态见 CR-005 §3——TM-009 / TM-010 实测 **FAIL**，TM-011 / TM-012 部分不符，TM-024 / TM-034 BLOCKED，TM-035 / TM-036 未测。样本导出与截图存 `docs/screenshots/cr005-templates/`，日志 `docs/test-results/template-e2e.txt`。
+- 模板与颜色 TM-001–036：[CR-005 §3](changes/CR-005-Template-Design.md)。自动化入口 `tests/template/e2e.mjs`（真实构建 + Chromium），本轮 26/26 通过；`tests/layout.test.ts` 与 `tests/stampContent.test.ts` 覆盖 D1-D4，TM-009–012 已记 VERIFIED；TM-024 / TM-034 BLOCKED，TM-035 / TM-036 未测，其他 PARTIAL / NOT_TESTED 项不自动关闭。样本导出与截图存 `docs/screenshots/cr005-templates/`，日志 `docs/test-results/template-e2e.txt`。

@@ -2,11 +2,15 @@
  * 通用文本测量、换行与布局原语。不关心具体模板。
  */
 
+export type StampFieldId = 'date' | 'time' | 'age' | 'location' | 'nickname' | 'note' | 'coordinates'
+
 export type TextRole = 'primary' | 'secondary'
 
 export interface StampTextGroup {
   text: string
   role: TextRole
+  /** 语义字段：让模板能按字段取内容，不再靠 role 猜含义（CR-005 修复 D4）。 */
+  field?: StampFieldId
 }
 
 export interface PlacedTextLine {

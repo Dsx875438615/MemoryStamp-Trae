@@ -123,7 +123,7 @@ function placeLines({
  * 七类外框模板共用逻辑：根据 spec 里的边距/底栏 S% 参数扩展画布，
  * 然后在扩展区内部署 Signature/Gallery/Diary/Cinema/Milestone/Postcard 的特殊版式。
  */
-function layoutOuterFrame(
+export function layoutOuterFrame(
   spec: TemplateSpec,
   W: number,
   H: number,
@@ -292,12 +292,12 @@ function layoutOuterFrame(
       break
     }
     case 'milestone': {
-      // 年龄数字优先。年龄放第一行（超大），单位在右侧同排，辅助信息后续
+      // CR-005 修复 D1：仅当存在 age 字段时才渲染超大年龄数字；
+      // 没 age 时不把含时间后缀的 date 文本当作数字正则源，全部字段
+      // 回退到普通 placeLines。
       let cursor = bottomCursor
-      const hasAge = groups.some((g) => g.role === 'primary')
-      if (hasAge) {
-        // 取第一个 primary 当年龄数字
-        const ageGroup = groups.find((g) => g.role === 'primary')!
+      const ageGroup = groups.find((g) => g.field === 'age')
+      if (ageGroup) {
         const ageText = ageGroup.text
         const unitMatch = /^(\d+(?:\.\d+)?)\s*(.+)$/.exec(ageText)
         const unitPart = unitMatch?.[2] ?? ''
@@ -308,12 +308,10 @@ function layoutOuterFrame(
         const numFont = roleFont(spec, 'milestone-number', 600)
         const unitFont = roleFont(spec, 'milestone-unit', 400)
 
-        // 单行渲染
         const numWidth = measure(numPart, numFont, numFontSize)
         const unitWidth = measure(unitPart, unitFont, unitFontSize)
         const gap = Math.round(S * 0.01)
         const totalWidth = numWidth + gap + unitWidth
-        // 居中
         const lineX = L + Math.round((bodyW - totalWidth) / 2)
         textLines.push({
           text: numPart,
@@ -340,7 +338,6 @@ function layoutOuterFrame(
         const lineHeight = Math.round(numFontSize * 1.4)
         cursor = barTop + barPaddingY + lineHeight + Math.round(S * 0.015)
 
-        // 剩余字段
         for (const g of groups.filter((g) => g !== ageGroup)) {
           const { lines, bottomY } = placeLines({
             text: g.text,
@@ -357,12 +354,12 @@ function layoutOuterFrame(
           cursor += bottomY - (cursor - barTop)
         }
       } else {
-        // 缺年龄：回退日期优先
+        // 没年龄：不尝试大数字，全部字段普通渲染
         for (const g of groups) {
           const { lines, bottomY } = placeLines({
             text: g.text,
             maxWidth: bodyW,
-            defaultFontSize: roleFontSize(spec, g.role === 'primary' ? 'milestone-number' : 'secondary', S),
+            defaultFontSize: roleFontSize(spec, 'milestone-secondary', S),
             font: roleFont(spec, 'milestone-secondary', g.role === 'primary' ? 600 : 400),
             x: L,
             startY: cursor - barTop,
@@ -378,23 +375,56 @@ function layoutOuterFrame(
       break
     }
     case 'postcard': {
-      // 城市标题优先（primary）居中且字号大；secondary 小字号在下方
+      // CR-005 修复 D2：有 location 时 location 当大标题；
+      // 没 location 时**不把含时间后缀的 date 文本硬当大标题**，全部字段普通渲染。
       let cursor = bottomCursor
-      for (const g of groups) {
-        const fontKey: FontRole = g.role === 'primary' ? 'postcard-title' : 'postcard-secondary'
+      const locationGroup = groups.find((g) => g.field === 'location')
+      if (locationGroup) {
+        const smallGroups = groups.filter((g) => g !== locationGroup)
         const { lines, bottomY } = placeLines({
-          text: g.text,
+          text: locationGroup.text,
           maxWidth: bodyW,
-          defaultFontSize: roleFontSize(spec, g.role === 'primary' ? 'postcard-title' : 'postcard-secondary', S),
-          font: roleFont(spec, fontKey, g.role === 'primary' ? 600 : 400),
+          defaultFontSize: roleFontSize(spec, 'postcard-title', S),
+          font: roleFont(spec, 'postcard-title', 600),
           x: L,
           startY: cursor - barTop,
-          role: g.role,
+          role: 'primary',
           align: 'center',
           measure,
         })
         for (const l of lines) textLines.push({ ...l, baseline: barTop + l.baseline })
         cursor += bottomY - (cursor - barTop)
+        for (const g of smallGroups) {
+          const { lines, bottomY } = placeLines({
+            text: g.text,
+            maxWidth: bodyW,
+            defaultFontSize: roleFontSize(spec, 'postcard-secondary', S),
+            font: roleFont(spec, 'postcard-secondary', 400),
+            x: L,
+            startY: cursor - barTop,
+            role: 'secondary',
+            align: 'center',
+            measure,
+          })
+          for (const l of lines) textLines.push({ ...l, baseline: barTop + l.baseline })
+          cursor += bottomY - (cursor - barTop)
+        }
+      } else {
+        for (const g of groups) {
+          const { lines, bottomY } = placeLines({
+            text: g.text,
+            maxWidth: bodyW,
+            defaultFontSize: roleFontSize(spec, 'postcard-secondary', S),
+            font: roleFont(spec, 'postcard-secondary', 400),
+            x: L,
+            startY: cursor - barTop,
+            role: 'secondary',
+            align: 'center',
+            measure,
+          })
+          for (const l of lines) textLines.push({ ...l, baseline: barTop + l.baseline })
+          cursor += bottomY - (cursor - barTop)
+        }
       }
       bottomCursor = cursor + barPaddingY
       break
@@ -419,7 +449,7 @@ function layoutOuterFrame(
  * Retro 日期点阵：右下角 5×7 点阵样式的数字日期。
  * layout 返回原图 W×H，contentEmpty 时只在有效日期 + showDate=true 才画。
  */
-function layoutRetro(
+export function layoutRetro(
   W: number,
   H: number,
   groups: StampTextGroup[],
@@ -430,14 +460,18 @@ function layoutRetro(
   dateText: string
   contentEmpty: boolean
 } {
-  // Retro 模板只关心主字段里的日期
-  const primary = groups.find((g) => g.role === 'primary')
-  const hasDate = Boolean(primary && primary.text)
+  // filterGroupsForTemplate 保证这里只有 field='date' 的 group；
+  // 但 text 可能是 `日期 · 时间` 合并行（Signature 等模板的既有排版），
+  // Retro 必须只画纯日期，剥掉 ` · 时间` 后缀（CR-005 D3）。
+  const dateGroup = groups.find((g) => g.field === 'date')
+  const raw = dateGroup?.text ?? ''
+  const pureDate = raw.split(' · ')[0]
+  const hasDate = Boolean(pureDate)
   return {
     canvasW: W,
     canvasH: H,
     hasDate,
-    dateText: primary?.text ?? '',
+    dateText: pureDate,
     contentEmpty: !hasDate,
   }
 }

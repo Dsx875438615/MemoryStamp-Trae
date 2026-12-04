@@ -1,21 +1,15 @@
 # 当前交接
 
-## 2026-12-03 CR-005 八模板与颜色（最新）
+## 2026-12-04 CR-005 D1-D4 语义修复（最新）
 
-- 用户 2026-12-03 正式批准 CR-005，并确认已实际体验、认可模板 V0.3 视觉效果；范围限定为八模板 + 颜色自定义，不新增字号/字体/边框/对齐/位置设置。
-- 实施提交：`dff3ba4`（八模板、颜色、迁移与 i18n）、`149210a`（产品 E2E 适配）；均已推送 `origin/main`，GitHub Pages run `47060593513` 成功。
-- 核心文件：`src/features/render/templates.ts`（注册中心、色板、`normalizeTemplateId`、`pickTextColors`）、`renderStamp.ts`（统一 Canvas 管线，外框 7 种 + Retro 叠印）、`src/features/settings/preferences.ts`（`templateColors` 白名单持久化）、`EditorPanel.tsx`（颜色区）、`en.json` / `zh.json`。
-- 实际导出尺寸已实测：signature 1200×1750、gallery 1380×1900、instant 1284×1912、diary 1200×1792、cinema 1200×1858、milestone 1200×1883、postcard 1260×1858、retro 1200×1600（样本解码 1200×1600）。
-- 测试：`tests/template/e2e.mjs` 26/26（日志 `docs/test-results/template-e2e.txt`，样本图 `docs/screenshots/cr005-templates/`）、产品 E2E 92/92、地理 E2E 25/26、单测 205/205、`docs:check` PASS、构建成功。
-- **未完成 / 必须先修复**（详见 [CR-005 §2–§3](changes/CR-005-Template-Design.md)）：
-  1. Milestone 把日期当大数字（应年龄优先）；
-  2. Postcard 把日期当标题（应城市优先）；
-  3. Retro 在 showTime 开启时会叠印时间（应只显示日期），且缺「其他字段不显示」说明；
-  4. 根因：`StampTextGroup` 仍只有 primary/secondary，缺结构化字段；
-  5. 字体未自托管、无许可清单，`"Noto Serif Georgia"` 为无效字体名；
-  6. 模板按钮是色块示意，非真实版式缩略。
-- 因此 TEMPLATE-005 记为 IMPLEMENTED，**不是** VERIFIED / RELEASED；TM-034–036 与真机仍未测。
-- 恢复步骤：`npm ci` → `npm run build` → `node tests/template/e2e.mjs`；修复 D1–D4 后重跑模板专项与产品/地理 E2E。
+- 用户 2026-12-03 正式批准 CR-005；本轮只修复 Milestone / Postcard / Retro 的结构化字段与语义偏差，不扩展到字体自托管或真实缩略图。
+- 基线：`2a98575`。此前实施提交 `dff3ba4`、`149210a` 均已推送，Pages run `47060593513` 成功；本轮修复的实际提交与部署 run 在交付报告中记录，不在提交内预写自身 SHA。
+- `StampTextGroup.field` 已覆盖 date / time / age / location / nickname / note / coordinates；`filterGroupsForTemplate()` 同时接入预览与批量导出。Milestone 仅 age 使用大数字，Postcard 仅 location 使用大标题，Retro 仅保留纯日期，time-only / 无日期不叠印；en / zh 均补充其他字段不显示说明。
+- 关键修复还包括显式配置 Milestone number / unit / secondary 与 Postcard title / secondary 字号，避免特殊角色错误回退到 primary 大字号；`tests/layout.test.ts` 直接断言字段与字号，`tests/stampContent.test.ts` 覆盖字段序列和 Retro 过滤。
+- 实际导出尺寸：signature 1200×1750、gallery 1380×1900、instant 1284×1912、diary 1200×1792、cinema 1200×1858、milestone **1200×1846**、postcard 1260×1858、retro 1200×1600（样本解码 1200×1600）。
+- 测试：D1-D4 相关 focused suite 27/27、单测 32 文件 211/211、模板 E2E 26/26、产品 E2E 92/92、地理 E2E 25/26、构建成功。G032 仍因 Signature 双栏开启地点后底栏不增高而失败，属于已登记行为断言变化，隐私 / 导出检查通过。
+- TEMPLATE-005 保持 **IMPLEMENTED**，不是完整 VERIFIED：D5 字体未自托管 / 许可缺失 / `"Noto Serif Georgia"` 无效，D6 模板按钮仍为色块示意；TM-013 / 014 等 UI 分支、真机、48MP / 50MB 与 64 样本人工复核仍未完成。详见 [CR-005 §2–§3](changes/CR-005-Template-Design.md)。
+- 恢复步骤：`npm ci` → `npm run build` → `node tests/template/e2e.mjs` → `node tests/e2e/product.mjs` → `node tests/geo/e2e/product.mjs`。沙箱重装依赖后若缺浏览器，先 `npx playwright install --with-deps chromium`。
 
 ## 2026-12-01 CR-004 交接（历史）
 

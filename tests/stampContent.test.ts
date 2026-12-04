@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest'
 import {
   DEFAULT_STAMP_SETTINGS,
   buildStampNotices,
+  filterGroupsForTemplate,
   resolveStampContent,
   type StampSettings,
 } from '@/features/stamp/content'
+import type { StampFieldId } from '@/features/render/layout'
 
 const settings: StampSettings = { ...DEFAULT_STAMP_SETTINGS }
 
@@ -29,13 +31,15 @@ describe('resolveStampContent', () => {
         customNote: 'First trip',
       },
     )
+    const fields: (StampFieldId | undefined)[] = result.groups.map((g) => g.field)
     expect(result.groups).toEqual([
-      { text: 'June 15, 2024 · 2:30 PM', role: 'primary' },
-      { text: '2 Years, 4 Months, 3 Days', role: 'primary' },
-      { text: 'Kyoto, Japan', role: 'secondary' },
-      { text: 'Emma', role: 'secondary' },
-      { text: 'First trip', role: 'secondary' },
+      expect.objectContaining({ text: 'June 15, 2024 · 2:30 PM', role: 'primary' }),
+      expect.objectContaining({ text: '2 Years, 4 Months, 3 Days', role: 'primary' }),
+      expect.objectContaining({ text: 'Kyoto, Japan', role: 'secondary' }),
+      expect.objectContaining({ text: 'Emma', role: 'secondary' }),
+      expect.objectContaining({ text: 'First trip', role: 'secondary' }),
     ])
+    expect(fields).toEqual(['date', 'age', 'location', 'nickname', 'note'])
     expect(result.dateMissing).toBe(false)
     expect(result.age?.years).toBe(2)
   })
@@ -51,6 +55,7 @@ describe('resolveStampContent', () => {
     )
     expect(result.groups).toHaveLength(1)
     expect(result.groups[0].text).toBe('June 15, 2024')
+    expect(result.groups[0].field).toBe('date')
   })
 
   it('flags a missing date instead of showing the current date', () => {
@@ -68,12 +73,13 @@ describe('resolveStampContent', () => {
       { ...settings, showTime: true },
     )
     expect(withDate.groups[0].text).toBe('June 15, 2024 · 8:05 AM')
+    expect(withDate.groups[0].field).toBe('date')
 
     const timeOnly = resolveStampContent(
       { effectiveDate: '2024-06-15', effectiveTime: '08:05:00', dateOrigin: 'exif' },
       { ...settings, showDate: false, showTime: true },
     )
-    expect(timeOnly.groups).toEqual([{ text: '8:05 AM', role: 'primary' }])
+    expect(timeOnly.groups).toEqual([expect.objectContaining({ text: '8:05 AM', role: 'primary', field: 'time' })])
   })
 
   it('never renders an age before the birthday', () => {
@@ -82,7 +88,9 @@ describe('resolveStampContent', () => {
       { ...settings, showBabyAge: true, babyBirthDate: '2024-06-15' },
     )
     // The date itself is still valid and stays visible; only the age is omitted.
-    expect(result.groups).toEqual([{ text: 'June 14, 2024', role: 'primary' }])
+    expect(result.groups).toEqual([
+      expect.objectContaining({ text: 'June 14, 2024', role: 'primary', field: 'date' }),
+    ])
     expect(result.ageError).toBe('photo_before_birth')
   })
 
@@ -98,10 +106,36 @@ describe('resolveStampContent', () => {
       { effectiveDate: '2024-06-15', dateOrigin: 'exif', gps },
       { ...settings, showCoordinates: true },
     )
-    expect(shown.groups[1]).toEqual({
-      text: '35.01160° N, 135.76810° E',
-      role: 'secondary',
-    })
+    expect(shown.groups[1]).toEqual(
+      expect.objectContaining({
+        text: '35.01160° N, 135.76810° E',
+        role: 'secondary',
+        field: 'coordinates',
+      }),
+    )
+  })
+})
+
+describe('filterGroupsForTemplate (CR-005 修复 D3)', () => {
+  const sample = [
+    { text: 'June 15, 2024 · 2:30 PM', role: 'primary' as const, field: 'date' as const },
+    { text: '2 Years, 4 Months, 3 Days', role: 'primary' as const, field: 'age' as const },
+    { text: 'Kyoto, Japan', role: 'secondary' as const, field: 'location' as const },
+  ]
+
+  it('retro 只保留 date 字段，其他字段一律被过滤', () => {
+    expect(filterGroupsForTemplate(sample, 'retro').map((g) => g.field)).toEqual(['date'])
+  })
+
+  it('外框模板保留全部字段', () => {
+    expect(filterGroupsForTemplate(sample, 'signature').map((g) => g.field)).toEqual(['date', 'age', 'location'])
+    expect(filterGroupsForTemplate(sample, 'postcard').map((g) => g.field)).toEqual(['date', 'age', 'location'])
+    expect(filterGroupsForTemplate(sample, 'milestone').map((g) => g.field)).toEqual(['date', 'age', 'location'])
+  })
+
+  it('retro 在没有 date 时返回空数组（contentEmpty）', () => {
+    const noDate = [sample[1], sample[2]]
+    expect(filterGroupsForTemplate(noDate, 'retro')).toEqual([])
   })
 })
 

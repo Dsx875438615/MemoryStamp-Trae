@@ -1,6 +1,6 @@
 # MemoryStamp 任务与进展
 
-- 更新日期：2026-12-03
+- 更新日期：2026-12-04
 - 版本：V1.0.0（含 CR-003 GPS 离线地点、CR-004 产品 UI 与交互优化、CR-005 八模板与颜色自定义）
 
 ## 历史基线：原报告已完成（未在本轮重跑）
@@ -69,6 +69,6 @@
 | UX-OPT | P0 | CR-004 产品 UI 与交互优化（UX-R01–R06，新增验收 UX-001–032） | VERIFIED | 首页示例与场景卡片、单/批量共享工作台、三栏 rail、原图切换、当前 JPEG 独立导出、清空确认、高级设置层级、移动端 sticky、导出异常与完成态；修复桌面多张时排序控件被隐藏的真实缺陷。UX 自动化 **30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-031 真机、UX-032 用户抽测如实未测）；`docs/test-results/ux-e2e.txt`、`ux-online.txt`、`docs/screenshots/ux-baseline-*.png` 与 `ux-after-*.png`；原产品 E2E 根/子路径/线上各 92/92、地理 E2E 26/26 回归通过；提交 `64f7130` 已推送，Pages 部署 run 46607144542 成功 |
 | BASE-DEPLOY | P0 | Cloudflare 根路径线上、实机与 D001–D010 验收 | TODO | GitHub Pages 已上线；Cloudflare 未实际部署 |
 | BASE-LICENSE | P0 | HEIC WASM 许可与示例素材来源复核 | TODO | DEPENDENCIES / FEASIBILITY §7；正式上线前 |
-| TEMPLATE-005 | P0 | CR-005 八种水印模板与颜色自定义 | IMPLEMENTED | 八模板、旧 ID 迁移、精选色 / 任意 HEX / 恢复默认、按模板持久化已实现；提交 `dff3ba4`、`149210a`，Pages run 47060593513 成功；`tests/template/e2e.mjs` 26/26、产品 E2E 92/92、地理 E2E 25/26、单测 205/205、文档检查 PASS。**未达 VERIFIED**：TM-009 Milestone 年龄优先级、TM-010 Postcard 城市优先级、TM-011/012 Retro 仅日期均实测不符；字体未自托管（TM-024/033 阻塞）；真机、48MP、64 样本复核未测。详见 [CR-005](changes/CR-005-Template-Design.md) §2–§3 |
+| TEMPLATE-005 | P0 | CR-005 八种水印模板与颜色自定义 | IMPLEMENTED | 八模板、旧 ID 迁移、精选色 / 任意 HEX / 恢复默认、按模板持久化已实现；D1-D4 结构化字段与 Milestone / Postcard / Retro 语义已修复，TM-009–012 有布局 / 过滤单测；focused suite 27/27、单测 211/211、模板 E2E 26/26、产品 E2E 92/92、地理 E2E 25/26（仅已登记 G032 行为断言）、文档检查 PASS。**仍未完整 VERIFIED**：D5 字体未自托管（TM-024/033 阻塞）、D6 非真实版式缩略，TM-013/014 等 UI 分支、真机、48MP、64 样本复核未测。详见 [CR-005](changes/CR-005-Template-Design.md) §2–§3 |
 
-顺序建议：BASE-GAP 已按 PRD 完成；UX-OPT 自动化与文档已验收，但**不关闭**任何历史发布门槛。BASE-MOBILE / GPS-DEVICE / BASE-HIGHRES / BASE-DEPLOY / BASE-LICENSE 需真实设备、样本或 Cloudflare 账号，不能由自动化或「原型已认可」替代；CR-004 的 UX-031 / UX-032 同样保持未测。TEMPLATE-005 的 D1–D6 偏差与字体阻塞须先修复，才能把 TM-001–036 记为通过。未批准的专项不自动开始开发。任务完成时附实际文件、测试命令/结果、commit（提交后填写或链接）和阻塞；不覆盖旧日志。
+顺序建议：BASE-GAP 已按 PRD 完成；UX-OPT 自动化与文档已验收，但**不关闭**任何历史发布门槛。BASE-MOBILE / GPS-DEVICE / BASE-HIGHRES / BASE-DEPLOY / BASE-LICENSE 需真实设备、样本或 Cloudflare 账号，不能由自动化或「原型已认可」替代；CR-004 的 UX-031 / UX-032 同样保持未测。TEMPLATE-005 的 D1-D4 已修复并有针对性证据；D5 / D6 与其余 PARTIAL / NOT_TESTED 项仍须完成，才能把 TM-001–036 记为完整通过。未批准的专项不自动开始开发。任务完成时附实际文件、测试命令/结果、commit（提交后填写或链接）和阻塞；不覆盖旧日志。
