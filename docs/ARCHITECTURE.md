@@ -15,5 +15,7 @@
 - `tests/ux/e2e.mjs` 为 UX-001–032 自动化验收，`tests/ux/screenshots.mjs` 产出改造前/后截图；E2E 统一使用 `E2E_BROWSER_CHANNEL=chrome`（本机未安装 Playwright 自带 Chromium）。
 - 无后端、数据库、在线地图调用；CR-002 双语 UI 已实现，I18N-011 输出语言开关已于 2026-12-01 补齐（提交 `597d408`）。候选路线见对应 CR。
 - CR-005 模板层：`features/render/templates.ts` 为唯一注册中心（`TEMPLATE_IDS`、`TemplateSpec`、`kind: 'outer-frame' | 'retro-overlay'`、按短边 S 百分比参数、色板、`normalizeTemplateId` 旧 ID 迁移、`pickTextColors` / `retroStrokeColor` 对比度与描边）。`renderStamp.ts` 单入口 `renderStampedPhoto()`，外框按模板分支计算 `photoRect` 与字幕行，Retro 独立走 `layoutRetro()` + `drawRetroDate()`（5×7 点阵）。`preferences.ts` 以 `templateColors` 白名单持久化分模板颜色，非法键 / 非法 HEX 丢弃。
-- CR-005 已知架构缺口：`StampTextGroup` 仍只有 `primary` / `secondary` 两角色，未带结构化字段语义，导致 Milestone 年龄优先、Postcard 城市优先、Retro 仅日期无法按 CR 实现；字体栈引用 Lato / `"Noto Serif Georgia"` / Comic Neue / Noto Sans 但仓库无字体文件与 NOTICE，实际回退系统字体。详见 [CR-005](changes/CR-005-Template-Design.md) §2。
+- CR-005 字段架构：`StampTextGroup` 以 `field` 表达 date / time / age / location / nickname / note / coordinates，以 `role` 表达 primary / secondary 排版层级。D1–D4 已有针对性单测记录；D5 字体资源/许可、D6 真实模板缩略图仍未完成。
+- A1 修复预览地点状态：`App.tsx` 的地点解析使用实际 `settings.showLocation`，使关闭显示时预览与导出一致。地理 E2E 现检查 Signature 地点区域像素；A1 JPEG 开关对照专项仍待完成。
+- 模板 E2E 支持 `E2E_BROWSER_CHANNEL`，默认 Playwright Chromium；Windows 本轮使用 Chrome。2026-12-05 npm 审计原始 JSON：`test-results/npm-audit-20261205.json`（完整依赖）及 `test-results/npm-audit-production-20261205.json`（生产依赖）。约 2.04 MB 构建块归属、cities1000 预算与 Node 20 CI 实测列入后续质量专项，尚未核实完成。
 - 依赖及许可见 [DEPENDENCIES](DEPENDENCIES.md)；libheif LGPL 合规上线前需复核，不能仅凭独立懒加载断言完全合规。

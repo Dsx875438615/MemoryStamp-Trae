@@ -1,4 +1,4 @@
-CR-005 template E2E — 2026-12-03T07:55:03.065Z
+CR-005 template E2E — 2026-12-05T05:51:53.945Z
 26/26 passed
 
 PASS  TM-001 编辑器展示 8 个模板按钮 — 8
@@ -23,7 +23,7 @@ PASS  TM-002 dark-film 迁移为 cinema
 PASS  TM-002 未知 ID 回退 signature
 PASS  TM-022 非法颜色被丢弃 — #FFFFFF
 PASS  TM-022 合法颜色被保留 — #123456
-PASS  TM-003 八模板均产出真实 JPEG — {"signature":"1200×1750","gallery":"1380×1900","instant":"1284×1912","diary":"1200×1792","cinema":"1200×1858","milestone":"1200×1883","postcard":"1260×1858","retro":"1200×1600"}
-PASS  TM-017 外框模板画布高于原图 — {"signature":"1200×1750","gallery":"1380×1900","instant":"1284×1912","diary":"1200×1792","cinema":"1200×1858","milestone":"1200×1883","postcard":"1260×1858","retro":"1200×1600"}
+PASS  TM-003 八模板均产出真实 JPEG — {"signature":"1200×1750","gallery":"1380×1900","instant":"1284×1912","diary":"1200×1792","cinema":"1200×1858","milestone":"1200×1846","postcard":"1260×1858","retro":"1200×1600"}
+PASS  TM-017 外框模板画布高于原图 — {"signature":"1200×1750","gallery":"1380×1900","instant":"1284×1912","diary":"1200×1792","cinema":"1200×1858","milestone":"1200×1846","postcard":"1260×1858","retro":"1200×1600"}
 PASS  TM-018 retro 保持原图尺寸 — 1200×1600
 PASS  SEC 无未捕获页面错误 — none

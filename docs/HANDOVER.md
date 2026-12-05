@@ -1,5 +1,18 @@
 # 当前交接
 
+## 2026-12-05 CR-005-A1 收尾状态
+
+- 基线提交：`6773ec92eb01fabf16852676e1ec0b41d1f53a5e`；当前改动未提交、未推送、未部署。
+- A1 修复：`src/app/App.tsx` 预览地点解析改用 `settings.showLocation`；模板 E2E 支持 `E2E_BROWSER_CHANNEL`，默认 Chromium。
+- 验证记录：类型检查通过；全量单测 32 文件 211/211；D1–D4 专项 27/27；模板 E2E Chrome 26/26；产品 E2E Chrome 92/92；地理 E2E 27/27；`npm run test:tz` 上海、洛杉矶各 211/211。以上为本地记录，不代表发布。
+- G032：地理 E2E 30/30。预览 Signature 地点区域关闭 480 / 开启 541 / 再关闭 480；正式产品导出 JPEG 区域关闭 480、开启 543。证据 `docs/test-results/g032/geo-location-off.jpg` 与 `geo-location-on.jpg`，检查同时断言接受的 Kyoto 标签、产品导出路径及日期/方向/时区/GPS 元数据。G032 导出专项完成。
+- 安全审计原始 JSON：`docs/test-results/npm-audit-20261205.json`、`docs/test-results/npm-audit-production-20261205.json`；完整依赖 8 项（2 Critical/3 High/3 Moderate），生产范围 1 Moderate。未升级依赖。
+- A0 部分日志、基准 JSON 与截图在 A1 重跑前无独立备份，已覆盖且不可恢复；保留当前 A1 文件，不伪造历史快照。
+- 未完成：大构建块模块归属、cities1000 预算阈值、Node 20 CI 对照；D5、D6、真机与其他人工验收。CR-005 保持 IMPLEMENTED；A1 待最终审查及提交。
+- 下一步优先：独立审查 A1 改动与证据；经批准后再提交，不推送或部署。
+- 人工复核 G032 导出图另登记 Signature 视觉还原事项：日期/地点字号偏小、日期靠左过近、两列垂直对齐不齐、底栏空间利用率偏低；D5/A4 阶段核对字号比例、Canvas 缩放和坐标，本轮不修复。
+- A1 专项功能验收已完成（含 G032 导出 JPEG 人工复核）；安全依赖修复仍待单独批准。后续先执行依赖安全专项，再推进 D5、D6。A1 待最终提交审查；CR-005 仍为 IMPLEMENTED。
+
 ## 2026-12-04 CR-005 D1-D4 语义修复（最新）
 
 - 用户 2026-12-03 正式批准 CR-005；本轮只修复 Milestone / Postcard / Retro 的结构化字段与语义偏差，不扩展到字体自托管或真实缩略图。

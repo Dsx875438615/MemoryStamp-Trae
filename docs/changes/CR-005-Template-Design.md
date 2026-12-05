@@ -82,7 +82,7 @@
 | TM-028 | VERIFIED | 产品 E2E 100 张 / 4 ZIP × 25 |
 | TM-029 | NOT_TESTED | 导出期间改色 / 改模板的快照一致性未测 |
 | TM-030 | VERIFIED | 产品 E2E EXIF 往返：日期、OffsetTimeOriginal、方向、GPS 剥离 |
-| TM-031 | VERIFIED | 地理 E2E 25/26（G032 因 signature 双栏不增高底栏而行为变化，非隐私缺陷） |
+| TM-031 | VERIFIED（G032 范围） | A1 地理 E2E 30/30；G032 预览地点区域墨色像素关闭 480 / 开启 541 / 再关闭 480；正式产品导出 JPEG 地点区域关闭 480、开启 543。人工复核文件：`docs/test-results/g032/geo-location-off.jpg`、`geo-location-on.jpg`；导出保留日期、时区偏移、方向且不含 GPS。此状态仅表示 G032 导出专项通过，不代表 CR-005 整体 VERIFIED |
 | TM-032 | NOT_TESTED | 390px 与键盘可达性在颜色区未专项复测 |
 | TM-033 | PARTIAL | 同源无第三方请求已验证；字体资源与许可记录缺失（D5） |
 | TM-034 | BLOCKED | 无 48MP / 50MB 样本 |
@@ -101,8 +101,21 @@
 | `node tests/geo/e2e/product.mjs` | **25/26 PASS**（G032 布局行为变化） |
 | `npm run docs:check` | PASS |
 | `npm run build` | 成功：main 477.39 kB（gzip 158.03 kB） |
+| A1 `npm run test:tz` | Asia/Shanghai 与 America/Los_Angeles 各 211/211 PASS |
+| A1 模板 / 产品 E2E | Chrome：模板 26/26、产品 92/92 PASS；模板脚本支持 `E2E_BROWSER_CHANNEL` |
+| A1 地理 E2E | Chrome 30/30 PASS；G032 预览/最终 JPEG 开关对照：关闭 480 / 开启 543 / 再关闭 480；JPEG 证据见 `docs/test-results/g032/` |
+| G032 图片人工复核 | 用户审查确认开启/关闭地点输出图符合验收；不代替其他 CR-005 视觉矩阵验收 |
+| A1 依赖审计 | 完整依赖 8 项（2 Critical/3 High/3 Moderate），生产依赖 1 Moderate；原始 JSON `docs/test-results/npm-audit-20261205.json` 与 `npm-audit-production-20261205.json`。不代表漏洞已修复 |
 | Trae 站点 | `dep_6b111c7b1aecd2d92f457a67` 成功，https://37mvsvy0bnxxvg7sv0f.traesite.cn （仅自己可见） |
 | GitHub Pages（此前实施） | 推送 `dff3ba4`、`149210a` 触发 run 47059543667、47060593513 均成功；本轮 D1-D4 修复的部署结果以提交后的实际 run 为准 |
+
+### D1–D4 后续事实记录（A1）
+
+`StampTextGroup.field` 已承载 date / time / age / location / nickname / note / coordinates，`role` 仅表达 primary / secondary 排版层级。D1–D4 已实施并有单测证据；ARCHITECTURE 旧称“没有结构化字段、语义偏差未解”已过时。A1 G032 修复预览地点解析开关；A1 整体尚未关闭。
+
+### 后续视觉还原验收（D5/A4 阶段）
+
+人工复核 G032 Signature 导出图时登记：日期与地点字号偏小、日期靠近左边缘、左右文字垂直对齐不一致、底栏空间利用率偏低。后续核查字号计算、短边 S 比例、Canvas 缩放与布局坐标；此为待验收记录，不改变已批准设计、不属于本轮修复，D5/D6 仍未实施。
 
 ## 5. 未测与阻塞（不得以视觉认可替代）
 

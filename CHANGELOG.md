@@ -10,6 +10,7 @@
 - 新增 `tests/template/e2e.mjs`（TM 专项 26 项）：八模板入口、迁移、颜色隔离与恢复、刷新持久化、非法 HEX、八模板真实导出。
 - 实测导出尺寸：signature 1200×1750、gallery 1380×1900、instant 1284×1912、diary 1200×1792、cinema 1200×1858、milestone 1200×1883、postcard 1260×1858、retro 1200×1600。
 - 未达标并登记为待修复（[CR-005](docs/changes/CR-005-Template-Design.md)）：Milestone 年龄优先级、Postcard 城市优先级、Retro 仅显示日期；字体未自托管、无许可清单；模板按钮尚未使用真实版式缩略。
+- A1 复核：D1–D4 已由结构化字段 `StampTextGroup.field` 实施并有专项测试记录。修复预览地点解析错误（实际采用 `settings.showLocation`）；地理 E2E 更新为检查 Signature 地点区域，27/27 通过。模板 E2E 支持 `E2E_BROWSER_CHANNEL`，Chrome 26/26；产品 E2E 92/92；时区测试上海与洛杉矶各 211/211。CR-005 仍为 IMPLEMENTED；G032 导出 JPEG 开关对照未完成，D5/D6 未完成。安全审计原始 JSON 位于 `docs/test-results/npm-audit-20261205*.json`。
 
 ## [Unreleased] — 2026-12-01
 

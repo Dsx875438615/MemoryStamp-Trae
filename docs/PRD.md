@@ -3,7 +3,7 @@
 - 基线：原始需求 v1.1 + 本轮文档治理；仓库快照 `d8751d8`（2026-11-30）。
 - 本文件定义产品目标，不证明功能已实现。实施状态见 [TASKS](TASKS.md)，测试证据见 [TEST_CASES](TEST_CASES.md) / [FEASIBILITY](FEASIBILITY.md)。
 - 旧版原件仅供追溯：[历史 PRD](archive/PRD-v1.1-original.md)；变更见 [CR 索引](changes/INDEX.md)。旧版英文限定与离线 GPS 排除规则按下文处理，不作为独立有效约束。
-- 默认英文、简体中文界面双语已按 CR-002 实施并发布（提交 2542870）；水印输出仍默认英文，I18N-011 输出语言开关未实现。GPS 专项已按 CR-003 完成 PoC、集成、回归与部署，具体证据见 [TASKS](TASKS.md) 和 [GPS_TEST_CASES](GPS_TEST_CASES.md)。
+- 默认英文、简体中文界面双语已按 CR-002 实施并发布（提交 2542870）；水印输出默认英文，I18N-011 输出语言开关已补齐并有双语输出测试记录（见 [TASKS](TASKS.md)）。GPS 专项已按 CR-003 完成集成与部署；G032 于 A1 修正预览地点开关链路，JPEG 专项对照仍待完成。
 
 ## 1. 产品目标、业务边界
 

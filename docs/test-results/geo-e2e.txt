@@ -1,6 +1,6 @@
-MemoryStamp offline geo E2E — 2026-12-03T07:46:23.435Z
+MemoryStamp offline geo E2E — 2026-12-05T06:15:04.513Z
 Base: http://127.0.0.1:4173/
-Result: 25/26 checks passed
+Result: 30/30 checks passed
 
 PASS  G030 未启用检测时没有任何地理数据请求 — 0 requests
 PASS  G026 照片 GPS 从真实 EXIF 读取，手工不参与
@@ -9,10 +9,14 @@ PASS  G031 建议包含独立核验的国家 — Nearby place suggestion: Kyoto,
 PASS  G031 地理资源只从固定同源路径加载 — /geo/manifest.json, /geo/2026-11-30-cities5000-v1/places.bin, /geo/2026-11-30-cities5000-v1/countries.json, /geo/2026-11-30-cities5000-v1/boundaries.bin
 PASS  G031 地理 Worker 来自同源 — http://127.0.0.1:4173/assets/geo.worker-Cz7DnWlo.js
 PASS  G032 接受建议后显示将使用的地点 — Using nearby place: Kyoto, Japan
-PASS  G032 未开启 Location 时建议不进入水印 — 1750 → 1750
-FAIL  G032 开启 Location 后建议进入水印 — 1750 → 1750
+PASS  G032 初始建议未接受前 Location 字段关闭 — false
+PASS  G032 未开启 Location 时建议不进入水印 — signature location region ink 480 → 480
+PASS  G032 接受且开启 Location 后 Kyoto 进入预览 — signature location region ink 480 → 541; canvas 1200×1750
 PASS  G045 导出的地点只来自用户显式接受
 PASS  G028 单张照片直接导出 JPEG
+PASS  G032 开启状态最终 JPEG 地点区域有文字像素 — ink=543
+PASS  G032 再次关闭 Location 后预览地点消失 — 480 → 480
+PASS  G032 关闭状态最终 JPEG 地点区域无新增文字 — ink 543 → 480
 PASS  G028 导出保留照片尺寸与方向 — 1200×1750
 PASS  G028 导出保留可信拍摄日期 — 2024:06:15 14:30:00
 PASS  G045 导出保留原始时区偏移 — +08:00
@@ -23,10 +27,10 @@ PASS  G034 批量检测覆盖所有有 GPS 的照片 — Location suggestions: 2
 PASS  G034 批量结果区分无需检测的照片
 PASS  G035 可应用数量只统计 selected/suggested/unset — Apply suggestions (2)
 PASS  G035 应用后不再重复覆盖
-PASS  G040 刷新前本地存储不含坐标或地点 — {"local":{"memorystamp.preferences.v1":"{\"template\":\"signature\",\"showDate\":true,\"showTime\":false,\"showLocation\":true,\"showBabyAge\":false,\"showNickn
+PASS  G040 刷新前本地存储不含坐标或地点 — {"local":{"memorystamp.preferences.v1":"{\"template\":\"signature\",\"showDate\":true,\"showTime\":false,\"showLocation\":false,\"showBabyAge\":false,\"showNick
 PASS  G044 未写入 CacheStorage 用户数据 — empty
-PASS  SEC-01 没有任何请求离开当前站点 — 33 个同源请求
+PASS  SEC-01 没有任何请求离开当前站点 — 32 个同源请求
 PASS  SEC-02 资源 URL 不含坐标或文件名
 PASS  SEC-01 没有未捕获的页面错误 — none
 
-Temp artifacts: /tmp/memorystamp-geo-e2e-C3a0Wc
+Temp artifacts: C:\Users\87543\AppData\Local\Temp\memorystamp-geo-e2e-60GvvR
