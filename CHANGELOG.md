@@ -1,5 +1,13 @@
 # 更新日志
 
+## [Unreleased] — A3 D5 收尾与 D6 模板缩略图（2026-12-05，待独立审查）
+
+- D5 三组本地提交：`868fe84` 自托管字体与统一渲染就绪、`341a99c` 字体专项证据、`e448bc4` Instant note 字体角色一致性。补正异步网络响应统计，分别记录 response body、transferSize、缓存命中；如实标注近似字重匹配。原始字体测试证据未覆盖。
+- D6 模板选择器改用正式内容解析、D5 字体准备与 `renderStampedPhoto()` 生成的中英 16 张静态 JPEG。英文 54,210 B、中文 54,144 B；缩略图有 SHA/尺寸/输入/渲染版本 manifest，可重复生成。支持根路径及 GitHub Pages 子路径；加载失败仍能按模板名称选择。
+- 实际中英文桌面/移动编辑器截图、缩略图总览、HTML 画廊、Instant/Gallery/Diary 高清底栏对照和六张高清样本位于 `docs/test-results/d6-template-thumbnails-20261205/`；样片均为合成图。
+- 验收：typecheck/build 通过；单测 224/224、字体 Canvas 105/105、模板 E2E 29/29、产品 E2E 93/93、地理 E2E 30/30、D6 根路径/子路径各 45/45。完整文档校验以本轮最终结果为准。Safari/真机、人工最终视觉、CI 与正式部署未执行；性能 chunk 警告仍待专项。
+- D5 阶段性自动化验收通过；D6 已实施、待独立审查，均不表示 CR-005 整体 VERIFIED。CR-005 保持 IMPLEMENTED、D6 尚未提交；D5 人工/真机验收及 A4、400 组布局/配色、A5 真实照片、高清批量、性能、CI/部署继续待办。
+
 ## [Unreleased] — A2.2 D5 自托管字体（2026-12-05，待独立审查）
 
 - VIS-05 已本地提交 `b8c33bf`：以结构化本地日期输出 Retro `YYYY.MM.DD` 点阵日期。

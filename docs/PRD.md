@@ -264,7 +264,7 @@ type WatermarkSettings = {
 
 - 旧本地偏好迁移：`minimal-white→signature`、`warm-diary→diary`、`dark-film→cinema`；未知 ID 回退 `signature`，不展示重复旧模板。
 - 仅开放颜色自定义：外框模板可选精选背景色与任意不透明 `#RRGGBB`；Retro 仅调点阵字色；每种模板独立保存，可一键恢复默认。不新增字号、字体、边框宽度、对齐、字距、位置、透明度等设置。
-- Milestone 年龄优先级、Postcard 城市优先级、Retro 仅日期与结构化字段（D1-D4）已实施并有测试记录；D5 字体自托管现已实施并完成本地自动化验收，仍待独立及人工视觉验收；真实版式缩略（D6）未实施。其余验收矩阵见 [CR-005](changes/CR-005-Template-Design.md) §2–§3，未通过项不得宣称完整验收。
+- Milestone 年龄优先级、Postcard 城市优先级、Retro 仅日期与结构化字段（D1-D4）已实施并有测试记录；D5 字体自托管已实施并完成阶段性自动化验收，仍待独立及人工视觉验收；D6 真实版式缩略已实施，根路径与 GitHub Pages 子路径浏览器专项通过。CR-005 整体验收仍未完成，未通过项不得宣称完整验收。详见 [CR-005](changes/CR-005-Template-Design.md) §2–§3。
 
 ### 8.3 绘制逻辑
 

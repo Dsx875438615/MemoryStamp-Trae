@@ -1,5 +1,16 @@
 # 当前交接
 
+## 2026-12-05 A3 D5 收尾与 D6 缩略图（当前状态）
+
+- A3 D6 收尾后本地提交：待填写本轮提交 SHA；本轮没有推送或部署。剩余历史工作区文件已逐类检查，未删除。
+
+- 当前分支 `main`。D5 按批次要求完成三组本地提交：`868fe84`（字体系统）、`341a99c`（字体测试证据）、`e448bc4`（Instant note 字体准备映射）。提交后未推送或部署。D5 已实施、阶段性自动化验收通过；字体风格人工确认、Safari/iPhone/Android 真机仍待验。
+- A3 补正 D5 网络响应异步统计，按响应 body 与浏览器 transferSize 分别报告，原始 D5 JSON 保留；明确记录静态字重的最近匹配，并验证 Instant/Diary 中文字体覆盖和失败后重载恢复。报告 `docs/test-results/a3-font-audit-20261205-final-instant-note/font-e2e-results.json`，字体资源及完整许可证清单在 `docs/test-results/d5-font-system-20261205-final/`、`public/fonts/`。
+- D6 在工作区实现，尚未提交。模板按钮使用正式 `renderStampedPhoto()`、`resolveStampContent()` 和 D5 `prepareTemplateFonts()` 生成的 16 张静态 JPEG，英文 54,210 B、中文 54,144 B；合计 108,354 B。manifest 记载模板、语言、样例字段、尺寸、SHA-256、渲染提交、Chrome/Node 版本。固定图片不随用户照片、颜色或设置改变，实际效果继续看实时预览。
+- Node v24.14.1 / Windows / Chrome 158.0.8127.88：typecheck/build 通过；单测 224/224；模板 E2E 29/29；产品 E2E 93/93；D6 根路径 45/45、GitHub Pages `/MemoryStamp-Trae/` 子路径 45/45；此前 D5 字体 Canvas 105/105、Geo E2E 30/30。生成及自动化证据位于 `docs/test-results/d6-template-thumbnails-20261205/`。大 chunk 约 2.04 MB 警告仍存在。
+- 实际产品中英文桌面/390px 移动截图、八模板中英总览、Instant/Gallery/Diary 六张 3000×4000 正式渲染 JPEG 和底栏对照图均位于上述 D6 证据目录；截图取自真实编辑器，渲染样本采用合成图。缩略图未触发额外字体请求，浏览器未请求第三方资源。
+- 尚未完成：A4 视觉精修、400 组布局及全配色验收、A5 真实照片人工审查、TM-003 完整 48 样本、真机、48MP/50MB/高清批量、性能预算与大型 chunk 质量专项、在线 CI、正式部署。CR-005 继续 IMPLEMENTED，不标 VERIFIED/RELEASED。下一步等待独立审查；本轮不推送、不部署。
+
 ## 2026-12-05 A2.2 D5 字体系统（已实施，待独立审查）
 
 - 当前分支 `main`；VIS-05 已本地提交 `b8c33bf716190c0ae0b08f5d625eeebf02075016`。A2.2 D5 的代码、测试、字体与记录保持未提交；没有推送或部署。

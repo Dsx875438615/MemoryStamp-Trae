@@ -99,7 +99,7 @@ try {
   await page.reload({ waitUntil: 'load' })
   await importPhoto(page)
 
-  const count = await page.locator('[data-testid^="template-"]').count()
+  const count = await page.locator('button[data-testid^="template-"]').count()
   check('TM-001 编辑器展示 8 个模板按钮', count === 8, String(count))
   check(
     'TM-001 默认选中 signature',

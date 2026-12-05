@@ -1,0 +1,832 @@
+{
+  "schemaVersion": 1,
+  "renderer": "src/features/render/renderStamp.ts + resolveStampContent + D5 prepareTemplateFonts",
+  "renderCommit": "e448bc41bc59303fbece07bb8a188da2af3478b5",
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.88"
+  },
+  "nodeVersion": "v24.14.1",
+  "generatedAt": "2026-12-05T13:40:04.637Z",
+  "syntheticSample": true,
+  "assets": [
+    {
+      "templateId": "signature",
+      "outputLanguage": "en",
+      "file": "signature-en.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "Kyoto, Japan",
+        "nickname": "Mia",
+        "note": "Our first summer in Kyoto",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showLocation"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1200,
+        "height": 1750
+      },
+      "outputSize": {
+        "width": 219,
+        "height": 320
+      },
+      "resourceBytes": 6706,
+      "sha256": "349be6721a2302ffe58786fde2b22f39320c939f1bdb70ac1b01c924a20f9d5b",
+      "preparedFontFamilies": [
+        "Lato",
+        "Lato"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "June 18, 2026"
+        },
+        {
+          "field": "location",
+          "role": "secondary",
+          "text": "Kyoto, Japan"
+        }
+      ]
+    },
+    {
+      "templateId": "gallery",
+      "outputLanguage": "en",
+      "file": "gallery-en.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "Kyoto, Japan",
+        "nickname": "Mia",
+        "note": "Our first summer in Kyoto",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showLocation"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1380,
+        "height": 1945
+      },
+      "outputSize": {
+        "width": 227,
+        "height": 320
+      },
+      "resourceBytes": 7397,
+      "sha256": "51cf218cc664fca8352da2c542f70a4a2f84e147dfc3b71bd65691e83bb32ed4",
+      "preparedFontFamilies": [
+        "Noto Serif",
+        "Noto Serif"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "June 18, 2026"
+        },
+        {
+          "field": "location",
+          "role": "secondary",
+          "text": "Kyoto, Japan"
+        }
+      ]
+    },
+    {
+      "templateId": "instant",
+      "outputLanguage": "en",
+      "file": "instant-en.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "Kyoto, Japan",
+        "nickname": "Mia",
+        "note": "Our first summer in Kyoto",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showNote"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1284,
+        "height": 1926
+      },
+      "outputSize": {
+        "width": 213,
+        "height": 320
+      },
+      "resourceBytes": 8327,
+      "sha256": "d27f363edb00412470364ce45bc512ba906bd6ed7662df069b44f175cd42819f",
+      "preparedFontFamilies": [
+        "Comic Neue",
+        "Comic Neue"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "June 18, 2026"
+        },
+        {
+          "field": "note",
+          "role": "secondary",
+          "text": "Our first summer in Kyoto"
+        }
+      ]
+    },
+    {
+      "templateId": "diary",
+      "outputLanguage": "en",
+      "file": "diary-en.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "Kyoto, Japan",
+        "nickname": "Mia",
+        "note": "Our first summer in Kyoto",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showNickname"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1200,
+        "height": 1846
+      },
+      "outputSize": {
+        "width": 208,
+        "height": 320
+      },
+      "resourceBytes": 6146,
+      "sha256": "2c10294513e83f16c30533dff9a8108b4898ff3055369ddcfb774dd59167d8d2",
+      "preparedFontFamilies": [
+        "Noto Serif",
+        "Lato"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "June 18, 2026"
+        },
+        {
+          "field": "nickname",
+          "role": "secondary",
+          "text": "Mia"
+        }
+      ]
+    },
+    {
+      "templateId": "cinema",
+      "outputLanguage": "en",
+      "file": "cinema-en.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "Kyoto, Japan",
+        "nickname": "Mia",
+        "note": "Our first summer in Kyoto",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showLocation"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1200,
+        "height": 1904
+      },
+      "outputSize": {
+        "width": 202,
+        "height": 320
+      },
+      "resourceBytes": 5947,
+      "sha256": "81900a987343a998d8b91426cdf6e57e4b137fc21cbef991947aa3e84925477e",
+      "preparedFontFamilies": [
+        "Lato",
+        "Lato"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "June 18, 2026"
+        },
+        {
+          "field": "location",
+          "role": "secondary",
+          "text": "Kyoto, Japan"
+        }
+      ]
+    },
+    {
+      "templateId": "milestone",
+      "outputLanguage": "en",
+      "file": "milestone-en.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "Kyoto, Japan",
+        "nickname": "Mia",
+        "note": "Our first summer in Kyoto",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showBabyAge"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1200,
+        "height": 1975
+      },
+      "outputSize": {
+        "width": 194,
+        "height": 320
+      },
+      "resourceBytes": 5932,
+      "sha256": "44c6ca33d254fd01368155ce3f99e89604077927776e56dc9c2985b6d2c06020",
+      "preparedFontFamilies": [
+        "Lato",
+        "Noto Serif",
+        "Lato"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "June 18, 2026"
+        },
+        {
+          "field": "age",
+          "role": "primary",
+          "text": "1 Year, 3 Months, 4 Days"
+        }
+      ]
+    },
+    {
+      "templateId": "postcard",
+      "outputLanguage": "en",
+      "file": "postcard-en.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "Kyoto, Japan",
+        "nickname": "Mia",
+        "note": "Our first summer in Kyoto",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showLocation"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1260,
+        "height": 1924
+      },
+      "outputSize": {
+        "width": 210,
+        "height": 320
+      },
+      "resourceBytes": 7590,
+      "sha256": "92aba0a035b079e7047317c49cd468460e545142806c3a5aa5024d741d84b5e6",
+      "preparedFontFamilies": [
+        "Lato",
+        "Lato"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "June 18, 2026"
+        },
+        {
+          "field": "location",
+          "role": "secondary",
+          "text": "Kyoto, Japan"
+        }
+      ]
+    },
+    {
+      "templateId": "retro",
+      "outputLanguage": "en",
+      "file": "retro-en.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "Kyoto, Japan",
+        "nickname": "Mia",
+        "note": "Our first summer in Kyoto",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1200,
+        "height": 1600
+      },
+      "outputSize": {
+        "width": 240,
+        "height": 320
+      },
+      "resourceBytes": 6165,
+      "sha256": "8f53028b87fc0d7d4ff447b7ed60b5819465d9500945f460bf0fba6ddf90b329",
+      "preparedFontFamilies": [],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "June 18, 2026"
+        }
+      ]
+    },
+    {
+      "templateId": "signature",
+      "outputLanguage": "zh-CN",
+      "file": "signature-zh-CN.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "日本京都",
+        "nickname": "米娅",
+        "note": "京都的第一个夏天",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showLocation"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1200,
+        "height": 1750
+      },
+      "outputSize": {
+        "width": 219,
+        "height": 320
+      },
+      "resourceBytes": 6816,
+      "sha256": "e5eba6da2fd54e1f499fddef0d64ff5d2eb798d49a67137cde9081a6ae56ce3b",
+      "preparedFontFamilies": [
+        "Lato",
+        "Noto Sans SC"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "2026年6月18日"
+        },
+        {
+          "field": "location",
+          "role": "secondary",
+          "text": "日本京都"
+        }
+      ]
+    },
+    {
+      "templateId": "gallery",
+      "outputLanguage": "zh-CN",
+      "file": "gallery-zh-CN.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "日本京都",
+        "nickname": "米娅",
+        "note": "京都的第一个夏天",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showLocation"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1380,
+        "height": 1945
+      },
+      "outputSize": {
+        "width": 227,
+        "height": 320
+      },
+      "resourceBytes": 7270,
+      "sha256": "e903fe3c5b924f96c1d8023a6202163ff3e8106c87a06830392e3cb56f87c83e",
+      "preparedFontFamilies": [
+        "Noto Serif",
+        "Noto Serif SC",
+        "Noto Serif SC"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "2026年6月18日"
+        },
+        {
+          "field": "location",
+          "role": "secondary",
+          "text": "日本京都"
+        }
+      ]
+    },
+    {
+      "templateId": "instant",
+      "outputLanguage": "zh-CN",
+      "file": "instant-zh-CN.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "日本京都",
+        "nickname": "米娅",
+        "note": "京都的第一个夏天",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showNote"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1284,
+        "height": 1926
+      },
+      "outputSize": {
+        "width": 213,
+        "height": 320
+      },
+      "resourceBytes": 8132,
+      "sha256": "613cf22a594b1124c7b87745ab244b82db5e7e6abb46219ee74971bd4e55696a",
+      "preparedFontFamilies": [
+        "Comic Neue",
+        "Noto Sans SC"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "2026年6月18日"
+        },
+        {
+          "field": "note",
+          "role": "secondary",
+          "text": "京都的第一个夏天"
+        }
+      ]
+    },
+    {
+      "templateId": "diary",
+      "outputLanguage": "zh-CN",
+      "file": "diary-zh-CN.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "日本京都",
+        "nickname": "米娅",
+        "note": "京都的第一个夏天",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showNickname"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1200,
+        "height": 1846
+      },
+      "outputSize": {
+        "width": 208,
+        "height": 320
+      },
+      "resourceBytes": 6320,
+      "sha256": "5c7fd146250c80789265f46c896e1e98227ab6ecee4bbf82cf8446e4dbbd3aa2",
+      "preparedFontFamilies": [
+        "Noto Serif",
+        "Noto Serif SC",
+        "Noto Sans SC"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "2026年6月18日"
+        },
+        {
+          "field": "nickname",
+          "role": "secondary",
+          "text": "米娅"
+        }
+      ]
+    },
+    {
+      "templateId": "cinema",
+      "outputLanguage": "zh-CN",
+      "file": "cinema-zh-CN.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "日本京都",
+        "nickname": "米娅",
+        "note": "京都的第一个夏天",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showLocation"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1200,
+        "height": 1904
+      },
+      "outputSize": {
+        "width": 202,
+        "height": 320
+      },
+      "resourceBytes": 5978,
+      "sha256": "b9381359c99c9248f73228470d738012636cb1dde0b1509da806049a014c6813",
+      "preparedFontFamilies": [
+        "Lato",
+        "Noto Sans SC"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "2026年6月18日"
+        },
+        {
+          "field": "location",
+          "role": "secondary",
+          "text": "日本京都"
+        }
+      ]
+    },
+    {
+      "templateId": "milestone",
+      "outputLanguage": "zh-CN",
+      "file": "milestone-zh-CN.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "日本京都",
+        "nickname": "米娅",
+        "note": "京都的第一个夏天",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showBabyAge"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1200,
+        "height": 1975
+      },
+      "outputSize": {
+        "width": 194,
+        "height": 320
+      },
+      "resourceBytes": 5904,
+      "sha256": "6993ba90f20e075c37965d113d242c1c15cc485f34e8e86d9895241444d5402b",
+      "preparedFontFamilies": [
+        "Lato",
+        "Noto Sans SC",
+        "Noto Serif",
+        "Lato",
+        "Noto Serif SC"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "2026年6月18日"
+        },
+        {
+          "field": "age",
+          "role": "primary",
+          "text": "1岁3个月4天"
+        }
+      ]
+    },
+    {
+      "templateId": "postcard",
+      "outputLanguage": "zh-CN",
+      "file": "postcard-zh-CN.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "日本京都",
+        "nickname": "米娅",
+        "note": "京都的第一个夏天",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate",
+          "showLocation"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1260,
+        "height": 1924
+      },
+      "outputSize": {
+        "width": 210,
+        "height": 320
+      },
+      "resourceBytes": 7559,
+      "sha256": "bdfcf0202e4ab8004213c291ffc927da34ffd166933319768d2e6f00fb50c9ff",
+      "preparedFontFamilies": [
+        "Lato",
+        "Noto Sans SC"
+      ],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "2026年6月18日"
+        },
+        {
+          "field": "location",
+          "role": "secondary",
+          "text": "日本京都"
+        }
+      ]
+    },
+    {
+      "templateId": "retro",
+      "outputLanguage": "zh-CN",
+      "file": "retro-zh-CN.jpg",
+      "exampleInput": {
+        "date": "2026-06-18",
+        "location": "日本京都",
+        "nickname": "米娅",
+        "note": "京都的第一个夏天",
+        "babyBirthDate": "2025-03-14",
+        "enabledFields": [
+          "showDate"
+        ]
+      },
+      "sourceRenderSize": {
+        "width": 1200,
+        "height": 1600
+      },
+      "outputSize": {
+        "width": 240,
+        "height": 320
+      },
+      "resourceBytes": 6165,
+      "sha256": "8f53028b87fc0d7d4ff447b7ed60b5819465d9500945f460bf0fba6ddf90b329",
+      "preparedFontFamilies": [],
+      "productionGroups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "2026年6月18日"
+        }
+      ]
+    }
+  ],
+  "perLanguageBytes": {
+    "en": 54210,
+    "zh-CN": 54144
+  },
+  "highresEvidence": [
+    {
+      "template": "instant",
+      "language": "en",
+      "file": "instant-en-highres.jpg",
+      "bytes": 288370,
+      "width": 3210,
+      "height": 4809,
+      "sha256": "f3252164e0d03598655c9544d55a9c2436154e6a4f04ad8691652ab9b00d27fa",
+      "groups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "June 18, 2026"
+        },
+        {
+          "field": "note",
+          "role": "secondary",
+          "text": "Our first summer in Kyoto"
+        }
+      ],
+      "fonts": [
+        "Comic Neue",
+        "Comic Neue"
+      ]
+    },
+    {
+      "template": "gallery",
+      "language": "en",
+      "file": "gallery-en-highres.jpg",
+      "bytes": 246954,
+      "width": 3450,
+      "height": 4866,
+      "sha256": "224e3e1510baacc6a54b682d425dfcc76e423c4e61d0506ad8500c9a0ee7aa88",
+      "groups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "June 18, 2026"
+        },
+        {
+          "field": "location",
+          "role": "secondary",
+          "text": "Kyoto, Japan"
+        }
+      ],
+      "fonts": [
+        "Noto Serif",
+        "Noto Serif"
+      ]
+    },
+    {
+      "template": "diary",
+      "language": "en",
+      "file": "diary-en-highres.jpg",
+      "bytes": 173045,
+      "width": 3000,
+      "height": 4617,
+      "sha256": "7903469074c007f6395283846c54328a16228f217218662a92190151c10e5767",
+      "groups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "June 18, 2026"
+        },
+        {
+          "field": "nickname",
+          "role": "secondary",
+          "text": "Mia"
+        }
+      ],
+      "fonts": [
+        "Noto Serif",
+        "Lato"
+      ]
+    },
+    {
+      "template": "instant",
+      "language": "zh-CN",
+      "file": "instant-zh-CN-highres.jpg",
+      "bytes": 283655,
+      "width": 3210,
+      "height": 4809,
+      "sha256": "c9d818e98f7c6c344236db7690ea77369203b889a5a67580c79ab4c9c37e18c9",
+      "groups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "2026年6月18日"
+        },
+        {
+          "field": "note",
+          "role": "secondary",
+          "text": "京都的第一个夏天"
+        }
+      ],
+      "fonts": [
+        "Comic Neue",
+        "Noto Sans SC"
+      ]
+    },
+    {
+      "template": "gallery",
+      "language": "zh-CN",
+      "file": "gallery-zh-CN-highres.jpg",
+      "bytes": 246909,
+      "width": 3450,
+      "height": 4866,
+      "sha256": "d6c64bbf27c720e8eeb27c0eed16615cc3ddacb158295395fba130b1054fa713",
+      "groups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "2026年6月18日"
+        },
+        {
+          "field": "location",
+          "role": "secondary",
+          "text": "日本京都"
+        }
+      ],
+      "fonts": [
+        "Noto Serif",
+        "Noto Serif SC",
+        "Noto Serif SC"
+      ]
+    },
+    {
+      "template": "diary",
+      "language": "zh-CN",
+      "file": "diary-zh-CN-highres.jpg",
+      "bytes": 183513,
+      "width": 3000,
+      "height": 4617,
+      "sha256": "ef1ba319c52c048e8c4c58acd014abf04aa08bda2b7e0cca06ed03e861e2d22c",
+      "groups": [
+        {
+          "field": "date",
+          "role": "primary",
+          "text": "2026年6月18日"
+        },
+        {
+          "field": "nickname",
+          "role": "secondary",
+          "text": "米娅"
+        }
+      ],
+      "fonts": [
+        "Noto Serif",
+        "Noto Serif SC",
+        "Noto Sans SC"
+      ]
+    }
+  ]
+}

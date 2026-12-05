@@ -116,13 +116,15 @@ export default function EditorPanel({
   onScene,
   activeScene,
 }: EditorPanelProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [revealGps, setRevealGps] = useState(false)
+  const [failedTemplateThumbnails, setFailedTemplateThumbnails] = useState<Record<string, boolean>>({})
   const locationInputRef = useRef<HTMLInputElement>(null)
   const metadata = photo.metadata
   const location = photo.location
   const result = location.result
   const gps = metadata.gps
+  const thumbnailLanguage = i18n.resolvedLanguage?.startsWith('zh') ? 'zh-CN' : 'en'
   const suggestionLabel = result?.candidate ? formatLocation(result.candidate, 'city_country') : undefined
   const acceptedLabel = location.acceptedCandidate
     ? formatLocation(
@@ -448,17 +450,32 @@ export default function EditorPanel({
                 type="button"
                 data-testid={`template-${template.id}`}
                 onClick={() => onSettings({ template: template.id as TemplateId })}
-                className={`rounded-xl border p-2 text-left transition ${
+                className={`rounded-xl border p-2 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   active ? 'border-accent ring-2 ring-accent/20' : 'border-line hover:border-accent/50'
                 }`}
                 aria-pressed={active}
               >
-                <span
-                  className="mb-2 flex h-9 flex-col justify-end gap-1 rounded-md border border-black/5 px-2 pb-1.5"
-                  style={{ background: template.defaultColor }}
-                >
-                  <span className="h-1 w-9 rounded-full" style={{ background: pickTextColors(template.defaultColor).primary }} />
-                  <span className="h-0.5 w-6 rounded-full" style={{ background: pickTextColors(template.defaultColor).secondary }} />
+                <span className="mb-2 flex h-20 w-full items-center justify-center overflow-hidden rounded-md border border-black/5 bg-paper/60 p-1">
+                  {failedTemplateThumbnails[`${template.id}-${thumbnailLanguage}`] ? (
+                    <span
+                      aria-hidden="true"
+                      className="flex h-full w-full flex-col justify-end gap-1 rounded-sm border border-black/5 px-2 pb-1.5"
+                      style={{ background: template.defaultColor }}
+                    >
+                      <span className="h-1 w-9 rounded-full" style={{ background: pickTextColors(template.defaultColor).primary }} />
+                      <span className="h-0.5 w-6 rounded-full" style={{ background: pickTextColors(template.defaultColor).secondary }} />
+                    </span>
+                  ) : (
+                    <img
+                      data-testid={`template-thumbnail-${template.id}`}
+                      src={`${import.meta.env.BASE_URL}template-thumbnails/${template.id}-${thumbnailLanguage}.jpg`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain"
+                      onError={() => setFailedTemplateThumbnails((current) => ({ ...current, [`${template.id}-${thumbnailLanguage}`]: true }))}
+                    />
+                  )}
                 </span>
                 <span className="block text-[11px] font-semibold leading-tight text-ink">{t(labelKey)}</span>
                 <span className="mt-0.5 block text-[10px] leading-tight text-muted">

@@ -2,7 +2,7 @@
 
 - 类型：PRODUCT / TECH / QUALITY；优先级 P0；决策：**APPROVED**（用户 2026-12-03 正式批准，并确认已实际体验、认可模板 V0.3 视觉效果）。
 - 基线：`d8dccf5`（CR-004 之后）。实施提交：`dff3ba4`（模板与颜色）、`149210a`（E2E 适配）。
-- 实施状态：**IMPLEMENTED（D1-D4 已修复并有针对性自动化证据；D5 字体 / D6 缩略图仍未完成）**。代码已实现八模板 + 颜色自定义 + 结构化字段（`StampTextGroup.field`）；Milestone/Postcard/Retro 语义偏差均通过字段级布局与过滤修正；字体未自托管、模板按钮非真实版式缩略，真机与 64 样本人工复核未测，因此仍不记为完整 VERIFIED。
+- 实施状态：**IMPLEMENTED（D1–D6 均已实施；D5 阶段性自动化验收与 D6 浏览器专项有证据，CR-005 整体仍未完成 VERIFIED 验收）**。代码包含八模板、颜色自定义、结构化字段、自托管字体及正式渲染生成的真实缩略图；Milestone/Postcard/Retro 语义按字段处理。人工视觉、真机、完整配色/布局矩阵、TM-003 48 样本及发布验收仍未完成。
 - 设计依据（随开发包提供，未入库）：`MemoryStamp_CR-005_Template_Design_v1.0.md`、`MemoryStamp_Template_Design_Spec_v0.3.md`、`MemoryStamp_Template_Gallery_v0.3.html`、`MemoryStamp_Template_Samples_v0.3.zip`（64 张 JPEG）、`MemoryStamp_Template_Validation_v0.3.json`。参考文件仅作视觉基准，**未**作为生产代码复制。
 
 ## 1. 实施记录
@@ -44,7 +44,7 @@
 | D3 | §3.2 Retro「只显示日期」 | ✅ 已修复：预览与导出先过滤为非 date 字段不进入 Retro，再剥离日期的 ` · 时间` 后缀；time-only / 无日期不叠印；双语提示已补 | `filterGroupsForTemplate()`、`layoutRetro()`；`tests/stampContent.test.ts` 与 `tests/layout.test.ts`；en / zh `editorColor.retroHint` | TM-011 / TM-012 VERIFIED |
 | D4 | §3.2 建议结构化字段（date / time / age / location / nickname / note / coordinates） | ✅ 已修复：`StampTextGroup.field` 表达语义，`role` 仅保留文字层级；date + time 仍合并为一个 date group 以维持 Signature 既有单行布局 | `layout.ts`、`content.ts`；`tests/stampContent.test.ts` 断言字段序列及 time-only | D1–D3 的共同根因已解除 |
 | D5 | §3.4 字体 Lato / Noto Serif / Comic Neue Italic，OFL 1.1、NOTICE、同源按需加载、不做第三方请求 | 历史发现：字体栈曾引用无效名、无自托管文件；A2.2 已实施 D5，A3 补正异步响应统计并记录字重匹配 | `fontLoader.ts`；`src/features/render/fonts/`；发布 `public/fonts/`；`DEPENDENCIES.md`；A3 字体报告 | 已实施，自动化阶段验收通过；最终视觉/真机待审 |
-| D6 | §3.5 「8 个可辨识的真实版式缩略图」 | 模板按钮为色块 + 两条示意线，非真实版式缩略 | `EditorPanel.tsx` 模板按钮内 `h-9` 色块 | 属 UI 偏差，非阻塞导出；A3 实施前历史状态 |
+| D6 | §3.5 「8 个可辨识的真实版式缩略图」 | ✅ 已实施：选择器使用生产渲染引擎和 D5 字体准备生成静态中英缩略图；保留默认设计及模板选择行为 | `public/template-thumbnails/`、`tests/template-thumbnails/generate.mjs`、D6 根/子路径 E2E 45/45 | 已实施；自动化阶段验收通过，CR 整体仍 IMPLEMENTED |
 
 ## 3. 验收矩阵（TM-001–036）
 
@@ -119,15 +119,15 @@
 
 ## 5. 未测与阻塞（不得以视觉认可替代）
 
-- 真机（TM-035）、48MP/50MB（TM-034）、人工 64 样本复核（TM-036）、字体许可与资源（TM-024 / TM-033）。
+- 真机（TM-035）、48MP/50MB（TM-034）、64 样本人工视觉复核（TM-036）、完整布局/配色矩阵与 CR-005 整体验收仍未完成；D5/D6 只表示实现和已记录的自动化范围通过。
 - 既有历史门槛不因本轮关闭：BASE-MOBILE、BASE-HIGHRES、BASE-HEIC、BASE-DEPLOY（Cloudflare）、BASE-LICENSE、UX-031 / UX-032。
 
 ## 6. 下一步（修复顺序建议）
 
-1. 修复已登记 VIS-05 Retro 英文月份缺失问题并验证真实日期显示。
-2. 决定字体方案：提交 OFL 字体子集 + NOTICE 并修正 `"Noto Serif Georgia"`，或明确降级为系统字体并在 PRD / 验收中改写预期（D5）。
-3. 模板按钮改为真实版式缩略（D6）。
-4. 补齐 TM-003 / TM-015 / TM-013 / TM-014 / TM-025 / TM-029 / TM-032，以及真机、48MP / 50MB 与 64 样本人工复核。
+1. 执行 A4 视觉精修与复核（Diary 装饰线/安全边距、Gallery 辅助文字、Instant 手写质感、Retro 字号/边距/对比度及正式字体后的微调）；仅按后续批准范围修改。
+2. 补齐 TM-003 的 48 样本、TM-015 的 400 组布局、TM-020 完整配色对比度矩阵及其他 PARTIAL / NOT_TESTED 项。
+3. 执行 A5 真实照片人工视觉复核；完成 TM-034/TM-035/TM-036 真机、48MP/50MB 与 64 样本验收。
+4. 继续核验性能预算、大型构建块、在线 CI 与正式部署；这些工作不由本地测试或静态构建替代。
 
 ## 7. 变更要求（摘录自正式 CR）
 
@@ -167,6 +167,14 @@
 - **实现策略**：`fontLoader.ts` 按模板字体角色、字段和文字脚本动态导入本地字体 CSS，通过 `document.fonts.load()` 并检查返回 face 的状态，再运行 `measureText`/绘制。预览与导出共享规则；组件异步预览可取消，批量导出使用固定设置快照；模块级请求缓存避免重复加载。加载失败明确停止当前预览/导出并报错，不静默切换字体。Instant 中文使用 Noto Sans SC 无衬线回退；没有新增字体选择设置。Retro 不载入普通 Web 字体。
 - **字重与覆盖**：浏览器实测 Lato 500→静态 400、Lato 600→700，Comic Neue 500→400，Noto Serif SC 500→400；这些是最近可用匹配，测试报告不称其为精确匹配。Noto Serif 500 与 Noto Sans SC 字重在可变范围内精确。Instant 中文检查 Comic Neue italic 与 Noto Sans SC 汉字 face loaded；Diary 中文检查 Noto Serif SC 主字体和 Noto Sans SC 辅助字体均已加载，并生成 Canvas JPEG。Noto Serif SC 没有独立斜体文件，Diary 中文斜体由浏览器合成。SC 分片之外的繁体、日文与生僻字符保留输入并由系统 fallback；真实 iOS/Android/Safari 覆盖待实机验证。
 - **验收证据**：Node v24.14.1 / Windows / Chrome 158.0.8127.88；`npm run typecheck`、root/subpath `npm run build`、`npm test`（224/224）、修正后的字体/Canvas E2E（105/105）、产品 E2E（93/93）、地理 E2E（30/30）、模板 E2E（29/29）、`npm run docs:check` 通过。另以 `/MemoryStamp-Trae/` 挂载实际构建产物验证字体 URL 子路径及同源，无页面错误。原始 D5 视觉样本在 `docs/test-results/d5-font-system-20261205-final/`；修正网络数据与 Instant 短句字体角色回归在 `docs/test-results/a3-font-audit-20261205-final-instant-note/font-e2e-results.json`。NOTICE、许可证、SHA 清单已复制入 `public/fonts/` 发布资源。Safari/iPhone/Android、CI、正式部署及人工视觉确认未执行。
+
+### A3 D5 收尾与 D6 真实模板缩略图（2026-12-05，D6 待独立审查）
+
+- **D5 提交**：`868fe84`（`feat(render): 实现自托管字体及统一渲染就绪机制`）、`341a99c`（`test(render): 补齐字体加载证据与跨语言验收`）、`e448bc4`（`fix(render): 对齐Instant备注字体准备与布局角色`）。A3 校正字体响应异步统计，区分完整 response body、`PerformanceResourceTiming.transferSize` 和缓存命中；保留原始 D5 JSON。Lato 500→400、600→700、Comic Neue 500→400、Noto Serif SC 500→400 明确标注最近字重匹配，不称精确匹配。Instant 中文主文案和 Diary 中文字体、混排、失败恢复通过补测。
+- **缩略图实现**：`tests/template-thumbnails/generate.mjs` 使用 `resolveStampContent()`、`prepareTemplateFonts()` 与 `renderStampedPhoto()` 生成 8 模板 × 中英文共 16 张默认配色静态 JPEG，长边 320px。Milestone 主显年龄、Postcard 主显地点、Instant 主显纪念短句，Retro 保留完整数字日期；样片使用可复现合成画面。UI 使用 `object-contain`、本地化模板名、`aria-pressed`/键盘焦点；图片失败时保留模板名和选择操作。根路径与子路径均通过 `BASE_URL` 加载。打开缩略图不触发无关字体请求。
+- **资源证据**：英文 54,210 B，中文 54,144 B，总计 108,354 B（低于每语言 200KB 建议）。`public/template-thumbnails/manifest.json` 记录模板 ID、语言、结构化输入、源/输出尺寸、字节、SHA-256、字体族、渲染提交、Node 与 Chrome 版本。正式产品截图、HTML 画廊、总览 JPEG、6 张 3000×4000 高清样本及底栏对照图位于 `docs/test-results/d6-template-thumbnails-20261205/`；真实编辑器截图和真实 Canvas 输出均基于合成照片。
+- **测试结果**：Windows / Node v24.14.1 / Chrome 158.0.8127.88；`npm run typecheck` PASS，`npm test` 224/224，`npm run build` 根路径与 `VITE_BASE_PATH=MemoryStamp-Trae npm run build` 子路径均 PASS，模板 E2E 29/29，产品 E2E 93/93，D6 根路径 45/45、子路径 45/45，字体 Canvas 105/105、地理 E2E 30/30。模板按钮及图像解码、中英图切换、键盘与选中态、预览照片/颜色控件、移动无溢出、资源同源/无第三方、无额外字体下载、失败回退均有专项断言。`npm run docs:check` 在本轮文档变更后待最终执行。约 2.04 MB 构建块警告仍存在。
+- **范围与状态**：D5 已提交并阶段性自动化验收通过；D6 已实施但未提交、未推送、未部署，等待独立审查。CR-005 继续 IMPLEMENTED。A4 视觉精修、400 组布局及完整配色、A5 真实照片人工视觉复核、TM-003 完整 48 样本、真机、48MP/50MB/高清批量、性能预算、在线 CI 和生产部署仍待后续；本地视口及合成图不替代这些验收。
 
 1. 仅八种正式模板；只新增颜色自定义（精选色、任意不透明 #RRGGBB、恢复当前模板默认）；不新增字号 / 字体 / 边框 / 对齐 / 位置 / 透明度等视觉设置。
 2. 以方向校正后的短边 S 为基准；底栏为最小高度并随内容增高；除 Retro 叠印外不覆盖、不裁剪、不拉伸主体；不添加品牌 Logo。
