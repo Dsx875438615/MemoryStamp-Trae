@@ -1,4 +1,4 @@
-CR-005 template E2E — 2026-12-05T06:54:58.677Z
+CR-005 template E2E — 2026-12-05T07:51:25.647Z
 26/26 passed
 
 PASS  TM-001 编辑器展示 8 个模板按钮 — 8

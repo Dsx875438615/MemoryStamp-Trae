@@ -113,7 +113,7 @@
 
 `StampTextGroup.field` 已承载 date / time / age / location / nickname / note / coordinates，`role` 仅表达 primary / secondary 排版层级。D1–D4 已实施并有单测证据；ARCHITECTURE 旧称“没有结构化字段、语义偏差未解”已过时。A1 G032 修复预览地点解析开关；A1 整体尚未关闭。
 
-### 后续视觉还原验收（D5/A4 阶段）
+### 后续视觉还原验收（最初登记，后续由 A2.1 处理 VIS-01–04）
 
 人工复核 G032 Signature 导出图时登记：日期与地点字号偏小、日期靠近左边缘、左右文字垂直对齐不一致、底栏空间利用率偏低。后续核查字号计算、短边 S 比例、Canvas 缩放与布局坐标；此为待验收记录，不改变已批准设计、不属于本轮修复，D5/D6 仍未实施。
 
@@ -124,9 +124,10 @@
 
 ## 6. 下一步（修复顺序建议）
 
-1. 决定字体方案：提交 OFL 字体子集 + NOTICE 并修正 `"Noto Serif Georgia"`，或明确降级为系统字体并在 PRD / 验收中改写预期（D5）。
-2. 模板按钮改为真实版式缩略（D6）。
-3. 补齐 TM-003（48 张对照）、TM-015（布局矩阵）、TM-013 / 014 / 025 / 029 / 032，以及真机、48MP / 50MB 与 64 样本人工复核。
+1. 修复已登记 VIS-05 Retro 英文月份缺失问题并验证真实日期显示。
+2. 决定字体方案：提交 OFL 字体子集 + NOTICE 并修正 `"Noto Serif Georgia"`，或明确降级为系统字体并在 PRD / 验收中改写预期（D5）。
+3. 模板按钮改为真实版式缩略（D6）。
+4. 补齐 TM-003 / TM-015 / TM-013 / TM-014 / TM-025 / TM-029 / TM-032，以及真机、48MP / 50MB 与 64 样本人工复核。
 
 ## 7. 变更要求（摘录自正式 CR）
 
@@ -134,7 +135,19 @@
 
 - A1 G032 开/关 JPEG 已人工复核通过，A1 已于本地提交 `f61c875`、`6882c8c`、`8192882`；不再标记为待提交或待 JPEG 对照。G032 的 App.tsx 改动位于 `buildStampNotices` 通知构造路径，用真实 `settings.showLocation` 控制通知中的地点状态；不应描述为生产水印文字渲染链路的根因修复。
 - SEC-01 将生产依赖 fflate 精确升级至 0.8.3；生产 audit 0 项，完整依赖 audit 仍有 7 项开发依赖告警。升级后 JSON：`docs/test-results/npm-audit-sec01-post-20261205.json`、`docs/test-results/npm-audit-production-sec01-post-20261205.json`；升级前 JSON 原样保留。
-- A2.1 登记 VIS-01–04，不在本轮修复：VIS-01 `roleFont` / `createMeasure` / `ctx.font` CSS 字号合法性；VIS-02 外框照片变换矩阵是否包含 `layout.photoRect` 位移；VIS-03 Signature 外框边距与底栏文字水平内边距耦合；VIS-04 主辅文字垂直对齐与分栏。人工同时观察字号偏小、日期贴左、底栏利用率偏低。顺序：开发依赖安全专项 → A2.1 → D5 → D6。
+- 初始 A2.1 视觉待办包括 VIS-01 `roleFont` / `createMeasure` / `ctx.font` CSS 字号合法性；VIS-02 外框照片变换矩阵是否包含 `layout.photoRect` 位移；VIS-03 Signature 外框边距与底栏文字水平内边距耦合；VIS-04 主辅文字垂直对齐与分栏。后续实施与当前证据见下方“A2.1 候选补丁合并与正式项目验证”。
+
+### A2.1 候选补丁合并与正式项目验证（2026-12-05）
+
+- SEC-02 父提交：`29d3cc2`。候选补丁通过当前树 `git apply --check` 后应用；A2.1 尚未提交，CR-005 仍为 IMPLEMENTED。
+- VIS-01：`roleFontSize()` 产生合法正字号；`canvasFont()` 将字号写入 CSS font shorthand；`createMeasure()` 与实际 `ctx.font` / `fillText()` 使用相同字号。Canvas 检查验证真实 measure/fill 字体一致。
+- VIS-02：正式照片 `setTransform()` 同时应用 EXIF 方向矩阵和 `layout.photoRect.x/y` 位移；真实 Canvas 检查覆盖 EXIF 1–8 的四角色块位置及外框边界。
+- VIS-03：新增独立 `textPaddingXS`；Signature 文本采用短边 S 的 3% 安全留白，照片仍保持无外框定位，文本留白不再借用照片边框参数。3% 是实现值，不是新增长期产品设置。
+- VIS-04：Signature 双栏块按公共底栏居中，地点右对齐，分隔线作为独立装饰矩形；单栏、长文本、缺失字段及文本边界纳入真实 Canvas 检查。其他模板布局也纳入实际字体边界和长文本渲染检查。
+- 当前工作区正式验证：Node v24.14.1 / Windows / 系统 Chrome 158.0.8127.88；typecheck PASS，`npm test` 32 files / 214 PASS，build PASS（2,043.93 kB chunk warning），Canvas 专项 267/267，产品 E2E 92/92，地理 E2E 30/30，模板 E2E 26/26。CI 未运行。
+- 正式渲染模块输出的合成照片 JPEG、英文/中文横版对照图、HTML 画廊位于 `docs/test-results/a21-formal-20261205-final/`。包含 8 模板 × 2 语言 × 2 方向 × 常规/长文本（64 张）。尚待人工视觉确认；自动渲染验收不替代真机、EXIF 专项或正式发布验收。
+- VIS-05 已复现且仅登记：Retro 英文 `June 18, 2026` 在最终 JPEG 中缺少月份，只显示 `18 2026`；样本 `retro-en-landscape-normal-after.jpg`。本轮没有修改 Retro 字符过滤。
+- D5、D6 未实施；CR-005 继续 IMPLEMENTED，不标记 VERIFIED / RELEASED。A2.1 待独立审查及人工视觉确认。
 
 1. 仅八种正式模板；只新增颜色自定义（精选色、任意不透明 #RRGGBB、恢复当前模板默认）；不新增字号 / 字体 / 边框 / 对齐 / 位置 / 透明度等视觉设置。
 2. 以方向校正后的短边 S 为基准；底栏为最小高度并随内容增高；除 Retro 叠印外不覆盖、不裁剪、不拉伸主体；不添加品牌 Logo。

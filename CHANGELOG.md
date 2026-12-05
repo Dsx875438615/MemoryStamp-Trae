@@ -1,11 +1,18 @@
 # 更新日志
 
+## [Unreleased] — A2.1 视觉修复（2026-12-05，待审查）
+
+- 修复 Canvas 字体字号未进入合法 CSS 字体描述的问题，并统一文字测量和绘制配置。
+- 修正外框模板照片定位偏移；将 Signature 底栏文字安全边距与照片外框边距分离；改进文字分栏、对齐与装饰线布局。
+- 新增当前正式渲染模块真实 Canvas 专项与双语横竖版/长文本 JPEG 画廊；267/267 检查通过，产品 E2E 92/92、地理 E2E 30/30、模板 E2E 26/26。
+- 已确认并登记 VIS-05：Retro 英文日期缺少月份，暂未修复。A2.1 尚未提交；CR-005 保持 IMPLEMENTED；D5/D6 未实施。
+
 ## [Unreleased] — 2026-12-03
 
 ### 安全维护 SEC-01 / SEC-02（2026-12-05）
 
 - SEC-01 本地提交 `98cd67c`：fflate 精确升级至 0.8.3；生产审计 0 已知漏洞。
-- SEC-02 未提交：Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12 精确锁定，esbuild 传递版本为 0.25.12；GitHub Actions 与 `.nvmrc` 改用 Node 24。完整及生产审计均为 0 项，证据见 `docs/test-results/npm-audit-sec02-post-20261205*.json`。
+- SEC-02 本地提交 `29d3cc2`：Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12 精确锁定，esbuild 传递版本为 0.25.12；GitHub Actions 与 `.nvmrc` 改用 Node 24。完整及生产审计均为 0 项，证据见 `docs/test-results/npm-audit-sec02-post-20261205*.json`。未推送。
 - 回归：typecheck/build 通过、211 单测通过、双时区各 211、产品 E2E 92、地理 E2E 30、模板 E2E 26；根与子路径构建通过。GitHub Actions 未实际运行；VIS-01–04、D5、D6 不在本轮实施。
 
 ### CR-005 八种水印模板与颜色自定义（用户 2026-12-03 批准）
@@ -16,7 +23,7 @@
 - 新增 `tests/template/e2e.mjs`（TM 专项 26 项）：八模板入口、迁移、颜色隔离与恢复、刷新持久化、非法 HEX、八模板真实导出。
 - 实测导出尺寸：signature 1200×1750、gallery 1380×1900、instant 1284×1912、diary 1200×1792、cinema 1200×1858、milestone 1200×1883、postcard 1260×1858、retro 1200×1600。
 - 未达标并登记为待修复（[CR-005](docs/changes/CR-005-Template-Design.md)）：Milestone 年龄优先级、Postcard 城市优先级、Retro 仅显示日期；字体未自托管、无许可清单；模板按钮尚未使用真实版式缩略。
-- A1 复核：D1–D4 已由结构化字段 `StampTextGroup.field` 实施并有专项测试记录。修复预览地点解析错误（实际采用 `settings.showLocation`）；地理 E2E 更新为检查 Signature 地点区域，27/27 通过。模板 E2E 支持 `E2E_BROWSER_CHANNEL`，Chrome 26/26；产品 E2E 92/92；时区测试上海与洛杉矶各 211/211。CR-005 仍为 IMPLEMENTED；G032 导出 JPEG 开关对照未完成，D5/D6 未完成。安全审计原始 JSON 位于 `docs/test-results/npm-audit-20261205*.json`。
+- A1 复核：D1–D4 已由结构化字段 `StampTextGroup.field` 实施并有专项测试记录。`App.tsx` 改动位于 `buildStampNotices` 通知构造路径；G032 地理 E2E 最终 30/30，产品导出 JPEG 与预览开关对照已完成人工复核。模板 E2E 支持 `E2E_BROWSER_CHANNEL`，Chrome 26/26；产品 E2E 92/92；时区测试上海与洛杉矶各 211/211。CR-005 仍为 IMPLEMENTED；D5/D6 未完成。安全审计原始 JSON 位于 `docs/test-results/npm-audit-20261205*.json`。
 
 ## [Unreleased] — 2026-12-01
 

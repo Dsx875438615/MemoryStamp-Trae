@@ -69,10 +69,19 @@
 | UX-OPT | P0 | CR-004 产品 UI 与交互优化（UX-R01–R06，新增验收 UX-001–032） | VERIFIED | 首页示例与场景卡片、单/批量共享工作台、三栏 rail、原图切换、当前 JPEG 独立导出、清空确认、高级设置层级、移动端 sticky、导出异常与完成态；修复桌面多张时排序控件被隐藏的真实缺陷。UX 自动化 **30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-031 真机、UX-032 用户抽测如实未测）；`docs/test-results/ux-e2e.txt`、`ux-online.txt`、`docs/screenshots/ux-baseline-*.png` 与 `ux-after-*.png`；原产品 E2E 根/子路径/线上各 92/92、地理 E2E 26/26 回归通过；提交 `64f7130` 已推送，Pages 部署 run 46607144542 成功 |
 | BASE-DEPLOY | P0 | Cloudflare 根路径线上、实机与 D001–D010 验收 | TODO | GitHub Pages 已上线；Cloudflare 未实际部署 |
 | BASE-LICENSE | P0 | HEIC WASM 许可与示例素材来源复核 | TODO | DEPENDENCIES / FEASIBILITY §7；正式上线前 |
-| TEMPLATE-005 | P0 | CR-005 八种水印模板与颜色自定义 | IMPLEMENTED | D1–D4 专项 27/27、单测 211/211；A1 模板 E2E 26/26、产品 E2E 92/92、地理 E2E 30/30，`test:tz` 上海/洛杉矶各 211/211。G032 预览与 JPEG 开关对照通过，证据 `docs/test-results/g032/geo-location-off.jpg`、`geo-location-on.jpg`。D5/D6 与其他 TM 未测项仍未关闭；CR-005 不标 VERIFIED/RELEASED。 |
+| TEMPLATE-005 | P0 | CR-005 八种水印模板与颜色自定义 | IMPLEMENTED | D1–D4 专项历史结果 27/27；SEC-02 后当前 A2.1 单测 214/214、视觉 Canvas 267/267、产品 E2E 92/92、地理 E2E 30/30、模板 E2E 26/26。A1 G032 预览/JPEG 人工对照通过。A2.1 VIS-01–04 已实施并通过自动渲染检查，正式样本待人工视觉确认；D5/D6、其他 TM、真机和发布门槛未关闭。CR-005 仍不标 VERIFIED/RELEASED。 |
 
-安全维护：SEC-01 已提交 `98cd67c`，fflate 0.8.3；SEC-02 工具链升级为 Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12，Node CI/.nvmrc 为 24。SEC-02 全量/生产审计均 0；证据与测试详见 HANDOVER。SEC-02 未提交；CI 未在线运行。历史审计保留。大型构建块归属、cities1000 budget 与 Node 20 对照（不再适用，Node 24 已设定）需按后续质量任务处理。
+安全维护：SEC-01 已提交 `98cd67c`，fflate 0.8.3；SEC-02 已提交 `29d3cc2`，Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12 精确锁定，Node CI/.nvmrc 为 24。SEC-02 全量/生产审计均 0；CI 未在线运行，未推送。历史审计保留。大型构建块归属、cities1000 budget 与 Node 20 CI 对照仍列后续质量专项（CI 已改 Node 24，因此 Node 20 对照不再适用）。
 
 CR-005 后续视觉还原待办（人工复核 G032 导出图后登记）：Signature 日期/地点字号偏小、日期靠左边缘过近、两列垂直对齐不一致、底栏空间利用率偏低。安排在 D5/A4 阶段核查字号计算、短边比例、Canvas 缩放及布局坐标；本项只登记，不改变已批准设计、不阻塞 A1。
 
-顺序建议：BASE-GAP 已按 PRD 完成；UX-OPT 自动化与文档已验收，但**不关闭**任何历史发布门槛。BASE-MOBILE / GPS-DEVICE / BASE-HIGHRES / BASE-DEPLOY / BASE-LICENSE 需真实设备、样本或 Cloudflare 账号，不能由自动化或「原型已认可」替代；CR-004 的 UX-031 / UX-032 同样保持未测。TEMPLATE-005 的 D1-D4 已修复并有针对性证据；D5 / D6 与其余 PARTIAL / NOT_TESTED 项仍须完成，才能把 TM-001–036 记为完整通过。未批准的专项不自动开始开发。任务完成时附实际文件、测试命令/结果、commit（提交后填写或链接）和阻塞；不覆盖旧日志。
+顺序建议：BASE-GAP 已按 PRD 完成；UX-OPT 自动化与文档已验收，但**不关闭**任何历史发布门槛。BASE-MOBILE / GPS-DEVICE / BASE-HIGHRES / BASE-DEPLOY / BASE-LICENSE 需真实设备、样本或 Cloudflare 账号，不能由自动化或「原型已认可」替代；CR-004 的 UX-031 / UX-032 同样保持未测。TEMPLATE-005 的 D1-D4 已修复；A2.1 VIS-01–04 在本地已实施并有当前正式代码渲染证据，仍待独立及人工视觉确认。接续顺序为 A2.1 审查 → 已登记的 VIS-05 修复批次 → D5 字体系统 → D6 缩略图。VIS-05 是 Retro 英文月份丢失问题。D5 / D6 与其余 PARTIAL / NOT_TESTED 项仍须完成，才能把 TM-001–036 记为完整通过。未批准的专项不自动开始开发。任务完成时附实际文件、测试命令/结果、commit（提交后填写或链接）和阻塞；不覆盖旧日志。
+
+## A2.1 候选补丁合并与正式渲染验收（2026-12-05）
+
+- 基线为 SEC-02 提交 `29d3cc2`；SEC-02 本地提交已完成，仍未推送。A2.1 候选补丁通过 `git apply --check` 并应用；A2.1 工作区未提交。
+- VIS-01–04：使用合法 CSS 字号并统一 Canvas 测量/绘制字体；修正外框照片定位变换；分离 Signature 文字安全边距与照片外框边距；改进主辅文字分栏、垂直对齐与装饰线。D5 字体仍未自托管，D6 仍未实施。
+- 当前正式工作区专项：Node v24.14.1、Windows、本机 Chrome 158.0.8127.88。类型检查、单测 32 文件/214 项、生产构建、产品 E2E 92/92、地理 E2E 30/30、模板 E2E 26/26、Canvas 专项 267/267 均通过；build 仍有 2,043.93 kB chunk 警告。CI 尚未执行。
+- 64 张双语/横竖版/常规与长文本模板 JPEG、英文/中文横版对照图和 HTML 画廊位于 `docs/test-results/a21-formal-20261205-final/`。样本使用合成测试画面并由当前生产 Canvas 渲染模块直接输出；完整产品导出/EXIF 与人工视觉确认分别由相应 E2E/人工验收负责，不由样本替代。
+- VIS-05 已复现并只登记：Retro 的 `June 18, 2026` 点阵图显示为 `18 2026`，丢失英文月份。证据为上述目录 `retro-en-landscape-normal-after.jpg`；本批次未修复。
+- CR-005 继续为 IMPLEMENTED；A2.1 待独立审查及人工视觉确认。真机、高清照片、Cloudflare 正式部署、D5/D6 和其它 TM 验收仍未完成。

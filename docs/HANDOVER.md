@@ -1,13 +1,23 @@
 # 当前交接
 
-## 2026-12-05 SEC-02 工具链安全升级（未提交）
+## 2026-12-05 A2.1 正式渲染回归（未提交）
+
+- SEC-02 已本地提交：`29d3cc2 chore(security): 安全升级开发工具链并迁移 Node 24`。工作分支 `main`，未推送。
+- A2.1 候选补丁基于 A1 8192882 的实现经审阅后适配 SEC-02 当前代码：`git apply --check` 通过并成功应用。修改涉及 `layout.ts`、`renderStamp.ts`、`templates.ts`、布局测试、新增 Canvas 专项脚本及 G032 Signature ROI。A2.1 所有修改保持未提交，等待独立审查/人工视觉确认。
+- VIS-01–04 当前正式项目实际渲染验证：字体合法 CSS size 和测量/绘制一致、方向矩阵和 photoRect 位移、独立文字留白、Signature 双栏对齐及装饰区域均通过 267/267 浏览器真实 Canvas 检查。系统 Chrome 158.0.8127.88、Node v24.14.1、Windows。
+- 回归：类型检查通过；单测 32 文件 214/214；生产构建成功（2,043.93 kB chunk 提示仍存在）；产品 E2E 92/92；地理 E2E 30/30；模板 E2E 26/26。CI 未在线运行，未推送、未部署。
+- 正式样本（当前生产渲染模块、合成测试照片）目录：`docs/test-results/a21-formal-20261205-final/`，含 64 张八模板 × 英中 × 横竖 × 常规/长文本 JPEG、`comparison-en-zh-templates.jpg` 和 `index.html`。仅作视觉样本，人工审核待完成；产品导出隐私由产品/地理 E2E 覆盖。
+- VIS-05：正式 Retro 英文样本复现 `June 18, 2026` 点阵月份丢失，只显示 `18 2026`（`retro-en-landscape-normal-after.jpg`）。已登记待后续修复，本批次未改此行为。
+- CR-005 保持 IMPLEMENTED；D5 字体系统、D6 模板缩略图未实施。下一步先独立审查 A2.1 与人工查看样本，确认后再批准提交；随后处理 VIS-05，再推进 D5、D6。性能大 chunk / cities1000 budget 仍属后续质量专项。
+
+## 2026-12-05 SEC-02 工具链安全升级（已本地提交，未推送）
 
 - SEC-01 已本地提交：`98cd67c fix(deps): 升级fflate并修复生产依赖安全问题`，未推送。
 - SEC-02 依赖精确版本：Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12；fflate 0.8.3 保持不变。传递依赖 `@vitest/mocker` 4.1.12、esbuild 0.25.12；`npm ls postcss` 显示各路径统一到 8.5.34。`npm ls` 无 peer 冲突。
 - CI workflow 与 `.nvmrc` 改为 Node 24；本机 Node 24.14.1。GitHub Actions 本轮没有实际运行，不标记 CI 通过。
 - 验证：`npm ci` 成功（192 包）；typecheck/build 通过；单测 211/211；双时区各 211/211；产品 E2E 92/92、地理 E2E 30/30、模板 E2E 26/26；根路径及 `VITE_BASE_PATH=MemoryStamp-Trae` 子路径构建通过。Vitest 4 配置无需更改；线程池、隔离、mock/spy、Canvas 与 Geo 用例全量通过。
 - 升级后审计 JSON：`docs/test-results/npm-audit-sec02-post-20261205.json` 与 `npm-audit-production-sec02-post-20261205.json`；全量与生产均 0 已知漏洞。npm audit 命令因无漏洞均退出 0。
-- SEC-02 尚未提交；本地构建日志和 E2E 截图/测试结果由运行测试产生。VIS-01–04、D5、D6 未实施；CR-005 保持 IMPLEMENTED。
+- SEC-02 已提交 `29d3cc2`；本地构建日志和 E2E 截图/测试结果由运行测试产生。后续 A2.1 已实施 VIS-01–04；D5、D6 未实施；CR-005 保持 IMPLEMENTED。
 - 仅完成本地测试与构建，未运行 GitHub Actions、未推送、未部署。
 
 ## 2026-12-05 SEC-01 fflate 生产依赖修复

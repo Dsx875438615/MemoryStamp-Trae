@@ -1,4 +1,4 @@
-MemoryStamp offline geo E2E — 2026-12-05T06:54:04.016Z
+MemoryStamp offline geo E2E — 2026-12-05T07:50:41.161Z
 Base: http://127.0.0.1:4173/
 Result: 30/30 checks passed
 
@@ -10,13 +10,13 @@ PASS  G031 地理资源只从固定同源路径加载 — /geo/manifest.json, /g
 PASS  G031 地理 Worker 来自同源 — http://127.0.0.1:4173/assets/geo.worker-Cz7DnWlo.js
 PASS  G032 接受建议后显示将使用的地点 — Using nearby place: Kyoto, Japan
 PASS  G032 初始建议未接受前 Location 字段关闭 — false
-PASS  G032 未开启 Location 时建议不进入水印 — signature location region ink 480 → 480
-PASS  G032 接受且开启 Location 后 Kyoto 进入预览 — signature location region ink 480 → 541; canvas 1200×1750
+PASS  G032 未开启 Location 时建议不进入水印 — signature location region ink 0 → 0
+PASS  G032 接受且开启 Location 后 Kyoto 进入预览 — signature location region ink 0 → 2353; canvas 1200×1750
 PASS  G045 导出的地点只来自用户显式接受
 PASS  G028 单张照片直接导出 JPEG
-PASS  G032 开启状态最终 JPEG 地点区域有文字像素 — ink=543
-PASS  G032 再次关闭 Location 后预览地点消失 — 480 → 480
-PASS  G032 关闭状态最终 JPEG 地点区域无新增文字 — ink 543 → 480
+PASS  G032 开启状态最终 JPEG 地点区域有文字像素 — ink=2353
+PASS  G032 再次关闭 Location 后预览地点消失 — 0 → 0
+PASS  G032 关闭状态最终 JPEG 地点区域无新增文字 — ink 2353 → 0
 PASS  G028 导出保留照片尺寸与方向 — 1200×1750
 PASS  G028 导出保留可信拍摄日期 — 2024:06:15 14:30:00
 PASS  G045 导出保留原始时区偏移 — +08:00
@@ -33,4 +33,4 @@ PASS  SEC-01 没有任何请求离开当前站点 — 34 个同源请求
 PASS  SEC-02 资源 URL 不含坐标或文件名
 PASS  SEC-01 没有未捕获的页面错误 — none
 
-Temp artifacts: C:\Users\87543\AppData\Local\Temp\memorystamp-geo-e2e-IXf2xA
+Temp artifacts: C:\Users\87543\AppData\Local\Temp\memorystamp-geo-e2e-HNvSSg
