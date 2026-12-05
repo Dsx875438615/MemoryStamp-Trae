@@ -26,6 +26,7 @@ import { decodeHeicBytes } from '@/features/heic/decodeHeic'
 import { decodeRasterFile } from '@/features/decode/decodeRaster'
 import { getOrientationTransform } from '@/features/render/orientation'
 import { renderStampedPhoto } from '@/features/render/renderStamp'
+import { prepareTemplateFonts } from '@/features/render/fontLoader'
 import { TEMPLATES } from '@/features/render/templates'
 import {
   buildStampNotices,
@@ -386,14 +387,22 @@ export default function App() {
     if (!current || !resolved || !previewBitmapRef.current) return
     if (decodedPhotoIdRef.current !== current.id) return
     let cancelled = false
+    setPreviewBusy(true)
+    setPreviewError(null)
     const timer = window.setTimeout(async () => {
       const bitmap = previewBitmapRef.current
-      if (!bitmap) return
+      if (!bitmap) {
+        if (!cancelled) setPreviewBusy(false)
+        return
+      }
       try {
+        const groups = filterGroupsForTemplate(resolved.groups, settings.template)
+        await prepareTemplateFonts(settings.template, groups)
+        if (cancelled) return
         const rendered = renderStampedPhoto({
           bitmap,
           orientation: current.renderOrientation,
-          groups: filterGroupsForTemplate(resolved.groups, settings.template),
+          groups,
           template: settings.template,
           color: settings.templateColors?.[settings.template] ?? TEMPLATES[settings.template].defaultColor,
           maxWidth: 1500,
@@ -410,19 +419,26 @@ export default function App() {
             width: rendered.outputWidth,
             height: rendered.outputHeight,
           })
+          setPreviewBusy(false)
           setPreviewError(null)
         } finally {
           releaseCanvas(rendered.canvas)
         }
       } catch (error) {
-        if (!cancelled) setPreviewError(errorMessage(error))
+        if (!cancelled) {
+          setPreviewBusy(false)
+          setPreviewError(errorMessage(error))
+          if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
+          previewUrlRef.current = null
+          setPreviewImage(null)
+        }
       }
     }, 60)
     return () => {
       cancelled = true
       window.clearTimeout(timer)
     }
-  }, [current, resolved, settings.template, previewFrame])
+  }, [current, resolved, settings.template, settings.templateColors?.[settings.template], previewFrame])
 
   const openPicker = useCallback(() => {
     const input = fileInputRef.current
@@ -859,10 +875,12 @@ export default function App() {
           const content = resolveStampContent(source, snapshot)
           let rendered
           try {
+            const groups = filterGroupsForTemplate(content.groups, snapshot.template)
+            await prepareTemplateFonts(snapshot.template, groups)
             rendered = renderStampedPhoto({
               bitmap: decoded.bitmap,
               orientation: item.photo.renderOrientation,
-              groups: filterGroupsForTemplate(content.groups, snapshot.template),
+              groups,
               template: snapshot.template,
               color: (snapshot.templateColors as any)?.[snapshot.template] ?? TEMPLATES[snapshot.template].defaultColor,
             })
@@ -1190,7 +1208,7 @@ export default function App() {
                   </div>
                 )}
                 {previewBusy && shownPreview ? (
-                  <span className="absolute bottom-3 right-3 rounded-full bg-black/55 px-3 py-1 text-[11px] text-white">
+                  <span data-testid="preview-rendering" className="absolute bottom-3 right-3 rounded-full bg-black/55 px-3 py-1 text-[11px] text-white">
                     {t('app.loadingPhoto')}
                   </span>
                 ) : null}

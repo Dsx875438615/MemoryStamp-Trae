@@ -1,0 +1,26 @@
+MemoryStamp self-hosted web font notices
+========================================
+
+These fonts are distributed under the SIL Open Font License 1.1. Complete
+license texts are included beside each family as OFL.txt and are also copied
+to the published site under /fonts/licenses/<family>/OFL.txt.
+
+Font families and upstream release segments:
+- Lato, v25 (normal 400 and 700)
+- Noto Serif, v33 (normal and italic variable 400–700)
+- Comic Neue, v9 (italic 400)
+- Noto Sans SC, v41 (normal variable 100–900; Unicode range shards)
+- Noto Serif SC, v36 (normal 400 and 700; Unicode range shards)
+
+Upstream source: https://github.com/google/fonts
+Repository snapshot: 4662aa00aa3cbe69de11428b65ead922c2ab9683
+Binary distribution: Google Fonts CSS API / fonts.gstatic.com. The files are
+unmodified upstream WOFF2 assets; this project performs no font conversion or
+glyph subsetting. Noto CJK upstream project: https://github.com/notofonts/noto-cjk
+
+The detailed asset manifest at
+docs/test-results/d5-font-system-20261205-final/font-assets-manifest.json
+records each source URL, file size, weight/style, Unicode range, and SHA-256.
+The same manifest is published at /fonts/font-assets-manifest.json.
+
+The project name and application code are not covered by these font licenses.

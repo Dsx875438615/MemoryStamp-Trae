@@ -76,12 +76,16 @@ export interface TemplateSpec {
   autoContrastText?: boolean
 }
 
-const CJK_FALLBACK = '"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'
-const SERIF_CJK_FALLBACK = '"Songti SC", "Noto Serif CJK SC", serif'
+// Self-hosted families come before OS-specific fallbacks so the selected
+// template has consistent Latin and Chinese metrics across preview/export.
+const CJK_FALLBACK = '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+const SERIF_CJK_FALLBACK = '"Noto Serif SC", "Songti SC", serif'
 
-const SANS = `Lato, system-ui, -apple-system, "Segoe UI", Roboto, Arial, ${CJK_FALLBACK}`
-const SERIF = `"Noto Serif", Georgia, "Iowan Old Style", "Times New Roman", ${SERIF_CJK_FALLBACK}`
-const HANDWRITTEN = `"Comic Neue", "Comic Sans MS", cursive, ${CJK_FALLBACK}`
+const SANS = `"Lato", ${CJK_FALLBACK}, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`
+const SERIF = `"Noto Serif", ${SERIF_CJK_FALLBACK}, Georgia, "Iowan Old Style", "Times New Roman", serif`
+// Comic Neue has no CJK handwritten face in the approved asset set. Chinese
+// characters use the approved Noto Sans SC fallback pending visual review.
+const HANDWRITTEN = `"Comic Neue", ${CJK_FALLBACK}, "Comic Sans MS", cursive`
 
 export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
   signature: {
