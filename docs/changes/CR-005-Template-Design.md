@@ -75,7 +75,7 @@
 | TM-021 | PARTIAL | 非法 HEX 被丢弃、精选色即时生效已验证；原生取色器交互未测 |
 | TM-022 | VERIFIED | 跨模板隔离、恢复默认、刷新持久化、非法颜色回退均通过 |
 | TM-023 | PARTIAL | 布局与颜色解耦（颜色只参与取字色 / 填充），未做改色前后尺寸比对 |
-| TM-024 | VERIFIED | A2.2/A3：字体加载状态、字重精确/近似报告、失败错误、重载后恢复、预览/导出一致性及 CJK fallback 字体加载检查；103/103 字体浏览器专项 |
+| TM-024 | VERIFIED | A2.2/A3：字体加载状态、字重精确/近似报告、失败错误、重载后恢复、预览/导出一致性、Instant note 字体角色匹配及 CJK fallback 检查；105/105 字体浏览器专项 |
 | TM-025 | NOT_TESTED | 预览与全尺寸导出换行一致性未测 |
 | TM-026 | PARTIAL | 场景 / 模板 / 双语切换由既有 E2E 覆盖；八模板未全量 |
 | TM-027 | NOT_TESTED | 批量 3 张不同日期 / 地点在新模板下未复测 |
@@ -166,7 +166,7 @@
 - **体积及分片**：223 个 WOFF2，共 11,641,704 字节。Noto Sans SC 101 文件 / 4,500,544 B；Noto Serif SC 101 文件 / 6,030,988 B；CJK 使用上游 unicode-range 分片。全量分片占静态构建约 11.64 MB，但非首屏全量下载。原始 D5 统计因异步监听尚未收齐响应而少计；A3 修正后 body / 浏览器 `transferSize` 分列：Signature 198,124/199,324 B，Gallery 266,600/267,800 B，Instant 749,888/754,088 B，Diary 1,033,596/1,038,696 B，Cinema 198,124/199,324 B，Milestone 与 Postcard 各 221,164/222,664 B，Retro 0/0 B；全部新鲜测试上下文缓存命中为 0。完整原始响应在 `docs/test-results/a3-font-audit-20261205-final-retry/font-e2e-results.json`。样本为每模板测试会话累计，并非单照片稳定首次下载量。项目未定义字体性能预算，本轮未调整预算。
 - **实现策略**：`fontLoader.ts` 按模板字体角色、字段和文字脚本动态导入本地字体 CSS，通过 `document.fonts.load()` 并检查返回 face 的状态，再运行 `measureText`/绘制。预览与导出共享规则；组件异步预览可取消，批量导出使用固定设置快照；模块级请求缓存避免重复加载。加载失败明确停止当前预览/导出并报错，不静默切换字体。Instant 中文使用 Noto Sans SC 无衬线回退；没有新增字体选择设置。Retro 不载入普通 Web 字体。
 - **字重与覆盖**：浏览器实测 Lato 500→静态 400、Lato 600→700，Comic Neue 500→400，Noto Serif SC 500→400；这些是最近可用匹配，测试报告不称其为精确匹配。Noto Serif 500 与 Noto Sans SC 字重在可变范围内精确。Instant 中文检查 Comic Neue italic 与 Noto Sans SC 汉字 face loaded；Diary 中文检查 Noto Serif SC 主字体和 Noto Sans SC 辅助字体均已加载，并生成 Canvas JPEG。Noto Serif SC 没有独立斜体文件，Diary 中文斜体由浏览器合成。SC 分片之外的繁体、日文与生僻字符保留输入并由系统 fallback；真实 iOS/Android/Safari 覆盖待实机验证。
-- **验收证据**：Node v24.14.1 / Windows / Chrome 158.0.8127.88；`npm run typecheck`、root/subpath `npm run build`、`npm test`（223/223）、修正后的字体/Canvas E2E（103/103）、产品 E2E（93/93）、地理 E2E（30/30）、模板 E2E（29/29）、`npm run docs:check` 通过。另以 `/MemoryStamp-Trae/` 挂载实际构建产物验证字体 URL 子路径及同源，无页面错误。原始 D5 视觉样本在 `docs/test-results/d5-font-system-20261205-final/`；修正网络数据在 `docs/test-results/a3-font-audit-20261205-final-retry/font-e2e-results.json`。NOTICE、许可证、SHA 清单已复制入 `public/fonts/` 发布资源。Safari/iPhone/Android、CI、正式部署及人工视觉确认未执行。
+- **验收证据**：Node v24.14.1 / Windows / Chrome 158.0.8127.88；`npm run typecheck`、root/subpath `npm run build`、`npm test`（224/224）、修正后的字体/Canvas E2E（105/105）、产品 E2E（93/93）、地理 E2E（30/30）、模板 E2E（29/29）、`npm run docs:check` 通过。另以 `/MemoryStamp-Trae/` 挂载实际构建产物验证字体 URL 子路径及同源，无页面错误。原始 D5 视觉样本在 `docs/test-results/d5-font-system-20261205-final/`；修正网络数据与 Instant 短句字体角色回归在 `docs/test-results/a3-font-audit-20261205-final-instant-note/font-e2e-results.json`。NOTICE、许可证、SHA 清单已复制入 `public/fonts/` 发布资源。Safari/iPhone/Android、CI、正式部署及人工视觉确认未执行。
 
 1. 仅八种正式模板；只新增颜色自定义（精选色、任意不透明 #RRGGBB、恢复当前模板默认）；不新增字号 / 字体 / 边框 / 对齐 / 位置 / 透明度等视觉设置。
 2. 以方向校正后的短边 S 为基准；底栏为最小高度并随内容增高；除 Retro 叠印外不覆盖、不裁剪、不拉伸主体；不添加品牌 Logo。

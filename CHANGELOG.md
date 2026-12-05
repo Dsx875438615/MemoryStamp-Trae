@@ -7,7 +7,7 @@
 - 预览、单张导出和批量导出共用异步字体准备、状态检查与缓存；字体失败时明确报错，预览异步切换可取消，批量使用设置快照。根路径及 GitHub Pages 子路径均验证同源字体加载。
 - 资源清单与 SHA-256、完整许可、测试结果及正式中英视觉样本在 `docs/test-results/d5-font-system-20261205-final/`。223 个 WOFF2 总计 11,641,704 B；Chrome 测试会话中各模板只加载相关字体分片，Retro 为 0 B。
 - 验收记录：单测 223/223、字体/Canvas 84/84、产品 E2E 93/93、地理 E2E 30/30、模板 E2E 29/29；typecheck、root/subpath build、docs:check 通过。Safari/真机、CI、正式部署与人工视觉确认未执行。D5 已实施、待独立审查；D6 未实施；CR-005 保持 IMPLEMENTED。
-- A3 补测更正异步网络响应收集遗漏：字体/Canvas 专项 103/103；完整响应 body 与 `PerformanceResourceTiming.transferSize` 分开记录，原始 D5 JSON 保留。报告 `docs/test-results/a3-font-audit-20261205-final-retry/font-e2e-results.json`。实际字重近似匹配标记为 nearest-available；失败后页面重载可恢复。
+- A3 补测更正异步网络响应收集遗漏：字体/Canvas 专项 105/105；完整响应 body 与 `PerformanceResourceTiming.transferSize` 分开记录，原始 D5 JSON 保留。另修正 Instant note 被布局提升为主文案时的字体准备映射。报告 `docs/test-results/a3-font-audit-20261205-final-instant-note/font-e2e-results.json`。实际字重近似匹配标记为 nearest-available；失败后页面重载可恢复。
 
 ## [Unreleased] — VIS-05 Retro 日期完整性（2026-12-05，待审查）
 

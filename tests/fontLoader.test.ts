@@ -34,6 +34,16 @@ describe('template font request plan', () => {
     ])
   })
 
+  it('prepares the actual CJK fallback for an Instant Chinese-only note', () => {
+    const requests = planTemplateFontRequests('instant', [
+      group('米娅的京都之旅', 'secondary', 'note'),
+    ])
+    expect(requests.map(({ family, style, weight }) => [family, style, weight])).toEqual([
+      ['Noto Sans SC', 'normal', 400],
+    ])
+    expect(requests[0].text).toBe('米娅的京都之旅')
+  })
+
   it('loads only a template’s used roles and both split Milestone font families', () => {
     const milestone = planTemplateFontRequests('milestone', [group('8 months', 'primary', 'age')])
     expect(milestone.map(({ family, weight }) => [family, weight])).toEqual([

@@ -69,7 +69,7 @@
 | Postcard | 5 | 221,164 | 222,664 | 0 |
 | Retro | 0 | 0 | 0 | 0 |
 
-每模板数字是测试会话累计（双语常规样本；Instant/Diary 还包含混合/长文本与高清样本），不是单照片首次使用固定值。完整响应条目见 `docs/test-results/a3-font-audit-20261205-final-retry/font-e2e-results.json`。字体已加载后 100 张批量导出期间无重复字体请求；GitHub Pages 子路径测试中的资源 URL 保持子路径且全部同源。
+每模板数字是测试会话累计（双语常规样本；Instant/Diary 还包含混合/长文本与高清样本），不是单照片首次使用固定值。完整响应条目见 `docs/test-results/a3-font-audit-20261205-final-instant-note/font-e2e-results.json`。字体已加载后 100 张批量导出期间无重复字体请求；GitHub Pages 子路径测试中的资源 URL 保持子路径且全部同源。
 
 字体总构建资源约 11.64 MB；这是静态产物中的全部分片体积，不等于首屏下载量。仓库现有文档未定义 web-font 预算，不能据此调整预算；后续质量专项需结合真实生产网络下载和设备缓存行为复核。Noto SC 分片不保证覆盖全部繁体、日文或生僻字；未匹配字符保留原始输入并由浏览器/系统字体栈回退，Safari/iOS/Android 覆盖尚未实测。Instant 中文使用 Noto Sans SC 无衬线回退，手写质感留待人工视觉评审。Noto Serif SC 当前提供正体字重，Diary 中文斜体由浏览器按正体合成。
 

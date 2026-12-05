@@ -33,10 +33,15 @@ function matchingText(text: string, family: FontFamily): string {
 
 function familyFor(template: TemplateId, group: StampTextGroup): { family: FontFamily; style: FontStyle; weight: number } {
   if (template === 'gallery') return { family: 'Noto Serif', style: 'normal', weight: group.role === 'primary' ? 500 : 400 }
-  if (template === 'instant') return {
-    family: group.role === 'primary' ? 'Comic Neue' : 'Lato',
-    style: group.role === 'primary' ? 'italic' : 'normal',
-    weight: group.role === 'primary' ? 500 : 400,
+  if (template === 'instant') {
+    // layoutOuterFrame promotes note to the handwritten primary role regardless
+    // of its structured source role. Prepare the same face that renderStamp uses.
+    const primary = group.role === 'primary' || group.field === 'note'
+    return {
+      family: primary ? 'Comic Neue' : 'Lato',
+      style: primary ? 'italic' : 'normal',
+      weight: group.role === 'primary' ? 500 : 400,
+    }
   }
   if (template === 'diary') return {
     family: group.role === 'primary' ? 'Noto Serif' : 'Lato',

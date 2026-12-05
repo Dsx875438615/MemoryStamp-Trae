@@ -171,6 +171,10 @@ try {
       for (const language of ['en', 'zh-CN']) {
         const mixed = await runSample(page, { template: id, language, scenario: 'mixed-long', prepareFonts: true, orientation: 'portrait' })
         outputs.push(await writeSample(`mixed-long-${id}-${language}.jpg`, mixed))
+        if (id === 'instant') check(`Instant ${language} note loads the handwritten primary face before Canvas render`,
+          mixed.preparedFonts.some((font) => font.family === 'Comic Neue' && font.style === 'italic' && font.faces.some((face) => face.status === 'loaded')) &&
+          (language === 'en' || mixed.preparedFonts.some((font) => font.family === 'Noto Sans SC' && font.faces.some((face) => face.status === 'loaded'))),
+          JSON.stringify(mixed.preparedFonts.map(({ family, style, faces }) => ({ family, style, loaded: faces.some((face) => face.status === 'loaded') }))))
       }
     }
     await Promise.all(responseTasks)

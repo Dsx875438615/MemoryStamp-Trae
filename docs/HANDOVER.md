@@ -5,7 +5,7 @@
 - 当前分支 `main`；VIS-05 已本地提交 `b8c33bf716190c0ae0b08f5d625eeebf02075016`。A2.2 D5 的代码、测试、字体与记录保持未提交；没有推送或部署。
 - D5 采用 Lato、Noto Serif、Comic Neue、Noto Sans SC、Noto Serif SC，均 SIL OFL 1.1，完整许可随字体目录保存。223 个 WOFF2、11,641,704 字节；来源版本、URL、字重/字形、字节和 SHA-256 见 `docs/test-results/d5-font-system-20261205-final/font-assets-manifest.json`。全部字体在仓库自托管、CJK unicode-range 懒加载；Retro 不请求普通字体。
 - `fontLoader.ts` 在预览和正式导出前准备本次模板/字段需要的字体；Canvas 字体测量与绘制等待同一份加载结果。预览异步任务可取消，导出使用设置快照并复用缓存；失败产生明确错误，不静默使用未加载回退字体。CSS 和字形请求同源；root 与 `/MemoryStamp-Trae/` 子路径都已在本机 Chrome 实测。
-- 当前实测：Node v24.14.1、Windows、系统 Chrome 158.0.8127.88；单测 223/223、修正字体真实 Canvas 103/103、产品 E2E 93/93、地理 E2E 30/30、模板 E2E 29/29、typecheck/build/docs:check PASS；GitHub Pages 子路径字体 E2E PASS。修正网络统计及字重证据见 `docs/test-results/a3-font-audit-20261205-final-retry/font-e2e-results.json`；原始结果 `d5-font-system-20261205-final/font-e2e-results.json` 保留不覆盖。视觉样本目录含 16 张正常双语图、fallback 前后对照、Instant/Diary/Gallery 高清图、混合/长文本及 HTML 画廊，均为合成照片。
+- 当前实测：Node v24.14.1、Windows、系统 Chrome 158.0.8127.88；单测 224/224、修正字体真实 Canvas 105/105、产品 E2E 93/93、地理 E2E 30/30、模板 E2E 29/29、typecheck/build/docs:check PASS；GitHub Pages 子路径字体 E2E PASS。修正网络统计、实际字重和 Instant 短句字体证据见 `docs/test-results/a3-font-audit-20261205-final-instant-note/font-e2e-results.json`；原始 D5 结果保留不覆盖。视觉样本目录含 16 张正常双语图、fallback 前后对照、Instant/Diary/Gallery 高清图、混合/长文本及 HTML 画廊，均为合成照片。
 - 尚待人工视觉确认字体风格；Safari、iPhone、Android、CI、真实部署未测。中文 SC 分片以系统字体栈覆盖未分片字形；Instant 中文使用 Noto Sans SC 回退。D5 总字体构建资源约 11.64 MB，首次实际下载按字形分片；仓库无现成 web-font 预算，暂不调整预算。D6 模板缩略图未实施。CR-005 仍为 IMPLEMENTED；A2.2 等待独立审查后再决定是否提交。
 - VIS-05 已于前一批次提交 `b8c33bf`；A4 后续视觉精修包含 Retro 字号/边距/复杂背景辨识度。SEC-01/02、A2.1 的历史交接记录见下文，保留其当时状态。
 
