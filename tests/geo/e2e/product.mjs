@@ -21,10 +21,12 @@ const BASE_ORIGIN = new URL(BASE).origin
 const FIXTURES = path.resolve('tests/fixtures')
 const SHOTS = path.resolve('docs/screenshots')
 const RESULTS_DIR = path.resolve('docs/test-results')
+const G032_DIR = path.join(RESULTS_DIR, 'g032')
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'memorystamp-geo-e2e-'))
 
 fs.mkdirSync(SHOTS, { recursive: true })
 fs.mkdirSync(RESULTS_DIR, { recursive: true })
+fs.mkdirSync(G032_DIR, { recursive: true })
 
 const results = []
 function check(name, condition, detail = '') {
@@ -87,6 +89,22 @@ async function previewSize(page) {
   }))
 }
 
+async function previewRegionSignature(page) {
+  return page.$eval('[data-testid="preview-image"]', async (img) => {
+    const canvas = document.createElement('canvas')
+    canvas.width = img.naturalWidth
+    canvas.height = img.naturalHeight
+    const ctx = canvas.getContext('2d')
+    if (!ctx) throw new Error('Canvas 2D unavailable')
+    ctx.drawImage(img, 0, 0)
+    const y = Math.floor(canvas.height * 0.91)
+    const data = ctx.getImageData(Math.floor(canvas.width * 0.55), y, Math.floor(canvas.width * 0.4), Math.floor(canvas.height * 0.07)).data
+    let ink = 0
+    for (let i = 0; i < data.length; i += 4) if (data[i] < 180 || data[i + 1] < 180 || data[i + 2] < 180) ink++
+    return ink
+  })
+}
+
 async function downloadPart(page, part = 1) {
   const selector = `[data-testid="zip-link-${part}"]`
   await page.waitForSelector(selector, { timeout: 180000 })
@@ -103,6 +121,20 @@ async function downloadSinglePhoto(page) {
   const file = path.join(TMP, `geo-single-${Date.now()}.jpg`)
   await download.saveAs(file)
   return fs.readFileSync(file)
+}
+
+function signatureLocationInk(buffer) {
+  const { data, width, height } = jpeg.decode(buffer, { useTArray: true })
+  const x0 = Math.floor(width * 0.55)
+  const x1 = Math.floor(width * 0.95)
+  const y0 = Math.floor(height * 0.91)
+  const y1 = Math.floor(height * 0.98)
+  let ink = 0
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    const i = (y * width + x) * 4
+    if (data[i] < 180 || data[i + 1] < 180 || data[i + 2] < 180) ink++
+  }
+  return ink
 }
 
 function unzip(file) {
@@ -195,24 +227,29 @@ try {
 
   // ---------- G032: acceptance and the display switch are separate ----------
   const withoutLocation = await previewSize(page)
+  const unacceptedPreviewInk = await previewRegionSignature(page)
   await page.click('[data-testid="geo-use-suggestion"]')
   await page.waitForSelector('[data-testid="geo-applied"]', { timeout: 15000 })
   const appliedText = await page.locator('[data-testid="geo-applied"]').innerText()
   check('G032 接受建议后显示将使用的地点', appliedText.includes('Kyoto'), appliedText)
+  const locationFieldVisible = await page.locator('[data-testid="toggle-show-location"]').getAttribute('aria-checked')
+  check('G032 初始建议未接受前 Location 字段关闭', locationFieldVisible === 'false', String(locationFieldVisible))
   await page.waitForTimeout(700)
   const acceptedHidden = await previewSize(page)
+  const acceptedHiddenPreviewInk = await previewRegionSignature(page)
   check(
     'G032 未开启 Location 时建议不进入水印',
-    acceptedHidden.h === withoutLocation.h,
-    `${withoutLocation.h} → ${acceptedHidden.h}`,
+    acceptedHiddenPreviewInk === unacceptedPreviewInk,
+    `signature location region ink ${unacceptedPreviewInk} → ${acceptedHiddenPreviewInk}`,
   )
   await setSwitch(page, 'toggle-show-location', true)
   await page.waitForTimeout(900)
   const acceptedShown = await previewSize(page)
+  const acceptedShownPreviewInk = await previewRegionSignature(page)
   check(
-    'G032 开启 Location 后建议进入水印',
-    acceptedShown.h > withoutLocation.h,
-    `${withoutLocation.h} → ${acceptedShown.h}`,
+    'G032 接受且开启 Location 后 Kyoto 进入预览',
+    acceptedShownPreviewInk > acceptedHiddenPreviewInk,
+    `signature location region ink ${acceptedHiddenPreviewInk} → ${acceptedShownPreviewInk}; canvas ${acceptedShown.w}×${acceptedShown.h}`,
   )
   check(
     'G045 导出的地点只来自用户显式接受',
@@ -226,6 +263,19 @@ try {
   const exported = downloaded
   const meta = (await exifr.parse(exported, RAW_OPTIONS)) ?? {}
   const pixels = jpeg.decode(exported, { useTArray: true })
+  fs.writeFileSync(path.join(G032_DIR, 'geo-location-on.jpg'), exported)
+  const onJpegInk = signatureLocationInk(exported)
+  check('G032 开启状态最终 JPEG 地点区域有文字像素', onJpegInk > 0, `ink=${onJpegInk}`)
+  await setSwitch(page, 'toggle-show-location', false)
+  await page.waitForTimeout(900)
+  await page.screenshot({ path: path.join(SHOTS, 'geo-location-disabled.png') })
+  const disabledPreviewInk = await previewRegionSignature(page)
+  check('G032 再次关闭 Location 后预览地点消失', disabledPreviewInk === acceptedHiddenPreviewInk, `${acceptedHiddenPreviewInk} → ${disabledPreviewInk}`)
+  await page.click('[data-testid="create-button"]')
+  const disabledJpeg = await downloadSinglePhoto(page)
+  fs.writeFileSync(path.join(G032_DIR, 'geo-location-off.jpg'), disabledJpeg)
+  const offJpegInk = signatureLocationInk(disabledJpeg)
+  check('G032 关闭状态最终 JPEG 地点区域无新增文字', offJpegInk < onJpegInk, `ink ${onJpegInk} → ${offJpegInk}`)
   check('G028 导出保留照片尺寸与方向', pixels.width === 1200, `${pixels.width}×${pixels.height}`)
   check('G028 导出保留可信拍摄日期', meta.DateTimeOriginal === '2024:06:15 14:30:00', String(meta.DateTimeOriginal))
   check('G045 导出保留原始时区偏移', meta.OffsetTimeOriginal === '+08:00', String(meta.OffsetTimeOriginal))

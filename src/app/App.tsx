@@ -314,7 +314,7 @@ export default function App() {
       showTime: settings.showTime,
       effectiveTime: currentSource.effectiveTime,
       showLocation: settings.showLocation,
-      locationLabel: current ? effectiveLocation(current.location, true, settings.locationFormat) : undefined,
+      locationLabel: current ? effectiveLocation(current.location, settings.showLocation, settings.locationFormat) : undefined,
       showBabyAge: settings.showBabyAge,
       babyBirthDate: settings.babyBirthDate,
       effectiveDate: currentSource.effectiveDate,
