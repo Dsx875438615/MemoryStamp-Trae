@@ -71,7 +71,7 @@
 | BASE-LICENSE | P0 | HEIC WASM 许可与示例素材来源复核 | TODO | DEPENDENCIES / FEASIBILITY §7；正式上线前 |
 | TEMPLATE-005 | P0 | CR-005 八种水印模板与颜色自定义 | IMPLEMENTED | D1–D4 专项 27/27、单测 211/211；A1 模板 E2E 26/26、产品 E2E 92/92、地理 E2E 30/30，`test:tz` 上海/洛杉矶各 211/211。G032 预览与 JPEG 开关对照通过，证据 `docs/test-results/g032/geo-location-off.jpg`、`geo-location-on.jpg`。D5/D6 与其他 TM 未测项仍未关闭；CR-005 不标 VERIFIED/RELEASED。 |
 
-质量跟踪（2026-12-05）：SEC-01 已将 fflate 精确升级至 0.8.3；生产 audit 为 0 项，完整依赖仍有 7 项（开发工具链，含 PostCSS High），详见 HANDOVER 和 `docs/test-results/npm-audit-sec01-post-20261205*.json`。升级前审计原文件保留。约 2.04 MB 构建 chunk 归属、cities1000 budget、Node 20 CI 对照仍为后续专项。
+安全维护：SEC-01 已提交 `98cd67c`，fflate 0.8.3；SEC-02 工具链升级为 Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12，Node CI/.nvmrc 为 24。SEC-02 全量/生产审计均 0；证据与测试详见 HANDOVER。SEC-02 未提交；CI 未在线运行。历史审计保留。大型构建块归属、cities1000 budget 与 Node 20 对照（不再适用，Node 24 已设定）需按后续质量任务处理。
 
 CR-005 后续视觉还原待办（人工复核 G032 导出图后登记）：Signature 日期/地点字号偏小、日期靠左边缘过近、两列垂直对齐不一致、底栏空间利用率偏低。安排在 D5/A4 阶段核查字号计算、短边比例、Canvas 缩放及布局坐标；本项只登记，不改变已批准设计、不阻塞 A1。
 

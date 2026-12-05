@@ -1,5 +1,15 @@
 # 当前交接
 
+## 2026-12-05 SEC-02 工具链安全升级（未提交）
+
+- SEC-01 已本地提交：`98cd67c fix(deps): 升级fflate并修复生产依赖安全问题`，未推送。
+- SEC-02 依赖精确版本：Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12；fflate 0.8.3 保持不变。传递依赖 `@vitest/mocker` 4.1.12、esbuild 0.25.12；`npm ls postcss` 显示各路径统一到 8.5.34。`npm ls` 无 peer 冲突。
+- CI workflow 与 `.nvmrc` 改为 Node 24；本机 Node 24.14.1。GitHub Actions 本轮没有实际运行，不标记 CI 通过。
+- 验证：`npm ci` 成功（192 包）；typecheck/build 通过；单测 211/211；双时区各 211/211；产品 E2E 92/92、地理 E2E 30/30、模板 E2E 26/26；根路径及 `VITE_BASE_PATH=MemoryStamp-Trae` 子路径构建通过。Vitest 4 配置无需更改；线程池、隔离、mock/spy、Canvas 与 Geo 用例全量通过。
+- 升级后审计 JSON：`docs/test-results/npm-audit-sec02-post-20261205.json` 与 `npm-audit-production-sec02-post-20261205.json`；全量与生产均 0 已知漏洞。npm audit 命令因无漏洞均退出 0。
+- SEC-02 尚未提交；本地构建日志和 E2E 截图/测试结果由运行测试产生。VIS-01–04、D5、D6 未实施；CR-005 保持 IMPLEMENTED。
+- 仅完成本地测试与构建，未运行 GitHub Actions、未推送、未部署。
+
 ## 2026-12-05 SEC-01 fflate 生产依赖修复
 
 - 基线：A1 本地提交 `8192882`；本轮仅升级 `fflate` 精确版本 `0.8.2 → 0.8.3`，公告 GHSA-px8p-9vwx-vf98 修复范围为 `<0.8.3`。package-lock 只变更该包版本、tarball、integrity 和根声明。

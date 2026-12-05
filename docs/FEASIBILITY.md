@@ -11,12 +11,12 @@
 
 ```text
 OS           Linux (remote CI sandbox)
-Node.js      v24.1.0（GitHub Actions 使用 Node 20）
+Node.js      v24.1.0（GitHub Actions 当时使用 Node 20；SEC-02 后 CI 使用 Node 24）
 npm          11.4.2
 Browser      Playwright Chromium 131.0.6778.33 (headless)
 Playwright   1.49.1
 Viewports    1440×1000 桌面；390×844 / DPR 2 手机模拟
-Build        Vite 6.0.3，根路径 / 与 /MemoryStamp-Trae/ 子路径各构建一次
+Build        历史基线 Vite 6.0.3；SEC-02 升级至 Vite 6.4.6。历史根路径/子路径记录不代表本轮 CI 执行
 ```
 
 该环境只能证明“Chromium 内核 + 本地文件系统样本”下的行为。实机结论见第 8 节。

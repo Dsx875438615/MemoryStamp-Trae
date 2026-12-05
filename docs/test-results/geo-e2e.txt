@@ -1,4 +1,4 @@
-MemoryStamp offline geo E2E — 2026-12-05T06:15:04.513Z
+MemoryStamp offline geo E2E — 2026-12-05T06:54:04.016Z
 Base: http://127.0.0.1:4173/
 Result: 30/30 checks passed
 
@@ -29,8 +29,8 @@ PASS  G035 可应用数量只统计 selected/suggested/unset — Apply suggestio
 PASS  G035 应用后不再重复覆盖
 PASS  G040 刷新前本地存储不含坐标或地点 — {"local":{"memorystamp.preferences.v1":"{\"template\":\"signature\",\"showDate\":true,\"showTime\":false,\"showLocation\":false,\"showBabyAge\":false,\"showNick
 PASS  G044 未写入 CacheStorage 用户数据 — empty
-PASS  SEC-01 没有任何请求离开当前站点 — 32 个同源请求
+PASS  SEC-01 没有任何请求离开当前站点 — 34 个同源请求
 PASS  SEC-02 资源 URL 不含坐标或文件名
 PASS  SEC-01 没有未捕获的页面错误 — none
 
-Temp artifacts: C:\Users\87543\AppData\Local\Temp\memorystamp-geo-e2e-60GvvR
+Temp artifacts: C:\Users\87543\AppData\Local\Temp\memorystamp-geo-e2e-IXf2xA

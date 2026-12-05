@@ -50,7 +50,7 @@ React 18 + TypeScript + Vite 6 + Tailwind CSS 3；`exifr` 读取 EXIF，`piexifj
 
 ## 4. 本地运行
 
-环境：Node.js 20+（CI 使用 Node 20；本地验证使用 Node 24.1.0）。
+环境：Node.js 24 LTS（CI 与 `.nvmrc` 均使用 24；本地验证使用 Node 24.14.1）。
 
 ```bash
 # 先在终端进入现有项目目录

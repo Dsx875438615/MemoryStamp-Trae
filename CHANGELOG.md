@@ -2,6 +2,12 @@
 
 ## [Unreleased] — 2026-12-03
 
+### 安全维护 SEC-01 / SEC-02（2026-12-05）
+
+- SEC-01 本地提交 `98cd67c`：fflate 精确升级至 0.8.3；生产审计 0 已知漏洞。
+- SEC-02 未提交：Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12 精确锁定，esbuild 传递版本为 0.25.12；GitHub Actions 与 `.nvmrc` 改用 Node 24。完整及生产审计均为 0 项，证据见 `docs/test-results/npm-audit-sec02-post-20261205*.json`。
+- 回归：typecheck/build 通过、211 单测通过、双时区各 211、产品 E2E 92、地理 E2E 30、模板 E2E 26；根与子路径构建通过。GitHub Actions 未实际运行；VIS-01–04、D5、D6 不在本轮实施。
+
 ### CR-005 八种水印模板与颜色自定义（用户 2026-12-03 批准）
 
 - 模板由三种替换为八种：Signature、Gallery、Instant、Diary、Cinema、Milestone、Postcard、Retro Date；版式参数统一按方向校正后短边 S 的百分比计算，底栏为最小高度并随内容增高。

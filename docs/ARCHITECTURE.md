@@ -2,9 +2,9 @@
 
 基线 `d8751d8`。依据 package.json、vite.config.ts、src/、现有技术报告整理；非新实现。2026-12-01 按 CR-004 §7 增量复核并补充组件、预设/示例模块、输出语言与 UX 验收脚本的实际变化（见下方条目）。
 
-- React 18.3.1 + TypeScript 5.6.3 + Vite 6.0.3 + Tailwind 3；多页静态入口 `index.html`、`how-it-works/index.html`、`privacy/index.html`。VITE_BASE_PATH 配置根路径/仓库子路径；GitHub Actions Node 20。详见 [部署](DEPLOYMENT.md)。
+- React 18.3.1 + TypeScript 5.6.3 + Vite 6.4.6 + Vitest 4.1.12 + Tailwind 3；多页静态入口 `index.html`、`how-it-works/index.html`、`privacy/index.html`。VITE_BASE_PATH 配置根路径/仓库子路径；GitHub Actions 与 `.nvmrc` 使用 Node 24。详见 [部署](DEPLOYMENT.md)。
 - `src/app/App.tsx` 管理导入、照片状态、预览、任务与偏好；`src/app/components/` 为首页、编辑和导出；`src/pages/` 为帮助/隐私。CR-004 后按 `photos.length` 切换单张两栏 / 多张三栏布局：`PhotoStrip` 支持 `variant='strip' | 'rail'`，`Hero` / `ExampleGallery` / `SceneStrip` 提供示例与预设入口，`EditorPanel` 承载场景预设、作用域与高级设置，`ExportPanel` 同时暴露当前 JPEG 与所选 ZIP 及完成态动作。
-- `features/import` → `features/exif`（exifr 7.1.3）和 `features/heic`（原生优先、heic-decode/libheif WASM 回退、HEIF Exif item）→ `features/decode` / `features/render`（方向纠正、Canvas 布局）→ `features/export`（JPEG、piexifjs 1.0.6 最小 EXIF）→ `features/batch` / `workers`（有限队列、fflate 0.8.2 ZIP）。`features/date`、`babyAge`、`stamp` 处理日期与文本。
+- `features/import` → `features/exif`（exifr 7.1.3）和 `features/heic`（原生优先、heic-decode/libheif WASM 回退、HEIF Exif item）→ `features/decode` / `features/render`（方向纠正、Canvas 布局）→ `features/export`（JPEG、piexifjs 1.0.6 最小 EXIF）→ `features/batch` / `workers`（有限队列、fflate 0.8.3 ZIP）。`features/date`、`babyAge`、`stamp` 处理日期与文本。
 - `features/settings/preferences.ts` 所在模块保存 `memorystamp.preferences.v1`；实际包括生日、昵称、注记、样式和界面语言。原图、照片列表、EXIF、GPS 不在该偏好对象中；隐私页文案已按此核对修正。
 - 导出时单张直接生成 JPEG 下载链接，多张才经 `features/batch` / `workers` 生成 25 张分组 ZIP；`features/exif/exifWrite.ts` 为 piexifjs 1.0.6 注册 Exif `0x9011` ASCII 标签以原样写入 `OffsetTimeOriginal`，不转换本地墙上时间。
 - `tests/` Vitest，`tests/e2e/product.mjs` Playwright Chromium；历史日志与截图见 [FEASIBILITY](FEASIBILITY.md) 和 [测试](TEST_CASES.md)。JS 堆数据不代表全部像素/解码内存。
@@ -18,4 +18,5 @@
 - CR-005 字段架构：`StampTextGroup` 以 `field` 表达 date / time / age / location / nickname / note / coordinates，以 `role` 表达 primary / secondary 排版层级。D1–D4 已有针对性单测记录；D5 字体资源/许可、D6 真实模板缩略图仍未完成。
 - A1 修复预览地点状态：`App.tsx` 的地点解析使用实际 `settings.showLocation`，使关闭显示时预览与导出一致。地理 E2E 现检查 Signature 地点区域像素；A1 JPEG 开关对照专项仍待完成。
 - 模板 E2E 支持 `E2E_BROWSER_CHANNEL`，默认 Playwright Chromium；Windows 本轮使用 Chrome。2026-12-05 npm 审计原始 JSON：`test-results/npm-audit-20261205.json`（完整依赖）及 `test-results/npm-audit-production-20261205.json`（生产依赖）。约 2.04 MB 构建块归属、cities1000 预算与 Node 20 CI 实测列入后续质量专项，尚未核实完成。
+- SEC-02 工具链：Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12 精确锁定；`@vitest/mocker` 4.1.12、esbuild 0.25.12、PostCSS 所有实例 8.5.34。Node CI 与 `.nvmrc` 改为 24。Vitest v4 迁移检查未发现需改测试池/隔离配置；mock/spy 与 Canvas/地理测试在当前全量及双时区套件通过。
 - 依赖及许可见 [DEPENDENCIES](DEPENDENCIES.md)；libheif LGPL 合规上线前需复核，不能仅凭独立懒加载断言完全合规。
