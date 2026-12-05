@@ -97,7 +97,7 @@ export function shrinkFontIfNeeded(
 ): number {
   const defaultWidth = measureText(text, font, defaultFontSize)
   if (defaultWidth <= maxWidth) return defaultFontSize
-  const shrunk = Math.max(defaultFontSize * ratio, 10)
+  const shrunk = Math.min(defaultFontSize, Math.max(defaultFontSize * ratio, 10))
   // 再看 83% 单行能否放下；能则直接返回，不能再换行处理
   if (measureText(text, font, shrunk) <= maxWidth) return shrunk
   return shrunk

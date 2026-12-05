@@ -50,13 +50,20 @@ export function computePreviewScale(outputWidth: number, maxWidth = 1400): numbe
 function roleFontSize(spec: TemplateSpec, role: FontRole | 'primary' | 'secondary', S: number): number {
   const table = spec.fontSizesS as Record<string, number>
   const pct = table[role as string] ?? table.primary ?? 0.04
-  return Math.round(S * pct)
+  return Math.max(1, Math.round(S * pct))
 }
 
 function roleFont(spec: TemplateSpec, role: FontRole | 'primary' | 'secondary', weight = 500): string {
   const table = spec.fontFamilies as Record<string, string>
   const family = table[role as string] ?? table.primary
-  return `${weight} ${family}`
+  const style = role === 'diary-italic' || (spec.id === 'instant' && role === 'primary') ? 'italic' : 'normal'
+  // Font descriptor; the actual CSS shorthand is constructed with the measured size.
+  return `${style} ${weight} ${family}`
+}
+
+/** Use the same valid CSS shorthand for measuring and painting. */
+export function canvasFont(font: string, fontSize: number): string {
+  return font.replace(/^(normal|italic) (\d+) /, `$1 $2 ${fontSize}px `)
 }
 
 /** Signature 双栏时按左右分：primary 字段在左，secondary 在右。 */
@@ -108,7 +115,7 @@ function placeLines({
       fontSize,
       font,
       x: actualX,
-      baseline: cursorY + Math.round(fontSize * 0.82),
+      baseline: cursorY + Math.round(fontSize),
       width: lineWidth,
       align,
     })
@@ -137,7 +144,9 @@ export function layoutOuterFrame(
   barHeight: number
   textLines: PlacedTextLine[]
   contentEmpty: boolean
+  decorations: { x: number; y: number; w: number; h: number }[]
 } {
+  groups = groups.filter((g) => g.text?.trim())
   const S = Math.min(W, H)
   const L = Math.round(S * (spec.sidePaddingS ?? 0))
   const T = Math.round(S * (spec.topPaddingS ?? 0))
@@ -151,70 +160,72 @@ export function layoutOuterFrame(
   const hasContent = groups.some((g) => g.text && g.text.trim())
   if (!hasContent) {
     return {
-      photoRect,
-      canvasW,
-      canvasH: T > 0 ? H + T : H, // 如果顶部有 padding（Cinema），保留顶部
-      barTop: T + H,
+      photoRect: { x: 0, y: spec.id === 'cinema' ? T : 0, w: W, h: H },
+      canvasW: W,
+      canvasH: H + (spec.id === 'cinema' ? T : 0),
+      barTop: H + (spec.id === 'cinema' ? T : 0),
       barHeight: 0,
       textLines: [],
       contentEmpty: true,
+      decorations: [],
     }
   }
   const textLines: PlacedTextLine[] = []
   let bottomCursor = barTop + barPaddingY
 
-  const bodyW = canvasW - L * 2
+  const decorations: { x: number; y: number; w: number; h: number }[] = []
+  const textX = Math.max(L, Math.round(S * (spec.textPaddingXS ?? 0.03)))
+  const bodyW = Math.max(1, canvasW - textX * 2)
 
   switch (spec.id) {
     case 'signature': {
       // 双栏：primary 左、secondary 右，细分隔线
       const { left, right } = splitSignatureGroups(groups)
-      const columnGap = Math.round(bodyW * 0.04)
-      const columnW = Math.round((bodyW - columnGap) / 2)
-      let lCursor = bottomCursor
-      let rCursor = bottomCursor
-      for (const g of left) {
-        const { lines, bottomY } = placeLines({
-          text: g.text,
-          maxWidth: columnW,
-          defaultFontSize: roleFontSize(spec, 'primary', S),
-          font: roleFont(spec, 'primary', 500),
-          x: L,
-          startY: lCursor - barTop,
-          role: g.role,
-          measure,
-        })
-        for (const l of lines) textLines.push({ ...l, baseline: barTop + l.baseline })
-        lCursor += bottomY - (lCursor - barTop)
+      const split = left.length > 0 && right.length > 0
+      const columnGap = split ? Math.round(bodyW * 0.04) : 0
+      const leftW = split ? Math.floor((bodyW - columnGap) / 2) : bodyW
+      const rightW = split ? bodyW - columnGap - leftW : bodyW
+      const leftLines: PlacedTextLine[] = []
+      const rightLines: PlacedTextLine[] = []
+      const addColumn = (items: StampTextGroup[], x: number, width: number, align: 'left' | 'right', out: PlacedTextLine[]) => {
+        let cursor = 0
+        for (const g of items) {
+          const { lines, bottomY } = placeLines({
+            text: g.text, maxWidth: width,
+            defaultFontSize: roleFontSize(spec, g.role, S),
+            font: roleFont(spec, g.role, g.role === 'primary' ? 500 : 400),
+            x, startY: cursor, role: g.role, align, measure,
+          })
+          out.push(...lines)
+          cursor = bottomY
+        }
+        return cursor
       }
-      for (const g of right) {
-        const { lines, bottomY } = placeLines({
-          text: g.text,
-          maxWidth: columnW,
-          defaultFontSize: roleFontSize(spec, g.role === 'primary' ? 'primary' : 'secondary', S),
-          font: roleFont(spec, g.role === 'primary' ? 'primary' : 'secondary', 400),
-          x: L + columnW + columnGap,
-          startY: rCursor - barTop,
-          role: g.role,
-          measure,
-        })
-        for (const l of lines) textLines.push({ ...l, baseline: barTop + l.baseline })
-        rCursor += bottomY - (rCursor - barTop)
+      const lh = addColumn(left, textX, leftW, 'left', leftLines)
+      const rh = addColumn(right, split ? textX + leftW + columnGap : textX, rightW, split ? 'right' : 'left', rightLines)
+      const contentHeight = Math.max(lh, rh)
+      const barH = Math.max(bottomBarMin, contentHeight + barPaddingY * 2)
+      // Center each column as a block within the common bar, not at unrelated baselines.
+      for (const [lines, h] of [[leftLines, lh], [rightLines, rh]] as const) {
+        for (const line of lines) textLines.push({ ...line, baseline: barTop + Math.round((barH - h) / 2) + line.baseline })
       }
-      // 底栏高度取左右较大者
-      bottomCursor = Math.max(lCursor, rCursor) + barPaddingY
+      if (split) {
+        const w = Math.max(1, Math.round(S * 0.001))
+        decorations.push({ x: textX + leftW + Math.floor((columnGap - w) / 2), y: barTop + barPaddingY, w, h: Math.max(1, barH - 2 * barPaddingY) })
+      }
+      bottomCursor = barTop + barH
       break
     }
     case 'gallery': {
       // 居中、衬线
       let cursor = bottomCursor
-      for (const g of groups) {
+      for (const [index, g] of groups.entries()) {
         const { lines, bottomY } = placeLines({
           text: g.text,
           maxWidth: bodyW,
           defaultFontSize: roleFontSize(spec, g.role === 'primary' ? 'gallery-serif' : 'secondary', S),
           font: roleFont(spec, g.role === 'primary' ? 'gallery-serif' : 'secondary', g.role === 'primary' ? 500 : 400),
-          x: L,
+          x: textX,
           startY: cursor - barTop,
           role: g.role,
           align: 'center',
@@ -222,6 +233,12 @@ export function layoutOuterFrame(
         })
         for (const l of lines) textLines.push({ ...l, baseline: barTop + l.baseline })
         cursor += bottomY - (cursor - barTop)
+        if (g.role === 'primary' && (index === groups.length - 1 || groups[index + 1].role !== 'primary')) {
+          const w = Math.max(1, Math.round(S * 0.08))
+          const h = Math.max(1, Math.round(S * 0.001))
+          decorations.push({ x: Math.round((canvasW - w) / 2), y: cursor, w, h })
+          cursor += h + barPaddingY
+        }
       }
       bottomCursor = cursor + barPaddingY
       break
@@ -229,17 +246,20 @@ export function layoutOuterFrame(
     case 'instant': {
       // 手写短句优先
       let cursor = bottomCursor
-      for (const g of groups) {
-        const roleKey: FontRole = g.role === 'primary' ? 'primary' : 'secondary'
-        const fontKey: FontRole = g.role === 'primary' ? 'primary' : 'secondary'
+      const note = groups.find((g) => g.field === 'note')
+      const ordered = note ? [note, ...groups.filter((g) => g !== note)] : groups
+      for (const g of ordered) {
+        const roleKey: FontRole = note ? (g === note ? 'primary' : 'secondary') : g.role
+        const fontKey = roleKey
         const { lines, bottomY } = placeLines({
           text: g.text,
           maxWidth: bodyW,
           defaultFontSize: roleFontSize(spec, roleKey, S),
           font: roleFont(spec, fontKey, g.role === 'primary' ? 500 : 400),
-          x: L,
+          x: textX,
           startY: cursor - barTop,
-          role: g.role,
+          role: roleKey,
+          align: 'center',
           measure,
         })
         for (const l of lines) textLines.push({ ...l, baseline: barTop + l.baseline })
@@ -258,7 +278,7 @@ export function layoutOuterFrame(
           maxWidth: bodyW,
           defaultFontSize: roleFontSize(spec, g.role === 'primary' ? 'primary' : 'secondary', S),
           font: roleFont(spec, fontKey, 400),
-          x: L,
+          x: textX,
           startY: cursor - barTop,
           role: g.role,
           measure,
@@ -279,7 +299,7 @@ export function layoutOuterFrame(
           maxWidth: bodyW,
           defaultFontSize: roleFontSize(spec, g.role === 'primary' ? 'primary' : 'secondary', S),
           font: roleFont(spec, fontKey, g.role === 'primary' ? 500 : 400),
-          x: L,
+          x: textX,
           startY: cursor - barTop,
           role: g.role,
           align: 'center',
@@ -308,35 +328,27 @@ export function layoutOuterFrame(
         const numFont = roleFont(spec, 'milestone-number', 600)
         const unitFont = roleFont(spec, 'milestone-unit', 400)
 
+        const gap = unitPart ? Math.round(S * 0.01) : 0
         const numWidth = measure(numPart, numFont, numFontSize)
         const unitWidth = measure(unitPart, unitFont, unitFontSize)
-        const gap = Math.round(S * 0.01)
         const totalWidth = numWidth + gap + unitWidth
-        const lineX = L + Math.round((bodyW - totalWidth) / 2)
-        textLines.push({
-          text: numPart,
-          role: 'primary',
-          fontSize: numFontSize,
-          font: numFont,
-          x: lineX,
-          baseline: barTop + barPaddingY + Math.round(numFontSize * 0.85),
-          width: numWidth,
-          align: 'left',
-        })
-        if (unitPart) {
-          textLines.push({
-            text: unitPart,
-            role: 'secondary',
-            fontSize: unitFontSize,
-            font: unitFont,
-            x: lineX + numWidth + gap,
-            baseline: barTop + barPaddingY + Math.round(numFontSize * 0.85) - Math.round(unitFontSize * 0.2),
-            width: unitWidth,
-            align: 'left',
-          })
+        if (totalWidth <= bodyW) {
+          const lineX = textX + Math.round((bodyW - totalWidth) / 2)
+          const baseline = cursor + numFontSize
+          textLines.push({ text: numPart, role: 'primary', fontSize: numFontSize, font: numFont,
+            x: lineX, baseline, width: numWidth, align: 'left' })
+          if (unitPart) textLines.push({ text: unitPart, role: 'secondary', fontSize: unitFontSize, font: unitFont,
+            x: lineX + numWidth + gap, baseline, width: unitWidth, align: 'left' })
+          cursor += Math.round(numFontSize * 1.4) + Math.round(S * 0.015)
+        } else {
+          for (const [text, font, size, role] of [[numPart, numFont, numFontSize, 'primary'], [unitPart, unitFont, unitFontSize, 'secondary']] as const) {
+            if (!text) continue
+            const placed = placeLines({ text, font, defaultFontSize: size, role, x: textX, maxWidth: bodyW,
+              startY: cursor - barTop, align: 'center', measure })
+            for (const line of placed.lines) textLines.push({ ...line, baseline: barTop + line.baseline })
+            cursor = barTop + placed.bottomY
+          }
         }
-        const lineHeight = Math.round(numFontSize * 1.4)
-        cursor = barTop + barPaddingY + lineHeight + Math.round(S * 0.015)
 
         for (const g of groups.filter((g) => g !== ageGroup)) {
           const { lines, bottomY } = placeLines({
@@ -344,7 +356,7 @@ export function layoutOuterFrame(
             maxWidth: bodyW,
             defaultFontSize: roleFontSize(spec, 'milestone-secondary', S),
             font: roleFont(spec, 'milestone-secondary', 400),
-            x: L,
+            x: textX,
             startY: cursor - barTop,
             role: g.role,
             align: 'center',
@@ -361,7 +373,7 @@ export function layoutOuterFrame(
             maxWidth: bodyW,
             defaultFontSize: roleFontSize(spec, 'milestone-secondary', S),
             font: roleFont(spec, 'milestone-secondary', g.role === 'primary' ? 600 : 400),
-            x: L,
+            x: textX,
             startY: cursor - barTop,
             role: g.role,
             align: 'center',
@@ -386,7 +398,7 @@ export function layoutOuterFrame(
           maxWidth: bodyW,
           defaultFontSize: roleFontSize(spec, 'postcard-title', S),
           font: roleFont(spec, 'postcard-title', 600),
-          x: L,
+          x: textX,
           startY: cursor - barTop,
           role: 'primary',
           align: 'center',
@@ -400,7 +412,7 @@ export function layoutOuterFrame(
             maxWidth: bodyW,
             defaultFontSize: roleFontSize(spec, 'postcard-secondary', S),
             font: roleFont(spec, 'postcard-secondary', 400),
-            x: L,
+            x: textX,
             startY: cursor - barTop,
             role: 'secondary',
             align: 'center',
@@ -416,7 +428,7 @@ export function layoutOuterFrame(
             maxWidth: bodyW,
             defaultFontSize: roleFontSize(spec, 'postcard-secondary', S),
             font: roleFont(spec, 'postcard-secondary', 400),
-            x: L,
+            x: textX,
             startY: cursor - barTop,
             role: 'secondary',
             align: 'center',
@@ -442,6 +454,7 @@ export function layoutOuterFrame(
     barHeight,
     textLines,
     contentEmpty: false,
+    decorations,
   }
 }
 
@@ -508,11 +521,8 @@ export function renderStampedPhoto(input: RenderStampInput): RenderedStamp {
   const spec = TEMPLATES[input.template]
   const textColors = pickTextColors(input.color)
 
-  const scale =
-    input.scale ?? (input.maxWidth ? computePreviewScale(transform.outputWidth, input.maxWidth) : 1)
-
-  const W = Math.max(1, Math.round(transform.outputWidth * scale))
-  const H = Math.max(1, Math.round(transform.outputHeight * scale))
+  const W = transform.outputWidth
+  const H = transform.outputHeight
 
   const measureCanvas = document.createElement('canvas')
   const measureCtx = measureCanvas.getContext('2d')
@@ -521,16 +531,19 @@ export function renderStampedPhoto(input: RenderStampInput): RenderedStamp {
 
   if (spec.kind === 'retro-overlay') {
     const result = layoutRetro(W, H, input.groups)
-    if (W > MAX_CANVAS_DIMENSION || H > MAX_CANVAS_DIMENSION) {
+    const scale = input.scale ?? (input.maxWidth ? computePreviewScale(W, input.maxWidth) : 1)
+    const outputWidth = Math.max(1, Math.round(W * scale))
+    const outputHeight = Math.max(1, Math.round(H * scale))
+    if (outputWidth > MAX_CANVAS_DIMENSION || outputHeight > MAX_CANVAS_DIMENSION) {
       throw new Error('Canvas size beyond browser safe limit.')
     }
     const canvas = document.createElement('canvas')
-    canvas.width = W
-    canvas.height = H
+    canvas.width = outputWidth
+    canvas.height = outputHeight
     const ctx = canvas.getContext('2d')!
     // PNG 透明 → 白底
     ctx.fillStyle = '#ffffff'
-    ctx.fillRect(0, 0, W, H)
+    ctx.fillRect(0, 0, outputWidth, outputHeight)
     const [a, b, c, d, e, f] = transform.matrix
     ctx.save()
     ctx.setTransform(a * scale, b * scale, c * scale, d * scale, e * scale, f * scale)
@@ -540,28 +553,35 @@ export function renderStampedPhoto(input: RenderStampInput): RenderedStamp {
     ctx.restore()
     // Retro 日期点阵
     if (result.hasDate) {
+      ctx.save()
+      ctx.scale(scale, scale)
       drawRetroDate(ctx, result.dateText, W, H, input.color)
+      ctx.restore()
     }
     return {
       canvas,
       scale,
-      outputWidth: W,
-      outputHeight: H,
+      outputWidth,
+      outputHeight,
       contentEmpty: !result.hasDate,
     }
   }
 
   // 外框模板
   const layout = layoutOuterFrame(spec, W, H, input.groups, measure)
-  if (layout.canvasW > MAX_CANVAS_DIMENSION || layout.canvasH > MAX_CANVAS_DIMENSION) {
+  const scale = input.scale ?? (input.maxWidth ? computePreviewScale(layout.canvasW, input.maxWidth) : 1)
+  const outputWidth = Math.max(1, Math.round(layout.canvasW * scale))
+  const outputHeight = Math.max(1, Math.round(layout.canvasH * scale))
+  if (outputWidth > MAX_CANVAS_DIMENSION || outputHeight > MAX_CANVAS_DIMENSION) {
     throw new Error('Canvas size beyond browser safe limit.')
   }
 
   const canvas = document.createElement('canvas')
-  canvas.width = layout.canvasW
-  canvas.height = layout.canvasH
+  canvas.width = outputWidth
+  canvas.height = outputHeight
   const ctx = canvas.getContext('2d')!
 
+  ctx.scale(scale, scale)
   // 整画布先填模板颜色（Cinema 黑色；其他白/米），这样外框区和底栏都是这个颜色
   ctx.fillStyle = input.color
   ctx.fillRect(0, 0, layout.canvasW, layout.canvasH)
@@ -572,7 +592,7 @@ export function renderStampedPhoto(input: RenderStampInput): RenderedStamp {
 
   const [a, b, c, d, e, f] = transform.matrix
   ctx.save()
-  ctx.setTransform(a * scale, b * scale, c * scale, d * scale, e * scale, f * scale)
+  ctx.setTransform(a * scale, b * scale, c * scale, d * scale, (e + layout.photoRect.x) * scale, (f + layout.photoRect.y) * scale)
   ctx.imageSmoothingEnabled = true
   ctx.imageSmoothingQuality = 'high'
   ctx.drawImage(bitmap, 0, 0, srcWidth, srcHeight)
@@ -581,13 +601,12 @@ export function renderStampedPhoto(input: RenderStampInput): RenderedStamp {
   // 细分隔线 / 装饰元素（Signature、Diary 有竖线，Cinema 有上下边框已由扩展体现）
   if (!layout.contentEmpty) {
     ctx.fillStyle = textColors.secondary
-    // Signature 底栏顶部分隔细线
-    if (spec.id === 'signature' && layout.barTop > 0) {
-      ctx.fillRect(layout.photoRect.x, layout.barTop, layout.photoRect.w, 1)
-    }
-    // Diary 左边缘竖线
+    for (const rect of layout.decorations) ctx.fillRect(rect.x, rect.y, rect.w, rect.h)
     if (spec.id === 'diary') {
-      ctx.fillRect(layout.photoRect.x, layout.barTop + 4, 2, Math.max(layout.barHeight - 8, 8))
+      const S = Math.min(W, H)
+      const p = Math.round(S * (spec.textPaddingXS ?? 0.03))
+      const padY = Math.round(S * (spec.paddingYS ?? 0.02))
+      ctx.fillRect(Math.round(p / 2), layout.barTop + padY, Math.max(1, Math.round(S * 0.0015)), Math.max(1, layout.barHeight - 2 * padY))
     }
   }
 
@@ -596,7 +615,7 @@ export function renderStampedPhoto(input: RenderStampInput): RenderedStamp {
     ctx.textBaseline = 'alphabetic'
     ctx.textAlign = 'left'
     for (const line of layout.textLines) {
-      ctx.font = `${line.font}`
+      ctx.font = canvasFont(line.font, line.fontSize)
       ctx.fillStyle = line.role === 'primary' ? textColors.primary : textColors.secondary
       ctx.fillText(line.text, line.x, line.baseline)
     }
@@ -605,15 +624,15 @@ export function renderStampedPhoto(input: RenderStampInput): RenderedStamp {
   return {
     canvas,
     scale,
-    outputWidth: layout.canvasW,
-    outputHeight: layout.canvasH,
+    outputWidth,
+    outputHeight,
     contentEmpty: layout.contentEmpty,
   }
 }
 
-function createMeasure(ctx: CanvasRenderingContext2D) {
-  return (text: string, font: string, _fontSize: number) => {
-    ctx.font = `${font}`
+export function createMeasure(ctx: CanvasRenderingContext2D) {
+  return (text: string, font: string, fontSize: number) => {
+    ctx.font = canvasFont(font, fontSize)
     return ctx.measureText(text).width
   }
 }

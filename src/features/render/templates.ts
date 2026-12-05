@@ -68,6 +68,8 @@ export interface TemplateSpec {
   fontFamilies: Partial<Record<FontRole, string>> & { primary: string; secondary: string }
   /** 底栏内边距（短边 S 百分比） */
   paddingYS?: number
+  /** 文字区域独立水平安全边距（短边 S）；不改变照片外框。 */
+  textPaddingXS?: number
   /** 是否启用左右双栏（Signature 特色） */
   splitColumns?: boolean
   /** 主辅文字默认自动反转（WCAG 对比度） */
@@ -78,8 +80,7 @@ const CJK_FALLBACK = '"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans
 const SERIF_CJK_FALLBACK = '"Songti SC", "Noto Serif CJK SC", serif'
 
 const SANS = `Lato, system-ui, -apple-system, "Segoe UI", Roboto, Arial, ${CJK_FALLBACK}`
-const SERIF = `"Noto Serif Georgia", Georgia, "Iowan Old Style", "Times New Roman", ${SERIF_CJK_FALLBACK}`
-const SANS_ITALIC = `"Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, ${CJK_FALLBACK}`
+const SERIF = `"Noto Serif", Georgia, "Iowan Old Style", "Times New Roman", ${SERIF_CJK_FALLBACK}`
 const HANDWRITTEN = `"Comic Neue", "Comic Sans MS", cursive, ${CJK_FALLBACK}`
 
 export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
@@ -94,6 +95,7 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     fontSizesS: { primary: 0.049, secondary: 0.035 },
     fontFamilies: { primary: SANS, secondary: SANS },
     paddingYS: 0.02,
+    textPaddingXS: 0.03,
     splitColumns: true,
     autoContrastText: true,
   },
@@ -132,7 +134,7 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     topPaddingS: 0,
     barMinHeightS: 0.16,
     fontSizesS: { primary: 0.06, secondary: 0.035 },
-    fontFamilies: { primary: SANS_ITALIC, secondary: SANS },
+    fontFamilies: { primary: SERIF, secondary: SANS, 'diary-italic': SERIF },
     paddingYS: 0.022,
     autoContrastText: true,
   },
@@ -164,7 +166,7 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
       'milestone-unit': 0.045,
       'milestone-secondary': 0.045,
     },
-    fontFamilies: { primary: SANS, secondary: SANS },
+    fontFamilies: { primary: SERIF, secondary: SANS, 'milestone-number': SERIF, 'milestone-unit': SANS, 'milestone-secondary': SANS },
     paddingYS: 0.022,
     autoContrastText: true,
   },

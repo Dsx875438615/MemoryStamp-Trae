@@ -101,3 +101,35 @@ describe('CR-005 semantic template fields (D1-D3)', () => {
     })
   })
 })
+
+describe('A2.1 layout safety', () => {
+  const date: StampTextGroup = { text: 'June 15, 2024', role: 'primary', field: 'date' }
+  const location: StampTextGroup = { text: 'Kyoto, Japan', role: 'secondary', field: 'location' }
+  it('keeps Signature photo flush, with independent text margins and a divider', () => {
+    const l = layoutOuterFrame(TEMPLATES.signature, 1200, 1600, [date, location], measure)
+    expect(l.photoRect).toEqual({ x: 0, y: 0, w: 1200, h: 1600 })
+    expect(l.textLines[0].x).toBe(36)
+    expect(l.textLines[1].x + l.textLines[1].width).toBeCloseTo(1164)
+    expect(l.decorations).toHaveLength(1)
+    expect(l.textLines[0].x + l.textLines[0].width).toBeLessThan(l.decorations[0].x)
+    expect(l.textLines[1].x).toBeGreaterThan(l.decorations[0].x + l.decorations[0].w)
+  })
+  it('simplifies a single Signature column and keeps missing fields out of the bar', () => {
+    const l = layoutOuterFrame(TEMPLATES.signature, 1200, 1600, [date], measure)
+    expect(l.decorations).toHaveLength(0)
+    expect(l.textLines).toHaveLength(1)
+    expect(l.textLines[0].x).toBe(36)
+    for (const id of ['gallery', 'instant', 'postcard'] as const) {
+      const empty = layoutOuterFrame(TEMPLATES[id], 1200, 1600, [], measure)
+      expect(empty.photoRect).toEqual({ x: 0, y: 0, w: 1200, h: 1600 })
+      expect([empty.canvasW, empty.canvasH]).toEqual([1200, 1600])
+    }
+  })
+  it('gives Instant a handwritten note priority without discarding the date', () => {
+    const note: StampTextGroup = { text: 'Little moments', role: 'secondary', field: 'note' }
+    const l = layoutOuterFrame(TEMPLATES.instant, 1200, 1600, [date, note], measure)
+    expect(l.textLines.map(line => line.text)).toEqual([note.text, date.text])
+    expect(l.textLines[0].fontSize).toBeGreaterThan(l.textLines[1].fontSize)
+    expect(l.textLines[0].font).toContain('italic')
+  })
+})

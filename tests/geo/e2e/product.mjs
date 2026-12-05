@@ -97,8 +97,12 @@ async function previewRegionSignature(page) {
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('Canvas 2D unavailable')
     ctx.drawImage(img, 0, 0)
-    const y = Math.floor(canvas.height * 0.91)
-    const data = ctx.getImageData(Math.floor(canvas.width * 0.55), y, Math.floor(canvas.width * 0.4), Math.floor(canvas.height * 0.07)).data
+    // G032 fixture is upright 1200×1600, Signature has no side frame.
+    // Inspect the right column of the bottom bar, not a fraction of total height.
+    const y = Math.round(canvas.width * 1600 / 1200) + 4
+    const x = Math.ceil(canvas.width * 0.53)
+    if (y >= canvas.height) throw new Error('G032 Signature bottom bar missing')
+    const data = ctx.getImageData(x, y, canvas.width - x, canvas.height - y).data
     let ink = 0
     for (let i = 0; i < data.length; i += 4) if (data[i] < 180 || data[i + 1] < 180 || data[i + 2] < 180) ink++
     return ink
@@ -125,10 +129,11 @@ async function downloadSinglePhoto(page) {
 
 function signatureLocationInk(buffer) {
   const { data, width, height } = jpeg.decode(buffer, { useTArray: true })
-  const x0 = Math.floor(width * 0.55)
-  const x1 = Math.floor(width * 0.95)
-  const y0 = Math.floor(height * 0.91)
-  const y1 = Math.floor(height * 0.98)
+  const x0 = Math.ceil(width * 0.53)
+  const x1 = width
+  const y0 = Math.round(width * 1600 / 1200) + 4
+  const y1 = height
+  if (y0 >= y1) throw new Error('G032 Signature bottom bar missing')
   let ink = 0
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
     const i = (y * width + x) * 4
