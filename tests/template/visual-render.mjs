@@ -1,4 +1,4 @@
-/** A2.1 real Canvas regression, independent of the UI build. Uses existing TypeScript and Playwright.
+/** A2.1 / VIS-05 real Canvas regression, independent of the UI build. Uses existing TypeScript and Playwright.
  *  Run: node tests/template/visual-render.mjs [--baseline=path/to/old/repo] [--out=path/to/new/evidence]
  *  Optional E2E_BROWSER_CHANNEL=chrome (same as the other E2E scripts).
  */
@@ -14,10 +14,17 @@ const args = Object.fromEntries(process.argv.slice(2).map(a => {
 }))
 const out = path.resolve(args.out ?? `docs/test-results/a21-visual-${new Date().toISOString().replace(/[:.]/g, '-')}`)
 if (fs.existsSync(out)) throw new Error(`Evidence directory already exists: ${out}`)
-const modules = ['layout', 'orientation', 'templates', 'renderStamp']
+const modulePaths = {
+  layout: 'src/features/render/layout.ts',
+  orientation: 'src/features/render/orientation.ts',
+  templates: 'src/features/render/templates.ts',
+  exifDate: 'src/utils/exifDate.ts',
+  renderStamp: 'src/features/render/renderStamp.ts',
+}
+const modules = Object.keys(modulePaths)
 function readModules(root) {
   return Object.fromEntries(modules.map(name => {
-    const source = fs.readFileSync(path.join(root, 'src/features/render', `${name}.ts`), 'utf8')
+    const source = fs.readFileSync(path.join(root, modulePaths[name]), 'utf8')
     return [name, ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText]
   }))
 }
@@ -32,8 +39,10 @@ try {
   const result = await page.evaluate(async ({ mods, check }) => {
     const make = source => {
       const urls = {}
-      for (const name of ['layout', 'orientation', 'templates', 'renderStamp']) {
-        const code = source[name].replace(/from ['"]\.\/(\w+)(?:\.js)?['"]/g, (_, m) => `from '${urls[m]}'`)
+      for (const name of ['layout', 'orientation', 'templates', 'exifDate', 'renderStamp']) {
+        const code = source[name]
+          .replace(/from ['"]\.\/(\w+)(?:\.js)?['"]/g, (_, m) => `from '${urls[m]}'`)
+          .replace(/from ['"]@\/utils\/exifDate['"]/g, `from '${urls.exifDate}'`)
         urls[name] = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))
       }
       return urls

@@ -9,6 +9,7 @@
 
 import { getOrientationTransform } from './orientation'
 import { wrapText, shrinkFontIfNeeded, type PlacedTextLine, type StampTextGroup } from './layout'
+import { isValidDateInput } from '@/utils/exifDate'
 import {
   TEMPLATES,
   pickTextColors,
@@ -473,18 +474,20 @@ export function layoutRetro(
   dateText: string
   contentEmpty: boolean
 } {
-  // filterGroupsForTemplate 保证这里只有 field='date' 的 group；
-  // 但 text 可能是 `日期 · 时间` 合并行（Signature 等模板的既有排版），
-  // Retro 必须只画纯日期，剥掉 ` · 时间` 后缀（CR-005 D3）。
+  // filterGroupsForTemplate 保证这里只有 field='date' 的 group。
+  // 使用结构化的本地日历日期，不解析带有语言/格式设置的显示字符串，也不做时区转换。
   const dateGroup = groups.find((g) => g.field === 'date')
-  const raw = dateGroup?.text ?? ''
-  const pureDate = raw.split(' · ')[0]
-  const hasDate = Boolean(pureDate)
+  const calendarDate = dateGroup?.calendarDate
+  const dateMatch = calendarDate?.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+  const dateText = dateMatch && isValidDateInput(calendarDate)
+    ? `${dateMatch[1]}.${dateMatch[2]}.${dateMatch[3]}`
+    : ''
+  const hasDate = Boolean(dateText)
   return {
     canvasW: W,
     canvasH: H,
     hasDate,
-    dateText: pureDate,
+    dateText,
     contentEmpty: !hasDate,
   }
 }

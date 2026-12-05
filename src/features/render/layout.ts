@@ -11,6 +11,8 @@ export interface StampTextGroup {
   role: TextRole
   /** 语义字段：让模板能按字段取内容，不再靠 role 猜含义（CR-005 修复 D4）。 */
   field?: StampFieldId
+  /** 原始本地日历日期 YYYY-MM-DD；仅供需要不受输出语言影响的模板使用。 */
+  calendarDate?: string
 }
 
 export interface PlacedTextLine {

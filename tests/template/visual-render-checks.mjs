@@ -27,7 +27,7 @@ export async function runVisualChecks(after, before = null, collectSamples = fal
   }
   const groups = (id, lang, long=false) => {
     const zh = lang==='zh-CN'
-    const date = {field:'date',role:'primary',text:zh?'2026年6月18日':'June 18, 2026'}
+    const date = {field:'date',role:'primary',text:zh?'2026年6月18日':'June 18, 2026',calendarDate:'2026-06-18'}
     const location={field:'location',role:'secondary',text:long?(zh?'京都市·非常长的中英文混合地点名称 Kyoto International Botanical Garden':'Kyoto International Botanical Garden, Northern Mountain District, Japan'):(zh?'京都，日本':'Kyoto, Japan')}
     const note={field:'note',role:'secondary',text:long?(zh?'这是用于检查中英文混合文字和长句换行的测试纪念文字 MemoryStamp':'A long memory of a quiet summer with friends and family'):zh?'珍贵的小小瞬间':'Little moments'}
     const age={field:'age',role:'primary',text:long?(zh?'2岁4个月12天':'2 Years, 4 Months, 12 Days'):(zh?'6个月':'6 Months')}
@@ -60,6 +60,28 @@ export async function runVisualChecks(after, before = null, collectSamples = fal
     check(`empty ${id}`,empty.contentEmpty&&empty.outputWidth===800&&empty.outputHeight===600+(id==='cinema'?Math.round(600*spec.topPaddingS):0))
   }
   bitmap.close()
+  const dateCases=['2026-01-01','2026-02-09','2026-03-10','2026-04-11','2026-05-12','2026-06-18','2026-07-13','2026-08-14','2026-09-15','2026-10-16','2026-11-17','2026-12-31','2024-02-29','2025-12-31','2026-01-01']
+  const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December']
+  const whiteCanvas=document.createElement('canvas');whiteCanvas.width=1200;whiteCanvas.height=1600
+  const whiteCtx=whiteCanvas.getContext('2d');whiteCtx.fillStyle='#FFFFFF';whiteCtx.fillRect(0,0,1200,1600)
+  const dateBitmap=await createImageBitmap(whiteCanvas)
+  for(const date of dateCases)for(const lang of ['en','zh-CN'])for(const orientation of ['portrait','landscape']){
+    const [year,month,day]=date.split('-'),monthNo=Number(month),dayNo=Number(day)
+    const display=lang==='en'?`${monthNames[monthNo-1]} ${dayNo}, ${year}`:`${year}年${monthNo}月${dayNo}日`
+    const group={field:'date',role:'primary',text:display,calendarDate:date}
+    const outOrientation=orientation==='portrait'?1:6
+    const laid=R.layoutRetro(1200,1600,[group])
+    const rendered=R.renderStampedPhoto({bitmap:dateBitmap,orientation:outOrientation,template:'retro',color:TEMPLATES.retro.defaultColor,groups:[group]})
+    const preview=R.renderStampedPhoto({bitmap:dateBitmap,orientation:outOrientation,template:'retro',color:TEMPLATES.retro.defaultColor,groups:[group],maxWidth:360})
+    const expected=date.replaceAll('-','.'),fullCtx=rendered.canvas.getContext('2d'),previewCtx=preview.canvas.getContext('2d')
+    const ink=(ctx,w,h)=>{const pixels=ctx.getImageData(Math.floor(w*.55),Math.floor(h*.55),w-Math.floor(w*.55),h-Math.floor(h*.55)).data;let count=0;for(let i=0;i<pixels.length;i+=4)if(pixels[i]!==255||pixels[i+1]!==255||pixels[i+2]!==255)count++;return count}
+    const fullInk=ink(fullCtx,rendered.outputWidth,rendered.outputHeight),previewInk=ink(previewCtx,preview.outputWidth,preview.outputHeight)
+    const expectedDims=orientation==='portrait'?[1200,1600]:[1600,1200]
+    const scale=Math.min(1,360/rendered.outputWidth)
+    check(`retro date ${date} ${lang} ${orientation}`,laid.dateText===expected&&rendered.outputWidth===expectedDims[0]&&rendered.outputHeight===expectedDims[1]&&!rendered.contentEmpty&&preview.outputWidth===Math.round(rendered.outputWidth*scale)&&preview.outputHeight===Math.round(rendered.outputHeight*scale)&&fullInk>0&&previewInk>0,JSON.stringify({dateText:laid.dateText,full:[rendered.outputWidth,rendered.outputHeight,fullInk],preview:[preview.outputWidth,preview.outputHeight,previewInk]}))
+    if(collectSamples&&date==='2026-06-18')samples[`retro-date-${lang}-${orientation}.jpg`]=rendered.canvas.toDataURL('image/jpeg',.92).split(',')[1]
+  }
+  dateBitmap.close()
   const src=await makeBitmap(1200,1600)
   for(const id of TEMPLATE_IDS)for(const lang of ['en','zh-CN'])for(const orientation of ['landscape','portrait'])for(const mode of ['normal','long','missing']){
     const spec=TEMPLATES[id], portrait=orientation==='portrait', w=portrait?800:1200,h=portrait?1200:800

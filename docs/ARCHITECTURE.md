@@ -15,11 +15,11 @@
 - `tests/ux/e2e.mjs` 为 UX-001–032 自动化验收，`tests/ux/screenshots.mjs` 产出改造前/后截图；E2E 统一使用 `E2E_BROWSER_CHANNEL=chrome`（本机未安装 Playwright 自带 Chromium）。
 - 无后端、数据库、在线地图调用；CR-002 双语 UI 已实现，I18N-011 输出语言开关已于 2026-12-01 补齐（提交 `597d408`）。候选路线见对应 CR。
 - CR-005 模板层：`features/render/templates.ts` 为唯一注册中心（`TEMPLATE_IDS`、`TemplateSpec`、`kind: 'outer-frame' | 'retro-overlay'`、按短边 S 百分比参数、色板、`normalizeTemplateId` 旧 ID 迁移、`pickTextColors` / `retroStrokeColor` 对比度与描边）。`renderStamp.ts` 单入口 `renderStampedPhoto()`，外框按模板分支计算 `photoRect` 与字幕行，Retro 独立走 `layoutRetro()` + `drawRetroDate()`（5×7 点阵）。`preferences.ts` 以 `templateColors` 白名单持久化分模板颜色，非法键 / 非法 HEX 丢弃。
-- CR-005 字段架构：`StampTextGroup` 以 `field` 表达 date / time / age / location / nickname / note / coordinates，以 `role` 表达 primary / secondary 排版层级。D1–D4 已有针对性单测记录；D5 字体资源/许可、D6 真实模板缩略图仍未完成。
+- CR-005 字段架构：`StampTextGroup` 以 `field` 表达 date / time / age / location / nickname / note / coordinates，以 `role` 表达 primary / secondary 排版层级；date group 另带规范化的本地日历日 `calendarDate`，Retro 用它生成语言无关的 `YYYY.MM.DD` 点阵日期。D1–D4 已有针对性单测记录；D5 字体资源/许可、D6 真实模板缩略图仍未完成。
 - A1 修复预览地点状态：`App.tsx` 的 `buildStampNotices` 通知构造路径使用实际 `settings.showLocation`，不是水印渲染链路根因修复。A1 G032 地理 E2E 30/30，预览及实际 JPEG 地点开关对照已由人工复核；证据 `docs/test-results/g032/`。
 - 模板 E2E 支持 `E2E_BROWSER_CHANNEL`，默认 Playwright Chromium；Windows 本轮使用 Chrome。2026-12-05 npm 审计原始 JSON：`test-results/npm-audit-20261205.json`（完整依赖）及 `test-results/npm-audit-production-20261205.json`（生产依赖）。约 2.04 MB 构建块归属、cities1000 预算与 Node 20 CI 实测列入后续质量专项，尚未核实完成。
 - SEC-02 工具链：Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12 精确锁定；`@vitest/mocker` 4.1.12、esbuild 0.25.12、PostCSS 所有实例 8.5.34。Node CI 与 `.nvmrc` 改为 24。Vitest v4 迁移检查未发现需改测试池/隔离配置；mock/spy 与 Canvas/地理测试在当前全量及双时区套件通过。
 - SEC-02 已本地提交 `29d3cc2`；当前 E2E 回归使用 Windows 系统 Chrome 158.0.8127.88、Node 24.14.1。CI 未在线运行。
 - A2.1 当前未提交：`renderStamp.ts` 用合法 CSS font shorthand 在 measure / fillText 中设置相同字号；`layout.ts` 合并照片方向变换与 `photoRect` 平移，并使用独立文字内边距及文本块对齐/装饰布局；`templates.ts` 明确斜体与衬线角色。当前测试记录：单测 214/214、Canvas 专项 267/267、产品 E2E 92/92、地理 E2E 30/30、模板 E2E 26/26。正式渲染图集 `test-results/a21-formal-20261205-final/` 由合成画面产生，尚待人工视觉确认。
-- VIS-05 已核实：`layoutRetro()` 提供的 `June 18, 2026` 在 `drawRetroDate()` 点阵过滤后显示成 `18 2026`，缺少 June；留待后续修复。D5 字体自托管与 D6 真实缩略图仍未实施。
+- VIS-05 已修复并有当前未提交回归：`layoutRetro()` 不再解析本地化文本，验证 `calendarDate` 后输出 `YYYY.MM.DD`，避免英文月份被点阵字形过滤。D5 字体自托管与 D6 真实缩略图仍未实施。
 - 依赖及许可见 [DEPENDENCIES](DEPENDENCIES.md)；libheif LGPL 合规上线前需复核，不能仅凭独立懒加载断言完全合规。

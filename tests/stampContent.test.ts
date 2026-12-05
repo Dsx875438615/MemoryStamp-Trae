@@ -40,6 +40,7 @@ describe('resolveStampContent', () => {
       expect.objectContaining({ text: 'First trip', role: 'secondary' }),
     ])
     expect(fields).toEqual(['date', 'age', 'location', 'nickname', 'note'])
+    expect(result.groups[0].calendarDate).toBe('2024-06-15')
     expect(result.dateMissing).toBe(false)
     expect(result.age?.years).toBe(2)
   })
@@ -80,6 +81,17 @@ describe('resolveStampContent', () => {
       { ...settings, showDate: false, showTime: true },
     )
     expect(timeOnly.groups).toEqual([expect.objectContaining({ text: '8:05 AM', role: 'primary', field: 'time' })])
+    expect(filterGroupsForTemplate(timeOnly.groups, 'retro')).toEqual([])
+  })
+
+  it('keeps the canonical capture date stable across output languages for Retro', () => {
+    const source = { effectiveDate: '2024-06-15', dateOrigin: 'exif' as const }
+    const english = resolveStampContent(source, { ...settings, outputLang: 'en' })
+    const chinese = resolveStampContent(source, { ...settings, outputLang: 'zh-CN' })
+    expect(english.groups[0].text).toBe('June 15, 2024')
+    expect(chinese.groups[0].text).toBe('2024年6月15日')
+    expect(english.groups[0].calendarDate).toBe('2024-06-15')
+    expect(chinese.groups[0].calendarDate).toBe('2024-06-15')
   })
 
   it('never renders an age before the birthday', () => {

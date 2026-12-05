@@ -28,6 +28,18 @@ function check(name, condition, detail = '') {
   results.push(`${condition ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`)
   console.log(results.at(-1))
 }
+function retroDateRegion(buffer) {
+  const { data, width, height } = jpeg.decode(buffer, { useTArray: true })
+  const x0 = Math.floor(width * 0.5), y0 = Math.floor(height * 0.9)
+  let orange = 0
+  const roi = []
+  for (let y = y0; y < height; y++) for (let x = x0; x < width; x++) {
+    const i = (y * width + x) * 4, r = data[i], g = data[i + 1], b = data[i + 2]
+    if (r > 220 && g > 100 && g < 220 && b < 150) orange++
+    roi.push(r, g, b)
+  }
+  return { width, height, orange, roi }
+}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 async function ensureServer() {
@@ -167,6 +179,17 @@ try {
   const sizes = {}
   for (const id of TEMPLATES) {
     await pickTemplate(page, id)
+    const retroPreviewDataUrl = id === 'retro'
+      ? await page.locator('[data-testid="preview-image"]').evaluate(async (img) => {
+          const blob = await fetch(img.src).then((response) => response.blob())
+          return await new Promise((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(reader.result)
+            reader.onerror = reject
+            reader.readAsDataURL(blob)
+          })
+        })
+      : null
     await page.screenshot({ path: path.join(OUT_DIR, `${id}-editor.png`) })
     await page.click('[data-testid="create-button"]')
     const link = page.locator('[data-testid="photo-link-1"]')
@@ -177,6 +200,17 @@ try {
     const decoded = jpeg.decode(fs.readFileSync(file), { useTArray: true })
     sizes[id] = `${decoded.width}×${decoded.height}`
     console.log(`EXPORT ${id} → ${sizes[id]} bytes=${fs.statSync(file).size}`)
+    if (id === 'retro' && retroPreviewDataUrl) {
+      const preview = retroDateRegion(Buffer.from(retroPreviewDataUrl.split(',')[1], 'base64'))
+      const exported = retroDateRegion(fs.readFileSync(file))
+      const meanPixelDifference = preview.roi.length === exported.roi.length
+        ? preview.roi.reduce((sum, value, index) => sum + Math.abs(value - exported.roi[index]), 0) / preview.roi.length
+        : Infinity
+      check('VIS-05 Retro 预览与最终 JPEG 均绘制完整点阵日期',
+        preview.orange > 0 && exported.orange > 0 && preview.width === exported.width && preview.height === exported.height &&
+        meanPixelDifference < 12,
+        JSON.stringify({ preview: { ...preview, roi: undefined }, exported: { ...exported, roi: undefined }, meanPixelDifference }))
+    }
     const cont = page.locator('[data-testid="export-continue"]')
     if (await cont.count()) {
       await cont.click()

@@ -7,8 +7,18 @@
 - VIS-01–04 当前正式项目实际渲染验证：字体合法 CSS size 和测量/绘制一致、方向矩阵和 photoRect 位移、独立文字留白、Signature 双栏对齐及装饰区域均通过 267/267 浏览器真实 Canvas 检查。系统 Chrome 158.0.8127.88、Node v24.14.1、Windows。
 - 回归：类型检查通过；单测 32 文件 214/214；生产构建成功（2,043.93 kB chunk 提示仍存在）；产品 E2E 92/92；地理 E2E 30/30；模板 E2E 26/26。CI 未在线运行，未推送、未部署。
 - 正式样本（当前生产渲染模块、合成测试照片）目录：`docs/test-results/a21-formal-20261205-final/`，含 64 张八模板 × 英中 × 横竖 × 常规/长文本 JPEG、`comparison-en-zh-templates.jpg` 和 `index.html`。仅作视觉样本，人工审核待完成；产品导出隐私由产品/地理 E2E 覆盖。
-- VIS-05：正式 Retro 英文样本复现 `June 18, 2026` 点阵月份丢失，只显示 `18 2026`（`retro-en-landscape-normal-after.jpg`）。已登记待后续修复，本批次未改此行为。
-- CR-005 保持 IMPLEMENTED；D5 字体系统、D6 模板缩略图未实施。下一步先独立审查 A2.1 与人工查看样本，确认后再批准提交；随后处理 VIS-05，再推进 D5、D6。性能大 chunk / cities1000 budget 仍属后续质量专项。
+- VIS-05 已于后续批次修复，见下方“VIS-05 Retro 日期完整性修复”；本段保留 A2.1 初始记录。
+- A2.1 已分组本地提交 `c1c018d` 与 `4f4533d`。核心渲染与自动化阶段性验收完成，但 CR-005 最终视觉验收仍待人工确认；D5 字体系统、D6 模板缩略图未实施。性能大 chunk / cities1000 budget 仍属后续质量专项。
+
+## 2026-12-05 VIS-05 Retro 日期完整性修复（未提交）
+
+- 根因：`resolveStampContent()` 只把按用户输出语言/日期格式格式化后的 `text` 传入 date group；`layoutRetro()` 使用该文本，而 `drawRetroDate()` 只绘制已有数字和点阵字符。英文 `June 18, 2026` 的字母被过滤，留下 `18 2026`。
+- 修复：date group 新增 `calendarDate`，直接携带 `StampSource.effectiveDate` 本地日历日；Retro 校验后按 `YYYY.MM.DD` 输出年、月、日。CR-005/PRD 没规定具体 Retro 日期字符串，V0.3 文件未随仓库或候选 ZIP 提供，因此按授权采用候选格式。没有解析本地化字符串或进行日期时区转换。
+- Retro 仍只接收 date 字段；没有可信日期、日期无效或日期显示关闭（包括仅开启时间）时不绘制日期。默认颜色、5×7 点阵、右下位置、原图尺寸保持。
+- 验收：typecheck PASS；单测 32 文件 / 218 PASS；上海与洛杉矶时区各 218/218；真实 Canvas 327/327；生产 build PASS（2,043.93 kB chunk 警告）；模板产品 E2E 27/27。预览/导出实际 JPEG 的日期区域平均 RGB 差异 1.63，均为 1200×1600。
+- 中英文横竖版样本及完整 JSON：`docs/test-results/vis-05-retro-20261205/`。本轮 VIS-05 源码、测试与证据保持未提交，待审查。
+- 后续视觉精修已登记但未实施：Diary 左侧装饰线与文字安全边距；Gallery 辅助文字可读性；Instant 中英文手写字体质感；Retro 点阵文字对比度；正式字体加载后的其他模板微调。D5/D6 仍未开始。
+- A4 另登记 Retro 当前点阵字号、边距及复杂照片背景下的辨识度人工复核；本轮不改变点阵设计。
 
 ## 2026-12-05 SEC-02 工具链安全升级（已本地提交，未推送）
 

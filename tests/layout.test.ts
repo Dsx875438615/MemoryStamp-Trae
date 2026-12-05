@@ -55,7 +55,7 @@ describe('shrinkFontIfNeeded', () => {
 })
 
 describe('CR-005 semantic template fields (D1-D3)', () => {
-  const date: StampTextGroup = { text: 'June 15, 2024 · 2:30 PM', role: 'primary', field: 'date' }
+  const date: StampTextGroup = { text: 'June 15, 2024 · 2:30 PM', role: 'primary', field: 'date', calendarDate: '2024-06-15' }
   const age: StampTextGroup = { text: '2 Years', role: 'primary', field: 'age' }
   const location: StampTextGroup = { text: 'Kyoto, Japan', role: 'secondary', field: 'location' }
 
@@ -89,7 +89,7 @@ describe('CR-005 semantic template fields (D1-D3)', () => {
       canvasW: 1200,
       canvasH: 1600,
       hasDate: true,
-      dateText: 'June 15, 2024',
+      dateText: '2024.06.15',
       contentEmpty: false,
     })
     expect(layoutRetro(1200, 1600, [{ text: '2:30 PM', role: 'primary', field: 'time' }])).toEqual({
@@ -99,6 +99,34 @@ describe('CR-005 semantic template fields (D1-D3)', () => {
       dateText: '',
       contentEmpty: true,
     })
+  })
+
+  it('Retro uses the canonical calendar date and not the localized display text', () => {
+    const english = { ...date, text: 'June 15, 2024 · 2:30 PM' }
+    const chinese = { ...date, text: '2024年6月15日 · 下午2:30' }
+    expect(layoutRetro(1200, 1600, [english]).dateText).toBe('2024.06.15')
+    expect(layoutRetro(1200, 1600, [chinese]).dateText).toBe('2024.06.15')
+  })
+
+  it('Retro keeps all calendar date components for every month, leap day and year boundary', () => {
+    const dates = [
+      '2026-01-01', '2026-02-09', '2026-03-10', '2026-04-11',
+      '2026-05-12', '2026-06-18', '2026-07-13', '2026-08-14',
+      '2026-09-15', '2026-10-16', '2026-11-17', '2026-12-31',
+      '2024-02-29', '2025-12-31', '2026-01-01',
+    ]
+    for (const calendarDate of dates) {
+      const actual = layoutRetro(1200, 1600, [{ text: 'localized text', role: 'primary', field: 'date', calendarDate }])
+      expect(actual.dateText).toBe(calendarDate.replaceAll('-', '.'))
+      expect(actual.hasDate).toBe(true)
+    }
+  })
+
+  it('Retro does not fabricate a date when the date field is missing or invalid', () => {
+    for (const calendarDate of [undefined, '2025-02-29', '']) {
+      const actual = layoutRetro(1200, 1600, [{ text: 'June 18, 2026', role: 'primary', field: 'date', calendarDate }])
+      expect(actual).toMatchObject({ hasDate: false, dateText: '', contentEmpty: true })
+    }
   })
 })
 

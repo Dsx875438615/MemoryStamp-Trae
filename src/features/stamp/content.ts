@@ -122,7 +122,7 @@ export function resolveStampContent(source: StampSource, settings: StampSettings
       const time = formatDisplayTime(source.effectiveTime, settings.timeFormat, outputLang)
       if (time) primary = `${primary} · ${time}`
     }
-    groups.push({ text: primary, role: 'primary', field: 'date' })
+    groups.push({ text: primary, role: 'primary', field: 'date', calendarDate: source.effectiveDate })
   } else if (!settings.showDate && settings.showTime && source.effectiveTime) {
     const time = formatDisplayTime(source.effectiveTime, settings.timeFormat, outputLang)
     if (time) groups.push({ text: time, role: 'primary', field: 'time' })
