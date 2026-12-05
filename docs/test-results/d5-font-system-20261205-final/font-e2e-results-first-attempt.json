@@ -1,0 +1,1153 @@
+{
+  "generatedAt": "2026-12-05T10:07:09.944Z",
+  "browser": "158.0.8127.88",
+  "node": "v24.14.1",
+  "runtime": "Windows local Vite development server at 127.0.0.1; production renderer source modules; synthetic image only",
+  "outputs": [
+    {
+      "path": "before-instant-en.jpg",
+      "bytes": 67577,
+      "width": 1684,
+      "height": 1526
+    },
+    {
+      "path": "before-instant-zh-CN.jpg",
+      "bytes": 68945,
+      "width": 1684,
+      "height": 1526
+    },
+    {
+      "path": "before-diary-en.jpg",
+      "bytes": 51917,
+      "width": 1600,
+      "height": 1446
+    },
+    {
+      "path": "before-diary-zh-CN.jpg",
+      "bytes": 52670,
+      "width": 1600,
+      "height": 1446
+    },
+    {
+      "path": "before-gallery-en.jpg",
+      "bytes": 61794,
+      "width": 1780,
+      "height": 1545
+    },
+    {
+      "path": "before-gallery-zh-CN.jpg",
+      "bytes": 61451,
+      "width": 1780,
+      "height": 1545
+    },
+    {
+      "path": "signature-en.jpg",
+      "bytes": 46164,
+      "width": 1600,
+      "height": 1350
+    },
+    {
+      "path": "signature-zh-CN.jpg",
+      "bytes": 47072,
+      "width": 1600,
+      "height": 1350
+    },
+    {
+      "path": "gallery-en.jpg",
+      "bytes": 62541,
+      "width": 1780,
+      "height": 1545
+    },
+    {
+      "path": "gallery-zh-CN.jpg",
+      "bytes": 61931,
+      "width": 1780,
+      "height": 1545
+    },
+    {
+      "path": "highres-gallery-zh-CN.jpg",
+      "bytes": 240837,
+      "width": 3450,
+      "height": 4866
+    },
+    {
+      "path": "instant-en.jpg",
+      "bytes": 64450,
+      "width": 1684,
+      "height": 1526
+    },
+    {
+      "path": "instant-zh-CN.jpg",
+      "bytes": 66905,
+      "width": 1684,
+      "height": 1526
+    },
+    {
+      "path": "highres-instant-zh-CN.jpg",
+      "bytes": 253891,
+      "width": 3210,
+      "height": 4809
+    },
+    {
+      "path": "mixed-long-instant-en.jpg",
+      "bytes": 143816,
+      "width": 1284,
+      "height": 2370
+    },
+    {
+      "path": "mixed-long-instant-zh-CN.jpg",
+      "bytes": 166074,
+      "width": 1284,
+      "height": 2370
+    },
+    {
+      "path": "diary-en.jpg",
+      "bytes": 52399,
+      "width": 1600,
+      "height": 1446
+    },
+    {
+      "path": "diary-zh-CN.jpg",
+      "bytes": 53785,
+      "width": 1600,
+      "height": 1446
+    },
+    {
+      "path": "highres-diary-zh-CN.jpg",
+      "bytes": 189183,
+      "width": 3000,
+      "height": 4617
+    },
+    {
+      "path": "mixed-long-diary-en.jpg",
+      "bytes": 95171,
+      "width": 1200,
+      "height": 2083
+    },
+    {
+      "path": "mixed-long-diary-zh-CN.jpg",
+      "bytes": 100062,
+      "width": 1200,
+      "height": 2083
+    },
+    {
+      "path": "cinema-en.jpg",
+      "bytes": 51088,
+      "width": 1600,
+      "height": 1504
+    },
+    {
+      "path": "cinema-zh-CN.jpg",
+      "bytes": 52926,
+      "width": 1600,
+      "height": 1504
+    },
+    {
+      "path": "milestone-en.jpg",
+      "bytes": 48879,
+      "width": 1600,
+      "height": 1446
+    },
+    {
+      "path": "milestone-zh-CN.jpg",
+      "bytes": 48622,
+      "width": 1600,
+      "height": 1446
+    },
+    {
+      "path": "postcard-en.jpg",
+      "bytes": 63098,
+      "width": 1660,
+      "height": 1524
+    },
+    {
+      "path": "postcard-zh-CN.jpg",
+      "bytes": 61793,
+      "width": 1660,
+      "height": 1524
+    },
+    {
+      "path": "retro-en.jpg",
+      "bytes": 51090,
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "path": "retro-zh-CN.jpg",
+      "bytes": 51090,
+      "width": 1600,
+      "height": 1200
+    }
+  ],
+  "networkByTemplate": {
+    "signature": {
+      "requestCount": 4,
+      "uniqueCount": 4,
+      "transferBytes": 121800,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "status": 200,
+          "bytes": 23580
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "status": 200,
+          "bytes": 52228
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "status": 200,
+          "bytes": 45992
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "status": 200,
+          "bytes": 76324
+        }
+      ]
+    },
+    "gallery": {
+      "requestCount": 4,
+      "uniqueCount": 4,
+      "transferBytes": 266600,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif/assets/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf6D30.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif/assets/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf6D30.woff2",
+          "status": 200,
+          "bytes": 36756
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.118.woff2",
+          "status": 200,
+          "bytes": 58224
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.119.woff2",
+          "status": 200,
+          "bytes": 104964
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.117.woff2",
+          "status": 200,
+          "bytes": 66656
+        }
+      ]
+    },
+    "instant": {
+      "requestCount": 14,
+      "uniqueCount": 14,
+      "transferBytes": 697092,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/comic-neue/assets/4UaFrEJDsxBrF37olUeD96_Z5btx.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "status": 200,
+          "bytes": 23580
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/comic-neue/assets/4UaFrEJDsxBrF37olUeD96_Z5btx.woff2",
+          "status": 200,
+          "bytes": 19564
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "status": 200,
+          "bytes": 52228
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "status": 200,
+          "bytes": 45992
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "status": 200,
+          "bytes": 76324
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+          "status": 200,
+          "bytes": 61404
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+          "status": 200,
+          "bytes": 56264
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+          "status": 200,
+          "bytes": 60516
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+          "status": 200,
+          "bytes": 62444
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+          "status": 200,
+          "bytes": 60208
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+          "status": 200,
+          "bytes": 62400
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+          "status": 200,
+          "bytes": 58428
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+          "status": 200,
+          "bytes": 57740
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+          "status": 200,
+          "bytes": 52796
+        }
+      ]
+    },
+    "diary": {
+      "requestCount": 17,
+      "uniqueCount": 17,
+      "transferBytes": 966152,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif/assets/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf6D30.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.104.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.115.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "status": 200,
+          "bytes": 23580
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif/assets/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf6D30.woff2",
+          "status": 200,
+          "bytes": 36756
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "status": 200,
+          "bytes": 52228
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "status": 200,
+          "bytes": 45992
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "status": 200,
+          "bytes": 76324
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.118.woff2",
+          "status": 200,
+          "bytes": 58224
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.119.woff2",
+          "status": 200,
+          "bytes": 104964
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.104.woff2",
+          "status": 200,
+          "bytes": 81044
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.115.woff2",
+          "status": 200,
+          "bytes": 72508
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+          "status": 200,
+          "bytes": 60516
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+          "status": 200,
+          "bytes": 62444
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+          "status": 200,
+          "bytes": 60208
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+          "status": 200,
+          "bytes": 62400
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+          "status": 200,
+          "bytes": 58428
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+          "status": 200,
+          "bytes": 52796
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+          "status": 200,
+          "bytes": 57740
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+          "status": 200,
+          "bytes": 56264
+        }
+      ]
+    },
+    "cinema": {
+      "requestCount": 4,
+      "uniqueCount": 4,
+      "transferBytes": 121800,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "status": 200,
+          "bytes": 23580
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "status": 200,
+          "bytes": 52228
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "status": 200,
+          "bytes": 45992
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "status": 200,
+          "bytes": 76324
+        }
+      ]
+    },
+    "milestone": {
+      "requestCount": 5,
+      "uniqueCount": 5,
+      "transferBytes": 144840,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6u9w4BMUTPHh6UVSwiPGQ.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "status": 200,
+          "bytes": 23580
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6u9w4BMUTPHh6UVSwiPGQ.woff2",
+          "status": 200,
+          "bytes": 23040
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "status": 200,
+          "bytes": 52228
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "status": 200,
+          "bytes": 45992
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "status": 200,
+          "bytes": 76324
+        }
+      ]
+    },
+    "postcard": {
+      "requestCount": 5,
+      "uniqueCount": 5,
+      "transferBytes": 144840,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6u9w4BMUTPHh6UVSwiPGQ.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6u9w4BMUTPHh6UVSwiPGQ.woff2",
+          "status": 200,
+          "bytes": 23040
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "status": 200,
+          "bytes": 23580
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "status": 200,
+          "bytes": 52228
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "status": 200,
+          "bytes": 45992
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "status": 200,
+          "bytes": 76324
+        }
+      ]
+    },
+    "retro": {
+      "requestCount": 0,
+      "uniqueCount": 0,
+      "transferBytes": 0,
+      "requests": [],
+      "responses": []
+    }
+  },
+  "checks": [
+    {
+      "name": "signature/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "signature/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"weight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Lato\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "signature English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "signature/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "signature/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "signature/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"weight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Noto Sans SC\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "signature Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "signature/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "signature requests only same-origin font assets",
+      "pass": true,
+      "detail": "4 requests"
+    },
+    {
+      "name": "signature font assets load successfully without duplicate requests",
+      "pass": true,
+      "detail": "4 unique files / 121800 bytes"
+    },
+    {
+      "name": "gallery/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Noto Serif\"]"
+    },
+    {
+      "name": "gallery/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Noto Serif\",\"weight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Serif\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Noto Serif\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Serif\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "gallery English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Noto Serif\"]"
+    },
+    {
+      "name": "gallery/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gallery/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Noto Serif SC\",\"Noto Serif SC\"]"
+    },
+    {
+      "name": "gallery/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Noto Serif\",\"weight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Serif\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Noto Serif SC\",\"weight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Noto Serif SC\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "gallery Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Noto Serif SC\",\"Noto Serif SC\"]"
+    },
+    {
+      "name": "gallery/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gallery requests only same-origin font assets",
+      "pass": true,
+      "detail": "4 requests"
+    },
+    {
+      "name": "gallery font assets load successfully without duplicate requests",
+      "pass": true,
+      "detail": "4 unique files / 266600 bytes"
+    },
+    {
+      "name": "instant/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Comic Neue\",\"Lato\"]"
+    },
+    {
+      "name": "instant/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Comic Neue\",\"weight\":500,\"style\":\"italic\",\"faces\":[{\"family\":\"Comic Neue\",\"weight\":\"400\",\"style\":\"italic\",\"status\":\"loaded\"}]},{\"family\":\"Lato\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "instant English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Comic Neue\",\"Lato\"]"
+    },
+    {
+      "name": "instant/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "instant/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Comic Neue\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "instant/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Comic Neue\",\"weight\":500,\"style\":\"italic\",\"faces\":[{\"family\":\"Comic Neue\",\"weight\":\"400\",\"style\":\"italic\",\"status\":\"loaded\"}]},{\"family\":\"Noto Sans SC\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "instant Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Comic Neue\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "instant/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "instant requests only same-origin font assets",
+      "pass": true,
+      "detail": "14 requests"
+    },
+    {
+      "name": "instant font assets load successfully without duplicate requests",
+      "pass": true,
+      "detail": "14 unique files / 697092 bytes"
+    },
+    {
+      "name": "diary/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\"]"
+    },
+    {
+      "name": "diary/en loaded CSS faces report requested style",
+      "pass": false,
+      "detail": "[{\"family\":\"Noto Serif\",\"weight\":400,\"style\":\"italic\",\"faces\":[{\"family\":\"Noto Serif\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Lato\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "diary English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\"]"
+    },
+    {
+      "name": "diary/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "diary/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Noto Serif SC\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "diary/zh-CN loaded CSS faces report requested style",
+      "pass": false,
+      "detail": "[{\"family\":\"Noto Serif\",\"weight\":400,\"style\":\"italic\",\"faces\":[{\"family\":\"Noto Serif\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Noto Serif SC\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Noto Sans SC\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "diary Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Noto Serif SC\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "diary/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "diary requests only same-origin font assets",
+      "pass": true,
+      "detail": "17 requests"
+    },
+    {
+      "name": "diary font assets load successfully without duplicate requests",
+      "pass": true,
+      "detail": "17 unique files / 966152 bytes"
+    },
+    {
+      "name": "cinema/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "cinema/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"weight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Lato\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "cinema English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "cinema/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cinema/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "cinema/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"weight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Noto Sans SC\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "cinema Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "cinema/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cinema requests only same-origin font assets",
+      "pass": true,
+      "detail": "4 requests"
+    },
+    {
+      "name": "cinema font assets load successfully without duplicate requests",
+      "pass": true,
+      "detail": "4 unique files / 121800 bytes"
+    },
+    {
+      "name": "milestone/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "milestone/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"weight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Lato\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "milestone English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "milestone/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "milestone/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "milestone/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"weight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Noto Sans SC\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "milestone Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "milestone/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "milestone requests only same-origin font assets",
+      "pass": true,
+      "detail": "5 requests"
+    },
+    {
+      "name": "milestone font assets load successfully without duplicate requests",
+      "pass": true,
+      "detail": "5 unique files / 144840 bytes"
+    },
+    {
+      "name": "postcard/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "postcard/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"weight\":600,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"700\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Lato\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "postcard English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "postcard/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "postcard/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "postcard/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"weight\":600,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"700\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Noto Sans SC\",\"weight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "postcard Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "postcard/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "postcard requests only same-origin font assets",
+      "pass": true,
+      "detail": "5 requests"
+    },
+    {
+      "name": "postcard font assets load successfully without duplicate requests",
+      "pass": true,
+      "detail": "5 unique files / 144840 bytes"
+    },
+    {
+      "name": "retro/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "retro/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "retro English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "retro/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "retro/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "retro/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro requests only same-origin font assets",
+      "pass": true,
+      "detail": "0 requests"
+    },
+    {
+      "name": "retro font assets load successfully without duplicate requests",
+      "pass": true,
+      "detail": "0 unique files / 0 bytes"
+    },
+    {
+      "name": "Retro performs no ordinary font request",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "delayed font request waits before Canvas render",
+      "pass": true,
+      "detail": "765 ms / 1 requests"
+    },
+    {
+      "name": "font load failure is explicit and does not silently render with fallback",
+      "pass": true,
+      "detail": "Error: The self-hosted Lato font could not be prepared."
+    },
+    {
+      "name": "all eight templates have English and Chinese final JPEGs",
+      "pass": true,
+      "detail": "16/16"
+    },
+    {
+      "name": "all font requests remain same-origin",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

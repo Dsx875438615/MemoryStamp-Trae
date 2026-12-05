@@ -43,8 +43,8 @@
 | D2 | §3.2 Postcard「城市标题优先」 | ✅ 已修复：只取 `field==='location'` 作为大标题；无地点时日期不再占用标题字号 | `renderStamp.ts` Postcard 分支；`templates.ts` 明确 title / secondary 字号；`tests/layout.test.ts` 直接断言有/无地点两种布局 | TM-010 VERIFIED |
 | D3 | §3.2 Retro「只显示日期」 | ✅ 已修复：预览与导出先过滤为非 date 字段不进入 Retro，再剥离日期的 ` · 时间` 后缀；time-only / 无日期不叠印；双语提示已补 | `filterGroupsForTemplate()`、`layoutRetro()`；`tests/stampContent.test.ts` 与 `tests/layout.test.ts`；en / zh `editorColor.retroHint` | TM-011 / TM-012 VERIFIED |
 | D4 | §3.2 建议结构化字段（date / time / age / location / nickname / note / coordinates） | ✅ 已修复：`StampTextGroup.field` 表达语义，`role` 仅保留文字层级；date + time 仍合并为一个 date group 以维持 Signature 既有单行布局 | `layout.ts`、`content.ts`；`tests/stampContent.test.ts` 断言字段序列及 time-only | D1–D3 的共同根因已解除 |
-| D5 | §3.4 字体 Lato / Noto Serif / Comic Neue Italic，OFL 1.1、NOTICE、同源按需加载、不做第三方请求 | 字体栈引用了 `Lato`、`"Noto Serif Georgia"`（无效名，疑拼写合并）、`Comic Neue`、`Noto Sans`，但仓库**无任何字体文件**，实际全部回退系统字体；无许可清单 | `templates.ts` 字体常量；`find public -name '*.woff*'` 为空；`docs/DEPENDENCIES.md` 无字体条目 | TM-024 / TM-033 阻塞，视觉与 V0.3 不一致 |
-| D6 | §3.5 「8 个可辨识的真实版式缩略图」 | 模板按钮为色块 + 两条示意线，非真实版式缩略 | `EditorPanel.tsx` 模板按钮内 `h-9` 色块 | 属 UI 偏差，非阻塞导出 |
+| D5 | §3.4 字体 Lato / Noto Serif / Comic Neue Italic，OFL 1.1、NOTICE、同源按需加载、不做第三方请求 | 历史发现：字体栈曾引用无效名、无自托管文件；A2.2 已实施 D5，A3 补正异步响应统计并记录字重匹配 | `fontLoader.ts`；`src/features/render/fonts/`；发布 `public/fonts/`；`DEPENDENCIES.md`；A3 字体报告 | 已实施，自动化阶段验收通过；最终视觉/真机待审 |
+| D6 | §3.5 「8 个可辨识的真实版式缩略图」 | 模板按钮为色块 + 两条示意线，非真实版式缩略 | `EditorPanel.tsx` 模板按钮内 `h-9` 色块 | 属 UI 偏差，非阻塞导出；A3 实施前历史状态 |
 
 ## 3. 验收矩阵（TM-001–036）
 
@@ -75,7 +75,7 @@
 | TM-021 | PARTIAL | 非法 HEX 被丢弃、精选色即时生效已验证；原生取色器交互未测 |
 | TM-022 | VERIFIED | 跨模板隔离、恢复默认、刷新持久化、非法颜色回退均通过 |
 | TM-023 | PARTIAL | 布局与颜色解耦（颜色只参与取字色 / 填充），未做改色前后尺寸比对 |
-| TM-024 | BLOCKED | D5 字体资源缺失，无法验证加载 / 回退一致性 |
+| TM-024 | VERIFIED | A2.2/A3：字体加载状态、字重精确/近似报告、失败错误、重载后恢复、预览/导出一致性及 CJK fallback 字体加载检查；103/103 字体浏览器专项 |
 | TM-025 | NOT_TESTED | 预览与全尺寸导出换行一致性未测 |
 | TM-026 | PARTIAL | 场景 / 模板 / 双语切换由既有 E2E 覆盖；八模板未全量 |
 | TM-027 | NOT_TESTED | 批量 3 张不同日期 / 地点在新模板下未复测 |
@@ -84,7 +84,7 @@
 | TM-030 | VERIFIED | 产品 E2E EXIF 往返：日期、OffsetTimeOriginal、方向、GPS 剥离 |
 | TM-031 | VERIFIED（G032 范围） | A1 地理 E2E 30/30；G032 预览地点区域墨色像素关闭 480 / 开启 541 / 再关闭 480；正式产品导出 JPEG 地点区域关闭 480、开启 543。人工复核文件：`docs/test-results/g032/geo-location-off.jpg`、`geo-location-on.jpg`；导出保留日期、时区偏移、方向且不含 GPS。此状态仅表示 G032 导出专项通过，不代表 CR-005 整体 VERIFIED |
 | TM-032 | NOT_TESTED | 390px 与键盘可达性在颜色区未专项复测 |
-| TM-033 | PARTIAL | 同源无第三方请求已验证；字体资源与许可记录缺失（D5） |
+| TM-033 | VERIFIED | 同源字体请求、公开 NOTICE、完整 OFL、逐资源版本/来源/SHA-256 清单均已核实；子路径 URL 实测通过 |
 | TM-034 | BLOCKED | 无 48MP / 50MB 样本 |
 | TM-035 | NOT_TESTED | 无 iPhone Safari / Android Chrome 真机 |
 | TM-036 | NOT_TESTED | 64 样本人工视觉复核未执行 |
@@ -149,15 +149,24 @@
 - VIS-05 已复现且仅登记：Retro 英文 `June 18, 2026` 在最终 JPEG 中缺少月份，只显示 `18 2026`；样本 `retro-en-landscape-normal-after.jpg`。本轮没有修改 Retro 字符过滤。
 - D5、D6 未实施；CR-005 继续 IMPLEMENTED，不标记 VERIFIED / RELEASED。A2.1 待独立审查及人工视觉确认。
 
-### VIS-05 Retro 日期完整性修复（2026-12-05，待审查）
+### VIS-05 Retro 日期完整性修复（2026-12-05，已提交并通过功能人工验收）
 
 - **根因**：渲染端从 date group 的本地化 `text` 生成点阵；`drawRetroDate()` 仅渲染字模表中的符号和数字，因此 `June 18, 2026` 中的月份文字丢失。
 - **实现**：`StampTextGroup.calendarDate` 携带 `StampSource.effectiveDate` 的本地日历值 `YYYY-MM-DD`。Retro 不再解析显示文本，而是在校验日历日期后输出 `YYYY.MM.DD`。日期没有被 `Date` 或时区转换重新解释。
 - **格式依据**：PRD §8.2 / CR-005 §3.2 规定右下角 5×7 点阵日期，未指定分隔符或语言格式；引用的 V0.3 设计文件未在仓库或候选 ZIP 中，因此按用户授权使用兼容字符集的 `YYYY.MM.DD`，不新增日期格式设置。
 - **保持项**：只渲染 date 字段；showDate 关闭、日期缺失/无效均不伪造；time-only 被过滤；默认颜色、点阵形态、右下位置、W×H 不变。
 - **验收**：单测 32 文件 / 218 项；上海与洛杉矶时区各 218 项；真实 Canvas 327/327（全年月份、单数字月/日、闰日、跨年、中英、横竖及全尺寸/预览）；产品预览与 JPEG 导出实际 E2E 27/27，日期区域平均 RGB 差异 1.63；typecheck、build 均通过。证据及四张实际 Retro JPEG 位于 `docs/test-results/vis-05-retro-20261205/`。
-- **状态**：VIS-05 源码及证据未提交，等待审查。A2.1 代码已本地提交；CR-005 整体仍为 IMPLEMENTED。D5/D6 未实施，最终视觉验收待人工确认。后续视觉微调清单见 HANDOVER。
+- **状态**：VIS-05 源码与测试已本地提交 `b8c33bf`；样本 JPEG 与 JSON 证据保留在工作区。用户已人工检查四张中英文横竖样本，日期完整性验收通过。CR-005 整体仍为 IMPLEMENTED；最终视觉验收待完成。后续视觉微调清单见 HANDOVER。
 - A4 后续人工复核：Retro 当前字号、边距及复杂背景上的可辨识度；仅登记，不调整点阵样式。
+
+### D5 字体系统正式实施（A2.2，2026-12-05，待独立及人工视觉审查）
+
+- **状态**：D5 已实施并完成本地自动化验收；CR-005 整体仍为 IMPLEMENTED，不标记 VERIFIED/RELEASED。D6 模板真实缩略图未实施。A2.2 尚未提交。
+- **字体与授权**：Lato（400/700）、Noto Serif（normal/italic 400–700）、Comic Neue（italic 400）、Noto Sans SC（variable 100–900）、Noto Serif SC（400/700）；各字体目录含完整 SIL Open Font License 1.1 文本。二进制取自 Google Fonts 官方 CSS/API 分发，仓库源标识 `google/fonts` commit `4662aa00aa3cbe69de11428b65ead922c2ab9683`，版本段分别 v25 / v33 / v9 / v41 / v36。未做格式转换或项目字符子集裁剪。逐资产源 URL、SHA-256、许可 SHA-256、字重、样式及体积见 `docs/test-results/d5-font-system-20261205-final/font-assets-manifest.json`。
+- **体积及分片**：223 个 WOFF2，共 11,641,704 字节。Noto Sans SC 101 文件 / 4,500,544 B；Noto Serif SC 101 文件 / 6,030,988 B；CJK 使用上游 unicode-range 分片。全量分片占静态构建约 11.64 MB，但非首屏全量下载。原始 D5 统计因异步监听尚未收齐响应而少计；A3 修正后 body / 浏览器 `transferSize` 分列：Signature 198,124/199,324 B，Gallery 266,600/267,800 B，Instant 749,888/754,088 B，Diary 1,033,596/1,038,696 B，Cinema 198,124/199,324 B，Milestone 与 Postcard 各 221,164/222,664 B，Retro 0/0 B；全部新鲜测试上下文缓存命中为 0。完整原始响应在 `docs/test-results/a3-font-audit-20261205-final-retry/font-e2e-results.json`。样本为每模板测试会话累计，并非单照片稳定首次下载量。项目未定义字体性能预算，本轮未调整预算。
+- **实现策略**：`fontLoader.ts` 按模板字体角色、字段和文字脚本动态导入本地字体 CSS，通过 `document.fonts.load()` 并检查返回 face 的状态，再运行 `measureText`/绘制。预览与导出共享规则；组件异步预览可取消，批量导出使用固定设置快照；模块级请求缓存避免重复加载。加载失败明确停止当前预览/导出并报错，不静默切换字体。Instant 中文使用 Noto Sans SC 无衬线回退；没有新增字体选择设置。Retro 不载入普通 Web 字体。
+- **字重与覆盖**：浏览器实测 Lato 500→静态 400、Lato 600→700，Comic Neue 500→400，Noto Serif SC 500→400；这些是最近可用匹配，测试报告不称其为精确匹配。Noto Serif 500 与 Noto Sans SC 字重在可变范围内精确。Instant 中文检查 Comic Neue italic 与 Noto Sans SC 汉字 face loaded；Diary 中文检查 Noto Serif SC 主字体和 Noto Sans SC 辅助字体均已加载，并生成 Canvas JPEG。Noto Serif SC 没有独立斜体文件，Diary 中文斜体由浏览器合成。SC 分片之外的繁体、日文与生僻字符保留输入并由系统 fallback；真实 iOS/Android/Safari 覆盖待实机验证。
+- **验收证据**：Node v24.14.1 / Windows / Chrome 158.0.8127.88；`npm run typecheck`、root/subpath `npm run build`、`npm test`（223/223）、修正后的字体/Canvas E2E（103/103）、产品 E2E（93/93）、地理 E2E（30/30）、模板 E2E（29/29）、`npm run docs:check` 通过。另以 `/MemoryStamp-Trae/` 挂载实际构建产物验证字体 URL 子路径及同源，无页面错误。原始 D5 视觉样本在 `docs/test-results/d5-font-system-20261205-final/`；修正网络数据在 `docs/test-results/a3-font-audit-20261205-final-retry/font-e2e-results.json`。NOTICE、许可证、SHA 清单已复制入 `public/fonts/` 发布资源。Safari/iPhone/Android、CI、正式部署及人工视觉确认未执行。
 
 1. 仅八种正式模板；只新增颜色自定义（精选色、任意不透明 #RRGGBB、恢复当前模板默认）；不新增字号 / 字体 / 边框 / 对齐 / 位置 / 透明度等视觉设置。
 2. 以方向校正后的短边 S 为基准；底栏为最小高度并随内容增高；除 Retro 叠印外不覆盖、不裁剪、不拉伸主体；不添加品牌 Logo。

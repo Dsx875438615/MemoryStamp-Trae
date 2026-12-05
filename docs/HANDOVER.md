@@ -1,5 +1,14 @@
 # 当前交接
 
+## 2026-12-05 A2.2 D5 字体系统（已实施，待独立审查）
+
+- 当前分支 `main`；VIS-05 已本地提交 `b8c33bf716190c0ae0b08f5d625eeebf02075016`。A2.2 D5 的代码、测试、字体与记录保持未提交；没有推送或部署。
+- D5 采用 Lato、Noto Serif、Comic Neue、Noto Sans SC、Noto Serif SC，均 SIL OFL 1.1，完整许可随字体目录保存。223 个 WOFF2、11,641,704 字节；来源版本、URL、字重/字形、字节和 SHA-256 见 `docs/test-results/d5-font-system-20261205-final/font-assets-manifest.json`。全部字体在仓库自托管、CJK unicode-range 懒加载；Retro 不请求普通字体。
+- `fontLoader.ts` 在预览和正式导出前准备本次模板/字段需要的字体；Canvas 字体测量与绘制等待同一份加载结果。预览异步任务可取消，导出使用设置快照并复用缓存；失败产生明确错误，不静默使用未加载回退字体。CSS 和字形请求同源；root 与 `/MemoryStamp-Trae/` 子路径都已在本机 Chrome 实测。
+- 当前实测：Node v24.14.1、Windows、系统 Chrome 158.0.8127.88；单测 223/223、修正字体真实 Canvas 103/103、产品 E2E 93/93、地理 E2E 30/30、模板 E2E 29/29、typecheck/build/docs:check PASS；GitHub Pages 子路径字体 E2E PASS。修正网络统计及字重证据见 `docs/test-results/a3-font-audit-20261205-final-retry/font-e2e-results.json`；原始结果 `d5-font-system-20261205-final/font-e2e-results.json` 保留不覆盖。视觉样本目录含 16 张正常双语图、fallback 前后对照、Instant/Diary/Gallery 高清图、混合/长文本及 HTML 画廊，均为合成照片。
+- 尚待人工视觉确认字体风格；Safari、iPhone、Android、CI、真实部署未测。中文 SC 分片以系统字体栈覆盖未分片字形；Instant 中文使用 Noto Sans SC 回退。D5 总字体构建资源约 11.64 MB，首次实际下载按字形分片；仓库无现成 web-font 预算，暂不调整预算。D6 模板缩略图未实施。CR-005 仍为 IMPLEMENTED；A2.2 等待独立审查后再决定是否提交。
+- VIS-05 已于前一批次提交 `b8c33bf`；A4 后续视觉精修包含 Retro 字号/边距/复杂背景辨识度。SEC-01/02、A2.1 的历史交接记录见下文，保留其当时状态。
+
 ## 2026-12-05 A2.1 正式渲染回归（未提交）
 
 - SEC-02 已本地提交：`29d3cc2 chore(security): 安全升级开发工具链并迁移 Node 24`。工作分支 `main`，未推送。
@@ -10,13 +19,13 @@
 - VIS-05 已于后续批次修复，见下方“VIS-05 Retro 日期完整性修复”；本段保留 A2.1 初始记录。
 - A2.1 已分组本地提交 `c1c018d` 与 `4f4533d`。核心渲染与自动化阶段性验收完成，但 CR-005 最终视觉验收仍待人工确认；D5 字体系统、D6 模板缩略图未实施。性能大 chunk / cities1000 budget 仍属后续质量专项。
 
-## 2026-12-05 VIS-05 Retro 日期完整性修复（未提交）
+## 2026-12-05 VIS-05 Retro 日期完整性修复（已提交，功能验收通过）
 
 - 根因：`resolveStampContent()` 只把按用户输出语言/日期格式格式化后的 `text` 传入 date group；`layoutRetro()` 使用该文本，而 `drawRetroDate()` 只绘制已有数字和点阵字符。英文 `June 18, 2026` 的字母被过滤，留下 `18 2026`。
 - 修复：date group 新增 `calendarDate`，直接携带 `StampSource.effectiveDate` 本地日历日；Retro 校验后按 `YYYY.MM.DD` 输出年、月、日。CR-005/PRD 没规定具体 Retro 日期字符串，V0.3 文件未随仓库或候选 ZIP 提供，因此按授权采用候选格式。没有解析本地化字符串或进行日期时区转换。
 - Retro 仍只接收 date 字段；没有可信日期、日期无效或日期显示关闭（包括仅开启时间）时不绘制日期。默认颜色、5×7 点阵、右下位置、原图尺寸保持。
 - 验收：typecheck PASS；单测 32 文件 / 218 PASS；上海与洛杉矶时区各 218/218；真实 Canvas 327/327；生产 build PASS（2,043.93 kB chunk 警告）；模板产品 E2E 27/27。预览/导出实际 JPEG 的日期区域平均 RGB 差异 1.63，均为 1200×1600。
-- 中英文横竖版样本及完整 JSON：`docs/test-results/vis-05-retro-20261205/`。本轮 VIS-05 源码、测试与证据保持未提交，待审查。
+- 中英文横竖版样本及 JSON：`docs/test-results/vis-05-retro-20261205/`。源码与测试已提交 `b8c33bf`；样本证据仍在工作区。四张日期 JPEG 已由用户人工复核通过。
 - 后续视觉精修已登记但未实施：Diary 左侧装饰线与文字安全边距；Gallery 辅助文字可读性；Instant 中英文手写字体质感；Retro 点阵文字对比度；正式字体加载后的其他模板微调。D5/D6 仍未开始。
 - A4 另登记 Retro 当前点阵字号、边距及复杂照片背景下的辨识度人工复核；本轮不改变点阵设计。
 

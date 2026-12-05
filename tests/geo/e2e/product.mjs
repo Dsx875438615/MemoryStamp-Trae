@@ -19,8 +19,9 @@ const RAW_BASE = process.env.E2E_BASE_URL ?? 'http://127.0.0.1:4173'
 const BASE = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`
 const BASE_ORIGIN = new URL(BASE).origin
 const FIXTURES = path.resolve('tests/fixtures')
-const SHOTS = path.resolve('docs/screenshots')
-const RESULTS_DIR = path.resolve('docs/test-results')
+const EVIDENCE_ROOT = process.env.E2E_EVIDENCE_ROOT ? path.resolve(process.env.E2E_EVIDENCE_ROOT) : path.resolve('docs')
+const SHOTS = path.join(EVIDENCE_ROOT, 'screenshots')
+const RESULTS_DIR = path.join(EVIDENCE_ROOT, 'test-results')
 const G032_DIR = path.join(RESULTS_DIR, 'g032')
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'memorystamp-geo-e2e-'))
 
