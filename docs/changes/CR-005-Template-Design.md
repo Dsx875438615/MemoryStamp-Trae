@@ -130,6 +130,12 @@
 
 ## 7. 变更要求（摘录自正式 CR）
 
+### SEC-01 / A2.1 后续记录（2026-12-05）
+
+- A1 G032 开/关 JPEG 已人工复核通过，A1 已于本地提交 `f61c875`、`6882c8c`、`8192882`；不再标记为待提交或待 JPEG 对照。G032 的 App.tsx 改动位于 `buildStampNotices` 通知构造路径，用真实 `settings.showLocation` 控制通知中的地点状态；不应描述为生产水印文字渲染链路的根因修复。
+- SEC-01 将生产依赖 fflate 精确升级至 0.8.3；生产 audit 0 项，完整依赖 audit 仍有 7 项开发依赖告警。升级后 JSON：`docs/test-results/npm-audit-sec01-post-20261205.json`、`docs/test-results/npm-audit-production-sec01-post-20261205.json`；升级前 JSON 原样保留。
+- A2.1 登记 VIS-01–04，不在本轮修复：VIS-01 `roleFont` / `createMeasure` / `ctx.font` CSS 字号合法性；VIS-02 外框照片变换矩阵是否包含 `layout.photoRect` 位移；VIS-03 Signature 外框边距与底栏文字水平内边距耦合；VIS-04 主辅文字垂直对齐与分栏。人工同时观察字号偏小、日期贴左、底栏利用率偏低。顺序：开发依赖安全专项 → A2.1 → D5 → D6。
+
 1. 仅八种正式模板；只新增颜色自定义（精选色、任意不透明 #RRGGBB、恢复当前模板默认）；不新增字号 / 字体 / 边框 / 对齐 / 位置 / 透明度等视觉设置。
 2. 以方向校正后的短边 S 为基准；底栏为最小高度并随内容增高；除 Retro 叠印外不覆盖、不裁剪、不拉伸主体；不添加品牌 Logo。
 3. 旧偏好迁移见 §1.1；不展示重复旧模板；保留其他有效偏好。

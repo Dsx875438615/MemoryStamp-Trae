@@ -1,5 +1,20 @@
 # 当前交接
 
+## 2026-12-05 SEC-01 fflate 生产依赖修复
+
+- 基线：A1 本地提交 `8192882`；本轮仅升级 `fflate` 精确版本 `0.8.2 → 0.8.3`，公告 GHSA-px8p-9vwx-vf98 修复范围为 `<0.8.3`。package-lock 只变更该包版本、tarball、integrity 和根声明。
+- `npm ci` 成功；typecheck 通过；单测 32 文件 211/211；ZIP/批量/EXIF 专项 15/15；构建通过；产品 E2E 92/92（100 张、4 ZIP ×25，逐 ZIP 回读，GPS 移除）。
+- 审计原始文件：`docs/test-results/npm-audit-sec01-post-20261205.json`（完整依赖 7 项：2 Moderate、3 High、2 Critical）；`docs/test-results/npm-audit-production-sec01-post-20261205.json`（0 项）。升级前 2026-12-05 审计保留原文件，不覆盖。
+- 开发依赖未升级；完整审计仍涉及 Playwright、PostCSS、Vite/esbuild、Vitest/@vitest/mocker/tinypool，后续依赖安全专项待批准。
+- Node 本机 v24.14.1；CI 当前 Node 20，本轮未改 CI 或验证 Node 20。开发/预览服务器 E2E 绑定 localhost；package 脚本默认 host 配置未在本轮修改。
+- 本地未提交，未推送、未部署；生产依赖审计目标达成。当前仍需文档校验与独立审查。
+
+## A1 状态校正与视觉待办
+
+- A1 的 G032 开/关 JPEG 对照已经完成人工复核，原“待提交/导出对照未完成”描述作废；A1 的三个本地提交见 Git 历史，未推送。
+- G032 App.tsx 改动在 `buildStampNotices` 通知构造链路，修正传给通知构造的地点可用状态；不得描述为正式水印内容渲染根因。
+- VIS-01–04 登记于 A2.1：检查 `renderStamp.ts` 的合法 CSS 字号、照片变换矩阵的位置偏移、Signature 外框边距与文字内边距耦合、主辅文字垂直对齐/分栏。后续顺序：依赖安全专项 → A2.1 视觉核查 → D5 字体 → D6 缩略图。
+
 ## 2026-12-05 CR-005-A1 收尾状态
 
 - 基线提交：`6773ec92eb01fabf16852676e1ec0b41d1f53a5e`；当前改动未提交、未推送、未部署。
