@@ -1,0 +1,320 @@
+{
+  "generatedAt": "2026-12-05T15:08:04.330Z",
+  "scope": "A4.1 font role consistency + glyph coverage boundary",
+  "environment": {
+    "node": "v24.1.0",
+    "browser": "140.0.7339.186",
+    "os": "Linux Ubuntu 24.04 (headless Chromium via Playwright)",
+    "note": "Not Windows Chrome / Safari / iPhone / Android real-device results"
+  },
+  "total": 51,
+  "passed": 41,
+  "failed": 10,
+  "checks": [
+    {
+      "name": "FONT-01 instant date+note renders without prepare error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-01 instant date+note JPEG rendered",
+      "pass": true,
+      "detail": "1684x1526"
+    },
+    {
+      "name": "FONT-01 instant date+note prepares Lato (drawn by date)",
+      "pass": false,
+      "detail": "[\"Comic Neue\"]"
+    },
+    {
+      "name": "FONT-01 instant date+note prepares Comic Neue italic (drawn by note)",
+      "pass": true,
+      "detail": "[\"Comic Neue\"]"
+    },
+    {
+      "name": "FONT-01 instant date+note all font requests same-origin",
+      "pass": true,
+      "detail": "1 requests"
+    },
+    {
+      "name": "FONT-01 instant zh date+note renders without error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-01 instant zh date+note prepares Lato for date digits",
+      "pass": false,
+      "detail": "[\"Comic Neue\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "FONT-01 instant zh date+note prepares CJK fallback",
+      "pass": true,
+      "detail": "[\"Comic Neue\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "FONT-02 postcard zh location renders without error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-02 postcard location prepares Lato 600 (drawn title weight)",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"weight\":600,\"faces\":[\"700\"]},{\"family\":\"Noto Sans SC\",\"weight\":400,\"faces\":[\"100 900\"]}]"
+    },
+    {
+      "name": "FONT-02 postcard location Lato 600 resolves to loaded 700 face honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"weight\":\"700\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"}]"
+    },
+    {
+      "name": "FONT-02 postcard location prepares CJK fallback",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "FONT-02 postcard requests same-origin",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "FONT-02 postcard en location prepares Lato 600 on cold first render",
+      "pass": false,
+      "detail": "[\"Lato\"]"
+    },
+    {
+      "name": "FONT-03 milestone age \"6-months-en\" renders without error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-03 milestone age \"6-months-en\" prepares Noto Serif 600 (number)",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\"]"
+    },
+    {
+      "name": "FONT-03 milestone age \"6-months-en\" prepares Lato 400 (unit/aux)",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\"]"
+    },
+    {
+      "name": "FONT-03 milestone age \"1-year-en\" renders without error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-03 milestone age \"1-year-en\" prepares Noto Serif 600 (number)",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\"]"
+    },
+    {
+      "name": "FONT-03 milestone age \"1-year-en\" prepares Lato 400 (unit/aux)",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\"]"
+    },
+    {
+      "name": "FONT-03 milestone age \"composite-en\" renders without error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-03 milestone age \"composite-en\" prepares Noto Serif 600 (number)",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\"]"
+    },
+    {
+      "name": "FONT-03 milestone age \"composite-en\" prepares Lato 400 (unit/aux)",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\"]"
+    },
+    {
+      "name": "FONT-03 milestone age \"day0-zh\" renders without error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-03 milestone age \"day0-zh\" prepares Noto Serif 600 (number)",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\",\"Noto Serif SC\"]"
+    },
+    {
+      "name": "FONT-03 milestone age \"day0-zh\" prepares Lato 400 (unit/aux)",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\",\"Noto Serif SC\"]"
+    },
+    {
+      "name": "FONT-03 milestone age \"6-months-zh\" renders without error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-03 milestone age \"6-months-zh\" prepares Noto Serif 600 (number)",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\",\"Noto Serif SC\"]"
+    },
+    {
+      "name": "FONT-03 milestone age \"6-months-zh\" prepares Lato 400 (unit/aux)",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\",\"Noto Serif SC\"]"
+    },
+    {
+      "name": "FONT-03 milestone no-age date prepares Lato 600 (drawn weight)",
+      "pass": false,
+      "detail": "[{\"family\":\"Lato\",\"weight\":500}]"
+    },
+    {
+      "name": "FONT-04 \"emoji-only\" does not block render (no prepare throw)",
+      "pass": false,
+      "detail": "Error: The self-hosted Comic Neue font could not be prepared."
+    },
+    {
+      "name": "FONT-04 \"emoji-only\" produces a JPEG",
+      "pass": false,
+      "detail": "0x0"
+    },
+    {
+      "name": "FONT-04 \"rare-han\" does not block render (no prepare throw)",
+      "pass": false,
+      "detail": "Error: The self-hosted Noto Sans SC font could not be prepared."
+    },
+    {
+      "name": "FONT-04 \"rare-han\" produces a JPEG",
+      "pass": false,
+      "detail": "0x0"
+    },
+    {
+      "name": "FONT-04 \"mixed-cjk-emoji\" does not block render (no prepare throw)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-04 \"mixed-cjk-emoji\" produces a JPEG",
+      "pass": true,
+      "detail": "1684x1512"
+    },
+    {
+      "name": "FONT-04 \"accented-latin\" does not block render (no prepare throw)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-04 \"accented-latin\" produces a JPEG",
+      "pass": true,
+      "detail": "1600x1350"
+    },
+    {
+      "name": "FONT-04 \"japanese-kanji\" does not block render (no prepare throw)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-04 \"japanese-kanji\" produces a JPEG",
+      "pass": true,
+      "detail": "1660x1458"
+    },
+    {
+      "name": "FONT-04 \"traditional\" does not block render (no prepare throw)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-04 \"traditional\" produces a JPEG",
+      "pass": true,
+      "detail": "1684x1512"
+    },
+    {
+      "name": "FONT-04 \"zwj-emoji\" does not block render (no prepare throw)",
+      "pass": false,
+      "detail": "Error: The self-hosted Comic Neue font could not be prepared."
+    },
+    {
+      "name": "FONT-04 \"zwj-emoji\" produces a JPEG",
+      "pass": false,
+      "detail": "0x0"
+    },
+    {
+      "name": "FONT-04 \"hearts\" does not block render (no prepare throw)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "FONT-04 \"hearts\" produces a JPEG",
+      "pass": true,
+      "detail": "1600x1350"
+    },
+    {
+      "name": "FONT-04 class A: self-hosted font load failure is explicit",
+      "pass": true,
+      "detail": "Error: The self-hosted Lato font could not be prepared."
+    },
+    {
+      "name": "Retro renders without error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Retro performs zero ordinary font requests",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "Retro prepares no web fonts",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "preview and full export both prepare identical font families",
+      "pass": true,
+      "detail": "full=[\"Lato\"] preview=[\"Lato\"]"
+    }
+  ],
+  "savedSamples": [
+    {
+      "file": "font01-instant-date-note-en.jpg",
+      "bytes": 74156,
+      "width": 1684,
+      "height": 1526
+    },
+    {
+      "file": "font01-instant-date-note-zh.jpg",
+      "bytes": 73331,
+      "width": 1684,
+      "height": 1526
+    },
+    {
+      "file": "font02-postcard-location-zh.jpg",
+      "bytes": 62196,
+      "width": 1660,
+      "height": 1524
+    },
+    {
+      "file": "font03-milestone-composite-en.jpg",
+      "bytes": 66008,
+      "width": 1600,
+      "height": 1667
+    },
+    {
+      "file": "font03-milestone-day0-zh.jpg",
+      "bytes": 65873,
+      "width": 1600,
+      "height": 1667
+    },
+    {
+      "file": "font03-milestone-noage-date.jpg",
+      "bytes": 42246,
+      "width": 1600,
+      "height": 1446
+    },
+    {
+      "file": "font04-mixed-cjk-emoji.jpg",
+      "bytes": 87734,
+      "width": 1684,
+      "height": 1512
+    },
+    {
+      "file": "retro-zero-fonts.jpg",
+      "bytes": 50577,
+      "width": 1600,
+      "height": 1200
+    }
+  ]
+}

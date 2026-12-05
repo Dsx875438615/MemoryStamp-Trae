@@ -13,6 +13,11 @@ interface SampleInput {
   scenario: Scenario
   prepareFonts: boolean
   orientation: 'landscape' | 'portrait'
+  /** Optional explicit groups (A4.1 boundary cases). When set, scenario is ignored. */
+  groups?: StampTextGroup[]
+  /** Optional max preview width (exercises the preview scale path). */
+  maxWidth?: number
+  label?: string
 }
 
 interface SampleResult {
@@ -22,6 +27,7 @@ interface SampleResult {
   preparedFonts: PreparedFontReport[]
   resources: Array<{ url: string; transferSize: number; decodedBodySize: number }>
   elapsedMs: number
+  threw: string
 }
 
 const CANVAS_TEST_API = 'runMemoryStampFontSample'
@@ -84,16 +90,37 @@ window[CANVAS_TEST_API] = async (input) => {
   const width = input.scenario === 'highres' ? 3000 : input.orientation === 'landscape' ? 1600 : 1200
   const height = input.scenario === 'highres' ? 4000 : input.orientation === 'landscape' ? 1200 : 1600
   const bitmap = await makePhoto(width, height)
-  const groups = filterGroupsForTemplate(sampleGroups(input.language, input.scenario), input.template)
+  const sourceGroups = input.groups ?? sampleGroups(input.language, input.scenario)
+  const groups = filterGroupsForTemplate(sourceGroups, input.template)
   let preparedFonts: PreparedFontReport[] = []
+  let threw = ''
   try {
-    if (input.prepareFonts) preparedFonts = await prepareTemplateFonts(input.template, groups)
+    if (input.prepareFonts) {
+      try {
+        preparedFonts = await prepareTemplateFonts(input.template, groups)
+      } catch (error) {
+        // Report the prepare failure instead of rethrowing, so the caller can
+        // distinguish "prepare blocked render" (FONT-04 class A misuse) from a
+        // successful render with system fallback (FONT-04 class B).
+        threw = String(error)
+        return {
+          dataUrl: '',
+          width: 0,
+          height: 0,
+          preparedFonts,
+          resources: [],
+          elapsedMs: performance.now() - started,
+          threw,
+        }
+      }
+    }
     const rendered = renderStampedPhoto({
       bitmap,
       orientation: 1,
       groups,
       template: input.template,
       color: TEMPLATES[input.template].defaultColor,
+      ...(input.maxWidth ? { maxWidth: input.maxWidth } : {}),
     })
     try {
       const dataUrl = rendered.canvas.toDataURL('image/jpeg', 0.92)
@@ -110,6 +137,7 @@ window[CANVAS_TEST_API] = async (input) => {
         preparedFonts,
         resources,
         elapsedMs: performance.now() - started,
+        threw,
       }
     } finally {
       rendered.canvas.width = 0
