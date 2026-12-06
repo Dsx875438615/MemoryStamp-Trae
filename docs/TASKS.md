@@ -70,6 +70,7 @@
 | BASE-DEPLOY | P0 | Cloudflare 根路径线上、实机与 D001–D010 验收 | TODO | GitHub Pages 已上线；Cloudflare 未实际部署 |
 | BASE-LICENSE | P0 | HEIC WASM 许可与示例素材来源复核 | TODO | DEPENDENCIES / FEASIBILITY §7；正式上线前 |
 | TEMPLATE-005 | P0 | CR-005 八种水印模板与颜色自定义 | IMPLEMENTED | D1–D6 已实施；D5 阶段性自动化验收、D6 真实缩略图浏览器验收通过。A3 当前：单测 224/224、字体 Canvas 105/105、模板 E2E 29/29、产品 E2E 93/93、D6 根路径和子路径各 45/45；typecheck、根/子路径 build、docs:check 通过。D5 人工/真机视觉、剩余 TM、正式部署与 CR-005 整体验收未完成。整体保持 IMPLEMENTED。D6 证据 `docs/test-results/d6-template-thumbnails-20261205/`。 |
+| FONT-A41 | P0 | A4.1 字体系统缺陷修复与边界验收（FONT-01–04） | IMPLEMENTED | 新增共享 `fontRoles.ts` 统一准备/绘制角色；修复 Instant 日期+备注、Postcard 600 标题、Milestone 复合年龄准备不一致；FONT-04 区分 A 类加载失败（显式报错）与 B 类字形未覆盖（系统回退不阻断）。Linux/Node 24.1.0/Playwright Chromium 验证：单测 235/235、A4.1 Canvas 50/50、D5 字体 105/105、产品 E2E 93/93、typecheck/build 通过。证据 `docs/test-results/a4-1-font-boundary-20261205/`、`a4-1-font-special-20261206/`。CR-005 仍 IMPLEMENTED，待独立审查。 |
 
 安全维护：SEC-01 已提交 `98cd67c`，fflate 0.8.3；SEC-02 已提交 `29d3cc2`，Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12 精确锁定，Node CI/.nvmrc 为 24。SEC-02 全量/生产审计均 0；CI 未在线运行，未推送。历史审计保留。大型构建块归属、cities1000 budget 与 Node 20 CI 对照仍列后续质量专项（CI 已改 Node 24，因此 Node 20 对照不再适用）。
 

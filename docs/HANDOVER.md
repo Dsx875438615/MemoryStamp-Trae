@@ -1,5 +1,14 @@
 # 最新开发交接 - A3
 
+## 2026-12-06 A4.1 字体系统缺陷修复（最新交接）
+
+- 基线：云端分支 `trae/agent-sMeKbp`，HEAD `7ffc23b`（与 `handoff/a3-20261205` 一致）。本轮父提交/基线即 `7ffc23b`；本轮提交 SHA 以 `git log` 为准，未推送 `main`、未合并、未建 PR、未部署。
+- 变更：新增 `src/features/render/fontRoles.ts`（`resolveDrawRole`/`resolveDrawFaces`），`fontLoader.ts` 的字体计划与 `renderStamp.ts` 的绘制均改为共用该解析；删除 `fontLoader` 内重复的 `familyFor`。修复 FONT-01（Instant 日期+备注准备与绘制的 family 分叉）、FONT-02（Postcard 地点标题 600 准备）、FONT-03（Milestone 复合年龄与无年龄 600 准备）、FONT-04（A 类加载失败显式报错 / B 类未覆盖字形系统回退不阻断）。
+- 环境：Linux Ubuntu 24.04、Node v24.1.0、Playwright Chromium 140.0.7339.186（headless）。**非** Windows Chrome / Safari / iPhone / Android 真机结果。
+- 验收：typecheck、生产构建通过；`npm test` 235/235（34 文件，含新增 `tests/fontRoles.test.ts` 11 项）；A4.1 真实冷缓存 Canvas 专项 `tests/font-system/a41-e2e.mjs` 50/50；D5 字体专项 105/105（输出至 `docs/test-results/a4-1-font-special-20261206/`）；产品 E2E 93/93；字体请求全部同源；Retro 零普通字体请求；预览与全尺寸导出字体家族一致。
+- 证据：`docs/test-results/a4-1-font-boundary-20261205/`（`a41-font-e2e-results.json` + 10 张中英/特殊字符正式 JPEG）。D6 缩略图：绘制角色与栅格化输入未变，判定外观不变，未重生成。
+- 限制：Safari/真机像素、A4.3 400 组布局与完整配色矩阵、A5 真实照片人工视觉、高清/批量压力、性能、Node 24 在线 CI 与部署未执行。CR-005 保持 IMPLEMENTED，不标整体 VERIFIED/RELEASED。下一步按用户指令进入 A4.2（未提前开展）。
+
 ## 当前状态
 
 - A3 核心功能开发已完成。

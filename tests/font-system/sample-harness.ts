@@ -13,6 +13,11 @@ interface SampleInput {
   scenario: Scenario
   prepareFonts: boolean
   orientation: 'landscape' | 'portrait'
+  /** Optional explicit groups (A4.1 boundary cases). When set, scenario is ignored. */
+  groups?: StampTextGroup[]
+  /** Optional max preview width (exercises the preview scale path). */
+  maxWidth?: number
+  label?: string
 }
 
 interface SampleResult {
@@ -84,9 +89,11 @@ window[CANVAS_TEST_API] = async (input) => {
   const width = input.scenario === 'highres' ? 3000 : input.orientation === 'landscape' ? 1600 : 1200
   const height = input.scenario === 'highres' ? 4000 : input.orientation === 'landscape' ? 1200 : 1600
   const bitmap = await makePhoto(width, height)
-  const groups = filterGroupsForTemplate(sampleGroups(input.language, input.scenario), input.template)
+  const sourceGroups = input.groups ?? sampleGroups(input.language, input.scenario)
+  const groups = filterGroupsForTemplate(sourceGroups, input.template)
   let preparedFonts: PreparedFontReport[] = []
   try {
+    // Prepare failures intentionally propagate (D5 e2e asserts a thrown error).
     if (input.prepareFonts) preparedFonts = await prepareTemplateFonts(input.template, groups)
     const rendered = renderStampedPhoto({
       bitmap,
@@ -94,6 +101,7 @@ window[CANVAS_TEST_API] = async (input) => {
       groups,
       template: input.template,
       color: TEMPLATES[input.template].defaultColor,
+      ...(input.maxWidth ? { maxWidth: input.maxWidth } : {}),
     })
     try {
       const dataUrl = rendered.canvas.toDataURL('image/jpeg', 0.92)

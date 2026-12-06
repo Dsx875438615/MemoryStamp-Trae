@@ -2,7 +2,7 @@
 
 - 类型：PRODUCT / TECH / QUALITY；优先级 P0；决策：**APPROVED**（用户 2026-12-03 正式批准，并确认已实际体验、认可模板 V0.3 视觉效果）。
 - 基线：`d8dccf5`（CR-004 之后）。实施提交：`dff3ba4`（模板与颜色）、`149210a`（E2E 适配）。
-- 实施状态：**IMPLEMENTED（D1–D6 均已实施；D5 阶段性自动化验收与 D6 浏览器专项有证据，CR-005 整体仍未完成 VERIFIED 验收）**。代码包含八模板、颜色自定义、结构化字段、自托管字体及正式渲染生成的真实缩略图；Milestone/Postcard/Retro 语义按字段处理。人工视觉、真机、完整配色/布局矩阵、TM-003 48 样本及发布验收仍未完成。
+- 实施状态：**IMPLEMENTED（D1–D6 均已实施；D5 阶段性自动化验收、D6 浏览器专项与 A4.1 字体缺陷修复有证据，CR-005 整体仍未完成 VERIFIED 验收）**。代码包含八模板、颜色自定义、结构化字段、自托管字体及正式渲染生成的真实缩略图；Milestone/Postcard/Retro 语义按字段处理。A4.1 已修复字体准备与绘制角色分叉及字符回退边界。人工视觉、真机、完整配色/布局矩阵、TM-003 48 样本及发布验收仍未完成。
 - 设计依据（随开发包提供，未入库）：`MemoryStamp_CR-005_Template_Design_v1.0.md`、`MemoryStamp_Template_Design_Spec_v0.3.md`、`MemoryStamp_Template_Gallery_v0.3.html`、`MemoryStamp_Template_Samples_v0.3.zip`（64 张 JPEG）、`MemoryStamp_Template_Validation_v0.3.json`。参考文件仅作视觉基准，**未**作为生产代码复制。
 
 ## 1. 实施记录
@@ -17,6 +17,7 @@
 - **结构化字段与模板语义**：`StampTextGroup.field` 标记 date / time / age / location / nickname / note / coordinates；Milestone 只把 age 渲染为大数字，Postcard 只把 location 渲染为大标题，两者其余字段使用辅助字号；Retro 过滤非 date 字段并剥离 ` · 时间`，无日期时不叠印，双语提示明确其他字段不显示。预览与批量导出共用同一过滤入口。
 - **i18n**：en / zh `templateLabels` 更新为八模板；新增 `editorColor` 命名空间（title / current / choose / restoreDefault / retroHint）。
 - **图示与颜色缩略**：模板按钮以 `defaultColor` 为底色并显示主 / 辅文字色线，选中态 `aria-pressed`。
+- **A4.1 字体角色统一（2026-12-06）**：新增 `src/features/render/fontRoles.ts`（`resolveDrawRole` / `resolveDrawFaces`）作为字体准备与绘制的唯一来源，`fontLoader.ts` 与 `renderStamp.ts` 共用；`TemplateSpec.fontFaces` 固化各角色实际加载的 family+style。修复 FONT-01（Instant 日期+备注并存时准备 Comic Neue 却绘制 Lato）、FONT-02（Postcard 地点标题 600 字重准备）、FONT-03（Milestone 复合年龄/无年龄 600）、FONT-04（A 类加载失败显式报错、B 类字形未覆盖系统回退不阻断）。证据 `docs/test-results/a4-1-font-boundary-20261205/`（50/50）与 `a4-1-font-special-20261206/`（105/105）；单测 235/235、产品 E2E 93/93。CR-005 保持 IMPLEMENTED，不将本轮视为整体验收通过。
 
 ### 1.2 实际导出尺寸（生产构建，真实 JPEG）
 

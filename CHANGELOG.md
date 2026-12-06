@@ -1,5 +1,16 @@
 # 更新日志
 
+## [Unreleased] — A4.1 字体系统缺陷修复与边界验收（2026-12-06，本地提交，未推送）
+
+- 统一字体角色解析：新增 `src/features/render/fontRoles.ts`，`resolveDrawRole` / `resolveDrawFaces` 成为「准备」与「绘制」的唯一来源；`fontLoader` 与 `renderStamp` 均改为调用它，不再各自维护重复规则。
+- FONT-01（Instant 日期+备注并存）：修复 `fontLoader` 为 date 准备 Comic Neue、而 `renderStamp` 实际以 Lato 次字形绘制日期的分叉；现同时准备 Lato 与 Comic Neue italic。
+- FONT-02（Postcard 地点标题 600）：地点字段在 `role==='secondary'` 时也按实际绘制的 600 字重准备（Lato 600→最近可用 700，如实标注 nearest-available）；纯中文标题由变体 Noto Sans SC（100–900）承载，不额外请求 Lato。
+- FONT-03（Milestone 复合年龄）：有年龄时 600 数字 Noto Serif + 400 单位 Lato；无年龄时按普通渲染用的 600 字重准备，消除冷缓存缺失。
+- FONT-04（字符覆盖与回退）：区分 A 类（自托管字体真实加载失败，`FontFace.status==='error'`）仍显式 `could not be prepared` 并支持重载恢复；B 类（字形未覆盖，`document.fonts.load` 解析为空但无错误面）允许系统字体回退，不再阻断整张渲染。不过滤/替换用户输入；覆盖简体、繁体、日文地名、𠮷/𰻞、❤/❤️、🎂/🎉/😊、José/Zoë/Café、混合中英 emoji、ZWJ 组合。
+- 验收（Linux Ubuntu 24.04 / Node v24.1.0 / Playwright Chromium 140 headless，非 Windows Chrome/Safari/真机）：`npm test` 235/235（34 文件，含新增 `tests/fontRoles.test.ts` 11 项）；真实冷缓存 Canvas 字体专项 `tests/font-system/a41-e2e.mjs` 50/50；D5 字体专项 105/105；产品 E2E 93/93；typecheck、生产构建通过；全部字体请求同源，Retro 零普通字体请求，预览与全尺寸导出一致。
+- D6 缩略图：绘制角色/家族/字重与旧行为逐项一致，栅格化输入未变，判定外观不变，保留原 `public/template-thumbnails/` 资源，未重生成。
+- 证据：`docs/test-results/a4-1-font-boundary-20261205/`（50 项 JSON + 10 张中英/特殊字符正式 JPEG）与 `docs/test-results/a4-1-font-special-20261206/`（D5 105 项）。Safari/真机、A4.3 400 组布局与全配色、A5 真实照片、在线 CI/部署未执行。CR-005 继续 IMPLEMENTED，不标整体验收通过。
+
 ## [Unreleased] — A3 D5 收尾与 D6 模板缩略图（2026-12-05，待独立审查）
 
 - D5 三组本地提交：`868fe84` 自托管字体与统一渲染就绪、`341a99c` 字体专项证据、`e448bc4` Instant note 字体角色一致性。补正异步网络响应统计，分别记录 response body、transferSize、缓存命中；如实标注近似字重匹配。原始字体测试证据未覆盖。
