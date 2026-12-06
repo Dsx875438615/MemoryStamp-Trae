@@ -10,6 +10,8 @@
  * 底栏 paddingY 为下限，长文字会自动增高栏位。
  */
 
+import type { BaseFamily, FontStyle } from './fontRoles'
+
 export type TemplateId =
   | 'signature'
   | 'gallery'
@@ -66,6 +68,12 @@ export interface TemplateSpec {
   fontSizesS: Partial<Record<FontRole, number>> & { primary: number; secondary: number }
   /** 各角色对应的字体栈 */
   fontFamilies: Partial<Record<FontRole, string>> & { primary: string; secondary: string }
+  /**
+   * 各角色实际加载的自托管基础字体（family + style）的唯一来源。
+   * 绘制（renderStamp）与准备（fontLoader）共用此声明，保证准备即所绘。
+   * 字重由共享角色解析按实际字段决定，不在此固定。Retro 位图模板不需要。
+   */
+  fontFaces?: Partial<Record<FontRole, { family: BaseFamily; style: FontStyle }>>
   /** 底栏内边距（短边 S 百分比） */
   paddingYS?: number
   /** 文字区域独立水平安全边距（短边 S）；不改变照片外框。 */
@@ -98,6 +106,7 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     barMinHeightS: 0.125,
     fontSizesS: { primary: 0.049, secondary: 0.035 },
     fontFamilies: { primary: SANS, secondary: SANS },
+    fontFaces: { primary: { family: 'Lato', style: 'normal' }, secondary: { family: 'Lato', style: 'normal' } },
     paddingYS: 0.02,
     textPaddingXS: 0.03,
     splitColumns: true,
@@ -113,6 +122,7 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     barMinHeightS: 0.175,
     fontSizesS: { primary: 0.052, secondary: 0.034 },
     fontFamilies: { primary: SERIF, secondary: SERIF },
+    fontFaces: { primary: { family: 'Noto Serif', style: 'normal' }, secondary: { family: 'Noto Serif', style: 'normal' }, 'gallery-serif': { family: 'Noto Serif', style: 'normal' } },
     paddingYS: 0.022,
     autoContrastText: true,
   },
@@ -126,6 +136,7 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     barMinHeightS: 0.225,
     fontSizesS: { primary: 0.069, secondary: 0.036 },
     fontFamilies: { primary: HANDWRITTEN, secondary: SANS },
+    fontFaces: { primary: { family: 'Comic Neue', style: 'italic' }, secondary: { family: 'Lato', style: 'normal' } },
     paddingYS: 0.028,
     autoContrastText: true,
   },
@@ -139,6 +150,7 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     barMinHeightS: 0.16,
     fontSizesS: { primary: 0.06, secondary: 0.035 },
     fontFamilies: { primary: SERIF, secondary: SANS, 'diary-italic': SERIF },
+    fontFaces: { primary: { family: 'Noto Serif', style: 'italic' }, secondary: { family: 'Lato', style: 'normal' }, 'diary-italic': { family: 'Noto Serif', style: 'italic' } },
     paddingYS: 0.022,
     autoContrastText: true,
   },
@@ -152,6 +164,7 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     barMinHeightS: 0.15,
     fontSizesS: { primary: 0.05, secondary: 0.035 },
     fontFamilies: { primary: SANS, secondary: SANS },
+    fontFaces: { primary: { family: 'Lato', style: 'normal' }, secondary: { family: 'Lato', style: 'normal' }, 'cinema-primary': { family: 'Lato', style: 'normal' }, 'cinema-secondary': { family: 'Lato', style: 'normal' } },
     paddingYS: 0.022,
     autoContrastText: true,
   },
@@ -171,6 +184,7 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
       'milestone-secondary': 0.045,
     },
     fontFamilies: { primary: SERIF, secondary: SANS, 'milestone-number': SERIF, 'milestone-unit': SANS, 'milestone-secondary': SANS },
+    fontFaces: { primary: { family: 'Noto Serif', style: 'normal' }, secondary: { family: 'Lato', style: 'normal' }, 'milestone-number': { family: 'Noto Serif', style: 'normal' }, 'milestone-unit': { family: 'Lato', style: 'normal' }, 'milestone-secondary': { family: 'Lato', style: 'normal' } },
     paddingYS: 0.022,
     autoContrastText: true,
   },
@@ -189,6 +203,7 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
       'postcard-secondary': 0.036,
     },
     fontFamilies: { primary: SANS, secondary: SANS },
+    fontFaces: { primary: { family: 'Lato', style: 'normal' }, secondary: { family: 'Lato', style: 'normal' }, 'postcard-title': { family: 'Lato', style: 'normal' }, 'postcard-secondary': { family: 'Lato', style: 'normal' } },
     paddingYS: 0.025,
     autoContrastText: true,
   },

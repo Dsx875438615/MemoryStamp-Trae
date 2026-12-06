@@ -8,6 +8,7 @@
  */
 
 import { getOrientationTransform } from './orientation'
+import { resolveDrawRole } from './fontRoles'
 import { wrapText, shrinkFontIfNeeded, type PlacedTextLine, type StampTextGroup } from './layout'
 import { isValidDateInput } from '@/utils/exifDate'
 import {
@@ -57,7 +58,7 @@ function roleFontSize(spec: TemplateSpec, role: FontRole | 'primary' | 'secondar
 function roleFont(spec: TemplateSpec, role: FontRole | 'primary' | 'secondary', weight = 500): string {
   const table = spec.fontFamilies as Record<string, string>
   const family = table[role as string] ?? table.primary
-  const style = role === 'diary-italic' || (spec.id === 'instant' && role === 'primary') ? 'italic' : 'normal'
+  const style = spec.fontFaces?.[role as FontRole]?.style ?? 'normal'
   // Font descriptor; the actual CSS shorthand is constructed with the measured size.
   return `${style} ${weight} ${family}`
 }
@@ -148,6 +149,8 @@ export function layoutOuterFrame(
   decorations: { x: number; y: number; w: number; h: number }[]
 } {
   groups = groups.filter((g) => g.text?.trim())
+  // 共享角色解析：绘制与字体准备共用同一套 role/weight，确保准备即所绘。
+  const drawRole = (g: StampTextGroup) => resolveDrawRole(spec, g, groups)
   const S = Math.min(W, H)
   const L = Math.round(S * (spec.sidePaddingS ?? 0))
   const T = Math.round(S * (spec.topPaddingS ?? 0))
@@ -194,7 +197,7 @@ export function layoutOuterFrame(
           const { lines, bottomY } = placeLines({
             text: g.text, maxWidth: width,
             defaultFontSize: roleFontSize(spec, g.role, S),
-            font: roleFont(spec, g.role, g.role === 'primary' ? 500 : 400),
+            font: roleFont(spec, drawRole(g).roleKey, drawRole(g).weight),
             x, startY: cursor, role: g.role, align, measure,
           })
           out.push(...lines)
@@ -225,7 +228,7 @@ export function layoutOuterFrame(
           text: g.text,
           maxWidth: bodyW,
           defaultFontSize: roleFontSize(spec, g.role === 'primary' ? 'gallery-serif' : 'secondary', S),
-          font: roleFont(spec, g.role === 'primary' ? 'gallery-serif' : 'secondary', g.role === 'primary' ? 500 : 400),
+          font: roleFont(spec, drawRole(g).roleKey, drawRole(g).weight),
           x: textX,
           startY: cursor - barTop,
           role: g.role,
@@ -250,16 +253,15 @@ export function layoutOuterFrame(
       const note = groups.find((g) => g.field === 'note')
       const ordered = note ? [note, ...groups.filter((g) => g !== note)] : groups
       for (const g of ordered) {
-        const roleKey: FontRole = note ? (g === note ? 'primary' : 'secondary') : g.role
-        const fontKey = roleKey
+        const { roleKey, weight } = drawRole(g)
         const { lines, bottomY } = placeLines({
           text: g.text,
           maxWidth: bodyW,
           defaultFontSize: roleFontSize(spec, roleKey, S),
-          font: roleFont(spec, fontKey, g.role === 'primary' ? 500 : 400),
+          font: roleFont(spec, roleKey, weight),
           x: textX,
           startY: cursor - barTop,
-          role: roleKey,
+          role: roleKey as 'primary' | 'secondary',
           align: 'center',
           measure,
         })
@@ -273,12 +275,12 @@ export function layoutOuterFrame(
       // 左对齐斜体衬线、细竖线
       let cursor = bottomCursor
       for (const g of groups) {
-        const fontKey: FontRole = g.role === 'primary' ? 'diary-italic' : 'secondary'
+        const { roleKey, weight } = drawRole(g)
         const { lines, bottomY } = placeLines({
           text: g.text,
           maxWidth: bodyW,
           defaultFontSize: roleFontSize(spec, g.role === 'primary' ? 'primary' : 'secondary', S),
-          font: roleFont(spec, fontKey, 400),
+          font: roleFont(spec, roleKey, weight),
           x: textX,
           startY: cursor - barTop,
           role: g.role,
@@ -294,12 +296,12 @@ export function layoutOuterFrame(
       // 居中字幕 + 顶部边框已在 photoRect.y = T 体现
       let cursor = bottomCursor
       for (const g of groups) {
-        const fontKey: FontRole = g.role === 'primary' ? 'cinema-primary' : 'cinema-secondary'
+        const { roleKey, weight } = drawRole(g)
         const { lines, bottomY } = placeLines({
           text: g.text,
           maxWidth: bodyW,
           defaultFontSize: roleFontSize(spec, g.role === 'primary' ? 'primary' : 'secondary', S),
-          font: roleFont(spec, fontKey, g.role === 'primary' ? 500 : 400),
+          font: roleFont(spec, roleKey, weight),
           x: textX,
           startY: cursor - barTop,
           role: g.role,
@@ -326,7 +328,7 @@ export function layoutOuterFrame(
 
         const numFontSize = roleFontSize(spec, 'milestone-number', S)
         const unitFontSize = roleFontSize(spec, 'milestone-unit', S)
-        const numFont = roleFont(spec, 'milestone-number', 600)
+        const numFont = roleFont(spec, drawRole(ageGroup).roleKey, drawRole(ageGroup).weight)
         const unitFont = roleFont(spec, 'milestone-unit', 400)
 
         const gap = unitPart ? Math.round(S * 0.01) : 0
@@ -356,7 +358,7 @@ export function layoutOuterFrame(
             text: g.text,
             maxWidth: bodyW,
             defaultFontSize: roleFontSize(spec, 'milestone-secondary', S),
-            font: roleFont(spec, 'milestone-secondary', 400),
+            font: roleFont(spec, drawRole(g).roleKey, drawRole(g).weight),
             x: textX,
             startY: cursor - barTop,
             role: g.role,
@@ -373,7 +375,7 @@ export function layoutOuterFrame(
             text: g.text,
             maxWidth: bodyW,
             defaultFontSize: roleFontSize(spec, 'milestone-secondary', S),
-            font: roleFont(spec, 'milestone-secondary', g.role === 'primary' ? 600 : 400),
+            font: roleFont(spec, drawRole(g).roleKey, drawRole(g).weight),
             x: textX,
             startY: cursor - barTop,
             role: g.role,
@@ -398,7 +400,7 @@ export function layoutOuterFrame(
           text: locationGroup.text,
           maxWidth: bodyW,
           defaultFontSize: roleFontSize(spec, 'postcard-title', S),
-          font: roleFont(spec, 'postcard-title', 600),
+          font: roleFont(spec, drawRole(locationGroup).roleKey, drawRole(locationGroup).weight),
           x: textX,
           startY: cursor - barTop,
           role: 'primary',
@@ -412,7 +414,7 @@ export function layoutOuterFrame(
             text: g.text,
             maxWidth: bodyW,
             defaultFontSize: roleFontSize(spec, 'postcard-secondary', S),
-            font: roleFont(spec, 'postcard-secondary', 400),
+            font: roleFont(spec, drawRole(g).roleKey, drawRole(g).weight),
             x: textX,
             startY: cursor - barTop,
             role: 'secondary',
@@ -428,7 +430,7 @@ export function layoutOuterFrame(
             text: g.text,
             maxWidth: bodyW,
             defaultFontSize: roleFontSize(spec, 'postcard-secondary', S),
-            font: roleFont(spec, 'postcard-secondary', 400),
+            font: roleFont(spec, drawRole(g).roleKey, drawRole(g).weight),
             x: textX,
             startY: cursor - barTop,
             role: 'secondary',

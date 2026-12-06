@@ -1,5 +1,6 @@
+import { resolveDrawFaces } from './fontRoles'
+import { TEMPLATES, type TemplateId } from './templates'
 import type { StampTextGroup } from './layout'
-import type { TemplateId } from './templates'
 
 type FontFamily = 'Lato' | 'Noto Serif' | 'Comic Neue' | 'Noto Sans SC' | 'Noto Serif SC'
 type FontStyle = 'normal' | 'italic'
@@ -31,33 +32,13 @@ function matchingText(text: string, family: FontFamily): string {
   return Array.from(new Set(Array.from(text).filter((char) => pattern.test(char)))).join('')
 }
 
-function familyFor(template: TemplateId, group: StampTextGroup): { family: FontFamily; style: FontStyle; weight: number } {
-  if (template === 'gallery') return { family: 'Noto Serif', style: 'normal', weight: group.role === 'primary' ? 500 : 400 }
-  if (template === 'instant') {
-    // layoutOuterFrame promotes note to the handwritten primary role regardless
-    // of its structured source role. Prepare the same face that renderStamp uses.
-    const primary = group.role === 'primary' || group.field === 'note'
-    return {
-      family: primary ? 'Comic Neue' : 'Lato',
-      style: primary ? 'italic' : 'normal',
-      weight: group.role === 'primary' ? 500 : 400,
-    }
-  }
-  if (template === 'diary') return {
-    family: group.role === 'primary' ? 'Noto Serif' : 'Lato',
-    style: group.role === 'primary' ? 'italic' : 'normal',
-    weight: 400,
-  }
-  if (template === 'milestone' && group.field === 'age') {
-    return { family: 'Noto Serif', style: 'normal', weight: 600 }
-  }
-  if (template === 'postcard' && group.role === 'primary') return { family: 'Lato', style: 'normal', weight: 600 }
-  return { family: 'Lato', style: 'normal', weight: group.role === 'primary' ? 500 : 400 }
-}
-
 /** Pure plan used by the browser loader and its unit tests. */
 export function planTemplateFontRequests(template: TemplateId, groups: StampTextGroup[]): FontRequest[] {
-  if (template === 'retro' || groups.length === 0) return []
+  // resolveDrawFaces is the shared source of truth with renderStamp: it returns
+  // exactly the self-hosted faces (Milestone unit split + CJK fallback included)
+  // that the canvas will draw with, so preparation always matches drawing.
+  const faces = resolveDrawFaces(TEMPLATES[template], groups)
+  if (faces.length === 0) return []
   const requests = new Map<string, FontRequest>()
   const add = (family: FontFamily, style: FontStyle, weight: number, text: string) => {
     const relevantText = matchingText(text, family)
@@ -71,17 +52,7 @@ export function planTemplateFontRequests(template: TemplateId, groups: StampText
       text: current ? Array.from(new Set([...current.text, ...relevantText])).join('') : relevantText,
     })
   }
-
-  for (const group of groups) {
-    const { family, style, weight } = familyFor(template, group)
-    add(family, style, weight, group.text)
-    // Milestone splits an age group into a Noto Serif number and a Lato unit.
-    if (template === 'milestone' && group.field === 'age') add('Lato', 'normal', 400, group.text)
-    if (CJK_CHARACTER.test(group.text)) {
-      const cjkFamily = family === 'Noto Serif' ? 'Noto Serif SC' : 'Noto Sans SC'
-      add(cjkFamily, 'normal', cjkFamily === 'Noto Serif SC' ? weight : 400, group.text)
-    }
-  }
+  for (const face of faces) add(face.family, face.style, face.weight, face.text)
   return [...requests.values()]
 }
 
@@ -97,6 +68,15 @@ function ensureCss(family: FontFamily): Promise<void> {
   return pending
 }
 
+function fontFamilyHasError(family: FontFamily): boolean {
+  if (typeof document === 'undefined' || !document.fonts) return false
+  const normalized = family.toLowerCase()
+  for (const face of document.fonts) {
+    if (face.family.replace(/^["']|["']$/g, '').toLowerCase() === normalized && face.status === 'error') return true
+  }
+  return false
+}
+
 function ensureFont(request: FontRequest): Promise<FontFace[]> {
   const descriptor = `${request.style} ${request.weight} 16px "${request.family}"`
   const key = `${descriptor}|${request.text}`
@@ -104,9 +84,18 @@ function ensureFont(request: FontRequest): Promise<FontFace[]> {
   if (!pending) {
     pending = ensureCss(request.family)
       .then(() => document.fonts.load(descriptor, request.text))
+      // FONT-04 split:
+      //  - class A (a self-hosted face genuinely failed to load: network/CSS
+      //    error, FontFace status 'error') must stay explicit and block render;
+      //  - class B (the face loaded fine but covers none of the requested
+      //    glyphs, so load() resolves empty) is NOT a failure — the canvas falls
+      //    back to the system stack. Rejections cover the first; the empty-result
+      //    + errored-face check below covers the abort-resolves-empty variant.
       .then((faces) => {
         const loaded = faces.filter((face) => face.status === 'loaded')
-        if (loaded.length === 0) throw new Error('No matching self-hosted font face was loaded.')
+        if (loaded.length === 0 && fontFamilyHasError(request.family)) {
+          throw new Error('No matching self-hosted font face was loaded.')
+        }
         return loaded
       })
       .catch((error) => {
