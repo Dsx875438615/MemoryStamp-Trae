@@ -29,3 +29,7 @@
 - D5 字体与许可清单、逐文件 SHA-256、字体 E2E、子路径证据和视觉样本位于 `src/features/render/fonts/`、发布的 `public/fonts/`、`docs/DEPENDENCIES.md` 与 `docs/test-results/d5-font-system-20261205-final/`。223 个 WOFF2 共 11,641,704 字节。A3 修正后报告分别记录响应 body / 浏览器传输字节：Signature 198,124/199,324 B；Gallery 266,600/267,800 B；Instant 749,888/754,088 B；Diary 1,033,596/1,038,696 B；Cinema 198,124/199,324 B；Milestone 与 Postcard 各 221,164/222,664 B；Retro 0/0 B。数字为每个测试会话的双语加专项样本累计，不代表单一首次使用固定值；原因为等待响应完成后统计，Cache hit 独立记录。
 - D5 最终字体视觉尚未人工确认，Safari、iPhone、Android 或正式部署环境未验证；中日韩及生僻字符超出本地 SC 分片时依靠操作系统回退字体，目标设备覆盖需人工复核。D6 根路径与 GitHub Pages 子路径的静态缩略图 URL、图片解码和模板交互已在本机 Chrome 验证；真机及 CR-005 整体验收仍未完成。
 - 依赖及许可见 [DEPENDENCIES](DEPENDENCIES.md)；libheif LGPL 合规上线前需复核，不能仅凭独立懒加载断言完全合规。
+
+## CR-007 编辑器
+
+EditorPanel 通过原生 showPicker 与 max 约束输入。CurrentPlace 按照片 ID 挂载，调用浏览器单次定位。App 复用 GeoClient 的本地 Worker，仅把确认的建议作为手动地点。失效回调丢弃，设备坐标不加入照片记录、地址参数或偏好。

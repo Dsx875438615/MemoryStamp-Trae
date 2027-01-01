@@ -1,3 +1,7 @@
+# 编辑器交互 · CR-007
+
+基于 main 645e568，feat/editor-usability，已实施，待评审。npm test 229/229，npm run test:e2e（含构建）93/93，node tests/geo/e2e/product.mjs 30/30，node tests/e2e/editor-inputs.mjs 中英文通过，另测 320 和 1280 宽。模拟定位，未测手机真机、Safari 或线上权限。原有大块警告保留。
+
 # A4 视觉优化 · 2027-01-01（北京时间）
 
 第二轮基于 3879f45，渲染 6291c97 已同步，沿用 PR #1。见[第二轮复验](test-results/a4-20270101/README.md)。后续复核复杂背景和手机真机。以下为第一轮交接。

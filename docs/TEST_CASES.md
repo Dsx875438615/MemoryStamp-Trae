@@ -168,3 +168,7 @@ Android Chrome：
 - 文档治理 WF-01–15：[CR-001](changes/CR-001-AI-Workflow.md)，实际状态见 [WORKFLOW_VALIDATION](WORKFLOW_VALIDATION.md)。
 - 产品 UX-001–032：[CR-004 §5](changes/CR-004-UX-Optimization.md)；自动化 30 项通过，UX-031（真机 iPhone Safari / Android Chrome）与 UX-032（10 名目标用户抽测）**未执行，如实标 NOT_TESTED**，不得以模拟视口或伪造样本替代。
 - 模板与颜色 TM-001–036：[CR-005 §3](changes/CR-005-Template-Design.md)。自动化入口 `tests/template/e2e.mjs`（真实构建 + Chromium），本轮 26/26 通过；`tests/layout.test.ts` 与 `tests/stampContent.test.ts` 覆盖 D1-D4，TM-009–012 已记 VERIFIED；TM-024 / TM-034 BLOCKED，TM-035 / TM-036 未测，其他 PARTIAL / NOT_TESTED 项不自动关闭。样本导出与截图存 `docs/screenshots/cr005-templates/`，日志 `docs/test-results/template-e2e.txt`。
+
+## EDITOR-007
+
+构建后运行 node tests/e2e/editor-inputs.mjs。中英文、两个时区、触屏及桌面检查整框三个位置的原生调用、无日期禁用、生日边界、姓名和导出文案、模拟允许与拒绝位置、手动地点保护、切图与请求地址。原生系统弹层外观和真实定位精度仍需设备复核。

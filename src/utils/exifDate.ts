@@ -174,3 +174,8 @@ export function isValidDateInput(value: string | undefined): value is string {
   if (!m) return false
   return isValidCalendarDate(Number(m[1]), Number(m[2]), Number(m[3]))
 }
+
+export function localToday(now = new Date()): string {
+  const two = (n: number) => String(n).padStart(2, '0')
+  return [now.getFullYear(), two(now.getMonth() + 1), two(now.getDate())].join('-')
+}

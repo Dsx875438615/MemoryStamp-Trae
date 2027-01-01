@@ -1252,6 +1252,7 @@ export default function App() {
                   onSettings={updateSettings}
                   onPhoto={updatePhoto}
                   onLocation={updateLocation}
+                  resolvePosition={async (lat, lon) => (await geoClientPromise()).detect(lat, lon)}
                   onDetect={() => {
                     void detectPlacesFor(current)
                   }}
