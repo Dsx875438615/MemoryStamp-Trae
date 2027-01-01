@@ -116,14 +116,21 @@ export function layoutOuterFrame(spec: TemplateSpec, W: number, H: number, group
   // A short caption may share a row. Numeric age fragments share one baseline.
   function row(runs: TemplateRun[], gap: number, age: boolean) {
     const glyphs = runs.map(run => shape(run))
-    const width = glyphs.reduce((sum, g) => sum + g.width, 0) + (runs.length - 1) * gap
+    const latinAge = age && runs.some(run => /\p{Script=Latin}/u.test(run.text))
+    const gaps = runs.map((run, i) => {
+      if (!i) return 0
+      if (!latinAge) return gap
+      return S * (run.primary && !runs[i - 1].primary ? 0.025 : 0.0125)
+    })
+    const width = glyphs.reduce((sum, g, i) => sum + g.width + gaps[i], 0)
     if (width > body) return false
     const ascent = Math.max(...glyphs.map(g => g.ascent))
     const height = ascent + Math.max(...glyphs.map(g => g.descent))
     let x = (canvasW - width) / 2
-    for (const g of glyphs) {
+    for (const [i, g] of glyphs.entries()) {
+      x += gaps[i]
       place(g, x, age ? ascent : (height + g.ascent - g.descent) / 2, 'left')
-      x += g.width + gap
+      x += g.width
     }
     cursor = height
     return true
@@ -150,7 +157,7 @@ export function layoutOuterFrame(spec: TemplateSpec, W: number, H: number, group
         line.baseline += (cursor - (index < leftCount ? leftHeight : rightHeight)) / 2
       })
       const h = Math.min(S * 0.074, Math.max(S * 0.042, cursor * 0.88))
-      decorations.push({ x: padding + split, y: (cursor - h) / 2, w: Math.max(1, px(0.0015)), h })
+      decorations.push({ x: padding + split, y: (cursor - h) / 2, w: Math.max(1, px(0.0025)), h })
     }
   } else if (first) {
     let consumed = 1
@@ -333,7 +340,7 @@ export function renderStampedPhoto(input: RenderStampInput): RenderedStamp {
   // 细分隔线 / 装饰元素（Signature、Diary 有竖线，Cinema 有上下边框已由扩展体现）
   if (!layout.contentEmpty) {
     ctx.fillStyle = textColors.secondary
-    ctx.globalAlpha = spec.id === 'diary' ? 0.67 : 0.48
+    ctx.globalAlpha = spec.id === 'signature' ? 0.72 : spec.id === 'diary' ? 0.67 : 0.48
     for (const rect of layout.decorations) ctx.fillRect(rect.x, rect.y, rect.w, rect.h)
     ctx.globalAlpha = 1
   }

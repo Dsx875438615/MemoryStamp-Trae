@@ -187,3 +187,12 @@ describe('CR-006 template typography', () => {
     }
   })
 })
+
+it('A4 keeps English age segments distinct without spreading Chinese units', () => {
+  for (const [text, inner, outer] of [['1 year 3 months', 12.5, 25], ['1岁3个月', 9, 9]] as const) {
+    const [n, unit, next] = layoutOuterFrame(TEMPLATES.milestone, 1000, 1400,
+      [{ field: 'age', role: 'primary', text }], measure).textLines
+    expect(unit.x - n.x - n.width).toBeCloseTo(inner)
+    expect(next.x - unit.x - unit.width).toBeCloseTo(outer)
+  }
+})
