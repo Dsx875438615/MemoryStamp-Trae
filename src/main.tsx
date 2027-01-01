@@ -9,10 +9,10 @@ import '@/index.css'
 const rootElement = document.getElementById('root') as HTMLElement
 const page = rootElement.dataset.page
 
-const Page = page === 'how-it-works' ? HowItWorks : page === 'privacy' ? Privacy : App
+const InfoPage = page === 'how-it-works' ? HowItWorks : page === 'privacy' ? Privacy : undefined
 
 ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
-    <Page />
+    <App InfoPage={InfoPage} />
   </React.StrictMode>,
 )

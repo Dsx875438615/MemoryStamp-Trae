@@ -242,7 +242,20 @@ function ImportBanner({
   )
 }
 
-export default function App() {
+export default function App({ InfoPage }: { InfoPage?: React.ComponentType<{ onChoose: () => void }> }) {
+  const [showInfo, setShowInfo] = useState(Boolean(InfoPage))
+  useEffect(() => {
+    if (!InfoPage) return
+    const originalTitle = document.title
+    const onHistory = () => {
+      const editor = Boolean(window.history.state?.memoryStampEditor)
+      setShowInfo(!editor)
+      document.title = editor ? 'MemoryStamp' : originalTitle
+    }
+    window.addEventListener('popstate', onHistory)
+    return () => window.removeEventListener('popstate', onHistory)
+  }, [InfoPage])
+
   const { t } = useTranslation()
   const [photos, setPhotos] = useState<PhotoRecord[]>([])
   const [currentId, setCurrentId] = useState<string | null>(null)
@@ -504,9 +517,18 @@ export default function App() {
     (fileList: FileList | null) => {
       if (!fileList) return
       const files = Array.from(fileList)
-      if (files.length) void handleImport(files)
+      if (!files.length) return
+      // Keep the user gesture on the originating page. Navigate only after
+      // selection so cancelling never loses the help page or its scroll position.
+      if (showInfo) {
+        window.history.pushState({ memoryStampEditor: true }, '', import.meta.env.BASE_URL + window.location.search)
+        document.title = 'MemoryStamp'
+        setShowInfo(false)
+        window.scrollTo(0, 0)
+      }
+      void handleImport(files)
     },
-    [handleImport],
+    [handleImport, showInfo],
   )
 
   /** Switch scene: only the four visible-field switches change. */
@@ -1021,22 +1043,30 @@ export default function App() {
   const displayImage = previewOriginal && shownOriginal ? shownOriginal : shownPreview
   const allSelected = photos.length > 0 && photos.every((photo) => photo.selectedForExport)
 
+  const fileInput = (
+    <input
+      ref={fileInputRef}
+      type="file"
+      multiple
+      accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif"
+      className="hidden"
+      data-testid="file-input"
+      onChange={(event) => {
+        onFileInput(event.target.files)
+        event.target.value = ''
+      }}
+    />
+  )
+
+  if (showInfo && InfoPage) {
+    return <>{fileInput}<InfoPage onChoose={openPicker} /></>
+  }
+
   return (
     <div className="min-h-screen">
       <SiteHeader />
 
-      <input
-        ref={fileInputRef}
-        type="file"
-        multiple
-        accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif"
-        className="hidden"
-        data-testid="file-input"
-        onChange={(event) => {
-          onFileInput(event.target.files)
-          event.target.value = ''
-        }}
-      />
+      {fileInput}
 
       {importState.active || importState.failures.length > 0 ? (
         <ImportBanner

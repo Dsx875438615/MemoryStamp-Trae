@@ -4,7 +4,7 @@ import SiteFooter from '@/app/components/SiteFooter'
 
 const BASE = import.meta.env.BASE_URL
 
-export default function HowItWorks() {
+export default function HowItWorks({ onChoose }: { onChoose: () => void }) {
   const { t } = useTranslation()
 
   const formatItems: Array<[string, string]> = [
@@ -22,7 +22,7 @@ export default function HowItWorks() {
           <h1 className="mt-4 font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl">{t('howitworks.title')}</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{t('howitworks.sub')}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href={BASE} className="btn-accent px-6 py-3 text-base">{t('hero.choose')}</a>
+            <button type="button" onClick={onChoose} className="btn-accent px-6 py-3 text-base">{t('hero.choose')}</button>
             <a href={`${BASE}privacy/`} className="btn px-5 py-3 text-sm">{t('howitworks.readPrivacy')}</a>
           </div>
         </section>
@@ -141,7 +141,7 @@ export default function HowItWorks() {
 
         <section className="mx-auto max-w-3xl px-4 pb-6 pt-6 text-center sm:px-6">
           <p className="font-serif text-2xl">{t('howitworks.ctaTitle')}</p>
-          <a href={BASE} className="btn-accent mt-4 px-6 py-3 text-base">{t('hero.choose')}</a>
+          <button type="button" onClick={onChoose} className="btn-accent mt-4 px-6 py-3 text-base">{t('hero.choose')}</button>
           <p className="mt-3 text-xs text-muted">{t('closingCall.foot')}</p>
         </section>
       </main>

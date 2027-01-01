@@ -2,9 +2,7 @@ import { useTranslation } from 'react-i18next'
 import SiteHeader from '@/app/components/SiteHeader'
 import SiteFooter from '@/app/components/SiteFooter'
 
-const BASE = import.meta.env.BASE_URL
-
-export default function Privacy() {
+export default function Privacy({ onChoose }: { onChoose: () => void }) {
   const { t } = useTranslation()
 
   return (
@@ -90,7 +88,7 @@ export default function Privacy() {
         </section>
 
         <section className="mx-auto max-w-3xl px-4 pb-8 pt-6 text-center sm:px-6">
-          <a href={BASE} className="btn-accent px-6 py-3 text-base">{t('hero.choose')}</a>
+          <button type="button" onClick={onChoose} className="btn-accent px-6 py-3 text-base">{t('hero.choose')}</button>
           <p className="mt-3 text-xs text-muted">{t('closingCall.foot')}</p>
         </section>
       </main>

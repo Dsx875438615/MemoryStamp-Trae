@@ -33,3 +33,5 @@
 ## CR-007 编辑器
 
 EditorPanel 通过原生 showPicker 与 max 约束输入。CurrentPlace 按照片 ID 挂载，调用浏览器单次定位。App 复用 GeoClient 的本地 Worker，仅把确认的建议作为手动地点。失效回调丢弃，设备坐标不加入照片记录、地址参数或偏好。
+
+说明页和隐私页通过 App 的同一文件输入框选择照片。用户确认后才切换 History 状态，照片仅存在内存，不写入 URL 或浏览器历史。

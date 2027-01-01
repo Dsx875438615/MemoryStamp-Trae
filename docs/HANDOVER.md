@@ -1,3 +1,7 @@
+# CR-007 直接选图补充
+
+基于 PR #3 的 46c4c91，沿用 feat/editor-usability。使用说明顶部和底部、隐私页均支持一次点击直接选图。node tests/e2e/photo-entry.mjs 中文模拟触屏和英文桌面共 6 组通过。手机真机与 Safari 尚未确认。
+
 # 编辑器交互 · CR-007
 
 基于 main 645e568，feat/editor-usability，已实施，待评审。npm test 229/229，npm run test:e2e（含构建）93/93，node tests/geo/e2e/product.mjs 30/30，node tests/e2e/editor-inputs.mjs 中英文通过，另测 320 和 1280 宽。模拟定位，未测手机真机、Safari 或线上权限。原有大块警告保留。
