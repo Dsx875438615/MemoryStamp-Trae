@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "renderer": "src/features/render/renderStamp.ts + resolveStampContent + D5 prepareTemplateFonts",
-  "renderCommit": "6073ae594b98e9f87015912962eeb4bb22fd3523",
+  "renderCommit": "6291c97943066063158032032f5c270f79318a1d",
   "browser": {
     "channel": "Playwright Chromium",
     "version": "140.0.7339.186"
   },
   "nodeVersion": "v24.24.0",
-  "generatedAt": "2027-01-01T14:27:14.385Z",
+  "generatedAt": "2027-01-01T14:42:20.841Z",
   "syntheticSample": true,
   "assets": [
     {
@@ -33,8 +33,8 @@
         "width": 220,
         "height": 320
       },
-      "resourceBytes": 6329,
-      "sha256": "8def73a7093fac4341d52dfb67fb93956ca8c3342986a5bd43b261c8d99ea22f",
+      "resourceBytes": 6498,
+      "sha256": "b55378625e8f6ff08c05c544b17e4c9a6b77a079d0515ed8618f3b9328b1fc1d",
       "preparedFontFamilies": [
         "Lato",
         "Lato"
@@ -201,8 +201,8 @@
         "width": 209,
         "height": 320
       },
-      "resourceBytes": 6573,
-      "sha256": "231f96b292041cd116cdee59860d5b70d76b8033271ebfda3111a827be6d6120",
+      "resourceBytes": 6566,
+      "sha256": "f3a69c4a7c4e2004627e756429d79d18e7d9ace9c2df039094db7fed51ad12ae",
       "preparedFontFamilies": [
         "Lato",
         "Lato"
@@ -243,8 +243,8 @@
         "width": 206,
         "height": 320
       },
-      "resourceBytes": 6412,
-      "sha256": "bb0193a8810d5a2a53dfea966f93807c16e9ba489994d718e57e415104cf4037",
+      "resourceBytes": 6503,
+      "sha256": "8858d6db20e4090444d423c3d5c6fd3e54d5e8d1df1114d9d8451e4f16e75e1d",
       "preparedFontFamilies": [
         "Noto Serif",
         "Lato"
@@ -360,8 +360,8 @@
         "width": 220,
         "height": 320
       },
-      "resourceBytes": 6538,
-      "sha256": "0a77e282127f216620110243021ee69ca40e2b2fc6481fd54c4c19f953ae903c",
+      "resourceBytes": 6662,
+      "sha256": "f49183f61b9a404471d88bb5a64f0cbe775a95dd939d6a8c6bd3319ca1918534",
       "preparedFontFamilies": [
         "Lato",
         "Noto Sans SC",
@@ -531,8 +531,8 @@
         "width": 209,
         "height": 320
       },
-      "resourceBytes": 6640,
-      "sha256": "e4c4e60b09d81438daf87cd4d86b92b0c9f3d0500d0f1316b97858de2ed76f38",
+      "resourceBytes": 6781,
+      "sha256": "9d89ebce9d5c5d00be03a69b93791e11228f70a88ca862eb54dd5e342e39a6b1",
       "preparedFontFamilies": [
         "Lato",
         "Lato",
@@ -673,8 +673,8 @@
     }
   ],
   "perLanguageBytes": {
-    "en": 54268,
-    "zh-CN": 54272
+    "en": 54521,
+    "zh-CN": 54537
   },
   "highresEvidence": [
     {

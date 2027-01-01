@@ -1,6 +1,6 @@
 # MemoryStamp 任务与进展
 
-TEMPLATE-A4 第二轮精修进行中，基于 3879f45。
+TEMPLATE-A4 第二轮已实施，基于 3879f45。G050 并行负载敏感、文件大小提示舍入列为后续复核项。
 
 - 更新日期：2027-01-01
 - 版本：V1.0.0（含 CR-003 GPS 离线地点、CR-004 产品 UI 与交互优化、CR-005 八模板与颜色自定义、CR-006 A4 视觉优化）
@@ -71,7 +71,7 @@ TEMPLATE-A4 第二轮精修进行中，基于 3879f45。
 | UX-OPT | P0 | CR-004 产品 UI 与交互优化（UX-R01–R06，新增验收 UX-001–032） | VERIFIED | 首页示例与场景卡片、单/批量共享工作台、三栏 rail、原图切换、当前 JPEG 独立导出、清空确认、高级设置层级、移动端 sticky、导出异常与完成态；修复桌面多张时排序控件被隐藏的真实缺陷。UX 自动化 **30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-031 真机、UX-032 用户抽测如实未测）；`docs/test-results/ux-e2e.txt`、`ux-online.txt`、`docs/screenshots/ux-baseline-*.png` 与 `ux-after-*.png`；原产品 E2E 根/子路径/线上各 92/92、地理 E2E 26/26 回归通过；提交 `64f7130` 已推送，Pages 部署 run 46607144542 成功 |
 | BASE-DEPLOY | P0 | Cloudflare 根路径线上、实机与 D001–D010 验收 | TODO | GitHub Pages 已上线；Cloudflare 未实际部署 |
 | BASE-LICENSE | P0 | HEIC WASM 许可与示例素材来源复核 | TODO | DEPENDENCIES / FEASIBILITY §7；正式上线前 |
-| TEMPLATE-A4 | P0 | CR-006 八模板视觉精修 | IMPLEMENTED | 6073ae5，[自动化结果与双语样张](test-results/a4-20270101/README.md)。待人工和真机验收 |
+| TEMPLATE-A4 | P0 | CR-006 八模板视觉精修 | IMPLEMENTED | 6291c97，[自动化结果与双语样张](test-results/a4-20270101/README.md)。待人工和真机验收 |
 | TEMPLATE-005 | P0 | CR-005 八种水印模板与颜色自定义 | IMPLEMENTED | D1–D6 已实施；D5 阶段性自动化验收、D6 真实缩略图浏览器验收通过。A3 当前：单测 224/224、字体 Canvas 105/105、模板 E2E 29/29、产品 E2E 93/93、D6 根路径和子路径各 45/45；typecheck、根/子路径 build、docs:check 通过。D5 人工/真机视觉、剩余 TM、正式部署与 CR-005 整体验收未完成。整体保持 IMPLEMENTED。D6 证据 `docs/test-results/d6-template-thumbnails-20261205/`。 |
 
 安全维护：SEC-01 已提交 `98cd67c`，fflate 0.8.3；SEC-02 已提交 `29d3cc2`，Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12 精确锁定，Node CI/.nvmrc 为 24。SEC-02 全量/生产审计均 0；CI 未在线运行，未推送。历史审计保留。大型构建块归属、cities1000 budget 与 Node 20 CI 对照仍列后续质量专项（CI 已改 Node 24，因此 Node 20 对照不再适用）。
