@@ -136,8 +136,8 @@ describe('A2.1 layout safety', () => {
   it('keeps Signature photo flush, with independent text margins and a divider', () => {
     const l = layoutOuterFrame(TEMPLATES.signature, 1200, 1600, [date, location], measure)
     expect(l.photoRect).toEqual({ x: 0, y: 0, w: 1200, h: 1600 })
-    expect(l.textLines[0].x).toBe(36)
-    expect(l.textLines[1].x + l.textLines[1].width).toBeCloseTo(1164)
+    expect(l.textLines[0].x).toBe(53)
+    expect(l.textLines[1].x + l.textLines[1].width).toBeCloseTo(1147)
     expect(l.decorations).toHaveLength(1)
     expect(l.textLines[0].x + l.textLines[0].width).toBeLessThan(l.decorations[0].x)
     expect(l.textLines[1].x).toBeGreaterThan(l.decorations[0].x + l.decorations[0].w)
@@ -146,7 +146,7 @@ describe('A2.1 layout safety', () => {
     const l = layoutOuterFrame(TEMPLATES.signature, 1200, 1600, [date], measure)
     expect(l.decorations).toHaveLength(0)
     expect(l.textLines).toHaveLength(1)
-    expect(l.textLines[0].x).toBe(36)
+    expect(l.textLines[0].x).toBe(53)
     for (const id of ['gallery', 'instant', 'postcard'] as const) {
       const empty = layoutOuterFrame(TEMPLATES[id], 1200, 1600, [], measure)
       expect(empty.photoRect).toEqual({ x: 0, y: 0, w: 1200, h: 1600 })
@@ -159,5 +159,31 @@ describe('A2.1 layout safety', () => {
     expect(l.textLines.map(line => line.text)).toEqual([note.text, date.text])
     expect(l.textLines[0].fontSize).toBeGreaterThan(l.textLines[1].fontSize)
     expect(l.textLines[0].font).toContain('italic')
+  })
+})
+
+describe('CR-006 template typography', () => {
+  const date: StampTextGroup = { field: 'date', role: 'primary', text: 'June 18' }
+  const place: StampTextGroup = { field: 'location', role: 'secondary', text: 'Kyoto' }
+
+  it('keeps Day 0 visible and separates numeric fragments from their units', () => {
+    const age: StampTextGroup = { field: 'age', role: 'secondary', text: '第0天' }
+    const { textLines } = layoutOuterFrame(TEMPLATES.milestone, 1000, 1200, [date, age], measure)
+    expect(textLines.map(l => [l.text, l.fontSize])).toEqual([['第', 40], ['0', 92], ['天', 40], ['June 18', 40]])
+  })
+
+  it('uses a separator only when Cinema fits the caption on one line', () => {
+    const cinema = (text: string) => layoutOuterFrame(TEMPLATES.cinema, 1000, 1200, [date, { ...place, text }], measure)
+    expect(cinema(place.text).textLines.map(l => l.text)).toEqual([date.text, '·', place.text])
+    const long = cinema('Kyoto'.repeat(20)).textLines
+    expect(long.map(l => l.text).join('')).toBe(date.text + 'Kyoto'.repeat(20))
+    expect(long[1].baseline).toBeGreaterThan(long[0].baseline)
+  })
+
+  it('omits empty-column rules and solitary gallery ornaments', () => {
+    for (const spec of [TEMPLATES.signature, TEMPLATES.gallery]) {
+      expect(layoutOuterFrame(spec, 800, 1200, [date], measure).decorations).toHaveLength(0)
+      expect(layoutOuterFrame(spec, 800, 1200, [date, place], measure).decorations).toHaveLength(1)
+    }
   })
 })
