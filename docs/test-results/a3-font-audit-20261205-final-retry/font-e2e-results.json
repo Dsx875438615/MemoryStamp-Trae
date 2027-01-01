@@ -1,0 +1,1659 @@
+{
+  "generatedAt": "2026-12-05T12:50:51.787Z",
+  "browser": "158.0.8127.88",
+  "node": "v24.14.1",
+  "runtime": "Windows local Vite development server at 127.0.0.1; production renderer source modules; synthetic image only",
+  "outputs": [
+    {
+      "path": null,
+      "bytes": 67577,
+      "width": 1684,
+      "height": 1526,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 68945,
+      "width": 1684,
+      "height": 1526,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 51917,
+      "width": 1600,
+      "height": 1446,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 52670,
+      "width": 1600,
+      "height": 1446,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 61794,
+      "width": 1780,
+      "height": 1545,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 61451,
+      "width": 1780,
+      "height": 1545,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 46164,
+      "width": 1600,
+      "height": 1350,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 47072,
+      "width": 1600,
+      "height": 1350,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 62683,
+      "width": 1780,
+      "height": 1545,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 62160,
+      "width": 1780,
+      "height": 1545,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 240851,
+      "width": 3450,
+      "height": 4866,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 64450,
+      "width": 1684,
+      "height": 1526,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 66905,
+      "width": 1684,
+      "height": 1526,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 253890,
+      "width": 3210,
+      "height": 4809,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 143816,
+      "width": 1284,
+      "height": 2370,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 166074,
+      "width": 1284,
+      "height": 2370,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 52374,
+      "width": 1600,
+      "height": 1446,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 53373,
+      "width": 1600,
+      "height": 1446,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 188325,
+      "width": 3000,
+      "height": 4617,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 95305,
+      "width": 1200,
+      "height": 2083,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 99898,
+      "width": 1200,
+      "height": 2083,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 51088,
+      "width": 1600,
+      "height": 1504,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 52926,
+      "width": 1600,
+      "height": 1504,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 48879,
+      "width": 1600,
+      "height": 1446,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 48622,
+      "width": 1600,
+      "height": 1446,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 63098,
+      "width": 1660,
+      "height": 1524,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 61793,
+      "width": 1660,
+      "height": 1524,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 51090,
+      "width": 1600,
+      "height": 1200,
+      "sampleWritten": false
+    },
+    {
+      "path": null,
+      "bytes": 51090,
+      "width": 1600,
+      "height": 1200,
+      "sampleWritten": false
+    }
+  ],
+  "networkByTemplate": {
+    "signature": {
+      "requestCount": 4,
+      "uniqueCount": 4,
+      "responseBodyBytes": 198124,
+      "networkTransferBytes": 199324,
+      "encodedBodyBytes": 198124,
+      "cacheHitCount": 0,
+      "statistics": {
+        "responseBodyBytes": "Sum of completed Playwright response.body() lengths; response collection is awaited before aggregation.",
+        "networkTransferBytes": "Sum of PerformanceResourceTiming.transferSize; includes response headers when transferred and is zero for browser cache hits.",
+        "encodedBodyBytes": "Sum of PerformanceResourceTiming.encodedBodySize."
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "status": 200,
+          "responseBodyBytes": 23580,
+          "contentLengthBytes": 23580,
+          "playwrightResponseBodyBytes": 23580,
+          "transferSizeBytes": 23880,
+          "encodedBodyBytes": 23580,
+          "decodedBodyBytes": 23580,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "status": 200,
+          "responseBodyBytes": 52228,
+          "contentLengthBytes": 52228,
+          "playwrightResponseBodyBytes": 52228,
+          "transferSizeBytes": 52528,
+          "encodedBodyBytes": 52228,
+          "decodedBodyBytes": 52228,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "status": 200,
+          "responseBodyBytes": 45992,
+          "contentLengthBytes": 45992,
+          "playwrightResponseBodyBytes": 45992,
+          "transferSizeBytes": 46292,
+          "encodedBodyBytes": 45992,
+          "decodedBodyBytes": 45992,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "status": 200,
+          "responseBodyBytes": 76324,
+          "contentLengthBytes": 76324,
+          "playwrightResponseBodyBytes": 76324,
+          "transferSizeBytes": 76624,
+          "encodedBodyBytes": 76324,
+          "decodedBodyBytes": 76324,
+          "cacheHit": false
+        }
+      ]
+    },
+    "gallery": {
+      "requestCount": 4,
+      "uniqueCount": 4,
+      "responseBodyBytes": 266600,
+      "networkTransferBytes": 267800,
+      "encodedBodyBytes": 266600,
+      "cacheHitCount": 0,
+      "statistics": {
+        "responseBodyBytes": "Sum of completed Playwright response.body() lengths; response collection is awaited before aggregation.",
+        "networkTransferBytes": "Sum of PerformanceResourceTiming.transferSize; includes response headers when transferred and is zero for browser cache hits.",
+        "encodedBodyBytes": "Sum of PerformanceResourceTiming.encodedBodySize."
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif/assets/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf6D30.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif/assets/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf6D30.woff2",
+          "status": 200,
+          "responseBodyBytes": 36756,
+          "contentLengthBytes": 36756,
+          "playwrightResponseBodyBytes": 36756,
+          "transferSizeBytes": 37056,
+          "encodedBodyBytes": 36756,
+          "decodedBodyBytes": 36756,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.118.woff2",
+          "status": 200,
+          "responseBodyBytes": 58224,
+          "contentLengthBytes": 58224,
+          "playwrightResponseBodyBytes": 58224,
+          "transferSizeBytes": 58524,
+          "encodedBodyBytes": 58224,
+          "decodedBodyBytes": 58224,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.119.woff2",
+          "status": 200,
+          "responseBodyBytes": 104964,
+          "contentLengthBytes": 104964,
+          "playwrightResponseBodyBytes": 104964,
+          "transferSizeBytes": 105264,
+          "encodedBodyBytes": 104964,
+          "decodedBodyBytes": 104964,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.117.woff2",
+          "status": 200,
+          "responseBodyBytes": 66656,
+          "contentLengthBytes": 66656,
+          "playwrightResponseBodyBytes": 66656,
+          "transferSizeBytes": 66956,
+          "encodedBodyBytes": 66656,
+          "decodedBodyBytes": 66656,
+          "cacheHit": false
+        }
+      ]
+    },
+    "instant": {
+      "requestCount": 14,
+      "uniqueCount": 14,
+      "responseBodyBytes": 749888,
+      "networkTransferBytes": 754088,
+      "encodedBodyBytes": 749888,
+      "cacheHitCount": 0,
+      "statistics": {
+        "responseBodyBytes": "Sum of completed Playwright response.body() lengths; response collection is awaited before aggregation.",
+        "networkTransferBytes": "Sum of PerformanceResourceTiming.transferSize; includes response headers when transferred and is zero for browser cache hits.",
+        "encodedBodyBytes": "Sum of PerformanceResourceTiming.encodedBodySize."
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/comic-neue/assets/4UaFrEJDsxBrF37olUeD96_Z5btx.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "status": 200,
+          "responseBodyBytes": 23580,
+          "contentLengthBytes": 23580,
+          "playwrightResponseBodyBytes": 23580,
+          "transferSizeBytes": 23880,
+          "encodedBodyBytes": 23580,
+          "decodedBodyBytes": 23580,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/comic-neue/assets/4UaFrEJDsxBrF37olUeD96_Z5btx.woff2",
+          "status": 200,
+          "responseBodyBytes": 19564,
+          "contentLengthBytes": 19564,
+          "playwrightResponseBodyBytes": 19564,
+          "transferSizeBytes": 19864,
+          "encodedBodyBytes": 19564,
+          "decodedBodyBytes": 19564,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "status": 200,
+          "responseBodyBytes": 52228,
+          "contentLengthBytes": 52228,
+          "playwrightResponseBodyBytes": 52228,
+          "transferSizeBytes": 52528,
+          "encodedBodyBytes": 52228,
+          "decodedBodyBytes": 52228,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "status": 200,
+          "responseBodyBytes": 76324,
+          "contentLengthBytes": 76324,
+          "playwrightResponseBodyBytes": 76324,
+          "transferSizeBytes": 76624,
+          "encodedBodyBytes": 76324,
+          "decodedBodyBytes": 76324,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "status": 200,
+          "responseBodyBytes": 45992,
+          "contentLengthBytes": 45992,
+          "playwrightResponseBodyBytes": 45992,
+          "transferSizeBytes": 46292,
+          "encodedBodyBytes": 45992,
+          "decodedBodyBytes": 45992,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+          "status": 200,
+          "responseBodyBytes": 61404,
+          "contentLengthBytes": 61404,
+          "playwrightResponseBodyBytes": 61404,
+          "transferSizeBytes": 61704,
+          "encodedBodyBytes": 61404,
+          "decodedBodyBytes": 61404,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+          "status": 200,
+          "responseBodyBytes": 56264,
+          "contentLengthBytes": 56264,
+          "playwrightResponseBodyBytes": 56264,
+          "transferSizeBytes": 56564,
+          "encodedBodyBytes": 56264,
+          "decodedBodyBytes": 56264,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+          "status": 200,
+          "responseBodyBytes": 62444,
+          "contentLengthBytes": 62444,
+          "playwrightResponseBodyBytes": 62444,
+          "transferSizeBytes": 62744,
+          "encodedBodyBytes": 62444,
+          "decodedBodyBytes": 62444,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+          "status": 200,
+          "responseBodyBytes": 60516,
+          "contentLengthBytes": 60516,
+          "playwrightResponseBodyBytes": 60516,
+          "transferSizeBytes": 60816,
+          "encodedBodyBytes": 60516,
+          "decodedBodyBytes": 60516,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+          "status": 200,
+          "responseBodyBytes": 62400,
+          "contentLengthBytes": 62400,
+          "playwrightResponseBodyBytes": 62400,
+          "transferSizeBytes": 62700,
+          "encodedBodyBytes": 62400,
+          "decodedBodyBytes": 62400,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+          "status": 200,
+          "responseBodyBytes": 60208,
+          "contentLengthBytes": 60208,
+          "playwrightResponseBodyBytes": 60208,
+          "transferSizeBytes": 60508,
+          "encodedBodyBytes": 60208,
+          "decodedBodyBytes": 60208,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+          "status": 200,
+          "responseBodyBytes": 58428,
+          "contentLengthBytes": 58428,
+          "playwrightResponseBodyBytes": 58428,
+          "transferSizeBytes": 58728,
+          "encodedBodyBytes": 58428,
+          "decodedBodyBytes": 58428,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+          "status": 200,
+          "responseBodyBytes": 57740,
+          "contentLengthBytes": 57740,
+          "playwrightResponseBodyBytes": 57740,
+          "transferSizeBytes": 58040,
+          "encodedBodyBytes": 57740,
+          "decodedBodyBytes": 57740,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+          "status": 200,
+          "responseBodyBytes": 52796,
+          "contentLengthBytes": 52796,
+          "playwrightResponseBodyBytes": 52796,
+          "transferSizeBytes": 53096,
+          "encodedBodyBytes": 52796,
+          "decodedBodyBytes": 52796,
+          "cacheHit": false
+        }
+      ]
+    },
+    "diary": {
+      "requestCount": 17,
+      "uniqueCount": 17,
+      "responseBodyBytes": 1033596,
+      "networkTransferBytes": 1038696,
+      "encodedBodyBytes": 1033596,
+      "cacheHitCount": 0,
+      "statistics": {
+        "responseBodyBytes": "Sum of completed Playwright response.body() lengths; response collection is awaited before aggregation.",
+        "networkTransferBytes": "Sum of PerformanceResourceTiming.transferSize; includes response headers when transferred and is zero for browser cache hits.",
+        "encodedBodyBytes": "Sum of PerformanceResourceTiming.encodedBodySize."
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif/assets/ga6faw1J5X9T9RW6j9bNfFIMZhhWnFTyNZIQD1-_P3_ctw.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.104.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.115.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif/assets/ga6faw1J5X9T9RW6j9bNfFIMZhhWnFTyNZIQD1-_P3_ctw.woff2",
+          "status": 200,
+          "responseBodyBytes": 47936,
+          "contentLengthBytes": 47936,
+          "playwrightResponseBodyBytes": 47936,
+          "transferSizeBytes": 48236,
+          "encodedBodyBytes": 47936,
+          "decodedBodyBytes": 47936,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "status": 200,
+          "responseBodyBytes": 23580,
+          "contentLengthBytes": 23580,
+          "playwrightResponseBodyBytes": 23580,
+          "transferSizeBytes": 23880,
+          "encodedBodyBytes": 23580,
+          "decodedBodyBytes": 23580,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "status": 200,
+          "responseBodyBytes": 76324,
+          "contentLengthBytes": 76324,
+          "playwrightResponseBodyBytes": 76324,
+          "transferSizeBytes": 76624,
+          "encodedBodyBytes": 76324,
+          "decodedBodyBytes": 76324,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "status": 200,
+          "responseBodyBytes": 45992,
+          "contentLengthBytes": 45992,
+          "playwrightResponseBodyBytes": 45992,
+          "transferSizeBytes": 46292,
+          "encodedBodyBytes": 45992,
+          "decodedBodyBytes": 45992,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "status": 200,
+          "responseBodyBytes": 52228,
+          "contentLengthBytes": 52228,
+          "playwrightResponseBodyBytes": 52228,
+          "transferSizeBytes": 52528,
+          "encodedBodyBytes": 52228,
+          "decodedBodyBytes": 52228,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.118.woff2",
+          "status": 200,
+          "responseBodyBytes": 58224,
+          "contentLengthBytes": 58224,
+          "playwrightResponseBodyBytes": 58224,
+          "transferSizeBytes": 58524,
+          "encodedBodyBytes": 58224,
+          "decodedBodyBytes": 58224,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.119.woff2",
+          "status": 200,
+          "responseBodyBytes": 104964,
+          "contentLengthBytes": 104964,
+          "playwrightResponseBodyBytes": 104964,
+          "transferSizeBytes": 105264,
+          "encodedBodyBytes": 104964,
+          "decodedBodyBytes": 104964,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.104.woff2",
+          "status": 200,
+          "responseBodyBytes": 81044,
+          "contentLengthBytes": 81044,
+          "playwrightResponseBodyBytes": 81044,
+          "transferSizeBytes": 81344,
+          "encodedBodyBytes": 81044,
+          "decodedBodyBytes": 81044,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-serif-sc/assets/H4chBXePl9DZ0Xe7gG9cyOj7oqP0dTpxZbB9E9gjjmzKvaeKHUTtJDWv3z-us4bxD8F5og.115.woff2",
+          "status": 200,
+          "responseBodyBytes": 72508,
+          "contentLengthBytes": 72508,
+          "playwrightResponseBodyBytes": 72508,
+          "transferSizeBytes": 72808,
+          "encodedBodyBytes": 72508,
+          "decodedBodyBytes": 72508,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+          "status": 200,
+          "responseBodyBytes": 60516,
+          "contentLengthBytes": 60516,
+          "playwrightResponseBodyBytes": 60516,
+          "transferSizeBytes": 60816,
+          "encodedBodyBytes": 60516,
+          "decodedBodyBytes": 60516,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+          "status": 200,
+          "responseBodyBytes": 62444,
+          "contentLengthBytes": 62444,
+          "playwrightResponseBodyBytes": 62444,
+          "transferSizeBytes": 62744,
+          "encodedBodyBytes": 62444,
+          "decodedBodyBytes": 62444,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+          "status": 200,
+          "responseBodyBytes": 60208,
+          "contentLengthBytes": 60208,
+          "playwrightResponseBodyBytes": 60208,
+          "transferSizeBytes": 60508,
+          "encodedBodyBytes": 60208,
+          "decodedBodyBytes": 60208,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+          "status": 200,
+          "responseBodyBytes": 62400,
+          "contentLengthBytes": 62400,
+          "playwrightResponseBodyBytes": 62400,
+          "transferSizeBytes": 62700,
+          "encodedBodyBytes": 62400,
+          "decodedBodyBytes": 62400,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+          "status": 200,
+          "responseBodyBytes": 58428,
+          "contentLengthBytes": 58428,
+          "playwrightResponseBodyBytes": 58428,
+          "transferSizeBytes": 58728,
+          "encodedBodyBytes": 58428,
+          "decodedBodyBytes": 58428,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+          "status": 200,
+          "responseBodyBytes": 57740,
+          "contentLengthBytes": 57740,
+          "playwrightResponseBodyBytes": 57740,
+          "transferSizeBytes": 58040,
+          "encodedBodyBytes": 57740,
+          "decodedBodyBytes": 57740,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+          "status": 200,
+          "responseBodyBytes": 56264,
+          "contentLengthBytes": 56264,
+          "playwrightResponseBodyBytes": 56264,
+          "transferSizeBytes": 56564,
+          "encodedBodyBytes": 56264,
+          "decodedBodyBytes": 56264,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+          "status": 200,
+          "responseBodyBytes": 52796,
+          "contentLengthBytes": 52796,
+          "playwrightResponseBodyBytes": 52796,
+          "transferSizeBytes": 53096,
+          "encodedBodyBytes": 52796,
+          "decodedBodyBytes": 52796,
+          "cacheHit": false
+        }
+      ]
+    },
+    "cinema": {
+      "requestCount": 4,
+      "uniqueCount": 4,
+      "responseBodyBytes": 198124,
+      "networkTransferBytes": 199324,
+      "encodedBodyBytes": 198124,
+      "cacheHitCount": 0,
+      "statistics": {
+        "responseBodyBytes": "Sum of completed Playwright response.body() lengths; response collection is awaited before aggregation.",
+        "networkTransferBytes": "Sum of PerformanceResourceTiming.transferSize; includes response headers when transferred and is zero for browser cache hits.",
+        "encodedBodyBytes": "Sum of PerformanceResourceTiming.encodedBodySize."
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "status": 200,
+          "responseBodyBytes": 23580,
+          "contentLengthBytes": 23580,
+          "playwrightResponseBodyBytes": 23580,
+          "transferSizeBytes": 23880,
+          "encodedBodyBytes": 23580,
+          "decodedBodyBytes": 23580,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "status": 200,
+          "responseBodyBytes": 52228,
+          "contentLengthBytes": 52228,
+          "playwrightResponseBodyBytes": 52228,
+          "transferSizeBytes": 52528,
+          "encodedBodyBytes": 52228,
+          "decodedBodyBytes": 52228,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "status": 200,
+          "responseBodyBytes": 45992,
+          "contentLengthBytes": 45992,
+          "playwrightResponseBodyBytes": 45992,
+          "transferSizeBytes": 46292,
+          "encodedBodyBytes": 45992,
+          "decodedBodyBytes": 45992,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "status": 200,
+          "responseBodyBytes": 76324,
+          "contentLengthBytes": 76324,
+          "playwrightResponseBodyBytes": 76324,
+          "transferSizeBytes": 76624,
+          "encodedBodyBytes": 76324,
+          "decodedBodyBytes": 76324,
+          "cacheHit": false
+        }
+      ]
+    },
+    "milestone": {
+      "requestCount": 5,
+      "uniqueCount": 5,
+      "responseBodyBytes": 221164,
+      "networkTransferBytes": 222664,
+      "encodedBodyBytes": 221164,
+      "cacheHitCount": 0,
+      "statistics": {
+        "responseBodyBytes": "Sum of completed Playwright response.body() lengths; response collection is awaited before aggregation.",
+        "networkTransferBytes": "Sum of PerformanceResourceTiming.transferSize; includes response headers when transferred and is zero for browser cache hits.",
+        "encodedBodyBytes": "Sum of PerformanceResourceTiming.encodedBodySize."
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6u9w4BMUTPHh6UVSwiPGQ.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "status": 200,
+          "responseBodyBytes": 23580,
+          "contentLengthBytes": 23580,
+          "playwrightResponseBodyBytes": 23580,
+          "transferSizeBytes": 23880,
+          "encodedBodyBytes": 23580,
+          "decodedBodyBytes": 23580,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6u9w4BMUTPHh6UVSwiPGQ.woff2",
+          "status": 200,
+          "responseBodyBytes": 23040,
+          "contentLengthBytes": 23040,
+          "playwrightResponseBodyBytes": 23040,
+          "transferSizeBytes": 23340,
+          "encodedBodyBytes": 23040,
+          "decodedBodyBytes": 23040,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "status": 200,
+          "responseBodyBytes": 52228,
+          "contentLengthBytes": 52228,
+          "playwrightResponseBodyBytes": 52228,
+          "transferSizeBytes": 52528,
+          "encodedBodyBytes": 52228,
+          "decodedBodyBytes": 52228,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "status": 200,
+          "responseBodyBytes": 45992,
+          "contentLengthBytes": 45992,
+          "playwrightResponseBodyBytes": 45992,
+          "transferSizeBytes": 46292,
+          "encodedBodyBytes": 45992,
+          "decodedBodyBytes": 45992,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "status": 200,
+          "responseBodyBytes": 76324,
+          "contentLengthBytes": 76324,
+          "playwrightResponseBodyBytes": 76324,
+          "transferSizeBytes": 76624,
+          "encodedBodyBytes": 76324,
+          "decodedBodyBytes": 76324,
+          "cacheHit": false
+        }
+      ]
+    },
+    "postcard": {
+      "requestCount": 5,
+      "uniqueCount": 5,
+      "responseBodyBytes": 221164,
+      "networkTransferBytes": 222664,
+      "encodedBodyBytes": 221164,
+      "cacheHitCount": 0,
+      "statistics": {
+        "responseBodyBytes": "Sum of completed Playwright response.body() lengths; response collection is awaited before aggregation.",
+        "networkTransferBytes": "Sum of PerformanceResourceTiming.transferSize; includes response headers when transferred and is zero for browser cache hits.",
+        "encodedBodyBytes": "Sum of PerformanceResourceTiming.encodedBodySize."
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6u9w4BMUTPHh6UVSwiPGQ.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "origin": "http://127.0.0.1:4178"
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "origin": "http://127.0.0.1:4178"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6u9w4BMUTPHh6UVSwiPGQ.woff2",
+          "status": 200,
+          "responseBodyBytes": 23040,
+          "contentLengthBytes": 23040,
+          "playwrightResponseBodyBytes": 23040,
+          "transferSizeBytes": 23340,
+          "encodedBodyBytes": 23040,
+          "decodedBodyBytes": 23040,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/lato/assets/S6uyw4BMUTPHjx4wXg.woff2",
+          "status": 200,
+          "responseBodyBytes": 23580,
+          "contentLengthBytes": 23580,
+          "playwrightResponseBodyBytes": 23580,
+          "transferSizeBytes": 23880,
+          "encodedBodyBytes": 23580,
+          "decodedBodyBytes": 23580,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+          "status": 200,
+          "responseBodyBytes": 52228,
+          "contentLengthBytes": 52228,
+          "playwrightResponseBodyBytes": 52228,
+          "transferSizeBytes": 52528,
+          "encodedBodyBytes": 52228,
+          "decodedBodyBytes": 52228,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+          "status": 200,
+          "responseBodyBytes": 45992,
+          "contentLengthBytes": 45992,
+          "playwrightResponseBodyBytes": 45992,
+          "transferSizeBytes": 46292,
+          "encodedBodyBytes": 45992,
+          "decodedBodyBytes": 45992,
+          "cacheHit": false
+        },
+        {
+          "url": "http://127.0.0.1:4178/src/features/render/fonts/noto-sans-sc/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+          "status": 200,
+          "responseBodyBytes": 76324,
+          "contentLengthBytes": 76324,
+          "playwrightResponseBodyBytes": 76324,
+          "transferSizeBytes": 76624,
+          "encodedBodyBytes": 76324,
+          "decodedBodyBytes": 76324,
+          "cacheHit": false
+        }
+      ]
+    },
+    "retro": {
+      "requestCount": 0,
+      "uniqueCount": 0,
+      "responseBodyBytes": 0,
+      "networkTransferBytes": 0,
+      "encodedBodyBytes": 0,
+      "cacheHitCount": 0,
+      "statistics": {
+        "responseBodyBytes": "Sum of completed Playwright response.body() lengths; response collection is awaited before aggregation.",
+        "networkTransferBytes": "Sum of PerformanceResourceTiming.transferSize; includes response headers when transferred and is zero for browser cache hits.",
+        "encodedBodyBytes": "Sum of PerformanceResourceTiming.encodedBodySize."
+      },
+      "requests": [],
+      "responses": []
+    }
+  },
+  "checks": [
+    {
+      "name": "signature/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "signature/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"}]},{\"family\":\"Lato\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "signature/en reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":500,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"nearest-available\"]},{\"family\":\"Lato\",\"requestedWeight\":400,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "signature English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "signature/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "signature/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "signature/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"}]},{\"family\":\"Noto Sans SC\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "signature/zh-CN reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":500,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"nearest-available\"]},{\"family\":\"Noto Sans SC\",\"requestedWeight\":400,\"actualFaceWeights\":[\"100 900\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "signature Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "signature/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "signature requests only same-origin font assets",
+      "pass": true,
+      "detail": "4 requests"
+    },
+    {
+      "name": "signature font responses are fully collected, same-origin and have no duplicates",
+      "pass": true,
+      "detail": "4 unique files; response bodies 198124 B; browser transfer 199324 B; cache hits 0"
+    },
+    {
+      "name": "gallery/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Noto Serif\"]"
+    },
+    {
+      "name": "gallery/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Noto Serif\",\"requestedWeight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Serif\",\"weight\":\"400 700\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]},{\"family\":\"Noto Serif\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Serif\",\"weight\":\"400 700\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "gallery/en reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Noto Serif\",\"requestedWeight\":500,\"actualFaceWeights\":[\"400 700\"],\"resolution\":[\"exact\"]},{\"family\":\"Noto Serif\",\"requestedWeight\":400,\"actualFaceWeights\":[\"400 700\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "gallery English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Noto Serif\"]"
+    },
+    {
+      "name": "gallery/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gallery/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Noto Serif SC\",\"Noto Serif SC\"]"
+    },
+    {
+      "name": "gallery/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Noto Serif\",\"requestedWeight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Serif\",\"weight\":\"400 700\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]},{\"family\":\"Noto Serif SC\",\"requestedWeight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"},{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"}]},{\"family\":\"Noto Serif SC\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "gallery/zh-CN reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Noto Serif\",\"requestedWeight\":500,\"actualFaceWeights\":[\"400 700\"],\"resolution\":[\"exact\"]},{\"family\":\"Noto Serif SC\",\"requestedWeight\":500,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"nearest-available\"]},{\"family\":\"Noto Serif SC\",\"requestedWeight\":400,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "gallery Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Noto Serif SC\",\"Noto Serif SC\"]"
+    },
+    {
+      "name": "gallery/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gallery requests only same-origin font assets",
+      "pass": true,
+      "detail": "4 requests"
+    },
+    {
+      "name": "gallery font responses are fully collected, same-origin and have no duplicates",
+      "pass": true,
+      "detail": "4 unique files; response bodies 266600 B; browser transfer 267800 B; cache hits 0"
+    },
+    {
+      "name": "instant/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Comic Neue\",\"Lato\"]"
+    },
+    {
+      "name": "instant/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Comic Neue\",\"requestedWeight\":500,\"style\":\"italic\",\"faces\":[{\"family\":\"Comic Neue\",\"weight\":\"400\",\"style\":\"italic\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"}]},{\"family\":\"Lato\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "instant/en reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Comic Neue\",\"requestedWeight\":500,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"nearest-available\"]},{\"family\":\"Lato\",\"requestedWeight\":400,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "instant English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Comic Neue\",\"Lato\"]"
+    },
+    {
+      "name": "instant/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "instant/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Comic Neue\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "instant/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Comic Neue\",\"requestedWeight\":500,\"style\":\"italic\",\"faces\":[{\"family\":\"Comic Neue\",\"weight\":\"400\",\"style\":\"italic\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"}]},{\"family\":\"Noto Sans SC\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "instant/zh-CN reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Comic Neue\",\"requestedWeight\":500,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"nearest-available\"]},{\"family\":\"Noto Sans SC\",\"requestedWeight\":400,\"actualFaceWeights\":[\"100 900\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "instant Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Comic Neue\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "Instant Chinese primary and CJK fallback faces loaded",
+      "pass": true,
+      "detail": "[{\"family\":\"Comic Neue\",\"style\":\"italic\",\"faces\":[{\"weight\":\"400\",\"status\":\"loaded\"}]},{\"family\":\"Noto Sans SC\",\"style\":\"normal\",\"faces\":[{\"weight\":\"100 900\",\"status\":\"loaded\"},{\"weight\":\"100 900\",\"status\":\"loaded\"},{\"weight\":\"100 900\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "instant/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "instant requests only same-origin font assets",
+      "pass": true,
+      "detail": "14 requests"
+    },
+    {
+      "name": "instant font responses are fully collected, same-origin and have no duplicates",
+      "pass": true,
+      "detail": "14 unique files; response bodies 749888 B; browser transfer 754088 B; cache hits 0"
+    },
+    {
+      "name": "diary/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\"]"
+    },
+    {
+      "name": "diary/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Noto Serif\",\"requestedWeight\":400,\"style\":\"italic\",\"faces\":[{\"family\":\"Noto Serif\",\"weight\":\"400 700\",\"style\":\"italic\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]},{\"family\":\"Lato\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "diary/en reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Noto Serif\",\"requestedWeight\":400,\"actualFaceWeights\":[\"400 700\"],\"resolution\":[\"exact\"]},{\"family\":\"Lato\",\"requestedWeight\":400,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "diary English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Lato\"]"
+    },
+    {
+      "name": "diary/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "diary/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Noto Serif SC\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "diary/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Noto Serif\",\"requestedWeight\":400,\"style\":\"italic\",\"faces\":[{\"family\":\"Noto Serif\",\"weight\":\"400 700\",\"style\":\"italic\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]},{\"family\":\"Noto Serif SC\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Serif SC\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]},{\"family\":\"Noto Sans SC\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "diary/zh-CN reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Noto Serif\",\"requestedWeight\":400,\"actualFaceWeights\":[\"400 700\"],\"resolution\":[\"exact\"]},{\"family\":\"Noto Serif SC\",\"requestedWeight\":400,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"exact\"]},{\"family\":\"Noto Sans SC\",\"requestedWeight\":400,\"actualFaceWeights\":[\"100 900\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "diary Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Noto Serif\",\"Noto Serif SC\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "Diary Chinese serif primary and sans secondary CJK faces loaded",
+      "pass": true,
+      "detail": "[{\"family\":\"Noto Serif\",\"faces\":[{\"weight\":\"400 700\",\"style\":\"italic\",\"status\":\"loaded\"}]},{\"family\":\"Noto Serif SC\",\"faces\":[{\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"},{\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\"}]},{\"family\":\"Noto Sans SC\",\"faces\":[{\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"},{\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\"}]}]"
+    },
+    {
+      "name": "diary/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "diary requests only same-origin font assets",
+      "pass": true,
+      "detail": "17 requests"
+    },
+    {
+      "name": "diary font responses are fully collected, same-origin and have no duplicates",
+      "pass": true,
+      "detail": "17 unique files; response bodies 1033596 B; browser transfer 1038696 B; cache hits 0"
+    },
+    {
+      "name": "cinema/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "cinema/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"}]},{\"family\":\"Lato\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "cinema/en reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":500,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"nearest-available\"]},{\"family\":\"Lato\",\"requestedWeight\":400,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "cinema English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "cinema/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cinema/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "cinema/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"}]},{\"family\":\"Noto Sans SC\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "cinema/zh-CN reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":500,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"nearest-available\"]},{\"family\":\"Noto Sans SC\",\"requestedWeight\":400,\"actualFaceWeights\":[\"100 900\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "cinema Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "cinema/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cinema requests only same-origin font assets",
+      "pass": true,
+      "detail": "4 requests"
+    },
+    {
+      "name": "cinema font responses are fully collected, same-origin and have no duplicates",
+      "pass": true,
+      "detail": "4 unique files; response bodies 198124 B; browser transfer 199324 B; cache hits 0"
+    },
+    {
+      "name": "milestone/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "milestone/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"}]},{\"family\":\"Lato\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "milestone/en reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":500,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"nearest-available\"]},{\"family\":\"Lato\",\"requestedWeight\":400,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "milestone English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "milestone/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "milestone/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "milestone/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":500,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"}]},{\"family\":\"Noto Sans SC\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "milestone/zh-CN reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":500,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"nearest-available\"]},{\"family\":\"Noto Sans SC\",\"requestedWeight\":400,\"actualFaceWeights\":[\"100 900\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "milestone Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "milestone/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "milestone requests only same-origin font assets",
+      "pass": true,
+      "detail": "5 requests"
+    },
+    {
+      "name": "milestone font responses are fully collected, same-origin and have no duplicates",
+      "pass": true,
+      "detail": "5 unique files; response bodies 221164 B; browser transfer 222664 B; cache hits 0"
+    },
+    {
+      "name": "postcard/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "postcard/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":600,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"700\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"}]},{\"family\":\"Lato\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"400\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "postcard/en reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":600,\"actualFaceWeights\":[\"700\"],\"resolution\":[\"nearest-available\"]},{\"family\":\"Lato\",\"requestedWeight\":400,\"actualFaceWeights\":[\"400\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "postcard English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[\"Lato\",\"Lato\"]"
+    },
+    {
+      "name": "postcard/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "postcard/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "postcard/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":600,\"style\":\"normal\",\"faces\":[{\"family\":\"Lato\",\"weight\":\"700\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"nearest-available\"}]},{\"family\":\"Noto Sans SC\",\"requestedWeight\":400,\"style\":\"normal\",\"faces\":[{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"},{\"family\":\"Noto Sans SC\",\"weight\":\"100 900\",\"style\":\"normal\",\"status\":\"loaded\",\"weightResolution\":\"exact\"}]}]"
+    },
+    {
+      "name": "postcard/zh-CN reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[{\"family\":\"Lato\",\"requestedWeight\":600,\"actualFaceWeights\":[\"700\"],\"resolution\":[\"nearest-available\"]},{\"family\":\"Noto Sans SC\",\"requestedWeight\":400,\"actualFaceWeights\":[\"100 900\"],\"resolution\":[\"exact\"]}]"
+    },
+    {
+      "name": "postcard Chinese sample prepared a CJK font family",
+      "pass": true,
+      "detail": "[\"Lato\",\"Noto Sans SC\"]"
+    },
+    {
+      "name": "postcard/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "postcard requests only same-origin font assets",
+      "pass": true,
+      "detail": "5 requests"
+    },
+    {
+      "name": "postcard font responses are fully collected, same-origin and have no duplicates",
+      "pass": true,
+      "detail": "5 unique files; response bodies 221164 B; browser transfer 222664 B; cache hits 0"
+    },
+    {
+      "name": "retro/en prepared matching local font faces",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "retro/en loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "retro/en reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "retro English sample did not load a CJK font",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "retro/en Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro/zh-CN prepared matching local font faces",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "retro/zh-CN loaded CSS faces report requested style",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "retro/zh-CN reports exact versus nearest available weight honestly",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "retro/zh-CN Canvas rendered JPEG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro requests only same-origin font assets",
+      "pass": true,
+      "detail": "0 requests"
+    },
+    {
+      "name": "retro font responses are fully collected, same-origin and have no duplicates",
+      "pass": true,
+      "detail": "0 unique files; response bodies 0 B; browser transfer 0 B; cache hits 0"
+    },
+    {
+      "name": "Retro performs no ordinary font request",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "delayed font request waits before Canvas render",
+      "pass": true,
+      "detail": "773 ms / 1 requests"
+    },
+    {
+      "name": "font load failure is explicit and does not silently render with fallback",
+      "pass": true,
+      "detail": "Error: The self-hosted Lato font could not be prepared."
+    },
+    {
+      "name": "font loader recovers and renders after reload following a failed request",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all eight templates have English and Chinese final JPEGs",
+      "pass": true,
+      "detail": "16/16"
+    },
+    {
+      "name": "all font requests remain same-origin",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

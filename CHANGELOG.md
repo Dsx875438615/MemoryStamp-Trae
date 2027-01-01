@@ -1,6 +1,42 @@
 # 更新日志
 
+## [Unreleased] — A3 D5 收尾与 D6 模板缩略图（2026-12-05，待独立审查）
+
+- D5 三组本地提交：`868fe84` 自托管字体与统一渲染就绪、`341a99c` 字体专项证据、`e448bc4` Instant note 字体角色一致性。补正异步网络响应统计，分别记录 response body、transferSize、缓存命中；如实标注近似字重匹配。原始字体测试证据未覆盖。
+- D6 模板选择器改用正式内容解析、D5 字体准备与 `renderStampedPhoto()` 生成的中英 16 张静态 JPEG。英文 54,210 B、中文 54,144 B；缩略图有 SHA/尺寸/输入/渲染版本 manifest，可重复生成。支持根路径及 GitHub Pages 子路径；加载失败仍能按模板名称选择。
+- 实际中英文桌面/移动编辑器截图、缩略图总览、HTML 画廊、Instant/Gallery/Diary 高清底栏对照和六张高清样本位于 `docs/test-results/d6-template-thumbnails-20261205/`；样片均为合成图。
+- 验收：typecheck/build 通过；单测 224/224、字体 Canvas 105/105、模板 E2E 29/29、产品 E2E 93/93、地理 E2E 30/30、D6 根路径/子路径各 45/45。完整文档校验以本轮最终结果为准。Safari/真机、人工最终视觉、CI 与正式部署未执行；性能 chunk 警告仍待专项。
+- D5 阶段性自动化验收通过；D6 已实施、待独立审查，均不表示 CR-005 整体 VERIFIED。CR-005 保持 IMPLEMENTED、D6 尚未提交；D5 人工/真机验收及 A4、400 组布局/配色、A5 真实照片、高清批量、性能、CI/部署继续待办。
+
+## [Unreleased] — A2.2 D5 自托管字体（2026-12-05，待独立审查）
+
+- VIS-05 已本地提交 `b8c33bf`：以结构化本地日期输出 Retro `YYYY.MM.DD` 点阵日期。
+- 为八种模板加入 Lato、Noto Serif、Comic Neue、Noto Sans SC、Noto Serif SC 自托管字体与 SIL OFL 1.1 许可；CJK 使用 unicode-range 分片，按模板与文本动态加载，Retro 不请求普通字体。
+- 预览、单张导出和批量导出共用异步字体准备、状态检查与缓存；字体失败时明确报错，预览异步切换可取消，批量使用设置快照。根路径及 GitHub Pages 子路径均验证同源字体加载。
+- 资源清单与 SHA-256、完整许可、测试结果及正式中英视觉样本在 `docs/test-results/d5-font-system-20261205-final/`。223 个 WOFF2 总计 11,641,704 B；Chrome 测试会话中各模板只加载相关字体分片，Retro 为 0 B。
+- 验收记录：单测 223/223、字体/Canvas 84/84、产品 E2E 93/93、地理 E2E 30/30、模板 E2E 29/29；typecheck、root/subpath build、docs:check 通过。Safari/真机、CI、正式部署与人工视觉确认未执行。D5 已实施、待独立审查；D6 未实施；CR-005 保持 IMPLEMENTED。
+- A3 补测更正异步网络响应收集遗漏：字体/Canvas 专项 105/105；完整响应 body 与 `PerformanceResourceTiming.transferSize` 分开记录，原始 D5 JSON 保留。另修正 Instant note 被布局提升为主文案时的字体准备映射。报告 `docs/test-results/a3-font-audit-20261205-final-instant-note/font-e2e-results.json`。实际字重近似匹配标记为 nearest-available；失败后页面重载可恢复。
+
+## [Unreleased] — VIS-05 Retro 日期完整性（2026-12-05，待审查）
+
+- Retro 改用结构化本地日历日期生成 `YYYY.MM.DD` 点阵，避免本地化英文月份被字符过滤丢失。
+- 新增中英文横竖版 Retro JPEG、日期矩阵真实 Canvas 验收及产品预览/导出 JPEG 对照；327 Canvas 检查、单测 218 项、双时区各 218 项、模板 E2E 27 项通过。
+- 源码与证据尚未提交；D5/D6 未实施；CR-005 仍为 IMPLEMENTED，最终视觉验收未完成。
+
+## [Unreleased] — A2.1 视觉修复（2026-12-05，待审查）
+
+- 修复 Canvas 字体字号未进入合法 CSS 字体描述的问题，并统一文字测量和绘制配置。
+- 修正外框模板照片定位偏移；将 Signature 底栏文字安全边距与照片外框边距分离；改进文字分栏、对齐与装饰线布局。
+- 新增当前正式渲染模块真实 Canvas 专项与双语横竖版/长文本 JPEG 画廊；267/267 检查通过，产品 E2E 92/92、地理 E2E 30/30、模板 E2E 26/26。
+- 已确认并登记 VIS-05：Retro 英文日期缺少月份，暂未修复。A2.1 尚未提交；CR-005 保持 IMPLEMENTED；D5/D6 未实施。
+
 ## [Unreleased] — 2026-12-03
+
+### 安全维护 SEC-01 / SEC-02（2026-12-05）
+
+- SEC-01 本地提交 `98cd67c`：fflate 精确升级至 0.8.3；生产审计 0 已知漏洞。
+- SEC-02 本地提交 `29d3cc2`：Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12 精确锁定，esbuild 传递版本为 0.25.12；GitHub Actions 与 `.nvmrc` 改用 Node 24。完整及生产审计均为 0 项，证据见 `docs/test-results/npm-audit-sec02-post-20261205*.json`。未推送。
+- 回归：typecheck/build 通过、211 单测通过、双时区各 211、产品 E2E 92、地理 E2E 30、模板 E2E 26；根与子路径构建通过。GitHub Actions 未实际运行；VIS-01–04、D5、D6 不在本轮实施。
 
 ### CR-005 八种水印模板与颜色自定义（用户 2026-12-03 批准）
 
@@ -10,6 +46,7 @@
 - 新增 `tests/template/e2e.mjs`（TM 专项 26 项）：八模板入口、迁移、颜色隔离与恢复、刷新持久化、非法 HEX、八模板真实导出。
 - 实测导出尺寸：signature 1200×1750、gallery 1380×1900、instant 1284×1912、diary 1200×1792、cinema 1200×1858、milestone 1200×1883、postcard 1260×1858、retro 1200×1600。
 - 未达标并登记为待修复（[CR-005](docs/changes/CR-005-Template-Design.md)）：Milestone 年龄优先级、Postcard 城市优先级、Retro 仅显示日期；字体未自托管、无许可清单；模板按钮尚未使用真实版式缩略。
+- A1 复核：D1–D4 已由结构化字段 `StampTextGroup.field` 实施并有专项测试记录。`App.tsx` 改动位于 `buildStampNotices` 通知构造路径；G032 地理 E2E 最终 30/30，产品导出 JPEG 与预览开关对照已完成人工复核。模板 E2E 支持 `E2E_BROWSER_CHANNEL`，Chrome 26/26；产品 E2E 92/92；时区测试上海与洛杉矶各 211/211。CR-005 仍为 IMPLEMENTED；D5/D6 未完成。安全审计原始 JSON 位于 `docs/test-results/npm-audit-20261205*.json`。
 
 ## [Unreleased] — 2026-12-01
 

@@ -1,0 +1,1369 @@
+{
+  "results": [
+    {
+      "name": "frame signature EXIF 1",
+      "pass": true,
+      "detail": "220,40,40 / 30,160,70 / 35,70,220 / 230,170,25"
+    },
+    {
+      "name": "frame signature EXIF 2",
+      "pass": true,
+      "detail": "30,160,70 / 220,40,40 / 230,170,25 / 35,70,220"
+    },
+    {
+      "name": "frame signature EXIF 3",
+      "pass": true,
+      "detail": "230,170,25 / 35,70,220 / 30,160,70 / 220,40,40"
+    },
+    {
+      "name": "frame signature EXIF 4",
+      "pass": true,
+      "detail": "35,70,220 / 230,170,25 / 220,40,40 / 30,160,70"
+    },
+    {
+      "name": "frame signature EXIF 5",
+      "pass": true,
+      "detail": "220,40,40 / 35,70,220 / 30,160,70 / 230,170,25"
+    },
+    {
+      "name": "frame signature EXIF 6",
+      "pass": true,
+      "detail": "35,70,220 / 220,40,40 / 230,170,25 / 30,160,70"
+    },
+    {
+      "name": "frame signature EXIF 7",
+      "pass": true,
+      "detail": "230,170,25 / 30,160,70 / 35,70,220 / 220,40,40"
+    },
+    {
+      "name": "frame signature EXIF 8",
+      "pass": true,
+      "detail": "30,160,70 / 230,170,25 / 220,40,40 / 35,70,220"
+    },
+    {
+      "name": "empty signature",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "frame gallery EXIF 1",
+      "pass": true,
+      "detail": "220,40,40 / 30,160,70 / 35,70,220 / 230,170,25"
+    },
+    {
+      "name": "frame gallery EXIF 2",
+      "pass": true,
+      "detail": "30,160,70 / 220,40,40 / 230,170,25 / 35,70,220"
+    },
+    {
+      "name": "frame gallery EXIF 3",
+      "pass": true,
+      "detail": "230,170,25 / 35,70,220 / 30,160,70 / 220,40,40"
+    },
+    {
+      "name": "frame gallery EXIF 4",
+      "pass": true,
+      "detail": "35,70,220 / 230,170,25 / 220,40,40 / 30,160,70"
+    },
+    {
+      "name": "frame gallery EXIF 5",
+      "pass": true,
+      "detail": "220,40,40 / 35,70,220 / 30,160,70 / 230,170,25"
+    },
+    {
+      "name": "frame gallery EXIF 6",
+      "pass": true,
+      "detail": "35,70,220 / 220,40,40 / 230,170,25 / 30,160,70"
+    },
+    {
+      "name": "frame gallery EXIF 7",
+      "pass": true,
+      "detail": "230,170,25 / 30,160,70 / 35,70,220 / 220,40,40"
+    },
+    {
+      "name": "frame gallery EXIF 8",
+      "pass": true,
+      "detail": "30,160,70 / 230,170,25 / 220,40,40 / 35,70,220"
+    },
+    {
+      "name": "empty gallery",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "frame instant EXIF 1",
+      "pass": true,
+      "detail": "220,40,40 / 30,160,70 / 35,70,220 / 230,170,25"
+    },
+    {
+      "name": "frame instant EXIF 2",
+      "pass": true,
+      "detail": "30,160,70 / 220,40,40 / 230,170,25 / 35,70,220"
+    },
+    {
+      "name": "frame instant EXIF 3",
+      "pass": true,
+      "detail": "230,170,25 / 35,70,220 / 30,160,70 / 220,40,40"
+    },
+    {
+      "name": "frame instant EXIF 4",
+      "pass": true,
+      "detail": "35,70,220 / 230,170,25 / 220,40,40 / 30,160,70"
+    },
+    {
+      "name": "frame instant EXIF 5",
+      "pass": true,
+      "detail": "220,40,40 / 35,70,220 / 30,160,70 / 230,170,25"
+    },
+    {
+      "name": "frame instant EXIF 6",
+      "pass": true,
+      "detail": "35,70,220 / 220,40,40 / 230,170,25 / 30,160,70"
+    },
+    {
+      "name": "frame instant EXIF 7",
+      "pass": true,
+      "detail": "230,170,25 / 30,160,70 / 35,70,220 / 220,40,40"
+    },
+    {
+      "name": "frame instant EXIF 8",
+      "pass": true,
+      "detail": "30,160,70 / 230,170,25 / 220,40,40 / 35,70,220"
+    },
+    {
+      "name": "empty instant",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "frame diary EXIF 1",
+      "pass": true,
+      "detail": "220,40,40 / 30,160,70 / 35,70,220 / 230,170,25"
+    },
+    {
+      "name": "frame diary EXIF 2",
+      "pass": true,
+      "detail": "30,160,70 / 220,40,40 / 230,170,25 / 35,70,220"
+    },
+    {
+      "name": "frame diary EXIF 3",
+      "pass": true,
+      "detail": "230,170,25 / 35,70,220 / 30,160,70 / 220,40,40"
+    },
+    {
+      "name": "frame diary EXIF 4",
+      "pass": true,
+      "detail": "35,70,220 / 230,170,25 / 220,40,40 / 30,160,70"
+    },
+    {
+      "name": "frame diary EXIF 5",
+      "pass": true,
+      "detail": "220,40,40 / 35,70,220 / 30,160,70 / 230,170,25"
+    },
+    {
+      "name": "frame diary EXIF 6",
+      "pass": true,
+      "detail": "35,70,220 / 220,40,40 / 230,170,25 / 30,160,70"
+    },
+    {
+      "name": "frame diary EXIF 7",
+      "pass": true,
+      "detail": "230,170,25 / 30,160,70 / 35,70,220 / 220,40,40"
+    },
+    {
+      "name": "frame diary EXIF 8",
+      "pass": true,
+      "detail": "30,160,70 / 230,170,25 / 220,40,40 / 35,70,220"
+    },
+    {
+      "name": "empty diary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "frame cinema EXIF 1",
+      "pass": true,
+      "detail": "220,40,40 / 30,160,70 / 35,70,220 / 230,170,25"
+    },
+    {
+      "name": "frame cinema EXIF 2",
+      "pass": true,
+      "detail": "30,160,70 / 220,40,40 / 230,170,25 / 35,70,220"
+    },
+    {
+      "name": "frame cinema EXIF 3",
+      "pass": true,
+      "detail": "230,170,25 / 35,70,220 / 30,160,70 / 220,40,40"
+    },
+    {
+      "name": "frame cinema EXIF 4",
+      "pass": true,
+      "detail": "35,70,220 / 230,170,25 / 220,40,40 / 30,160,70"
+    },
+    {
+      "name": "frame cinema EXIF 5",
+      "pass": true,
+      "detail": "220,40,40 / 35,70,220 / 30,160,70 / 230,170,25"
+    },
+    {
+      "name": "frame cinema EXIF 6",
+      "pass": true,
+      "detail": "35,70,220 / 220,40,40 / 230,170,25 / 30,160,70"
+    },
+    {
+      "name": "frame cinema EXIF 7",
+      "pass": true,
+      "detail": "230,170,25 / 30,160,70 / 35,70,220 / 220,40,40"
+    },
+    {
+      "name": "frame cinema EXIF 8",
+      "pass": true,
+      "detail": "30,160,70 / 230,170,25 / 220,40,40 / 35,70,220"
+    },
+    {
+      "name": "empty cinema",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "frame milestone EXIF 1",
+      "pass": true,
+      "detail": "220,40,40 / 30,160,70 / 35,70,220 / 230,170,25"
+    },
+    {
+      "name": "frame milestone EXIF 2",
+      "pass": true,
+      "detail": "30,160,70 / 220,40,40 / 230,170,25 / 35,70,220"
+    },
+    {
+      "name": "frame milestone EXIF 3",
+      "pass": true,
+      "detail": "230,170,25 / 35,70,220 / 30,160,70 / 220,40,40"
+    },
+    {
+      "name": "frame milestone EXIF 4",
+      "pass": true,
+      "detail": "35,70,220 / 230,170,25 / 220,40,40 / 30,160,70"
+    },
+    {
+      "name": "frame milestone EXIF 5",
+      "pass": true,
+      "detail": "220,40,40 / 35,70,220 / 30,160,70 / 230,170,25"
+    },
+    {
+      "name": "frame milestone EXIF 6",
+      "pass": true,
+      "detail": "35,70,220 / 220,40,40 / 230,170,25 / 30,160,70"
+    },
+    {
+      "name": "frame milestone EXIF 7",
+      "pass": true,
+      "detail": "230,170,25 / 30,160,70 / 35,70,220 / 220,40,40"
+    },
+    {
+      "name": "frame milestone EXIF 8",
+      "pass": true,
+      "detail": "30,160,70 / 230,170,25 / 220,40,40 / 35,70,220"
+    },
+    {
+      "name": "empty milestone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "frame postcard EXIF 1",
+      "pass": true,
+      "detail": "220,40,40 / 30,160,70 / 35,70,220 / 230,170,25"
+    },
+    {
+      "name": "frame postcard EXIF 2",
+      "pass": true,
+      "detail": "30,160,70 / 220,40,40 / 230,170,25 / 35,70,220"
+    },
+    {
+      "name": "frame postcard EXIF 3",
+      "pass": true,
+      "detail": "230,170,25 / 35,70,220 / 30,160,70 / 220,40,40"
+    },
+    {
+      "name": "frame postcard EXIF 4",
+      "pass": true,
+      "detail": "35,70,220 / 230,170,25 / 220,40,40 / 30,160,70"
+    },
+    {
+      "name": "frame postcard EXIF 5",
+      "pass": true,
+      "detail": "220,40,40 / 35,70,220 / 30,160,70 / 230,170,25"
+    },
+    {
+      "name": "frame postcard EXIF 6",
+      "pass": true,
+      "detail": "35,70,220 / 220,40,40 / 230,170,25 / 30,160,70"
+    },
+    {
+      "name": "frame postcard EXIF 7",
+      "pass": true,
+      "detail": "230,170,25 / 30,160,70 / 35,70,220 / 220,40,40"
+    },
+    {
+      "name": "frame postcard EXIF 8",
+      "pass": true,
+      "detail": "30,160,70 / 230,170,25 / 220,40,40 / 35,70,220"
+    },
+    {
+      "name": "empty postcard",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "frame retro EXIF 1",
+      "pass": true,
+      "detail": "220,40,40 / 30,160,70 / 35,70,220 / 230,170,25"
+    },
+    {
+      "name": "frame retro EXIF 2",
+      "pass": true,
+      "detail": "30,160,70 / 220,40,40 / 230,170,25 / 35,70,220"
+    },
+    {
+      "name": "frame retro EXIF 3",
+      "pass": true,
+      "detail": "230,170,25 / 35,70,220 / 30,160,70 / 220,40,40"
+    },
+    {
+      "name": "frame retro EXIF 4",
+      "pass": true,
+      "detail": "35,70,220 / 230,170,25 / 220,40,40 / 30,160,70"
+    },
+    {
+      "name": "frame retro EXIF 5",
+      "pass": true,
+      "detail": "220,40,40 / 35,70,220 / 30,160,70 / 230,170,25"
+    },
+    {
+      "name": "frame retro EXIF 6",
+      "pass": true,
+      "detail": "35,70,220 / 220,40,40 / 230,170,25 / 30,160,70"
+    },
+    {
+      "name": "frame retro EXIF 7",
+      "pass": true,
+      "detail": "230,170,25 / 30,160,70 / 35,70,220 / 220,40,40"
+    },
+    {
+      "name": "frame retro EXIF 8",
+      "pass": true,
+      "detail": "30,160,70 / 230,170,25 / 220,40,40 / 35,70,220"
+    },
+    {
+      "name": "empty retro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview scale signature en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds signature en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":24,\"x1\":278.45751953125,\"y0\":825,\"y1\":862,\"font\":\"500 39px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Kyoto, Japan\",\"x0\":1009.69921875,\"x1\":1174.74609375,\"y0\":832,\"y1\":862,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale signature en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds signature en long",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":24,\"x1\":278.45751953125,\"y0\":867,\"y1\":904,\"font\":\"500 39px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Kyoto International Botanical Garden, Northern\",\"x0\":652.6478271484375,\"x1\":1174.6793212890625,\"y0\":820,\"y1\":845,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Mountain District, Japan\",\"x0\":907.4479675292969,\"x1\":1174.6792602539062,\"y0\":855,\"y1\":880,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"A long memory of a quiet summer with friends\",\"x0\":653.9173583984375,\"x1\":1175.242431640625,\"y0\":896,\"y1\":921,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"and family\",\"x0\":1059.7433471679688,\"x1\":1176.6991424560547,\"y0\":931,\"y1\":956,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale signature en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds signature en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":24,\"x1\":278.45751953125,\"y0\":825,\"y1\":862,\"font\":\"500 39px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale signature en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds signature en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":24,\"x1\":278.45751953125,\"y0\":1225,\"y1\":1262,\"font\":\"500 39px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Kyoto, Japan\",\"x0\":609.69921875,\"x1\":774.74609375,\"y0\":1232,\"y1\":1262,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale signature en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds signature en long",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":24,\"x1\":278.45751953125,\"y0\":1284,\"y1\":1321,\"font\":\"500 39px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Kyoto International Botanical\",\"x0\":455.61187744140625,\"x1\":774.8155212402344,\"y0\":1220,\"y1\":1245,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Garden, Northern Mountain\",\"x0\":464.9041748046875,\"x1\":774.6792602539062,\"y0\":1255,\"y1\":1278,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"District, Japan\",\"x0\":622.4564056396484,\"x1\":774.6792602539062,\"y0\":1290,\"y1\":1315,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"A long memory of a quiet\",\"x0\":488.98388671875,\"x1\":776.3417358398438,\"y0\":1331,\"y1\":1356,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"summer with friends and family\",\"x0\":425.67681884765625,\"x1\":776.6991577148438,\"y0\":1366,\"y1\":1391,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale signature en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds signature en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":24,\"x1\":278.45751953125,\"y0\":1225,\"y1\":1262,\"font\":\"500 39px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale signature zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds signature zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":26,\"x1\":296.09423828125,\"y0\":823,\"y1\":862,\"font\":\"500 39px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"京都，日本\",\"x0\":1036,\"x1\":1176,\"y0\":830,\"y1\":858,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale signature zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds signature zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":26,\"x1\":296.09423828125,\"y0\":865,\"y1\":904,\"font\":\"500 39px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"京都市·非常长的中英文混合地点名称 Kyoto\",\"x0\":727.869873046875,\"x1\":1175.225341796875,\"y0\":819,\"y1\":845,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"International Botanical Garden\",\"x0\":838.3861694335938,\"x1\":1174.6792602539062,\"y0\":855,\"y1\":875,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"这是用于检查中英文混合文字和长句换行的测试纪念\",\"x0\":641.480224609375,\"x1\":1175.760009765625,\"y0\":895,\"y1\":919,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"文字 MemoryStamp\",\"x0\":957.285400390625,\"x1\":1175.1572723388672,\"y0\":930,\"y1\":956,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale signature zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds signature zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":26,\"x1\":296.09423828125,\"y0\":823,\"y1\":862,\"font\":\"500 39px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale signature zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds signature zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":26,\"x1\":296.09423828125,\"y0\":1223,\"y1\":1262,\"font\":\"500 39px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"京都，日本\",\"x0\":636,\"x1\":776,\"y0\":1230,\"y1\":1258,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale signature zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds signature zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":26,\"x1\":296.09423828125,\"y0\":1300,\"y1\":1339,\"font\":\"500 39px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"京都市·非常长的中英文混合地点名\",\"x0\":421.8057556152344,\"x1\":773.760009765625,\"y0\":1219,\"y1\":1243,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"称 Kyoto International Botanical\",\"x0\":424.4952392578125,\"x1\":774.8155517578125,\"y0\":1254,\"y1\":1280,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Garden\",\"x0\":694.9550933837891,\"x1\":774.6792602539062,\"y0\":1290,\"y1\":1310,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"这是用于检查中英文混合文字和长\",\"x0\":427.400146484375,\"x1\":775.760009765625,\"y0\":1330,\"y1\":1354,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"句换行的测试纪念文字\",\"x0\":543.60009765625,\"x1\":775.760009765625,\"y0\":1365,\"y1\":1389,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"MemoryStamp\",\"x0\":611.6420593261719,\"x1\":775.1572723388672,\"y0\":1402,\"y1\":1426,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale signature zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds signature zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":26,\"x1\":296.09423828125,\"y0\":1223,\"y1\":1262,\"font\":\"500 39px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale gallery en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds gallery en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":528,\"x1\":790.3828125,\"y0\":891,\"y1\":927,\"font\":\"500 42px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"Kyoto, Japan\",\"x0\":583,\"x1\":738.86669921875,\"y0\":977,\"y1\":1002,\"font\":\"27px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale gallery en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds gallery en long",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":528,\"x1\":790.3828125,\"y0\":891,\"y1\":927,\"font\":\"500 42px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"Kyoto International Botanical Garden, Northern Mountain District, Japan\",\"x0\":220,\"x1\":1101.056640625,\"y0\":976,\"y1\":1002,\"font\":\"27px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"A long memory of a quiet summer with friends and family\",\"x0\":315,\"x1\":1005.1318359375,\"y0\":1022,\"y1\":1048,\"font\":\"27px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale gallery en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds gallery en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":528,\"x1\":790.3828125,\"y0\":891,\"y1\":927,\"font\":\"500 42px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale gallery en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds gallery en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":328,\"x1\":590.3828125,\"y0\":1291,\"y1\":1327,\"font\":\"500 42px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"Kyoto, Japan\",\"x0\":383,\"x1\":538.86669921875,\"y0\":1377,\"y1\":1402,\"font\":\"27px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale gallery en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds gallery en long",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":328,\"x1\":590.3828125,\"y0\":1291,\"y1\":1327,\"font\":\"500 42px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"Kyoto International Botanical Garden, Northern Mountain District, Japan\",\"x0\":94,\"x1\":825.8264770507812,\"y0\":1374,\"y1\":1396,\"font\":\"22.41px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"A long memory of a quiet summer with friends and family\",\"x0\":115,\"x1\":805.1318359375,\"y0\":1416,\"y1\":1442,\"font\":\"27px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale gallery en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds gallery en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":328,\"x1\":590.3828125,\"y0\":1291,\"y1\":1327,\"font\":\"500 42px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale gallery zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds gallery zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":516,\"x1\":797.32421875,\"y0\":885,\"y1\":924,\"font\":\"500 42px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"京都，日本\",\"x0\":594,\"x1\":727,\"y0\":974,\"y1\":999,\"font\":\"27px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale gallery zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds gallery zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":516,\"x1\":797.32421875,\"y0\":885,\"y1\":924,\"font\":\"500 42px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"京都市·非常长的中英文混合地点名称 Kyoto International Botanical Garden\",\"x0\":213,\"x1\":1107.978515625,\"y0\":974,\"y1\":1002,\"font\":\"27px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"这是用于检查中英文混合文字和长句换行的测试纪念文字 MemoryStamp\",\"x0\":230,\"x1\":1089.1455078125,\"y0\":1020,\"y1\":1048,\"font\":\"27px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale gallery zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds gallery zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":516,\"x1\":797.32421875,\"y0\":885,\"y1\":924,\"font\":\"500 42px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale gallery zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds gallery zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":316,\"x1\":597.32421875,\"y0\":1285,\"y1\":1324,\"font\":\"500 42px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"京都，日本\",\"x0\":394,\"x1\":527,\"y0\":1374,\"y1\":1399,\"font\":\"27px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale gallery zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds gallery zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":316,\"x1\":597.32421875,\"y0\":1285,\"y1\":1324,\"font\":\"500 42px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"京都市·非常长的中英文混合地点名称 Kyoto International Botanical Garden\",\"x0\":89,\"x1\":831.381591796875,\"y0\":1373,\"y1\":1396,\"font\":\"22.41px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"这是用于检查中英文混合文字和长句换行的测试纪念文字 MemoryStamp\",\"x0\":103,\"x1\":816.64013671875,\"y0\":1412,\"y1\":1436,\"font\":\"22.41px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale gallery zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds gallery zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":316,\"x1\":597.32421875,\"y0\":1285,\"y1\":1324,\"font\":\"500 42px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale instant en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds instant en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"Little moments\",\"x0\":437,\"x1\":822.38623046875,\"y0\":862,\"y1\":908,\"font\":\"italic 55px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"June 18, 2026\",\"x0\":533,\"x1\":722.85302734375,\"y0\":950,\"y1\":977,\"font\":\"500 29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale instant en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds instant en long",
+      "pass": true,
+      "detail": "[{\"text\":\"A long memory of a quiet summer with friends and\",\"x0\":95,\"x1\":1165.6607666015625,\"y0\":861,\"y1\":908,\"font\":\"italic 45.65px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"family\",\"x0\":566,\"x1\":697.3265075683594,\"y0\":931,\"y1\":978,\"font\":\"italic 45.65px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"June 18, 2026\",\"x0\":533,\"x1\":722.85302734375,\"y0\":1008,\"y1\":1035,\"font\":\"500 29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale instant en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds instant en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":448,\"x1\":810.2353515625,\"y0\":864,\"y1\":914,\"font\":\"italic 500 55px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale instant en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds instant en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"Little moments\",\"x0\":237,\"x1\":622.38623046875,\"y0\":1262,\"y1\":1308,\"font\":\"italic 55px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"June 18, 2026\",\"x0\":333,\"x1\":522.85302734375,\"y0\":1350,\"y1\":1377,\"font\":\"500 29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale instant en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds instant en long",
+      "pass": true,
+      "detail": "[{\"text\":\"A long memory of a quiet summer\",\"x0\":77,\"x1\":783.7720947265625,\"y0\":1261,\"y1\":1308,\"font\":\"italic 45.65px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"with friends and family\",\"x0\":185,\"x1\":679.0967102050781,\"y0\":1331,\"y1\":1378,\"font\":\"italic 45.65px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"June 18, 2026\",\"x0\":333,\"x1\":522.85302734375,\"y0\":1408,\"y1\":1435,\"font\":\"500 29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale instant en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds instant en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":248,\"x1\":610.2353515625,\"y0\":1264,\"y1\":1314,\"font\":\"italic 500 55px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale instant zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds instant zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"珍贵的小小瞬间\",\"x0\":437,\"x1\":828.9999389648438,\"y0\":859,\"y1\":913,\"font\":\"italic 55px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"2026年6月18日\",\"x0\":526,\"x1\":727.04443359375,\"y0\":948,\"y1\":977,\"font\":\"500 29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale instant zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds instant zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"这是用于检查中英文混合文字和长句换行的测试纪念文字\",\"x0\":56,\"x1\":1204.6002197265625,\"y0\":857,\"y1\":903,\"font\":\"italic 45.65px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"MemoryStamp\",\"x0\":477,\"x1\":782.4593505859375,\"y0\":932,\"y1\":978,\"font\":\"italic 45.65px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"2026年6月18日\",\"x0\":526,\"x1\":727.04443359375,\"y0\":1006,\"y1\":1035,\"font\":\"500 29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale instant zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds instant zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":436,\"x1\":826.1767272949219,\"y0\":858,\"y1\":913,\"font\":\"italic 500 55px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale instant zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds instant zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"珍贵的小小瞬间\",\"x0\":237,\"x1\":628.9999389648438,\"y0\":1259,\"y1\":1313,\"font\":\"italic 55px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"2026年6月18日\",\"x0\":326,\"x1\":527.04443359375,\"y0\":1348,\"y1\":1377,\"font\":\"500 29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale instant zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds instant zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"这是用于检查中英文混合文字和长句换\",\"x0\":39,\"x1\":818.4000244140625,\"y0\":1257,\"y1\":1303,\"font\":\"italic 45.65px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"行的测试纪念文字 MemoryStamp\",\"x0\":88,\"x1\":771.30078125,\"y0\":1327,\"y1\":1378,\"font\":\"italic 45.65px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"2026年6月18日\",\"x0\":326,\"x1\":527.04443359375,\"y0\":1406,\"y1\":1435,\"font\":\"500 29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale instant zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds instant zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":236,\"x1\":626.1767272949219,\"y0\":1258,\"y1\":1313,\"font\":\"italic 500 55px \\\"Comic Neue\\\", \\\"Comic Sans MS\\\", cursive, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale diary en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds diary en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":22,\"x1\":321.828125,\"y0\":832,\"y1\":874,\"font\":\"italic 48px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"Little moments\",\"x0\":26,\"x1\":225.15234375,\"y0\":905,\"y1\":929,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale diary en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds diary en long",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":22,\"x1\":321.828125,\"y0\":832,\"y1\":874,\"font\":\"italic 48px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"A long memory of a quiet summer with friends and family\",\"x0\":24,\"x1\":801.548828125,\"y0\":905,\"y1\":936,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale diary en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds diary en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":22,\"x1\":321.828125,\"y0\":832,\"y1\":874,\"font\":\"italic 48px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale diary en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds diary en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":22,\"x1\":321.828125,\"y0\":1232,\"y1\":1274,\"font\":\"italic 48px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"Little moments\",\"x0\":26,\"x1\":225.15234375,\"y0\":1305,\"y1\":1329,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale diary en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds diary en long",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":22,\"x1\":321.828125,\"y0\":1232,\"y1\":1274,\"font\":\"italic 48px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"A long memory of a quiet summer with friends and family\",\"x0\":24,\"x1\":669.9151000976562,\"y0\":1304,\"y1\":1329,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale diary en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds diary en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":22,\"x1\":321.828125,\"y0\":1232,\"y1\":1274,\"font\":\"italic 48px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale diary zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds diary zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":23,\"x1\":358.65625,\"y0\":826,\"y1\":871,\"font\":\"italic 48px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"珍贵的小小瞬间\",\"x0\":24,\"x1\":219,\"y0\":904,\"y1\":932,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale diary zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds diary zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":23,\"x1\":358.65625,\"y0\":826,\"y1\":871,\"font\":\"italic 48px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"这是用于检查中英文混合文字和长句换行的测试纪念文字 MemoryStamp\",\"x0\":24,\"x1\":930.62890625,\"y0\":904,\"y1\":936,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale diary zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds diary zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":23,\"x1\":358.65625,\"y0\":826,\"y1\":871,\"font\":\"italic 48px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale diary zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds diary zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":23,\"x1\":358.65625,\"y0\":1226,\"y1\":1271,\"font\":\"italic 48px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"珍贵的小小瞬间\",\"x0\":24,\"x1\":219,\"y0\":1304,\"y1\":1332,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale diary zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds diary zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":23,\"x1\":358.65625,\"y0\":1226,\"y1\":1271,\"font\":\"italic 48px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"这是用于检查中英文混合文字和长句换行的测试纪念文字\",\"x0\":24,\"x1\":604.759765625,\"y0\":1303,\"y1\":1327,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"MemoryStamp\",\"x0\":25,\"x1\":188.5152130126953,\"y0\":1340,\"y1\":1364,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale diary zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds diary zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":23,\"x1\":358.65625,\"y0\":1226,\"y1\":1271,\"font\":\"italic 48px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"}]"
+    },
+    {
+      "name": "preview scale cinema en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds cinema en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":469,\"x1\":730.41796875,\"y0\":879,\"y1\":916,\"font\":\"500 40px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Kyoto, Japan\",\"x0\":518,\"x1\":683.046875,\"y0\":944,\"y1\":974,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale cinema en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds cinema en long",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":469,\"x1\":730.41796875,\"y0\":879,\"y1\":916,\"font\":\"500 40px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Kyoto International Botanical Garden, Northern Mountain District, Japan\",\"x0\":120,\"x1\":1081.54296875,\"y0\":943,\"y1\":974,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"A long memory of a quiet summer with friends and family\",\"x0\":211,\"x1\":988.548828125,\"y0\":991,\"y1\":1022,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale cinema en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds cinema en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":469,\"x1\":730.41796875,\"y0\":879,\"y1\":916,\"font\":\"500 40px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale cinema en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds cinema en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":269,\"x1\":530.41796875,\"y0\":1279,\"y1\":1316,\"font\":\"500 40px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Kyoto, Japan\",\"x0\":318,\"x1\":483.046875,\"y0\":1344,\"y1\":1374,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale cinema en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds cinema en long",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":269,\"x1\":530.41796875,\"y0\":1279,\"y1\":1316,\"font\":\"500 40px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Kyoto International Botanical Garden, Northern Mountain District,\",\"x0\":36,\"x1\":764.9105224609375,\"y0\":1342,\"y1\":1367,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Japan\",\"x0\":368,\"x1\":430.0785675048828,\"y0\":1378,\"y1\":1402,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"A long memory of a quiet summer with friends and family\",\"x0\":77,\"x1\":722.9151000976562,\"y0\":1418,\"y1\":1443,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale cinema en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds cinema en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":269,\"x1\":530.41796875,\"y0\":1279,\"y1\":1316,\"font\":\"500 40px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale cinema zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds cinema zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":460,\"x1\":737.19921875,\"y0\":876,\"y1\":916,\"font\":\"500 40px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"京都，日本\",\"x0\":530,\"x1\":670,\"y0\":942,\"y1\":970,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale cinema zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds cinema zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":460,\"x1\":737.19921875,\"y0\":876,\"y1\":916,\"font\":\"500 40px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"京都市·非常长的中英文混合地点名称 Kyoto International Botanical Garden\",\"x0\":122,\"x1\":1076.916015625,\"y0\":942,\"y1\":974,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"这是用于检查中英文混合文字和长句换行的测试纪念文字 MemoryStamp\",\"x0\":146,\"x1\":1052.62890625,\"y0\":990,\"y1\":1022,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale cinema zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds cinema zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":460,\"x1\":737.19921875,\"y0\":876,\"y1\":916,\"font\":\"500 40px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale cinema zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds cinema zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":260,\"x1\":537.19921875,\"y0\":1276,\"y1\":1316,\"font\":\"500 40px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"京都，日本\",\"x0\":330,\"x1\":470,\"y0\":1342,\"y1\":1370,\"font\":\"28px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale cinema zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds cinema zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":260,\"x1\":537.19921875,\"y0\":1276,\"y1\":1316,\"font\":\"500 40px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"京都市·非常长的中英文混合地点名称 Kyoto International Botanical\",\"x0\":47,\"x1\":751.5145874023438,\"y0\":1341,\"y1\":1367,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Garden\",\"x0\":359,\"x1\":438.7241668701172,\"y0\":1377,\"y1\":1397,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"这是用于检查中英文混合文字和长句换行的测试纪念文字\",\"x0\":110,\"x1\":690.759765625,\"y0\":1417,\"y1\":1441,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"MemoryStamp\",\"x0\":318,\"x1\":481.5152130126953,\"y0\":1454,\"y1\":1478,\"font\":\"23.24px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale cinema zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds cinema zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":260,\"x1\":537.19921875,\"y0\":1276,\"y1\":1316,\"font\":\"500 40px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale milestone en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds milestone en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"6\",\"x0\":501,\"x1\":560,\"y0\":847,\"y1\":922,\"font\":\"600 102px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"Months\",\"x0\":574.0908203125,\"x1\":702.9130859375,\"y0\":891,\"y1\":921,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"June 18, 2026\",\"x0\":482,\"x1\":716.576171875,\"y0\":981,\"y1\":1014,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Kyoto, Japan\",\"x0\":495,\"x1\":706.203125,\"y0\":1043,\"y1\":1081,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale milestone en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds milestone en long",
+      "pass": true,
+      "detail": "[{\"text\":\"2\",\"x0\":355,\"x1\":410,\"y0\":864,\"y1\":920,\"font\":\"600 102px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"Years, 4 Months, 12 Days\",\"x0\":421.8994140625,\"x1\":849.3505859375,\"y0\":891,\"y1\":930,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"June 18, 2026\",\"x0\":482,\"x1\":716.576171875,\"y0\":981,\"y1\":1014,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Kyoto International Botanical Garden, Northern Mountain District, Japan\",\"x0\":87,\"x1\":1113.1630859375,\"y0\":1041,\"y1\":1073,\"font\":\"29.88px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale milestone en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds milestone en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":475,\"x1\":724.267578125,\"y0\":826,\"y1\":859,\"font\":\"600 36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale milestone en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds milestone en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"6\",\"x0\":301,\"x1\":360,\"y0\":1247,\"y1\":1322,\"font\":\"600 102px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"Months\",\"x0\":374.0908203125,\"x1\":502.9130859375,\"y0\":1291,\"y1\":1321,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"June 18, 2026\",\"x0\":282,\"x1\":516.576171875,\"y0\":1381,\"y1\":1414,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Kyoto, Japan\",\"x0\":295,\"x1\":506.203125,\"y0\":1443,\"y1\":1481,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale milestone en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds milestone en long",
+      "pass": true,
+      "detail": "[{\"text\":\"2\",\"x0\":155,\"x1\":210,\"y0\":1264,\"y1\":1320,\"font\":\"600 102px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"Years, 4 Months, 12 Days\",\"x0\":221.8994140625,\"x1\":649.3505859375,\"y0\":1291,\"y1\":1330,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"June 18, 2026\",\"x0\":282,\"x1\":516.576171875,\"y0\":1381,\"y1\":1414,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Kyoto International Botanical Garden, Northern\",\"x0\":65,\"x1\":735.7547607421875,\"y0\":1441,\"y1\":1473,\"font\":\"29.88px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Mountain District, Japan\",\"x0\":229,\"x1\":572.1546020507812,\"y0\":1486,\"y1\":1518,\"font\":\"29.88px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale milestone en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds milestone en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":275,\"x1\":524.267578125,\"y0\":1226,\"y1\":1259,\"font\":\"600 36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale milestone zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds milestone zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"6\",\"x0\":531,\"x1\":590,\"y0\":847,\"y1\":922,\"font\":\"600 102px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"个月\",\"x0\":601.0908203125,\"x1\":668.0908203125,\"y0\":890,\"y1\":925,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"2026年6月18日\",\"x0\":473,\"x1\":722.779296875,\"y0\":978,\"y1\":1014,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"京都，日本\",\"x0\":510,\"x1\":690,\"y0\":1040,\"y1\":1076,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale milestone zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds milestone zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"2\",\"x0\":465,\"x1\":520,\"y0\":864,\"y1\":920,\"font\":\"600 102px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"岁4个月12天\",\"x0\":531.8994140625,\"x1\":739.2333984375,\"y0\":890,\"y1\":925,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"2026年6月18日\",\"x0\":473,\"x1\":722.779296875,\"y0\":978,\"y1\":1014,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"京都市·非常长的中英文混合地点名称 Kyoto International Botanical Garden\",\"x0\":90,\"x1\":1108.9571533203125,\"y0\":1039,\"y1\":1073,\"font\":\"29.88px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale milestone zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds milestone zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":469,\"x1\":728.408203125,\"y0\":823,\"y1\":859,\"font\":\"600 36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale milestone zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds milestone zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"6\",\"x0\":331,\"x1\":390,\"y0\":1247,\"y1\":1322,\"font\":\"600 102px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"个月\",\"x0\":401.0908203125,\"x1\":468.0908203125,\"y0\":1290,\"y1\":1325,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"2026年6月18日\",\"x0\":273,\"x1\":522.779296875,\"y0\":1378,\"y1\":1414,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"京都，日本\",\"x0\":310,\"x1\":490,\"y0\":1440,\"y1\":1476,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale milestone zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds milestone zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"2\",\"x0\":265,\"x1\":320,\"y0\":1264,\"y1\":1320,\"font\":\"600 102px \\\"Noto Serif\\\", Georgia, \\\"Iowan Old Style\\\", \\\"Times New Roman\\\", \\\"Songti SC\\\", \\\"Noto Serif CJK SC\\\", serif\"},{\"text\":\"岁4个月12天\",\"x0\":331.8994140625,\"x1\":539.2333984375,\"y0\":1290,\"y1\":1325,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"2026年6月18日\",\"x0\":273,\"x1\":522.779296875,\"y0\":1378,\"y1\":1414,\"font\":\"36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"京都市·非常长的中英文混合地点名称 Kyoto\",\"x0\":112,\"x1\":687.17138671875,\"y0\":1439,\"y1\":1473,\"font\":\"29.88px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"International Botanical Garden\",\"x0\":184,\"x1\":615.9483337402344,\"y0\":1486,\"y1\":1511,\"font\":\"29.88px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale milestone zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds milestone zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":269,\"x1\":528.408203125,\"y0\":1223,\"y1\":1259,\"font\":\"600 36px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale postcard en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds postcard en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"Kyoto, Japan\",\"x0\":426,\"x1\":816.7705078125,\"y0\":855,\"y1\":918,\"font\":\"600 62px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"June 18, 2026\",\"x0\":525,\"x1\":714.85302734375,\"y0\":952,\"y1\":979,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale postcard en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds postcard en long",
+      "pass": true,
+      "detail": "[{\"text\":\"Kyoto International Botanical Garden,\",\"x0\":136,\"x1\":1104.6032104492188,\"y0\":850,\"y1\":904,\"font\":\"600 51.46px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Northern Mountain District, Japan\",\"x0\":178,\"x1\":1063.8139038085938,\"y0\":928,\"y1\":982,\"font\":\"600 51.46px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"June 18, 2026\",\"x0\":525,\"x1\":714.85302734375,\"y0\":1015,\"y1\":1042,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"A long memory of a quiet summer with friends and family\",\"x0\":217,\"x1\":1022.78271484375,\"y0\":1064,\"y1\":1096,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale postcard en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds postcard en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":525,\"x1\":714.85302734375,\"y0\":846,\"y1\":873,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale postcard en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds postcard en normal",
+      "pass": true,
+      "detail": "[{\"text\":\"Kyoto, Japan\",\"x0\":226,\"x1\":616.7705078125,\"y0\":1255,\"y1\":1318,\"font\":\"600 62px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"June 18, 2026\",\"x0\":325,\"x1\":514.85302734375,\"y0\":1352,\"y1\":1379,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale postcard en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds postcard en long",
+      "pass": true,
+      "detail": "[{\"text\":\"Kyoto International Botanical\",\"x0\":45,\"x1\":794.8982543945312,\"y0\":1250,\"y1\":1304,\"font\":\"600 51.46px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Garden, Northern Mountain\",\"x0\":57,\"x1\":780.8052978515625,\"y0\":1328,\"y1\":1376,\"font\":\"600 51.46px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"District, Japan\",\"x0\":240,\"x1\":601.5150146484375,\"y0\":1406,\"y1\":1460,\"font\":\"600 51.46px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"June 18, 2026\",\"x0\":325,\"x1\":514.85302734375,\"y0\":1493,\"y1\":1520,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"A long memory of a quiet summer with friends and family\",\"x0\":86,\"x1\":754.5191650390625,\"y0\":1541,\"y1\":1568,\"font\":\"24.07px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale postcard en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds postcard en missing",
+      "pass": true,
+      "detail": "[{\"text\":\"June 18, 2026\",\"x0\":325,\"x1\":514.85302734375,\"y0\":1246,\"y1\":1273,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale postcard zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds postcard zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"京都，日本\",\"x0\":465,\"x1\":775,\"y0\":850,\"y1\":911,\"font\":\"600 62px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"2026年6月18日\",\"x0\":518,\"x1\":719.04443359375,\"y0\":950,\"y1\":979,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale postcard zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds postcard zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"京都市·非常长的中英文混合地点名称 Kyoto\",\"x0\":114,\"x1\":1124.5186767578125,\"y0\":848,\"y1\":904,\"font\":\"600 51.46px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"International Botanical Garden\",\"x0\":227,\"x1\":1014.8942260742188,\"y0\":928,\"y1\":970,\"font\":\"600 51.46px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"2026年6月18日\",\"x0\":518,\"x1\":719.04443359375,\"y0\":1013,\"y1\":1042,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"这是用于检查中英文混合文字和长句换行的测试纪念文字 MemoryStamp\",\"x0\":150,\"x1\":1089.4013671875,\"y0\":1063,\"y1\":1096,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale postcard zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds postcard zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":518,\"x1\":719.04443359375,\"y0\":844,\"y1\":873,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale postcard zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds postcard zh-CN normal",
+      "pass": true,
+      "detail": "[{\"text\":\"京都，日本\",\"x0\":265,\"x1\":575,\"y0\":1250,\"y1\":1311,\"font\":\"600 62px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"2026年6月18日\",\"x0\":318,\"x1\":519.04443359375,\"y0\":1350,\"y1\":1379,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale postcard zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds postcard zh-CN long",
+      "pass": true,
+      "detail": "[{\"text\":\"京都市·非常长的中英文混合地点\",\"x0\":48,\"x1\":790.5941162109375,\"y0\":1248,\"y1\":1299,\"font\":\"600 51.46px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"名称 Kyoto International\",\"x0\":110,\"x1\":726.6800537109375,\"y0\":1326,\"y1\":1382,\"font\":\"600 51.46px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"Botanical Garden\",\"x0\":202,\"x1\":639.2727966308594,\"y0\":1406,\"y1\":1448,\"font\":\"600 51.46px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"2026年6月18日\",\"x0\":318,\"x1\":519.04443359375,\"y0\":1491,\"y1\":1520,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"},{\"text\":\"这是用于检查中英文混合文字和长句换行的测试纪念文字 MemoryStamp\",\"x0\":30,\"x1\":809.7630615234375,\"y0\":1540,\"y1\":1568,\"font\":\"24.07px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale postcard zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text bounds postcard zh-CN missing",
+      "pass": true,
+      "detail": "[{\"text\":\"2026年6月18日\",\"x0\":318,\"x1\":519.04443359375,\"y0\":1244,\"y1\":1273,\"font\":\"29px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\"}]"
+    },
+    {
+      "name": "preview scale retro en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro size en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview scale retro en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro size en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview scale retro en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro size en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview scale retro en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro size en normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview scale retro en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro size en long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview scale retro en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro size en missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview scale retro zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro size zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview scale retro zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro size zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview scale retro zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro size zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview scale retro zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro size zh-CN normal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview scale retro zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro size zh-CN long",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview scale retro zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro size zh-CN missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "actual measure and fill font agreement",
+      "pass": true,
+      "detail": "[[\"June 18, 2026\",\"500 59px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\",386.265625],[\"Kyoto, Japan\",\"42px Lato, system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, Arial, \\\"PingFang SC\\\", \\\"Microsoft YaHei\\\", \\\"Noto Sans CJK SC\\\", sans-serif\",252.451171875]]"
+    },
+    {
+      "name": "signature real JPEG location on/off",
+      "pass": true,
+      "detail": "{\"off\":{\"count\":0,\"height\":0},\"on\":{\"count\":2353,\"height\":43}}"
+    },
+    {
+      "name": "signature actual JPEG date glyph size",
+      "pass": true,
+      "detail": "{\"count\":4781,\"height\":54}"
+    }
+  ],
+  "details": {
+    "signatureFonts": [
+      [
+        "June 18, 2026",
+        "500 59px Lato, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        386.265625
+      ],
+      [
+        "Kyoto, Japan",
+        "42px Lato, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+        252.451171875
+      ]
+    ],
+    "jpeg": {
+      "off": {
+        "count": 0,
+        "height": 0
+      },
+      "on": {
+        "count": 2353,
+        "height": 43
+      },
+      "date": {
+        "count": 4781,
+        "height": 54
+      }
+    }
+  },
+  "browser": "158.0.8127.88",
+  "node": "v24.14.1"
+}

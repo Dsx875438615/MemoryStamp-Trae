@@ -1,3 +1,5 @@
+import type { StampTextGroup } from './layout'
+
 /**
  * CR-005 — 八种水印模板注册中心
  *
@@ -68,19 +70,24 @@ export interface TemplateSpec {
   fontFamilies: Partial<Record<FontRole, string>> & { primary: string; secondary: string }
   /** 底栏内边距（短边 S 百分比） */
   paddingYS?: number
+  /** 文字区域独立水平安全边距（短边 S）；不改变照片外框。 */
+  textPaddingXS?: number
   /** 是否启用左右双栏（Signature 特色） */
   splitColumns?: boolean
   /** 主辅文字默认自动反转（WCAG 对比度） */
   autoContrastText?: boolean
 }
 
-const CJK_FALLBACK = '"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'
-const SERIF_CJK_FALLBACK = '"Songti SC", "Noto Serif CJK SC", serif'
+// Self-hosted families come before OS-specific fallbacks so the selected
+// template has consistent Latin and Chinese metrics across preview/export.
+const CJK_FALLBACK = '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif'
+const SERIF_CJK_FALLBACK = '"Noto Serif SC", "Songti SC", serif'
 
-const SANS = `Lato, system-ui, -apple-system, "Segoe UI", Roboto, Arial, ${CJK_FALLBACK}`
-const SERIF = `"Noto Serif Georgia", Georgia, "Iowan Old Style", "Times New Roman", ${SERIF_CJK_FALLBACK}`
-const SANS_ITALIC = `"Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, ${CJK_FALLBACK}`
-const HANDWRITTEN = `"Comic Neue", "Comic Sans MS", cursive, ${CJK_FALLBACK}`
+const SANS = `"Lato", ${CJK_FALLBACK}, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`
+const SERIF = `"Noto Serif", ${SERIF_CJK_FALLBACK}, Georgia, "Iowan Old Style", "Times New Roman", serif`
+// Comic Neue has no CJK handwritten face in the approved asset set. Chinese
+// characters use the approved Noto Sans SC fallback pending visual review.
+const HANDWRITTEN = `"Comic Neue", ${CJK_FALLBACK}, "Comic Sans MS", cursive`
 
 export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
   signature: {
@@ -90,10 +97,11 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     defaultColor: '#FFFFFF',
     sidePaddingS: 0,
     topPaddingS: 0,
-    barMinHeightS: 0.125,
-    fontSizesS: { primary: 0.049, secondary: 0.035 },
+    barMinHeightS: 0.123,
+    fontSizesS: { primary: 0.051, secondary: 0.045 },
     fontFamilies: { primary: SANS, secondary: SANS },
-    paddingYS: 0.02,
+    textPaddingXS: 0.044,
+    paddingYS: 0.0315,
     splitColumns: true,
     autoContrastText: true,
   },
@@ -102,12 +110,13 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     kind: 'outer-frame',
     labelZh: '艺术画廊',
     defaultColor: '#FFFFFF',
-    sidePaddingS: 0.075,
-    topPaddingS: 0.075,
+    sidePaddingS: 0.065,
+    topPaddingS: 0.065,
     barMinHeightS: 0.175,
-    fontSizesS: { primary: 0.052, secondary: 0.034 },
+    fontSizesS: { primary: 0.053, secondary: 0.041 },
     fontFamilies: { primary: SERIF, secondary: SERIF },
-    paddingYS: 0.022,
+    textPaddingXS: 0.076,
+    paddingYS: 0.0365,
     autoContrastText: true,
   },
   instant: {
@@ -117,10 +126,11 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     defaultColor: '#FFFCF4',
     sidePaddingS: 0.035,
     topPaddingS: 0.035,
-    barMinHeightS: 0.225,
-    fontSizesS: { primary: 0.069, secondary: 0.036 },
+    barMinHeightS: 0.222,
+    fontSizesS: { primary: 0.072, secondary: 0.04 },
     fontFamilies: { primary: HANDWRITTEN, secondary: SANS },
-    paddingYS: 0.028,
+    textPaddingXS: 0.055,
+    paddingYS: 0.0455,
     autoContrastText: true,
   },
   diary: {
@@ -130,10 +140,11 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     defaultColor: '#F3E8D8',
     sidePaddingS: 0,
     topPaddingS: 0,
-    barMinHeightS: 0.16,
-    fontSizesS: { primary: 0.06, secondary: 0.035 },
-    fontFamilies: { primary: SANS_ITALIC, secondary: SANS },
-    paddingYS: 0.022,
+    barMinHeightS: 0.173,
+    fontSizesS: { primary: 0.059, secondary: 0.041 },
+    fontFamilies: { primary: SERIF, secondary: SANS, 'diary-italic': SERIF },
+    textPaddingXS: 0.075,
+    paddingYS: 0.0355,
     autoContrastText: true,
   },
   cinema: {
@@ -142,11 +153,12 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     labelZh: '黑色电影',
     defaultColor: '#161616',
     sidePaddingS: 0,
-    topPaddingS: 0.065,
-    barMinHeightS: 0.15,
-    fontSizesS: { primary: 0.05, secondary: 0.035 },
+    topPaddingS: 0.067,
+    barMinHeightS: 0.128,
+    fontSizesS: { primary: 0.049, secondary: 0.045 },
     fontFamilies: { primary: SANS, secondary: SANS },
-    paddingYS: 0.022,
+    textPaddingXS: 0.04,
+    paddingYS: 0.033,
     autoContrastText: true,
   },
   milestone: {
@@ -156,16 +168,17 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     defaultColor: '#F8F0E3',
     sidePaddingS: 0,
     topPaddingS: 0,
-    barMinHeightS: 0.205,
+    barMinHeightS: 0.22,
     fontSizesS: {
-      primary: 0.127,
-      secondary: 0.045,
-      'milestone-number': 0.127,
-      'milestone-unit': 0.045,
-      'milestone-secondary': 0.045,
+      primary: 0.092,
+      secondary: 0.04,
+      'milestone-number': 0.092,
+      'milestone-unit': 0.04,
+      'milestone-secondary': 0.04,
     },
-    fontFamilies: { primary: SANS, secondary: SANS },
-    paddingYS: 0.022,
+    fontFamilies: { primary: SERIF, secondary: SANS, 'milestone-number': SERIF, 'milestone-unit': SANS, 'milestone-secondary': SANS },
+    textPaddingXS: 0.044,
+    paddingYS: 0.039,
     autoContrastText: true,
   },
   postcard: {
@@ -173,17 +186,18 @@ export const TEMPLATES: Record<TemplateId, TemplateSpec> = {
     kind: 'outer-frame',
     labelZh: '旅行明信片',
     defaultColor: '#FFFFFF',
-    sidePaddingS: 0.025,
-    topPaddingS: 0.025,
-    barMinHeightS: 0.19,
+    sidePaddingS: 0.031,
+    topPaddingS: 0.031,
+    barMinHeightS: 0.179,
     fontSizesS: {
-      primary: 0.078,
-      secondary: 0.036,
-      'postcard-title': 0.078,
-      'postcard-secondary': 0.036,
+      primary: 0.072,
+      secondary: 0.04,
+      'postcard-title': 0.072,
+      'postcard-secondary': 0.04,
     },
     fontFamilies: { primary: SANS, secondary: SANS },
-    paddingYS: 0.025,
+    textPaddingXS: 0.05,
+    paddingYS: 0.038,
     autoContrastText: true,
   },
   retro: {
@@ -228,13 +242,23 @@ export function isValidHexColor(value: unknown): value is string {
 
 /** 自动决定主辅文字颜色，使背景上相对亮度对比度 ≥ 4.5:1。 */
 export function pickTextColors(backgroundHex: string): { primary: string; secondary: string } {
-  const bg = parseHex(backgroundHex)
-  if (!bg) return { primary: '#161616', secondary: '#4a4a4a' }
-  const luminance = relativeLuminance(bg.r, bg.g, bg.b)
-  const light = luminance > 0.5
-  return light
-    ? { primary: '#161616', secondary: '#4a4a4a' }
-    : { primary: '#FAFAFA', secondary: '#B8B8B8' }
+  const rgb = parseHex(backgroundHex)
+  if (!rgb) return { primary: '#161616', secondary: '#4a4a4a' }
+  const bg = relativeLuminance(rgb.r, rgb.g, rgb.b)
+  const contrast = (value: number) => {
+    const ink = relativeLuminance(value, value, value)
+    return (Math.max(bg, ink) + 0.05) / (Math.min(bg, ink) + 0.05)
+  }
+  // Always end each ladder at black or white, including for mid-tone custom colors.
+  const dark = contrast(0) >= contrast(255)
+  const choose = (values: number[]) => {
+    const value = values.find(v => contrast(v) >= 4.5) ?? values[values.length - 1]
+    return '#' + value.toString(16).padStart(2, '0').repeat(3)
+  }
+  return {
+    primary: dark ? choose([30, 20, 0]) : '#ffffff',
+    secondary: dark ? choose([76, 60, 40, 20, 0]) : choose([211, 226, 246, 255]),
+  }
 }
 
 function parseHex(hex: string): { r: number; g: number; b: number } | null {
@@ -259,5 +283,45 @@ export function retroStrokeColor(hex: string): string {
   const parsed = parseHex(hex)
   if (!parsed) return '#000000'
   const lum = relativeLuminance(parsed.r, parsed.g, parsed.b)
-  return lum > 0.5 ? '#000000' : '#FFFFFF'
+  return (lum + 0.05) ** 2 >= 0.05 * 1.05 ? '#000000' : '#FFFFFF'
+}
+
+/** Shared by font preparation and Canvas. Display roles may differ from source roles. */
+export function templateRuns(id: TemplateId, groups: StampTextGroup[]) {
+  const items = groups.filter(g => g.text.trim())
+  const first = (field: StampTextGroup['field']) => items.find(g => g.field === field)
+  const head = id === 'postcard' ? first('location')
+    : id === 'milestone' ? first('age')
+    : (id === 'instant' && first('note')) || (id === 'signature' ? undefined : first('date') ?? items[0])
+  const ordered = head ? [head, ...items.filter(g => g !== head)] : items
+  return ordered.map(group => {
+    const main = id === 'signature' ? group.role === 'primary' : group === head
+    const chinese = /\p{Script=Han}/u.test(group.text)
+    const run = (text: string, primary: boolean, family: 'Noto Serif' | 'Comic Neue' | 'Lato', weight: number, italic = false) => ({
+      text, primary, family, weight, style: italic ? 'italic' as const : 'normal' as const,
+    })
+    let runs: ReturnType<typeof run>[]
+    if (id === 'milestone' && group.field === 'age') {
+      runs = group.text.split(/(\d+)/).map(part => part.trim()).filter(Boolean).map(part =>
+        /^\d+$/.test(part) ? run(part, true, 'Noto Serif', 600) : run(part, false, 'Lato', 400))
+    } else if (id === 'gallery') {
+      runs = [run(group.text, main, 'Noto Serif', main ? 500 : 400)]
+    } else if (id === 'diary' && main) {
+      runs = [run(group.text, true, 'Noto Serif', 400, !chinese)]
+    } else if (id === 'instant' && main) {
+      // Comic Neue only has an italic asset. Use upright sans for CJK-only captions.
+      const script = !chinese || /\p{Script=Latin}/u.test(group.text)
+      runs = [run(group.text, true, script ? 'Comic Neue' : 'Lato', 400, script)]
+    } else {
+      runs = [run(group.text, main, 'Lato', main ? 700 : 400)]
+    }
+    return { group, runs }
+  })
+}
+
+export type TemplateRun = ReturnType<typeof templateRuns>[number]['runs'][number]
+
+export function runFont(run: TemplateRun): string {
+  const stack = run.family === 'Noto Serif' ? SERIF : run.family === 'Comic Neue' ? HANDWRITTEN : SANS
+  return `${run.style} ${run.weight} ${stack}`
 }

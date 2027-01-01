@@ -55,7 +55,7 @@ describe('shrinkFontIfNeeded', () => {
 })
 
 describe('CR-005 semantic template fields (D1-D3)', () => {
-  const date: StampTextGroup = { text: 'June 15, 2024 · 2:30 PM', role: 'primary', field: 'date' }
+  const date: StampTextGroup = { text: 'June 15, 2024 · 2:30 PM', role: 'primary', field: 'date', calendarDate: '2024-06-15' }
   const age: StampTextGroup = { text: '2 Years', role: 'primary', field: 'age' }
   const location: StampTextGroup = { text: 'Kyoto, Japan', role: 'secondary', field: 'location' }
 
@@ -89,7 +89,7 @@ describe('CR-005 semantic template fields (D1-D3)', () => {
       canvasW: 1200,
       canvasH: 1600,
       hasDate: true,
-      dateText: 'June 15, 2024',
+      dateText: '2024.06.15',
       contentEmpty: false,
     })
     expect(layoutRetro(1200, 1600, [{ text: '2:30 PM', role: 'primary', field: 'time' }])).toEqual({
@@ -100,4 +100,99 @@ describe('CR-005 semantic template fields (D1-D3)', () => {
       contentEmpty: true,
     })
   })
+
+  it('Retro uses the canonical calendar date and not the localized display text', () => {
+    const english = { ...date, text: 'June 15, 2024 · 2:30 PM' }
+    const chinese = { ...date, text: '2024年6月15日 · 下午2:30' }
+    expect(layoutRetro(1200, 1600, [english]).dateText).toBe('2024.06.15')
+    expect(layoutRetro(1200, 1600, [chinese]).dateText).toBe('2024.06.15')
+  })
+
+  it('Retro keeps all calendar date components for every month, leap day and year boundary', () => {
+    const dates = [
+      '2026-01-01', '2026-02-09', '2026-03-10', '2026-04-11',
+      '2026-05-12', '2026-06-18', '2026-07-13', '2026-08-14',
+      '2026-09-15', '2026-10-16', '2026-11-17', '2026-12-31',
+      '2024-02-29', '2025-12-31', '2026-01-01',
+    ]
+    for (const calendarDate of dates) {
+      const actual = layoutRetro(1200, 1600, [{ text: 'localized text', role: 'primary', field: 'date', calendarDate }])
+      expect(actual.dateText).toBe(calendarDate.replaceAll('-', '.'))
+      expect(actual.hasDate).toBe(true)
+    }
+  })
+
+  it('Retro does not fabricate a date when the date field is missing or invalid', () => {
+    for (const calendarDate of [undefined, '2025-02-29', '']) {
+      const actual = layoutRetro(1200, 1600, [{ text: 'June 18, 2026', role: 'primary', field: 'date', calendarDate }])
+      expect(actual).toMatchObject({ hasDate: false, dateText: '', contentEmpty: true })
+    }
+  })
+})
+
+describe('A2.1 layout safety', () => {
+  const date: StampTextGroup = { text: 'June 15, 2024', role: 'primary', field: 'date' }
+  const location: StampTextGroup = { text: 'Kyoto, Japan', role: 'secondary', field: 'location' }
+  it('keeps Signature photo flush, with independent text margins and a divider', () => {
+    const l = layoutOuterFrame(TEMPLATES.signature, 1200, 1600, [date, location], measure)
+    expect(l.photoRect).toEqual({ x: 0, y: 0, w: 1200, h: 1600 })
+    expect(l.textLines[0].x).toBe(53)
+    expect(l.textLines[1].x + l.textLines[1].width).toBeCloseTo(1147)
+    expect(l.decorations).toHaveLength(1)
+    expect(l.textLines[0].x + l.textLines[0].width).toBeLessThan(l.decorations[0].x)
+    expect(l.textLines[1].x).toBeGreaterThan(l.decorations[0].x + l.decorations[0].w)
+  })
+  it('simplifies a single Signature column and keeps missing fields out of the bar', () => {
+    const l = layoutOuterFrame(TEMPLATES.signature, 1200, 1600, [date], measure)
+    expect(l.decorations).toHaveLength(0)
+    expect(l.textLines).toHaveLength(1)
+    expect(l.textLines[0].x).toBe(53)
+    for (const id of ['gallery', 'instant', 'postcard'] as const) {
+      const empty = layoutOuterFrame(TEMPLATES[id], 1200, 1600, [], measure)
+      expect(empty.photoRect).toEqual({ x: 0, y: 0, w: 1200, h: 1600 })
+      expect([empty.canvasW, empty.canvasH]).toEqual([1200, 1600])
+    }
+  })
+  it('gives Instant a handwritten note priority without discarding the date', () => {
+    const note: StampTextGroup = { text: 'Little moments', role: 'secondary', field: 'note' }
+    const l = layoutOuterFrame(TEMPLATES.instant, 1200, 1600, [date, note], measure)
+    expect(l.textLines.map(line => line.text)).toEqual([note.text, date.text])
+    expect(l.textLines[0].fontSize).toBeGreaterThan(l.textLines[1].fontSize)
+    expect(l.textLines[0].font).toContain('italic')
+  })
+})
+
+describe('CR-006 template typography', () => {
+  const date: StampTextGroup = { field: 'date', role: 'primary', text: 'June 18' }
+  const place: StampTextGroup = { field: 'location', role: 'secondary', text: 'Kyoto' }
+
+  it('keeps Day 0 visible and separates numeric fragments from their units', () => {
+    const age: StampTextGroup = { field: 'age', role: 'secondary', text: '第0天' }
+    const { textLines } = layoutOuterFrame(TEMPLATES.milestone, 1000, 1200, [date, age], measure)
+    expect(textLines.map(l => [l.text, l.fontSize])).toEqual([['第', 40], ['0', 92], ['天', 40], ['June 18', 40]])
+  })
+
+  it('uses a separator only when Cinema fits the caption on one line', () => {
+    const cinema = (text: string) => layoutOuterFrame(TEMPLATES.cinema, 1000, 1200, [date, { ...place, text }], measure)
+    expect(cinema(place.text).textLines.map(l => l.text)).toEqual([date.text, '·', place.text])
+    const long = cinema('Kyoto'.repeat(20)).textLines
+    expect(long.map(l => l.text).join('')).toBe(date.text + 'Kyoto'.repeat(20))
+    expect(long[1].baseline).toBeGreaterThan(long[0].baseline)
+  })
+
+  it('omits empty-column rules and solitary gallery ornaments', () => {
+    for (const spec of [TEMPLATES.signature, TEMPLATES.gallery]) {
+      expect(layoutOuterFrame(spec, 800, 1200, [date], measure).decorations).toHaveLength(0)
+      expect(layoutOuterFrame(spec, 800, 1200, [date, place], measure).decorations).toHaveLength(1)
+    }
+  })
+})
+
+it('A4 keeps English age segments distinct without spreading Chinese units', () => {
+  for (const [text, inner, outer] of [['1 year 3 months', 12.5, 25], ['1岁3个月', 9, 9]] as const) {
+    const [n, unit, next] = layoutOuterFrame(TEMPLATES.milestone, 1000, 1400,
+      [{ field: 'age', role: 'primary', text }], measure).textLines
+    expect(unit.x - n.x - n.width).toBeCloseTo(inner)
+    expect(next.x - unit.x - unit.width).toBeCloseTo(outer)
+  }
 })

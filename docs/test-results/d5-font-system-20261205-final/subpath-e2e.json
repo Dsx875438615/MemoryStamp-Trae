@@ -1,0 +1,17 @@
+{
+  "baseUrl": "http://127.0.0.1:4179/MemoryStamp-Trae/",
+  "browser": "158.0.8127.88",
+  "node": "v24.14.1",
+  "fontRequests": [
+    "http://127.0.0.1:4179/MemoryStamp-Trae/assets/S6uyw4BMUTPHjx4wXg-BEhtfm5r.woff2",
+    "http://127.0.0.1:4179/MemoryStamp-Trae/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118-xhBB7f6V.woff2",
+    "http://127.0.0.1:4179/MemoryStamp-Trae/assets/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119-Ck_g2FGz.woff2"
+  ],
+  "pageErrors": [],
+  "checks": {
+    "subpathAppLoads": true,
+    "fontAssetsUseViteBasePath": true,
+    "allFontRequestsSameOrigin": true,
+    "noPageErrors": true
+  }
+}

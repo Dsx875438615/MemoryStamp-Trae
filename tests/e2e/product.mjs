@@ -26,8 +26,9 @@ const IS_LOCAL = /^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(BASE)
 // over a public host we allow for slow downloads instead of pretending the network is fast.
 const HEIC_DECODE_BUDGET_MS = IS_LOCAL ? 30000 : 180000
 const FIXTURES = path.resolve('tests/fixtures')
-const SHOTS = path.resolve('docs/screenshots')
-const RESULTS_DIR = path.resolve('docs/test-results')
+const EVIDENCE_ROOT = process.env.E2E_EVIDENCE_ROOT ? path.resolve(process.env.E2E_EVIDENCE_ROOT) : path.resolve('docs')
+const SHOTS = path.join(EVIDENCE_ROOT, 'screenshots')
+const RESULTS_DIR = path.join(EVIDENCE_ROOT, 'test-results')
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'memorystamp-product-e2e-'))
 const BATCH_DIR = path.join(TMP, 'batch')
 
@@ -254,6 +255,7 @@ async function ensureServer() {
 
 let server = null
 const allRequests = []
+const fontRequests = []
 const pageErrors = []
 const badResponses = []
 const workerUrls = []
@@ -272,7 +274,10 @@ try {
   const page = await context.newPage()
   // Clearing photos now asks for confirmation; accept it so reset semantics hold.
   page.on('dialog', (dialog) => dialog.accept())
-  page.on('request', (request) => allRequests.push(request.url()))
+  page.on('request', (request) => {
+    allRequests.push(request.url())
+    if (request.url().endsWith('.woff2')) fontRequests.push(request.url())
+  })
   page.on('pageerror', (error) => pageErrors.push(error.message))
   page.on('console', (message) => {
     if (message.type() === 'error') pageErrors.push(`console: ${message.text()}`)
@@ -587,6 +592,7 @@ try {
   const countText = await page.locator('[data-testid="photo-count"]').innerText()
   check('S7 一次导入 100 张照片', countText.includes('100 photos'), countText.replace(/\n/g, ' '))
   check('S7 默认全选', (await page.locator('[data-testid="export-summary"]').innerText()).includes('100 of 100 selected'))
+  const fontRequestsBeforeBatchExport = fontRequests.length
 
   const client = await page.context().newCDPSession(page)
   await client.send('Performance.enable')
@@ -619,6 +625,12 @@ try {
     'S7 100 张分为 4 个 ZIP 链接',
     (await page.locator('[data-testid^="zip-link-"]').count()) === 4,
   )
+  const batchFontRequests = fontRequests.slice(fontRequestsBeforeBatchExport)
+  const uniqueBatchFontRequests = new Set(batchFontRequests)
+  const batchFontRequestDuplicates = batchFontRequests.filter((url, index) => batchFontRequests.indexOf(url) !== index)
+  check('D5 100 张批量导出共享已加载字体，无重复分片请求',
+    batchFontRequestDuplicates.length === 0,
+    `${batchFontRequests.length} requests / ${uniqueBatchFontRequests.size} unique during batch; duplicates=${batchFontRequestDuplicates.length}`)
   check(
     'S7 批量 ZIP 由同源 Worker 生成',
     workerUrls.length > 0 && workerUrls.every((url) => url.startsWith(BASE)),

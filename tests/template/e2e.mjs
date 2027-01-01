@@ -15,8 +15,8 @@ import jpeg from 'jpeg-js'
 
 const BASE = 'http://127.0.0.1:4174/'
 const FIXTURE = path.resolve('tests/fixtures/sample-date-gps-orientation6.jpg')
-const OUT_DIR = path.resolve('docs/screenshots/cr005-templates')
-const RESULT = path.resolve('docs/test-results/template-e2e.txt')
+const OUT_DIR = path.resolve(process.env.TEMPLATE_E2E_OUT_DIR ?? 'docs/screenshots/cr005-templates')
+const RESULT = path.resolve(process.env.TEMPLATE_E2E_RESULT ?? 'docs/test-results/template-e2e.txt')
 const TEMPLATES = ['signature', 'gallery', 'instant', 'diary', 'cinema', 'milestone', 'postcard', 'retro']
 const PREF_KEY = 'memorystamp.preferences.v1'
 
@@ -27,6 +27,18 @@ const results = []
 function check(name, condition, detail = '') {
   results.push(`${condition ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`)
   console.log(results.at(-1))
+}
+function retroDateRegion(buffer) {
+  const { data, width, height } = jpeg.decode(buffer, { useTArray: true })
+  const x0 = Math.floor(width * 0.5), y0 = Math.floor(height * 0.9)
+  let orange = 0
+  const roi = []
+  for (let y = y0; y < height; y++) for (let x = x0; x < width; x++) {
+    const i = (y * width + x) * 4, r = data[i], g = data[i + 1], b = data[i + 2]
+    if (r > 220 && g > 100 && g < 220 && b < 150) orange++
+    roi.push(r, g, b)
+  }
+  return { width, height, orange, roi }
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -72,7 +84,10 @@ let server = null
 const pageErrors = []
 try {
   server = await ensureServer()
-  const browser = await chromium.launch({ headless: true })
+  const browser = await chromium.launch({
+    headless: true,
+    ...(process.env.E2E_BROWSER_CHANNEL ? { channel: process.env.E2E_BROWSER_CHANNEL } : {}),
+  })
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true })
   const page = await context.newPage()
   page.on('dialog', (d) => d.accept())
@@ -84,7 +99,7 @@ try {
   await page.reload({ waitUntil: 'load' })
   await importPhoto(page)
 
-  const count = await page.locator('[data-testid^="template-"]').count()
+  const count = await page.locator('button[data-testid^="template-"]').count()
   check('TM-001 编辑器展示 8 个模板按钮', count === 8, String(count))
   check(
     'TM-001 默认选中 signature',
@@ -164,6 +179,17 @@ try {
   const sizes = {}
   for (const id of TEMPLATES) {
     await pickTemplate(page, id)
+    const retroPreviewDataUrl = id === 'retro'
+      ? await page.locator('[data-testid="preview-image"]').evaluate(async (img) => {
+          const blob = await fetch(img.src).then((response) => response.blob())
+          return await new Promise((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(reader.result)
+            reader.onerror = reject
+            reader.readAsDataURL(blob)
+          })
+        })
+      : null
     await page.screenshot({ path: path.join(OUT_DIR, `${id}-editor.png`) })
     await page.click('[data-testid="create-button"]')
     const link = page.locator('[data-testid="photo-link-1"]')
@@ -174,6 +200,17 @@ try {
     const decoded = jpeg.decode(fs.readFileSync(file), { useTArray: true })
     sizes[id] = `${decoded.width}×${decoded.height}`
     console.log(`EXPORT ${id} → ${sizes[id]} bytes=${fs.statSync(file).size}`)
+    if (id === 'retro' && retroPreviewDataUrl) {
+      const preview = retroDateRegion(Buffer.from(retroPreviewDataUrl.split(',')[1], 'base64'))
+      const exported = retroDateRegion(fs.readFileSync(file))
+      const meanPixelDifference = preview.roi.length === exported.roi.length
+        ? preview.roi.reduce((sum, value, index) => sum + Math.abs(value - exported.roi[index]), 0) / preview.roi.length
+        : Infinity
+      check('VIS-05 Retro 预览与最终 JPEG 均绘制完整点阵日期',
+        preview.orange > 0 && exported.orange > 0 && preview.width === exported.width && preview.height === exported.height &&
+        meanPixelDifference < 12,
+        JSON.stringify({ preview: { ...preview, roi: undefined }, exported: { ...exported, roi: undefined }, meanPixelDifference }))
+    }
     const cont = page.locator('[data-testid="export-continue"]')
     if (await cont.count()) {
       await cont.click()
@@ -189,6 +226,48 @@ try {
   check('TM-003 八模板均产出真实 JPEG', Object.keys(sizes).length === 8, JSON.stringify(sizes))
   check('TM-017 外框模板画布高于原图', Object.entries(sizes).filter(([k]) => k !== 'retro').every(([, v]) => Number(v.split('×')[1]) > 1600), JSON.stringify(sizes))
   check('TM-018 retro 保持原图尺寸', sizes.retro.split('×')[1] === '1600', sizes.retro)
+
+  // D5: delay font files while rapidly changing template and text. The final
+  // preview must agree with the JPEG export created from the current snapshot.
+  const raceContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true })
+  await raceContext.addInitScript((key) => localStorage.setItem(key, JSON.stringify({ template: 'signature', showDate: true })), PREF_KEY)
+  const racePage = await raceContext.newPage()
+  const raceFontRequests = []
+  await racePage.route('**/*.woff2', async (route) => {
+    raceFontRequests.push(route.request().url())
+    await sleep(500)
+    await route.continue()
+  })
+  await racePage.goto(BASE, { waitUntil: 'load' })
+  await importPhoto(racePage)
+  await racePage.locator('[data-testid="template-instant"]').click()
+  await racePage.locator('[data-testid="template-gallery"]').click()
+  if ((await racePage.locator('[data-testid="note-input"]').count()) === 0) {
+    await racePage.locator('[data-testid="toggle-show-note"]').click()
+  }
+  await racePage.locator('[data-testid="note-input"]').fill('Latest text after a rapid template switch — 京都旅行 with Mia, a long line that must belong to the final Gallery preview and export.')
+  await racePage.waitForFunction(() => {
+    const image = document.querySelector('[data-testid="preview-image"]')
+    return image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0 && !document.querySelector('[data-testid="preview-rendering"]')
+  }, { timeout: 120000 })
+  const previewDimensions = await racePage.locator('[data-testid="preview-image"]').evaluate((image) => ({ width: image.naturalWidth, height: image.naturalHeight }))
+  const finalTemplate = await racePage.locator('[data-testid="template-gallery"]').getAttribute('aria-pressed')
+  await racePage.locator('[data-testid="create-button"]').click()
+  const raceLink = racePage.locator('[data-testid="photo-link-1"]')
+  await raceLink.waitFor({ timeout: 180000 })
+  const [raceDownload] = await Promise.all([racePage.waitForEvent('download'), raceLink.click()])
+  const racePath = await raceDownload.path()
+  const raceJpeg = jpeg.decode(fs.readFileSync(racePath), { useTArray: true })
+  const previewRatio = previewDimensions.width / previewDimensions.height
+  const exportRatio = raceJpeg.width / raceJpeg.height
+  const uniqueRaceRequests = new Set(raceFontRequests)
+  check('D5 rapid template/text switch leaves the final Gallery preview and export consistent',
+    finalTemplate === 'true' && Math.abs(previewRatio - exportRatio) < 0.002,
+    JSON.stringify({ finalTemplate, previewDimensions, exportDimensions: { width: raceJpeg.width, height: raceJpeg.height }, previewRatio, exportRatio }))
+  check('D5 preview and export share cached same-origin font resources',
+    raceFontRequests.length > 0 && uniqueRaceRequests.size === raceFontRequests.length && raceFontRequests.every((url) => new URL(url).origin === new URL(BASE).origin),
+    `${uniqueRaceRequests.size} unique font requests`)
+  await raceContext.close()
 
   check('SEC 无未捕获页面错误', pageErrors.length === 0, pageErrors.join(' | ') || 'none')
 

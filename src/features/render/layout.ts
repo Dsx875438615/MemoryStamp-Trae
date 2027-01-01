@@ -11,6 +11,8 @@ export interface StampTextGroup {
   role: TextRole
   /** 语义字段：让模板能按字段取内容，不再靠 role 猜含义（CR-005 修复 D4）。 */
   field?: StampFieldId
+  /** 原始本地日历日期 YYYY-MM-DD；仅供需要不受输出语言影响的模板使用。 */
+  calendarDate?: string
 }
 
 export interface PlacedTextLine {
@@ -19,6 +21,7 @@ export interface PlacedTextLine {
   fontSize: number
   font: string
   x: number
+  rotation?: number
   baseline: number
   width: number
   align: 'left' | 'center' | 'right'
@@ -58,6 +61,9 @@ export function wrapText(
     }
   }
 
+  const segments = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+    : undefined
   for (const word of words) {
     const candidate = current ? `${current} ${word}` : word
     if (measureText(candidate, font, fontSize) <= maxWidth) {
@@ -68,7 +74,8 @@ export function wrapText(
     if (current) pushCurrent()
 
     let chunk = ''
-    for (const char of word) {
+    const glyphs = segments ? Array.from(segments.segment(word), part => part.segment) : Array.from(word)
+    for (const char of glyphs) {
       const candidateChunk = chunk + char
       if (measureText(candidateChunk, font, fontSize) > maxWidth && chunk) {
         out.push(chunk)
@@ -97,7 +104,7 @@ export function shrinkFontIfNeeded(
 ): number {
   const defaultWidth = measureText(text, font, defaultFontSize)
   if (defaultWidth <= maxWidth) return defaultFontSize
-  const shrunk = Math.max(defaultFontSize * ratio, 10)
+  const shrunk = Math.min(defaultFontSize, Math.max(defaultFontSize * ratio, 10))
   // 再看 83% 单行能否放下；能则直接返回，不能再换行处理
   if (measureText(text, font, shrunk) <= maxWidth) return shrunk
   return shrunk

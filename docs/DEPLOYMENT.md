@@ -59,7 +59,7 @@ Actions Token 无法创建 Pages 站点。需要仓库管理员打开一次
 
 1. 控制台 → **Workers & Pages → Create → Pages → Connect to Git**。
 2. 选择仓库和 `main` 分支。
-3. 构建命令 `npm run build`；输出目录 `dist`；Node 20（已包含 `.nvmrc`）。
+3. 构建命令 `npm run build`；输出目录 `dist`；Node 24 LTS（`.nvmrc` 与 GitHub Actions 保持一致）。
 4. 可选环境变量 `VITE_BASE_PATH=/`（根路径已是默认值）。
 5. 部署。在 **Custom domains** 下添加自定义域名。
 

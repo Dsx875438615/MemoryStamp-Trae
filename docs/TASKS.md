@@ -1,7 +1,9 @@
 # MemoryStamp 任务与进展
 
-- 更新日期：2026-12-04
-- 版本：V1.0.0（含 CR-003 GPS 离线地点、CR-004 产品 UI 与交互优化、CR-005 八模板与颜色自定义）
+TEMPLATE-A4 第二轮已实施，基于 3879f45。G050 并行负载敏感、文件大小提示舍入列为后续复核项。
+
+- 更新日期：2027-01-01
+- 版本：V1.0.0（含 CR-003 GPS 离线地点、CR-004 产品 UI 与交互优化、CR-005 八模板与颜色自定义、CR-006 A4 视觉优化）
 
 ## 历史基线：原报告已完成（未在本轮重跑）
 
@@ -69,6 +71,48 @@
 | UX-OPT | P0 | CR-004 产品 UI 与交互优化（UX-R01–R06，新增验收 UX-001–032） | VERIFIED | 首页示例与场景卡片、单/批量共享工作台、三栏 rail、原图切换、当前 JPEG 独立导出、清空确认、高级设置层级、移动端 sticky、导出异常与完成态；修复桌面多张时排序控件被隐藏的真实缺陷。UX 自动化 **30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-031 真机、UX-032 用户抽测如实未测）；`docs/test-results/ux-e2e.txt`、`ux-online.txt`、`docs/screenshots/ux-baseline-*.png` 与 `ux-after-*.png`；原产品 E2E 根/子路径/线上各 92/92、地理 E2E 26/26 回归通过；提交 `64f7130` 已推送，Pages 部署 run 46607144542 成功 |
 | BASE-DEPLOY | P0 | Cloudflare 根路径线上、实机与 D001–D010 验收 | TODO | GitHub Pages 已上线；Cloudflare 未实际部署 |
 | BASE-LICENSE | P0 | HEIC WASM 许可与示例素材来源复核 | TODO | DEPENDENCIES / FEASIBILITY §7；正式上线前 |
-| TEMPLATE-005 | P0 | CR-005 八种水印模板与颜色自定义 | IMPLEMENTED | 八模板、旧 ID 迁移、精选色 / 任意 HEX / 恢复默认、按模板持久化已实现；D1-D4 结构化字段与 Milestone / Postcard / Retro 语义已修复，TM-009–012 有布局 / 过滤单测；focused suite 27/27、单测 211/211、模板 E2E 26/26、产品 E2E 92/92、地理 E2E 25/26（仅已登记 G032 行为断言）、文档检查 PASS。**仍未完整 VERIFIED**：D5 字体未自托管（TM-024/033 阻塞）、D6 非真实版式缩略，TM-013/014 等 UI 分支、真机、48MP、64 样本复核未测。详见 [CR-005](changes/CR-005-Template-Design.md) §2–§3 |
+| TEMPLATE-A4 | P0 | CR-006 八模板视觉精修 | IMPLEMENTED | 6291c97，[自动化结果与双语样张](test-results/a4-20270101/README.md)。待人工和真机验收 |
+| TEMPLATE-005 | P0 | CR-005 八种水印模板与颜色自定义 | IMPLEMENTED | D1–D6 已实施；D5 阶段性自动化验收、D6 真实缩略图浏览器验收通过。A3 当前：单测 224/224、字体 Canvas 105/105、模板 E2E 29/29、产品 E2E 93/93、D6 根路径和子路径各 45/45；typecheck、根/子路径 build、docs:check 通过。D5 人工/真机视觉、剩余 TM、正式部署与 CR-005 整体验收未完成。整体保持 IMPLEMENTED。D6 证据 `docs/test-results/d6-template-thumbnails-20261205/`。 |
 
-顺序建议：BASE-GAP 已按 PRD 完成；UX-OPT 自动化与文档已验收，但**不关闭**任何历史发布门槛。BASE-MOBILE / GPS-DEVICE / BASE-HIGHRES / BASE-DEPLOY / BASE-LICENSE 需真实设备、样本或 Cloudflare 账号，不能由自动化或「原型已认可」替代；CR-004 的 UX-031 / UX-032 同样保持未测。TEMPLATE-005 的 D1-D4 已修复并有针对性证据；D5 / D6 与其余 PARTIAL / NOT_TESTED 项仍须完成，才能把 TM-001–036 记为完整通过。未批准的专项不自动开始开发。任务完成时附实际文件、测试命令/结果、commit（提交后填写或链接）和阻塞；不覆盖旧日志。
+安全维护：SEC-01 已提交 `98cd67c`，fflate 0.8.3；SEC-02 已提交 `29d3cc2`，Vite 6.4.6、PostCSS 8.5.34、Playwright 1.55.1、Vitest 4.1.12 精确锁定，Node CI/.nvmrc 为 24。SEC-02 全量/生产审计均 0；CI 未在线运行，未推送。历史审计保留。大型构建块归属、cities1000 budget 与 Node 20 CI 对照仍列后续质量专项（CI 已改 Node 24，因此 Node 20 对照不再适用）。
+
+CR-005 后续视觉还原待办（人工复核 G032 导出图后登记）：Signature 日期/地点字号偏小、日期靠左边缘过近、两列垂直对齐不一致、底栏空间利用率偏低。A4 已调整字号、边距和双栏垂直对齐，待人工审图。
+
+顺序建议：BASE-GAP 已按 PRD 完成；UX-OPT 自动化与文档已验收，但**不关闭**任何历史发布门槛。BASE-MOBILE / GPS-DEVICE / BASE-HIGHRES / BASE-DEPLOY / BASE-LICENSE 需真实设备、样本或 Cloudflare 账号，不能由自动化或「原型已认可」替代；CR-004 的 UX-031 / UX-032 同样保持未测。TEMPLATE-005 的 D1–D6 已实施；D5 最终视觉/真机验收仍待完，D6 浏览器验收已通过。A4 已实施并通过 400 组布局和 96 组配色检查。A5 真实照片人工复核、真机与高清压力、性能预算及线上 CI/部署仍待执行。CR-005 继续 IMPLEMENTED，不以本地自动化结果代替整体验收。未批准的专项不自动开始开发。任务完成时附实际文件、测试命令/结果、commit（提交后填写或链接）和阻塞；不覆盖旧日志。
+
+## A2.1 候选补丁合并与正式渲染验收（2026-12-05）
+
+- 基线为 SEC-02 提交 `29d3cc2`；SEC-02 本地提交已完成，仍未推送。A2.1 候选补丁通过 `git apply --check` 并应用；A2.1 工作区未提交。
+- VIS-01–04：使用合法 CSS 字号并统一 Canvas 测量/绘制字体；修正外框照片定位变换；分离 Signature 文字安全边距与照片外框边距；改进主辅文字分栏、垂直对齐与装饰线。D5 字体仍未自托管，D6 仍未实施。
+- 当前正式工作区专项：Node v24.14.1、Windows、本机 Chrome 158.0.8127.88。类型检查、单测 32 文件/214 项、生产构建、产品 E2E 92/92、地理 E2E 30/30、模板 E2E 26/26、Canvas 专项 267/267 均通过；build 仍有 2,043.93 kB chunk 警告。CI 尚未执行。
+- 64 张双语/横竖版/常规与长文本模板 JPEG、英文/中文横版对照图和 HTML 画廊位于 `docs/test-results/a21-formal-20261205-final/`。样本使用合成测试画面并由当前生产 Canvas 渲染模块直接输出；完整产品导出/EXIF 与人工视觉确认分别由相应 E2E/人工验收负责，不由样本替代。
+- VIS-05 已复现并只登记：Retro 的 `June 18, 2026` 点阵图显示为 `18 2026`，丢失英文月份。证据为上述目录 `retro-en-landscape-normal-after.jpg`；本批次未修复。
+- CR-005 继续为 IMPLEMENTED；A2.1 待独立审查及人工视觉确认。真机、高清照片、Cloudflare 正式部署、D5/D6 和其它 TM 验收仍未完成。
+
+## VIS-05 Retro 日期完整性修复（2026-12-05，功能验收通过）
+
+- 根因：Retro 点阵层从本地化展示文本取日期；英文月份字符没有字模，被过滤后只剩日和年。date group 现保留原始本地日历日 `calendarDate`，Retro 验证后生成 `YYYY.MM.DD`，不解析显示文本、不进行时区换算。
+- CR-005 / PRD 未指定 Retro 日期字符串格式，且候选 ZIP 未包含 V0.3 设计源文件；按本任务允许的候选格式采用 `YYYY.MM.DD`。只在有有效 date group 时绘制，时间、地点、年龄、备注及关闭/缺失日期均不输出。
+- 验证：类型检查通过；单测 32 文件/218 项；`npm run test:tz` 上海、洛杉矶各 218/218；真实 Canvas 327/327；生产 build 通过（保留 2,043.93 kB chunk 警告）；模板 E2E 27/27。产品预览与导出 JPEG 日期区域差异 1.63。
+- 中英文横竖 Retro JPEG 与 JSON 证据：`docs/test-results/vis-05-retro-20261205/`。源码与测试已由 `b8c33bf` 本地提交；样本证据仍保留在工作区。用户已人工复核四张 Retro JPEG，日期完整性验收通过。CR-005 仍为 IMPLEMENTED；D5、D6 当时尚未开始，A2.1 最终视觉验收仍待人工完成。
+- 后续视觉精修待办：Diary 装饰线及文字安全边距、Gallery 辅助文字可读性、Instant 中英文手写质感、Retro 点阵对比度，以及正式字体加载后的其他模板微调；只登记，未实施。
+- A4 人工复核项：Retro 当前点阵字号、画面边距和复杂背景下的辨识度；本轮只登记，不改变点阵设计。
+
+## A2.2 D5 字体系统实施（2026-12-05，待独立审查）
+
+- 已按用户授权先提交 VIS-05：`b8c33bf716190c0ae0b08f5d625eeebf02075016`（`fix(render): 修复Retro日期完整性及跨语言一致性`）。
+- D5 已实施：五个 SIL OFL 1.1 字体家族自托管，223 个 WOFF2 共 11,641,704 字节；CJK 字体使用 unicode-range 分片；字体 CSS/字形按当前模板及水印文字动态加载。完整上游、逐文件 SHA-256、字体许可及体积清单在 `docs/test-results/d5-font-system-20261205-final/font-assets-manifest.json` 和字体目录 `OFL.txt`。
+- 预览与 JPEG/批量导出共用异步字体准备机制；确认实际 `FontFace` 已加载后才调用生产 Canvas；缓存字体 CSS/加载请求；快速预览切换丢弃过期结果；失败时显示明确错误；Retro 不加载普通字体。生产构建与 GitHub Pages 子路径字体加载均通过同源验证。
+- 测试：Node v24.14.1、Windows、Chrome 158.0.8127.88；typecheck PASS；`npm test` 224/224；修正后的真实字体/Canvas 专项 105/105；产品 E2E 93/93；地理 E2E 30/30；模板 E2E 29/29；GitHub Pages 子路径字体 E2E PASS；root/subpath build、`npm run docs:check` PASS。CI、Safari/iPhone/Android 及正式部署未执行。
+- 原 D5 响应监听异步竞态导致网络统计少计，原始 JSON 保留不覆盖。A3 补测等待全部响应并区分 response body 与浏览器 `transferSize`：Signature 198,124/199,324 B、Gallery 266,600/267,800 B、Instant 749,888/754,088 B、Diary 1,033,596/1,038,696 B、Cinema 198,124/199,324 B、Milestone 与 Postcard 各 221,164/222,664 B、Retro 0/0 B；测试上下文缓存命中 0。字重报告明确 Lato 500→400、600→700，Comic Neue 500→400，Noto Serif SC 500→400 为最近可用字重；可变 Noto Serif / Noto Sans SC 范围内为精确匹配。修正 Instant 的 note 字段字体计划，使其匹配生产布局提升为手写 primary 的行为；纯中文短句加载 Noto Sans SC，混合英文的短句加载 Comic Neue italic 与中文 fallback。Instant/Diary 中文字体、Canvas JPEG、错误提示及页面重载恢复均通过。最新报告 `docs/test-results/a3-font-audit-20261205-final-instant-note/font-e2e-results.json`，105/105。视觉样本目录 `docs/test-results/d5-font-system-20261205-final/`；均为合成照片。
+- 资源体积注意：所有字体分片在静态构建资源中合计约 11.64 MB；这是全部文件体积，不是首屏下载量。现有项目文档无字体下载预算，未改变任何预算。Instant 中文采用 Noto Sans SC 回退；繁体、日文、生僻字符依浏览器/系统栈回退，真实设备覆盖未测。需人工确认字形风格与实际视觉。
+- 状态：D5 已实施，阶段性自动化验收通过，待独立审查及人工视觉确认；A3 补测修正了字体网络统计口径。D6 未实施。CR-005 仍为 IMPLEMENTED，未标记 VERIFIED/RELEASED；A2.2 D5 未提交、未推送、未部署。A4 Retro 字号/边距/复杂背景辨识度待后续视觉精修。
+
+## A3 D5 收尾与 D6 真实缩略图（2026-12-05，D6 待审查）
+
+- D5 按三组本地提交保存：`868fe84`（字体系统）、`341a99c`（字体测试证据）、`e448bc4`（Instant note 字体准备映射）。A3 补正响应收集竞态；response body 与浏览器 transferSize 分列，近似字重如实记录；Instant/Diary 中文覆盖与加载失败恢复证据保留，原始 D5 JSON 未覆盖。
+- D6 通过 `tests/template-thumbnails/generate.mjs` 使用 `resolveStampContent()`、D5 `prepareTemplateFonts()` 和 `renderStampedPhoto()` 生成中英文 16 张静态 JPEG；长边 320 px。英文总计 54,210 B，中文 54,144 B，总计 108,354 B。资源清单含模板 ID、语言、示例结构化输入、生产渲染尺寸、输出尺寸、SHA-256、已加载字体及渲染提交。
+- 合成样张覆盖年龄、地点、纪念短句及 `YYYY.MM.DD` 点阵日期；Milestone 年龄、Postcard 地点、Instant 短句分别进入主层。模板卡以 `object-contain` 展示固定默认设计，错误时退回有名称且仍可选择的模板按钮；颜色与内容变化仍由正式实时预览负责。
+- 验收：Node v24.14.1 / Windows / Chrome 158.0.8127.88；类型检查、单测 224/224、生产构建、模板 E2E 29/29、产品 E2E 93/93、D6 根路径及 `/MemoryStamp-Trae/` 子路径各 45/45 通过。子路径实际挂载 `dist` 测试，图片和字体均同源；缩略图未触发额外字体请求；英文/中文桌面和 390px 移动截图无溢出。build 仍报告约 2.04 MB chunk 警告。
+- 实际产品截图、缩略图 JPEG/manifest、HTML 画廊、D5 Instant/Gallery/Diary 六张高清样本和底栏对照图位于 `docs/test-results/d6-template-thumbnails-20261205/`。样本由合成图生成，不代替 A5 真实照片人工视觉验收。
+- D6 已实施并通过本地浏览器专项；D5 为已实施、阶段性自动化验收通过。二者仍需人工视觉/真机复核。A4 视觉精修、400 组布局及完整配色、A5 真照片复核、TM-003 完整 48 样本、真机与 48MP/50MB/高清批量、性能预算、在线 CI 与正式部署仍待完成。CR-005 保持 IMPLEMENTED，未标 VERIFIED/RELEASED；D6 尚未提交、未推送或部署。

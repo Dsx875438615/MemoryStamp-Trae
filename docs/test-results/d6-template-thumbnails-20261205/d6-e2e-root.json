@@ -1,0 +1,241 @@
+{
+  "base": "http://127.0.0.1:4173/",
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.88"
+  },
+  "node": "v24.14.1",
+  "platform": "win32 x64",
+  "results": [
+    {
+      "name": "en desktop editor does not overflow horizontally",
+      "pass": true,
+      "detail": "{\"viewport\":1440,\"document\":1440,\"body\":1440,\"offenders\":[]}"
+    },
+    {
+      "name": "zh-CN desktop editor does not overflow horizontally",
+      "pass": true,
+      "detail": "{\"viewport\":1440,\"document\":1440,\"body\":1440,\"offenders\":[]}"
+    },
+    {
+      "name": "en mobile editor does not overflow horizontally",
+      "pass": true,
+      "detail": "{\"viewport\":390,\"document\":390,\"body\":390,\"offenders\":[]}"
+    },
+    {
+      "name": "zh-CN mobile editor does not overflow horizontally",
+      "pass": true,
+      "detail": "{\"viewport\":390,\"document\":390,\"body\":390,\"offenders\":[]}"
+    },
+    {
+      "name": "Exactly eight template buttons",
+      "pass": true,
+      "detail": "8"
+    },
+    {
+      "name": "signature: accessible visible button name with aria-pressed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "signature: thumbnail image is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "signature: thumbnail is a decoded, uncropped real asset",
+      "pass": true,
+      "detail": "{\"complete\":true,\"width\":219,\"height\":320,\"src\":\"http://127.0.0.1:4173/template-thumbnails/signature-en.jpg\"}"
+    },
+    {
+      "name": "gallery: accessible visible button name with aria-pressed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gallery: thumbnail image is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gallery: thumbnail is a decoded, uncropped real asset",
+      "pass": true,
+      "detail": "{\"complete\":true,\"width\":227,\"height\":320,\"src\":\"http://127.0.0.1:4173/template-thumbnails/gallery-en.jpg\"}"
+    },
+    {
+      "name": "instant: accessible visible button name with aria-pressed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "instant: thumbnail image is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "instant: thumbnail is a decoded, uncropped real asset",
+      "pass": true,
+      "detail": "{\"complete\":true,\"width\":213,\"height\":320,\"src\":\"http://127.0.0.1:4173/template-thumbnails/instant-en.jpg\"}"
+    },
+    {
+      "name": "diary: accessible visible button name with aria-pressed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "diary: thumbnail image is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "diary: thumbnail is a decoded, uncropped real asset",
+      "pass": true,
+      "detail": "{\"complete\":true,\"width\":208,\"height\":320,\"src\":\"http://127.0.0.1:4173/template-thumbnails/diary-en.jpg\"}"
+    },
+    {
+      "name": "cinema: accessible visible button name with aria-pressed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cinema: thumbnail image is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cinema: thumbnail is a decoded, uncropped real asset",
+      "pass": true,
+      "detail": "{\"complete\":true,\"width\":202,\"height\":320,\"src\":\"http://127.0.0.1:4173/template-thumbnails/cinema-en.jpg\"}"
+    },
+    {
+      "name": "milestone: accessible visible button name with aria-pressed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "milestone: thumbnail image is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "milestone: thumbnail is a decoded, uncropped real asset",
+      "pass": true,
+      "detail": "{\"complete\":true,\"width\":194,\"height\":320,\"src\":\"http://127.0.0.1:4173/template-thumbnails/milestone-en.jpg\"}"
+    },
+    {
+      "name": "postcard: accessible visible button name with aria-pressed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "postcard: thumbnail image is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "postcard: thumbnail is a decoded, uncropped real asset",
+      "pass": true,
+      "detail": "{\"complete\":true,\"width\":210,\"height\":320,\"src\":\"http://127.0.0.1:4173/template-thumbnails/postcard-en.jpg\"}"
+    },
+    {
+      "name": "retro: accessible visible button name with aria-pressed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro: thumbnail image is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retro: thumbnail is a decoded, uncropped real asset",
+      "pass": true,
+      "detail": "{\"complete\":true,\"width\":240,\"height\":320,\"src\":\"http://127.0.0.1:4173/template-thumbnails/retro-en.jpg\"}"
+    },
+    {
+      "name": "Template thumbnails do not trigger unrelated font downloads",
+      "pass": true,
+      "detail": "0 additional font requests"
+    },
+    {
+      "name": "Template font requests use the current same-origin base path",
+      "pass": true,
+      "detail": "1 same-origin font requests"
+    },
+    {
+      "name": "Keyboard selection switches template and selected state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Template selection keeps the same source photo and produces the selected layout preview",
+      "pass": true,
+      "detail": "{\"photoNameBefore\":\"sample-date-gps-orientation6.jpg\",\"photoNameAfter\":\"sample-date-gps-orientation6.jpg\",\"previewAfter\":{\"loaded\":true,\"width\":1200,\"height\":1750}}"
+    },
+    {
+      "name": "Existing template color controls remain available",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "signature: Chinese UI loads Chinese thumbnail",
+      "pass": true,
+      "detail": "/template-thumbnails/signature-zh-CN.jpg"
+    },
+    {
+      "name": "gallery: Chinese UI loads Chinese thumbnail",
+      "pass": true,
+      "detail": "/template-thumbnails/gallery-zh-CN.jpg"
+    },
+    {
+      "name": "instant: Chinese UI loads Chinese thumbnail",
+      "pass": true,
+      "detail": "/template-thumbnails/instant-zh-CN.jpg"
+    },
+    {
+      "name": "diary: Chinese UI loads Chinese thumbnail",
+      "pass": true,
+      "detail": "/template-thumbnails/diary-zh-CN.jpg"
+    },
+    {
+      "name": "cinema: Chinese UI loads Chinese thumbnail",
+      "pass": true,
+      "detail": "/template-thumbnails/cinema-zh-CN.jpg"
+    },
+    {
+      "name": "milestone: Chinese UI loads Chinese thumbnail",
+      "pass": true,
+      "detail": "/template-thumbnails/milestone-zh-CN.jpg"
+    },
+    {
+      "name": "postcard: Chinese UI loads Chinese thumbnail",
+      "pass": true,
+      "detail": "/template-thumbnails/postcard-zh-CN.jpg"
+    },
+    {
+      "name": "retro: Chinese UI loads Chinese thumbnail",
+      "pass": true,
+      "detail": "/template-thumbnails/retro-zh-CN.jpg"
+    },
+    {
+      "name": "Thumbnail load failure keeps the localized template button usable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "No third-party image or font requests",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "No uncaught browser errors",
+      "pass": true,
+      "detail": "none"
+    }
+  ],
+  "fontRequests": [
+    "http://127.0.0.1:4173/assets/S6uyw4BMUTPHjx4wXg-BEhtfm5r.woff2",
+    "http://127.0.0.1:4173/assets/ga6daw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTYf6D30-DKWgU5qY.woff2"
+  ],
+  "externalRequests": []
+}
