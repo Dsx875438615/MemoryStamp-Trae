@@ -1,3 +1,7 @@
+# A4 视觉优化 · 2027-01-01（北京时间）
+
+基于 handoff/a3-20261205 的 7ffc23b，独立分支 feat/a4-template-polish。已登记 [CR-006](changes/CR-006-A4-Visual.md)。以下保留 A3 历史。
+
 # 最新开发交接 - A3
 
 ## 当前状态
