@@ -21,6 +21,7 @@ export interface PlacedTextLine {
   fontSize: number
   font: string
   x: number
+  rotation?: number
   baseline: number
   width: number
   align: 'left' | 'center' | 'right'
@@ -60,6 +61,9 @@ export function wrapText(
     }
   }
 
+  const segments = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+    : undefined
   for (const word of words) {
     const candidate = current ? `${current} ${word}` : word
     if (measureText(candidate, font, fontSize) <= maxWidth) {
@@ -70,7 +74,8 @@ export function wrapText(
     if (current) pushCurrent()
 
     let chunk = ''
-    for (const char of word) {
+    const glyphs = segments ? Array.from(segments.segment(word), part => part.segment) : Array.from(word)
+    for (const char of glyphs) {
       const candidateChunk = chunk + char
       if (measureText(candidateChunk, font, fontSize) > maxWidth && chunk) {
         out.push(chunk)

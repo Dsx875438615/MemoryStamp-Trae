@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "renderer": "src/features/render/renderStamp.ts + resolveStampContent + D5 prepareTemplateFonts",
-  "renderCommit": "e448bc41bc59303fbece07bb8a188da2af3478b5",
+  "renderCommit": "6291c97943066063158032032f5c270f79318a1d",
   "browser": {
-    "channel": "chrome",
-    "version": "158.0.8127.88"
+    "channel": "Playwright Chromium",
+    "version": "140.0.7339.186"
   },
-  "nodeVersion": "v24.14.1",
-  "generatedAt": "2026-12-05T13:40:04.637Z",
+  "nodeVersion": "v24.24.0",
+  "generatedAt": "2027-01-01T14:42:20.841Z",
   "syntheticSample": true,
   "assets": [
     {
@@ -27,14 +27,14 @@
       },
       "sourceRenderSize": {
         "width": 1200,
-        "height": 1750
+        "height": 1748
       },
       "outputSize": {
-        "width": 219,
+        "width": 220,
         "height": 320
       },
-      "resourceBytes": 6706,
-      "sha256": "349be6721a2302ffe58786fde2b22f39320c939f1bdb70ac1b01c924a20f9d5b",
+      "resourceBytes": 6498,
+      "sha256": "b55378625e8f6ff08c05c544b17e4c9a6b77a079d0515ed8618f3b9328b1fc1d",
       "preparedFontFamilies": [
         "Lato",
         "Lato"
@@ -68,15 +68,15 @@
         ]
       },
       "sourceRenderSize": {
-        "width": 1380,
-        "height": 1945
+        "width": 1356,
+        "height": 1926
       },
       "outputSize": {
-        "width": 227,
+        "width": 225,
         "height": 320
       },
-      "resourceBytes": 7397,
-      "sha256": "51cf218cc664fca8352da2c542f70a4a2f84e147dfc3b71bd65691e83bb32ed4",
+      "resourceBytes": 7477,
+      "sha256": "659e1828d3f40f784f77e3d34c809fccc165884caf063f2a9b1916194b944880",
       "preparedFontFamilies": [
         "Noto Serif",
         "Noto Serif"
@@ -111,17 +111,17 @@
       },
       "sourceRenderSize": {
         "width": 1284,
-        "height": 1926
+        "height": 1910
       },
       "outputSize": {
-        "width": 213,
+        "width": 215,
         "height": 320
       },
-      "resourceBytes": 8327,
-      "sha256": "d27f363edb00412470364ce45bc512ba906bd6ed7662df069b44f175cd42819f",
+      "resourceBytes": 7645,
+      "sha256": "6779d5042f65671b92f22a3a8a3d79dc48ec9f48f0c37b236029530c6b66398a",
       "preparedFontFamilies": [
         "Comic Neue",
-        "Comic Neue"
+        "Lato"
       ],
       "productionGroups": [
         {
@@ -153,14 +153,14 @@
       },
       "sourceRenderSize": {
         "width": 1200,
-        "height": 1846
+        "height": 1820
       },
       "outputSize": {
-        "width": 208,
+        "width": 211,
         "height": 320
       },
-      "resourceBytes": 6146,
-      "sha256": "2c10294513e83f16c30533dff9a8108b4898ff3055369ddcfb774dd59167d8d2",
+      "resourceBytes": 6042,
+      "sha256": "2ff90714ef00b982a23c969606842c8bf43eff5b7ef2dbda745b32d1cdfec348",
       "preparedFontFamilies": [
         "Noto Serif",
         "Lato"
@@ -195,14 +195,14 @@
       },
       "sourceRenderSize": {
         "width": 1200,
-        "height": 1904
+        "height": 1834
       },
       "outputSize": {
-        "width": 202,
+        "width": 209,
         "height": 320
       },
-      "resourceBytes": 5947,
-      "sha256": "81900a987343a998d8b91426cdf6e57e4b137fc21cbef991947aa3e84925477e",
+      "resourceBytes": 6566,
+      "sha256": "f3a69c4a7c4e2004627e756429d79d18e7d9ace9c2df039094db7fed51ad12ae",
       "preparedFontFamilies": [
         "Lato",
         "Lato"
@@ -237,16 +237,15 @@
       },
       "sourceRenderSize": {
         "width": 1200,
-        "height": 1975
+        "height": 1864
       },
       "outputSize": {
-        "width": 194,
+        "width": 206,
         "height": 320
       },
-      "resourceBytes": 5932,
-      "sha256": "44c6ca33d254fd01368155ce3f99e89604077927776e56dc9c2985b6d2c06020",
+      "resourceBytes": 6503,
+      "sha256": "8858d6db20e4090444d423c3d5c6fd3e54d5e8d1df1114d9d8451e4f16e75e1d",
       "preparedFontFamilies": [
-        "Lato",
         "Noto Serif",
         "Lato"
       ],
@@ -279,15 +278,15 @@
         ]
       },
       "sourceRenderSize": {
-        "width": 1260,
-        "height": 1924
+        "width": 1274,
+        "height": 1870
       },
       "outputSize": {
-        "width": 210,
+        "width": 218,
         "height": 320
       },
-      "resourceBytes": 7590,
-      "sha256": "92aba0a035b079e7047317c49cd468460e545142806c3a5aa5024d741d84b5e6",
+      "resourceBytes": 7500,
+      "sha256": "83526bc87e8f189d7212de17dbfacbc8b5834e9b6894ac745e149f2a0091c1b7",
       "preparedFontFamilies": [
         "Lato",
         "Lato"
@@ -327,8 +326,8 @@
         "width": 240,
         "height": 320
       },
-      "resourceBytes": 6165,
-      "sha256": "8f53028b87fc0d7d4ff447b7ed60b5819465d9500945f460bf0fba6ddf90b329",
+      "resourceBytes": 6290,
+      "sha256": "041c12b77865e5cef25aa48971b0d641e64bd026ffffed4afef35e7751f57f87",
       "preparedFontFamilies": [],
       "productionGroups": [
         {
@@ -355,16 +354,17 @@
       },
       "sourceRenderSize": {
         "width": 1200,
-        "height": 1750
+        "height": 1748
       },
       "outputSize": {
-        "width": 219,
+        "width": 220,
         "height": 320
       },
-      "resourceBytes": 6816,
-      "sha256": "e5eba6da2fd54e1f499fddef0d64ff5d2eb798d49a67137cde9081a6ae56ce3b",
+      "resourceBytes": 6662,
+      "sha256": "f49183f61b9a404471d88bb5a64f0cbe775a95dd939d6a8c6bd3319ca1918534",
       "preparedFontFamilies": [
         "Lato",
+        "Noto Sans SC",
         "Noto Sans SC"
       ],
       "productionGroups": [
@@ -396,15 +396,15 @@
         ]
       },
       "sourceRenderSize": {
-        "width": 1380,
-        "height": 1945
+        "width": 1356,
+        "height": 1922
       },
       "outputSize": {
-        "width": 227,
+        "width": 226,
         "height": 320
       },
-      "resourceBytes": 7270,
-      "sha256": "e903fe3c5b924f96c1d8023a6202163ff3e8106c87a06830392e3cb56f87c83e",
+      "resourceBytes": 7413,
+      "sha256": "7be92761cf65af5ac69e3e4bfab1c64795526a86968eb5c17027270f22afdb79",
       "preparedFontFamilies": [
         "Noto Serif",
         "Noto Serif SC",
@@ -440,17 +440,17 @@
       },
       "sourceRenderSize": {
         "width": 1284,
-        "height": 1926
+        "height": 1908
       },
       "outputSize": {
-        "width": 213,
+        "width": 215,
         "height": 320
       },
-      "resourceBytes": 8132,
-      "sha256": "613cf22a594b1124c7b87745ab244b82db5e7e6abb46219ee74971bd4e55696a",
+      "resourceBytes": 7850,
+      "sha256": "07eb1d8eb8fdfa70575842fa68805c0219543f9dd3ac973a692e12b1b8979a96",
       "preparedFontFamilies": [
-        "Comic Neue",
-        "Noto Sans SC"
+        "Noto Sans SC",
+        "Lato"
       ],
       "productionGroups": [
         {
@@ -482,14 +482,14 @@
       },
       "sourceRenderSize": {
         "width": 1200,
-        "height": 1846
+        "height": 1827
       },
       "outputSize": {
-        "width": 208,
+        "width": 210,
         "height": 320
       },
-      "resourceBytes": 6320,
-      "sha256": "5c7fd146250c80789265f46c896e1e98227ab6ecee4bbf82cf8446e4dbbd3aa2",
+      "resourceBytes": 5865,
+      "sha256": "c078d12a3d5e9896fa164bce711937b48709f80ef8554343ca75e04556b28b7b",
       "preparedFontFamilies": [
         "Noto Serif",
         "Noto Serif SC",
@@ -525,16 +525,18 @@
       },
       "sourceRenderSize": {
         "width": 1200,
-        "height": 1904
+        "height": 1834
       },
       "outputSize": {
-        "width": 202,
+        "width": 209,
         "height": 320
       },
-      "resourceBytes": 5978,
-      "sha256": "b9381359c99c9248f73228470d738012636cb1dde0b1509da806049a014c6813",
+      "resourceBytes": 6781,
+      "sha256": "9d89ebce9d5c5d00be03a69b93791e11228f70a88ca862eb54dd5e342e39a6b1",
       "preparedFontFamilies": [
         "Lato",
+        "Lato",
+        "Noto Sans SC",
         "Noto Sans SC"
       ],
       "productionGroups": [
@@ -567,20 +569,18 @@
       },
       "sourceRenderSize": {
         "width": 1200,
-        "height": 1975
+        "height": 1864
       },
       "outputSize": {
-        "width": 194,
+        "width": 206,
         "height": 320
       },
-      "resourceBytes": 5904,
-      "sha256": "6993ba90f20e075c37965d113d242c1c15cc485f34e8e86d9895241444d5402b",
+      "resourceBytes": 6165,
+      "sha256": "9ce368a661ecbe94d15d6760453b89524e278229bbb78aff96b2d21469a5a248",
       "preparedFontFamilies": [
-        "Lato",
-        "Noto Sans SC",
         "Noto Serif",
-        "Lato",
-        "Noto Serif SC"
+        "Noto Sans SC",
+        "Lato"
       ],
       "productionGroups": [
         {
@@ -611,16 +611,17 @@
         ]
       },
       "sourceRenderSize": {
-        "width": 1260,
-        "height": 1924
+        "width": 1274,
+        "height": 1878
       },
       "outputSize": {
-        "width": 210,
+        "width": 217,
         "height": 320
       },
-      "resourceBytes": 7559,
-      "sha256": "bdfcf0202e4ab8004213c291ffc927da34ffd166933319768d2e6f00fb50c9ff",
+      "resourceBytes": 7511,
+      "sha256": "ceb6fa8a19144e5bc2ba5c00454ba9d61fc6c61260ec1c04b2091f1879192fac",
       "preparedFontFamilies": [
+        "Noto Sans SC",
         "Lato",
         "Noto Sans SC"
       ],
@@ -659,8 +660,8 @@
         "width": 240,
         "height": 320
       },
-      "resourceBytes": 6165,
-      "sha256": "8f53028b87fc0d7d4ff447b7ed60b5819465d9500945f460bf0fba6ddf90b329",
+      "resourceBytes": 6290,
+      "sha256": "041c12b77865e5cef25aa48971b0d641e64bd026ffffed4afef35e7751f57f87",
       "preparedFontFamilies": [],
       "productionGroups": [
         {
@@ -672,18 +673,18 @@
     }
   ],
   "perLanguageBytes": {
-    "en": 54210,
-    "zh-CN": 54144
+    "en": 54521,
+    "zh-CN": 54537
   },
   "highresEvidence": [
     {
       "template": "instant",
       "language": "en",
       "file": "instant-en-highres.jpg",
-      "bytes": 288370,
+      "bytes": 245017,
       "width": 3210,
-      "height": 4809,
-      "sha256": "f3252164e0d03598655c9544d55a9c2436154e6a4f04ad8691652ab9b00d27fa",
+      "height": 4776,
+      "sha256": "5a758d8125232814eee366a3297a372535ce81fc0464ac0c2d7463bce78b13dd",
       "groups": [
         {
           "field": "date",
@@ -698,17 +699,17 @@
       ],
       "fonts": [
         "Comic Neue",
-        "Comic Neue"
+        "Lato"
       ]
     },
     {
       "template": "gallery",
       "language": "en",
       "file": "gallery-en-highres.jpg",
-      "bytes": 246954,
-      "width": 3450,
-      "height": 4866,
-      "sha256": "224e3e1510baacc6a54b682d425dfcc76e423c4e61d0506ad8500c9a0ee7aa88",
+      "bytes": 207853,
+      "width": 3390,
+      "height": 4812,
+      "sha256": "34497a14cb5fae1fc2cba6841ff4c5158152f07e689d89a58fb08b692be7084f",
       "groups": [
         {
           "field": "date",
@@ -730,10 +731,10 @@
       "template": "diary",
       "language": "en",
       "file": "diary-en-highres.jpg",
-      "bytes": 173045,
+      "bytes": 147011,
       "width": 3000,
-      "height": 4617,
-      "sha256": "7903469074c007f6395283846c54328a16228f217218662a92190151c10e5767",
+      "height": 4548,
+      "sha256": "051d1937a7887f4976526239dec0e6f59da98498b7967295b9e93e73fe5f4931",
       "groups": [
         {
           "field": "date",
@@ -755,10 +756,10 @@
       "template": "instant",
       "language": "zh-CN",
       "file": "instant-zh-CN-highres.jpg",
-      "bytes": 283655,
+      "bytes": 228978,
       "width": 3210,
-      "height": 4809,
-      "sha256": "c9d818e98f7c6c344236db7690ea77369203b889a5a67580c79ab4c9c37e18c9",
+      "height": 4771,
+      "sha256": "bd5e70cdbac18c32a726abe7200c15cf1c5edb2aa11860aef7028210b3759af8",
       "groups": [
         {
           "field": "date",
@@ -772,18 +773,18 @@
         }
       ],
       "fonts": [
-        "Comic Neue",
-        "Noto Sans SC"
+        "Noto Sans SC",
+        "Lato"
       ]
     },
     {
       "template": "gallery",
       "language": "zh-CN",
       "file": "gallery-zh-CN-highres.jpg",
-      "bytes": 246909,
-      "width": 3450,
-      "height": 4866,
-      "sha256": "d6c64bbf27c720e8eeb27c0eed16615cc3ddacb158295395fba130b1054fa713",
+      "bytes": 206748,
+      "width": 3390,
+      "height": 4803,
+      "sha256": "69417f922ca023f1adc2e96c15a8f354f8f04d6d3035563f17fb4a6d1b521f17",
       "groups": [
         {
           "field": "date",
@@ -806,10 +807,10 @@
       "template": "diary",
       "language": "zh-CN",
       "file": "diary-zh-CN-highres.jpg",
-      "bytes": 183513,
+      "bytes": 151553,
       "width": 3000,
-      "height": 4617,
-      "sha256": "ef1ba319c52c048e8c4c58acd014abf04aa08bda2b7e0cca06ed03e861e2d22c",
+      "height": 4565,
+      "sha256": "85526122e130ccbfd0d2bdfc33e6bb4924894f23921cb87d340958f6d3b6e5b7",
       "groups": [
         {
           "field": "date",

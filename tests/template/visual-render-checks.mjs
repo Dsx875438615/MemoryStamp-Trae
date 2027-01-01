@@ -118,7 +118,7 @@ export async function runVisualChecks(after, before = null, collectSamples = fal
     proto.fillText=function(text,x,y,...args){calls.push([text,this.font,oldMeasure.call(this,text).width]);return oldFill.call(this,text,x,y,...args)}
     const gs=groups('signature','en')
     R.renderStampedPhoto({bitmap:src,orientation:1,template:'signature',color:'#FFFFFF',groups:gs})
-    check('actual measure and fill font agreement',calls.length===2&&calls.every(c=>measured.some(m=>m[0]===c[0]&&m[1]===c[1]&&Math.abs(m[2]-c[2])<.001))&&calls[0][1].includes('59px')&&calls[1][1].includes('42px'),JSON.stringify(calls))
+    check('actual measure and fill font agreement',calls.length===2&&calls.every(c=>measured.some(m=>m[0]===c[0]&&m[1]===c[1]&&Math.abs(m[2]-c[2])<.001))&&calls[0][1].includes('61px')&&calls[1][1].includes('54px'),JSON.stringify(calls))
     details.signatureFonts=calls
   }finally{proto.fillText=oldFill;proto.measureText=oldMeasure}
   const gs=groups('signature','en')

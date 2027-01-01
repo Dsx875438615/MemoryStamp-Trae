@@ -8,7 +8,7 @@ const PORT = 4191
 const BASE = `http://127.0.0.1:${PORT}/`
 const ROOT = process.cwd()
 const OUTPUT = path.resolve('public/template-thumbnails')
-const EVIDENCE = path.resolve('docs/test-results/d6-template-thumbnails-20261205')
+const EVIDENCE = path.resolve(process.env.THUMBNAIL_EVIDENCE_DIR ?? 'docs/test-results/a4-thumbnails')
 const IDS = ['signature', 'gallery', 'instant', 'diary', 'cinema', 'milestone', 'postcard', 'retro']
 const LANGUAGES = ['en', 'zh-CN']
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -103,7 +103,7 @@ try {
     }
   }, {
     overview: [...byLanguage.en, ...byLanguage['zh-CN']],
-    highres: highres.map((sample) => ({ id: sample.template, language: sample.language, url: `/${path.relative(ROOT, path.join(EVIDENCE, sample.file)).replaceAll('\\', '/')}` })),
+    highres: highres.map((sample) => ({ id: sample.template, language: sample.language, url: 'data:image/jpeg;base64,' + fs.readFileSync(path.join(EVIDENCE, sample.file)).toString('base64') })),
   })
   fs.writeFileSync(path.join(EVIDENCE, 'thumbnail-overview-en-zh.jpg'), Buffer.from(proofs.overview.split(',')[1], 'base64'))
   fs.writeFileSync(path.join(EVIDENCE, 'd5-footer-highres-en-zh.jpg'), Buffer.from(proofs.footer.split(',')[1], 'base64'))
@@ -123,7 +123,7 @@ try {
   fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`)
   fs.writeFileSync(path.join(EVIDENCE, 'generation-report.json'), `${JSON.stringify({ ...manifest, overview: 'thumbnail-overview-en-zh.jpg', footerComparison: 'd5-footer-highres-en-zh.jpg' }, null, 2)}\n`)
 
-  const html = `<!doctype html><meta charset="utf-8"><title>D6 real template thumbnails</title><style>body{font:16px system-ui;background:#eee;margin:24px}section{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:16px}figure{background:white;padding:12px;margin:0}img{height:280px;width:100%;object-fit:contain}figcaption{font-weight:600;margin-bottom:8px}@media(max-width:700px){section{grid-template-columns:repeat(2,minmax(130px,1fr))}}</style><h1>Production rendered template thumbnails · English and Chinese</h1><section>${records.map((record) => `<figure><figcaption>${record.templateId} · ${record.outputLanguage} · ${record.resourceBytes.toLocaleString()} B</figcaption><img src="../../../public/template-thumbnails/${record.file}" alt="${record.templateId} ${record.outputLanguage}"></figure>`).join('')}</section><h2>D5 high resolution samples</h2><section>${highres.map((sample) => `<figure><figcaption>${sample.template} · ${sample.language} · ${sample.width}×${sample.height}</figcaption><img src="${sample.file}" alt="${sample.template} ${sample.language} high resolution"></figure>`).join('')}</section>`
+  const html = `<!doctype html><meta charset="utf-8"><title>D6 real template thumbnails</title><style>body{font:16px system-ui;background:#eee;margin:24px}section{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:16px}figure{background:white;padding:12px;margin:0}img{height:280px;width:100%;object-fit:contain}figcaption{font-weight:600;margin-bottom:8px}@media(max-width:700px){section{grid-template-columns:repeat(2,minmax(130px,1fr))}}</style><h1>Production rendered template thumbnails · English and Chinese</h1><section>${records.map((record) => `<figure><figcaption>${record.templateId} · ${record.outputLanguage} · ${record.resourceBytes.toLocaleString()} B</figcaption><img src="${path.relative(EVIDENCE, OUTPUT).replaceAll('\\', '/')}/${record.file}" alt="${record.templateId} ${record.outputLanguage}"></figure>`).join('')}</section><h2>D5 high resolution samples</h2><section>${highres.map((sample) => `<figure><figcaption>${sample.template} · ${sample.language} · ${sample.width}×${sample.height}</figcaption><img src="${sample.file}" alt="${sample.template} ${sample.language} high resolution"></figure>`).join('')}</section>`
   fs.writeFileSync(path.join(EVIDENCE, 'index.html'), html)
   console.log(JSON.stringify({ assets: records.length, enBytes: manifest.perLanguageBytes.en, zhBytes: manifest.perLanguageBytes['zh-CN'], highres: highres.length, evidence: EVIDENCE }, null, 2))
 } finally {

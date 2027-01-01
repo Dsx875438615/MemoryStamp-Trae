@@ -1,5 +1,11 @@
 # MemoryStamp 测试用例与执行状态
 
+## A4 · 2027-01-01
+
+[CR-006](changes/CR-006-A4-Visual.md) 的 A4-01 至 A4-04 结果与复现方法见 [专项记录](test-results/a4-20270101/README.md)。按八模板、中英、五尺寸、五组内容运行布局检查。另测 96 组对比度与 48 次浏览器 JPEG 编解码。A5 真实照片和实机单独验收。
+
+## CR-004 历史基线
+
 - 更新日期：2026-12-01（CR-004 后复核）
 - 执行环境：本机 Chrome 通道（`E2E_BROWSER_CHANNEL=chrome`；Playwright 自带 Chromium 未安装），desktop + 390×844 / 844×390 模拟视口，Node 24.1.0。模拟视口**不等于**真机。
 - 单元 / 集成测试：**204 / 204 通过**（含 `outputLang.test.ts` 4 项；双时区复跑见本轮 HANDOVER）

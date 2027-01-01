@@ -152,8 +152,8 @@ try {
       JSON.stringify(result.preparedFonts.map(({ family, weight, faces }) => ({ family, requestedWeight: weight, actualFaceWeights: [...new Set(faces.map((face) => face.weight))], resolution: [...new Set(faces.map((face) => face.weightResolution))] }))))
       if (language === 'zh-CN' && id !== 'retro') {
         check(`${id} Chinese sample prepared a CJK font family`, relevant.includes(id === 'gallery' || id === 'diary' ? 'Noto Serif SC' : 'Noto Sans SC'), JSON.stringify(relevant))
-        if (id === 'instant') check('Instant Chinese primary and CJK fallback faces loaded',
-          result.preparedFonts.some((font) => font.family === 'Comic Neue' && font.style === 'italic') && result.preparedFonts.some((font) => font.family === 'Noto Sans SC' && font.faces.some((face) => face.status === 'loaded')),
+        if (id === 'instant') check('Instant Chinese date loads upright Latin digits and CJK glyphs',
+          result.preparedFonts.some((font) => font.family === 'Lato' && font.style === 'normal') && !result.preparedFonts.some((font) => font.family === 'Comic Neue') && result.preparedFonts.some((font) => font.family === 'Noto Sans SC' && font.faces.some((face) => face.status === 'loaded')),
           JSON.stringify(result.preparedFonts.map(({ family, style, faces }) => ({ family, style, faces: faces.map((face) => ({ weight: face.weight, status: face.status })) }))))
         if (id === 'diary') check('Diary Chinese serif primary and sans secondary CJK faces loaded',
           result.preparedFonts.some((font) => font.family === 'Noto Serif SC' && font.faces.some((face) => face.status === 'loaded')) && result.preparedFonts.some((font) => font.family === 'Noto Sans SC' && font.faces.some((face) => face.status === 'loaded')),

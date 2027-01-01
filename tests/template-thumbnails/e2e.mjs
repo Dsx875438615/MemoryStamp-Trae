@@ -6,7 +6,7 @@ import path from 'node:path'
 
 const ROOT = process.cwd()
 const IDS = ['signature', 'gallery', 'instant', 'diary', 'cinema', 'milestone', 'postcard', 'retro']
-const OUTPUT = path.resolve('docs/test-results/d6-template-thumbnails-20261205')
+const OUTPUT = path.resolve(process.env.THUMBNAIL_EVIDENCE_DIR ?? 'docs/test-results/a4-thumbnails')
 const FIXTURE = path.resolve('tests/fixtures/sample-date-gps-orientation6.jpg')
 const BASE = (process.env.E2E_BASE_URL ?? 'http://127.0.0.1:4173/').replace(/\/?$/, '/')
 const PORT = Number(new URL(BASE).port || 80)

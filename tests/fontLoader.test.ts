@@ -28,7 +28,7 @@ describe('template font request plan', () => {
       group('京都 · 2026年6月18日', 'secondary', 'location'),
     ])
     expect(requests.map(({ family, style, weight }) => [family, style, weight])).toEqual([
-      ['Comic Neue', 'italic', 500],
+      ['Comic Neue', 'italic', 400],
       ['Lato', 'normal', 400],
       ['Noto Sans SC', 'normal', 400],
     ])
@@ -53,6 +53,13 @@ describe('template font request plan', () => {
     expect(planTemplateFontRequests('signature', []).length).toBe(0)
   })
 
+  it('keeps CJK punctuation with its note and never requests a Latin font for emoji alone', () => {
+    const requests = planTemplateFontRequests('instant', [group('看海，出发！', 'secondary', 'note')])
+    expect(requests.map(r => r.family)).toEqual(['Noto Sans SC'])
+    expect(requests[0].text).toContain('，')
+    expect(planTemplateFontRequests('instant', [group('🌊', 'secondary', 'note')])).toEqual([])
+  })
+
   it('preserves Latin extended and combines duplicate glyph requests', () => {
     const requests = planTemplateFontRequests('signature', [
       group('Łódź 2026', 'primary', 'location'),
@@ -60,6 +67,6 @@ describe('template font request plan', () => {
     ])
     expect(requests).toHaveLength(1)
     expect(requests[0].text).toContain('Ł')
-    expect(requests[0].weight).toBe(500)
+    expect(requests[0].weight).toBe(700)
   })
 })

@@ -9,5 +9,6 @@
 | CR-003 | [GPS-Offline](CR-003-GPS-Offline.md) | PRODUCT/TECH/QUALITY | APPROVED | 用户确认方案；已完成 PoC、集成、回归与部署 | GPS-PLAN |
 | CR-004 | [UX-Optimization](CR-004-UX-Optimization.md) | PRODUCT/QUALITY | APPROVED | 用户 2026-12-01 批准 v1.0 全范围（UX-R01–R06 / UX-001–032）；原型只作视觉与交互参考，不替换生产代码；保留既有 EXIF/HEIC/GPS/年龄/原尺寸/100 张/分组 ZIP/隐私能力 | UX-OPT |
 | CR-005 | [Template-Design](CR-005-Template-Design.md) | PRODUCT/TECH/QUALITY | APPROVED | 用户 2026-12-03 批准；八模板替换三模板、旧偏好迁移、仅颜色自定义（精选色 / 任意不透明 HEX / 恢复默认）；不得新增字号/字体/边框/对齐/位置；保留全部既有能力；原型不替换生产代码 | TEMPLATE-005 |
+| CR-006 | [A4-Visual](CR-006-A4-Visual.md) | PRODUCT/TECH/QUALITY | APPROVED | A4 八模板排版、配色对比度及缩略图；独立分支评审 | TEMPLATE-A4 |
 
-新 CR 从 CR-006 起查重分配；如实际仓库已有并行 CR，先核对并重新映射，不覆盖。原 PRD 的已批准基线不人为伪造历史 CR 编号。详细模板：[TEMPLATE](TEMPLATE.md)。
+新 CR 从 CR-007 起查重分配；如实际仓库已有并行 CR，先核对并重新映射，不覆盖。原 PRD 的已批准基线不人为伪造历史 CR 编号。详细模板：[TEMPLATE](TEMPLATE.md)。
