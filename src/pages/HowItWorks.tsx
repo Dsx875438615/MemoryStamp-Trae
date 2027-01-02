@@ -4,7 +4,7 @@ import SiteFooter from '@/app/components/SiteFooter'
 
 const BASE = import.meta.env.BASE_URL
 
-export default function HowItWorks() {
+export default function HowItWorks({ onChoose }: { onChoose: () => void }) {
   const { t } = useTranslation()
 
   const formatItems: Array<[string, string]> = [
@@ -22,12 +22,12 @@ export default function HowItWorks() {
           <h1 className="mt-4 font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl">{t('howitworks.title')}</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{t('howitworks.sub')}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href={BASE} className="btn-accent px-6 py-3 text-base">{t('hero.choose')}</a>
+            <button type="button" onClick={onChoose} className="btn-accent px-6 py-3 text-base">{t('hero.choose')}</button>
             <a href={`${BASE}privacy/`} className="btn px-5 py-3 text-sm">{t('howitworks.readPrivacy')}</a>
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
           <div className="grid gap-5 md:grid-cols-3">
             {[
               [t('howitworks.step1Title'), t('howitworks.step1Body')],
@@ -42,7 +42,7 @@ export default function HowItWorks() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 pb-8 sm:px-6">
+        <section className="mx-auto max-w-4xl px-4 pb-8 sm:px-6">
           <div className="rounded-[28px] border border-line/70 bg-white/60 p-6 sm:p-9">
             <h2 className="font-serif text-2xl sm:text-3xl">{t('howitworks.whatToAddTitle')}</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -66,7 +66,7 @@ export default function HowItWorks() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
           <div className="grid gap-8 md:grid-cols-[1fr_1.2fr]">
             <div>
               <h2 className="font-serif text-2xl sm:text-3xl">{t('howitworks.formatsLimitsTitle')}</h2>
@@ -94,7 +94,7 @@ export default function HowItWorks() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
           <h2 className="font-serif text-2xl sm:text-3xl">{t('howitworks.honestTitle')}</h2>
           <div className="mt-5 space-y-3 text-sm leading-relaxed text-muted">
             <p>
@@ -112,7 +112,7 @@ export default function HowItWorks() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+        <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
           <h2 className="font-serif text-2xl sm:text-3xl">{t('howitworks.questionsTitle')}</h2>
           <div className="mt-5 divide-y divide-line/70 rounded-2xl border border-line/70 bg-white/65">
             {[
@@ -141,7 +141,7 @@ export default function HowItWorks() {
 
         <section className="mx-auto max-w-3xl px-4 pb-6 pt-6 text-center sm:px-6">
           <p className="font-serif text-2xl">{t('howitworks.ctaTitle')}</p>
-          <a href={BASE} className="btn-accent mt-4 px-6 py-3 text-base">{t('hero.choose')}</a>
+          <button type="button" onClick={onChoose} className="btn-accent mt-4 px-6 py-3 text-base">{t('hero.choose')}</button>
           <p className="mt-3 text-xs text-muted">{t('closingCall.foot')}</p>
         </section>
       </main>

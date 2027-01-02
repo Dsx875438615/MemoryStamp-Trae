@@ -30,6 +30,8 @@ export default defineConfig({
         home: page('./index.html'),
         howItWorks: page('./how-it-works/index.html'),
         privacy: page('./privacy/index.html'),
+        credits: page('./credits/index.html'),
+        notFound: page('./404.html'),
       },
     },
   },

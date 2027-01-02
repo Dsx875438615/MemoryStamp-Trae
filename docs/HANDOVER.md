@@ -1,3 +1,15 @@
+# A5 页面完整性与交互 · 2027-01-02
+
+基线 PR #3 远程 d67c416，本地等效工作树 545f092，分支 feat/editor-usability。CR-008 已实施，根路径与子路径专项各 12 组、产品 93/93、单测与两时区各 229/229、直接选图 6/6、输入定位 4 组通过。已部署私密测试站，等待产品负责人实际验收，不合并 main。见 [A5 证据](test-results/a5-20270102/README.md)。保持照片仅在内存，刷新/关闭清空；未验证真实 iOS/Android 和线上私密登录后的交互。
+
+# CR-007 直接选图补充
+
+基于 PR #3 的 46c4c91，沿用 feat/editor-usability。使用说明顶部和底部、隐私页均支持一次点击直接选图。node tests/e2e/photo-entry.mjs 中文模拟触屏和英文桌面共 6 组通过。手机真机与 Safari 尚未确认。
+
+# 编辑器交互 · CR-007
+
+基于 main 645e568，feat/editor-usability，已实施，待评审。npm test 229/229，npm run test:e2e（含构建）93/93，node tests/geo/e2e/product.mjs 30/30，node tests/e2e/editor-inputs.mjs 中英文通过，另测 320 和 1280 宽。模拟定位，未测手机真机、Safari 或线上权限。原有大块警告保留。
+
 # A4 视觉优化 · 2027-01-01（北京时间）
 
 第二轮基于 3879f45，渲染 6291c97 已同步，沿用 PR #1。见[第二轮复验](test-results/a4-20270101/README.md)。后续复核复杂背景和手机真机。以下为第一轮交接。

@@ -1,3 +1,4 @@
+import { isValidDateInput, localToday } from '@/utils/exifDate'
 import { DEFAULT_STAMP_SETTINGS, type StampSettings } from '@/features/stamp/content'
 import type { DateFormatId, OutputLang, TimeFormatId } from '@/features/date/displayDate'
 import { OUTPUT_LANGS } from '@/features/date/displayDate'
@@ -63,7 +64,7 @@ export function normalizePreferences(value: unknown): StampSettings & { template
     showNickname: bool(source.showNickname, DEFAULT_STAMP_SETTINGS.showNickname),
     showNote: bool(source.showNote, DEFAULT_STAMP_SETTINGS.showNote),
     showCoordinates: bool(source.showCoordinates, DEFAULT_STAMP_SETTINGS.showCoordinates),
-    babyBirthDate: text(source.babyBirthDate, ''),
+    babyBirthDate: typeof source.babyBirthDate === 'string' && isValidDateInput(source.babyBirthDate) && source.babyBirthDate <= localToday() ? source.babyBirthDate : '',
     nickname: text(source.nickname, ''),
     customNote: text(source.customNote, ''),
     dateFormat,

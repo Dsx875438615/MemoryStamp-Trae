@@ -1,4 +1,5 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { localToday } from '@/utils/exifDate'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { PhotoRecord } from '@/app/types'
 import type { StampNotice, StampSettings } from '@/features/stamp/content'
@@ -8,7 +9,7 @@ import { SCENE_PRESETS, type ScenePreset } from '@/features/stamp/presets'
 import { getOrientationTransform, orientationLabel } from '@/features/render/orientation'
 import { formatLocation } from '@/features/geo/location-format'
 import { hideLocation, resetLocation, setManualLocation, useSuggestion } from '@/features/geo/photoLocation'
-import type { GeoAvailability, PhotoLocation } from '@/features/geo/types'
+import type { GeoResult, GeoAvailability, PhotoLocation } from '@/features/geo/types'
 import type { LocationFormat } from '@/features/geo/types'
 import { formatBytes } from '@/utils/fileRules'
 
@@ -22,6 +23,7 @@ interface EditorPanelProps {
   onSettings: (patch: Partial<StampSettings>) => void
   onPhoto: (patch: Partial<Pick<PhotoRecord, 'editedDate' | 'editedTime'>>) => void
   onLocation: (next: PhotoLocation) => void
+  resolvePosition: (lat: number, lon: number) => Promise<GeoResult>
   onDetect: () => void
   onResetDate: () => void
   onScene: (preset: ScenePreset) => void
@@ -101,6 +103,72 @@ function TranslatedNotice({ notice }: { notice: StampNotice }) {
   )
 }
 
+function openPicker(event: React.MouseEvent<HTMLInputElement>) {
+  const input = event.currentTarget
+  if (input.id === 'baby-birthday') input.max = localToday()
+  if (!input.showPicker || input.disabled) return
+  try {
+    input.showPicker()
+    event.preventDefault()
+  } catch {
+    // Keep native editing and the browser's default picker action available.
+  }
+}
+
+function CurrentPlace({ resolve, apply }: {
+  resolve: EditorPanelProps['resolvePosition']
+  apply: (label: string) => void
+}) {
+  const { t } = useTranslation()
+  const [status, setStatus] = useState<'idle' | 'locating' | 'denied' | 'unavailable' | 'timeout' | 'noCity'>('idle')
+  const [label, setLabel] = useState('')
+  const active = useRef(true)
+  useEffect(() => {
+    active.current = true
+    return () => { active.current = false }
+  }, [])
+
+  async function locate() {
+    setLabel('')
+    if (!navigator.geolocation) return setStatus('unavailable')
+    setStatus('locating')
+    try {
+      const position = await new Promise<GeolocationPosition>((ok, fail) =>
+        navigator.geolocation.getCurrentPosition(ok, fail, { timeout: 12000, maximumAge: 0 }))
+      if (!active.current) return
+      const { latitude, longitude } = position.coords
+      const result = await resolve(latitude, longitude)
+      if (!active.current) return
+      const place = formatLocation(result.candidate, 'city_country')
+      if (!place) return setStatus(result.status === 'unavailable' ? 'unavailable' : 'noCity')
+      setLabel(place)
+      setStatus('idle')
+    } catch (error) {
+      if (!active.current) return
+      const code = (error as GeolocationPositionError)?.code
+      setStatus(code === 1 ? 'denied' : code === 3 ? 'timeout' : 'unavailable')
+    }
+  }
+
+  return <>
+    <button type="button" className="btn h-11 w-11 shrink-0 !p-0" data-testid="current-place"
+      title={t('editor.locate')} aria-label={t('editor.locate')} disabled={status === 'locating'} onClick={locate}>
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+        <circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+        <path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>
+      </svg>
+    </button>
+    <div role="status" className="col-span-2 text-xs leading-relaxed empty:hidden">
+      {status !== 'idle' && t('editor.position.' + status)}
+      {label && <div className="flex flex-wrap items-center justify-between gap-2">
+        <span>{t('editor.nearby', { place: label })}</span>
+        <button type="button" className="btn text-xs" data-testid="apply-current"
+          onClick={() => { apply(label); setLabel('') }}>{t('editor.useCurrent')}</button>
+      </div>}
+    </div>
+  </>
+}
+
 export default function EditorPanel({
   photo,
   effectiveDate,
@@ -111,12 +179,14 @@ export default function EditorPanel({
   onSettings,
   onPhoto,
   onLocation,
+  resolvePosition,
   onDetect,
   onResetDate,
   onScene,
   activeScene,
 }: EditorPanelProps) {
   const { t, i18n } = useTranslation()
+  const [futureBirthday, setFutureBirthday] = useState(false)
   const [revealGps, setRevealGps] = useState(false)
   const [failedTemplateThumbnails, setFailedTemplateThumbnails] = useState<Record<string, boolean>>({})
   const locationInputRef = useRef<HTMLInputElement>(null)
@@ -192,7 +262,8 @@ export default function EditorPanel({
             <input
               id="photo-date"
               type="date"
-              className="field"
+              onClick={openPicker}
+              className="field min-h-11 min-w-0 cursor-pointer !text-base"
               data-testid="date-input"
               value={photo.editedDate}
               onChange={(event) => {
@@ -215,14 +286,15 @@ export default function EditorPanel({
               id="photo-time"
               type="time"
               step={1}
-              className="field"
+              onClick={openPicker}
+              className="field min-h-11 min-w-0 cursor-pointer !text-base"
               data-testid="time-input"
               value={photo.editedTime}
               disabled={!effectiveDate}
               onChange={(event) => onPhoto({ editedTime: event.target.value })}
             />
             <p className="mt-1 text-[11px] leading-relaxed text-muted">
-              {effectiveTime ? t('editor.timeReal') : t('editor.timeNone')}
+              {!effectiveDate ? t('editor.dateFirst') : effectiveTime ? t('editor.timeReal') : t('editor.timeNone')}
             </p>
           </div>
         </div>
@@ -235,21 +307,28 @@ export default function EditorPanel({
 
         <div className="mt-3 rounded-xl border border-line/70 bg-paper/40 p-3">
           <FieldLabel htmlFor="photo-location">{t('editor.placeLabel')}</FieldLabel>
-          <input
-            id="photo-location"
-            ref={locationInputRef}
-            className="field"
-            placeholder={t('editor.placePlaceholder')}
-            maxLength={120}
-            data-testid="location-input"
-            value={manualLabel ?? ''}
-            onChange={(event) => onLocation(setManualLocation(location, event.target.value))}
-          />
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+            <input
+              id="photo-location"
+              ref={locationInputRef}
+              className="field min-w-0 !text-base"
+              placeholder={t('editor.placePlaceholder')}
+              maxLength={120}
+              data-testid="location-input"
+              value={location.choice === 'manual' ? location.manualLabel ?? '' : ''}
+              onChange={(event) => onLocation(setManualLocation(location, event.target.value))}
+            />
+            <CurrentPlace key={photo.id} resolve={resolvePosition}
+              apply={label => onLocation(setManualLocation(location, label))} />
+          </div>
           <p className="mt-1 text-[11px] leading-relaxed text-muted">{t('editor.placeHint')}</p>
 
           <div className="mt-2" aria-live="polite" data-testid="geo-status">
             {!gps ? (
-              <p className="text-xs leading-relaxed text-muted">{t('editor.noGps')}</p>
+              <p className="text-xs leading-relaxed text-muted" data-testid={manualLabel ? 'geo-applied' : undefined}>
+                {!manualLabel ? t('editor.noGps') : settings.showLocation
+                  ? t('editor.locationShownExport') : t('editor.locationHiddenExport')}
+              </p>
             ) : location.choice === 'hidden' ? (
               <div>
                 <p className="text-xs leading-relaxed text-muted">{t('editor.locationHidden')}</p>
@@ -592,11 +671,21 @@ export default function EditorPanel({
               <input
                 id="baby-birthday"
                 type="date"
-                className="field"
+                max={localToday()}
+                onClick={openPicker}
+                className="field min-h-11 min-w-0 cursor-pointer !text-base"
                 data-testid="baby-birthday"
+                onFocus={() => setFutureBirthday(false)}
                 value={settings.babyBirthDate}
-                onChange={(event) => onSettings({ babyBirthDate: event.target.value })}
+                onChange={({ currentTarget }) => {
+                  const future = currentTarget.validity.rangeOverflow || currentTarget.value > localToday()
+                  setFutureBirthday(future)
+                  if (!future) {
+                    onSettings({ babyBirthDate: currentTarget.value })
+                  }
+                }}
               />
+              {futureBirthday && <p className="mt-1 text-xs text-amber-800" role="alert">{t('editor.birthLimit')}</p>}
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <div>
                   <FieldLabel htmlFor="age-format">{t('editor.ageStyle')}</FieldLabel>
@@ -634,13 +723,14 @@ export default function EditorPanel({
             checked={settings.showNickname}
             onChange={(value) => onSettings({ showNickname: value })}
             label={t('editor.toggleName')}
-            hint={t('editor.toggleNameHint')}
+            hint={settings.showNickname ? undefined : t('editor.toggleNameHint')}
             testId="toggle-show-nickname"
           />
           {settings.showNickname ? (
             <div className="pb-3">
               <input
                 className="field"
+                aria-label={t('editor.toggleName')}
                 placeholder={t('editor.nicknamePlaceholder')}
                 maxLength={40}
                 data-testid="nickname-input"

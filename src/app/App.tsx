@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import HowItWorks from '@/pages/HowItWorks'
+import Privacy from '@/pages/Privacy'
+import Credits from '@/pages/Credits'
+import NotFound from '@/pages/NotFound'
 import SiteHeader from '@/app/components/SiteHeader'
 import SiteFooter from '@/app/components/SiteFooter'
 import Hero from '@/app/components/Hero'
@@ -242,8 +246,44 @@ function ImportBanner({
   )
 }
 
-export default function App() {
-  const { t } = useTranslation()
+const BASE = import.meta.env.BASE_URL
+type SitePage = 'home' | 'how-it-works' | 'privacy' | 'credits' | '404'
+const pages = { 'how-it-works': HowItWorks, privacy: Privacy, credits: Credits, '404': NotFound }
+export function pageFor(path: string): SitePage {
+  if (!path.startsWith(BASE)) return '404'
+  const route = path.slice(BASE.length).replace(/\/$/, '')
+  if (!route || route === 'index.html') return 'home'
+  for (const key of ['how-it-works', 'privacy', 'credits'] as const) {
+    if (route === key || route === key + '/index.html') return key
+  }
+  return '404'
+}
+
+export default function App({ initialPage }: { initialPage: SitePage }) {
+  const { t, i18n } = useTranslation()
+  const [page, setPage] = useState<SitePage>(initialPage)
+  const showInfo = page !== 'home'
+  const InfoPage = page === 'home' ? null : pages[page]
+  useEffect(() => {
+    const update = () => { setPage(pageFor(window.location.pathname)); window.scrollTo(0, 0) }
+    const navigate = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const link = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!link || link.target || link.hasAttribute('download')) return
+      const url = new URL(link.href)
+      if (url.origin !== window.location.origin || !url.pathname.startsWith(BASE) || pageFor(url.pathname) === '404') return
+      event.preventDefault()
+      if (url.pathname !== window.location.pathname) window.history.pushState({}, '', url.pathname + url.search + url.hash)
+      update()
+    }
+    document.addEventListener('click', navigate)
+    window.addEventListener('popstate', update)
+    return () => { document.removeEventListener('click', navigate); window.removeEventListener('popstate', update) }
+  }, [])
+  useEffect(() => {
+    document.title = page === 'home' ? 'MemoryStamp' : t(page === '404' ? 'notFound.title' : page === 'how-it-works' ? 'header.howItWorks' : page === 'credits' ? 'footer.dataSources' : 'header.privacy') + ' · MemoryStamp'
+  }, [page, t, i18n.language])
+
   const [photos, setPhotos] = useState<PhotoRecord[]>([])
   const [currentId, setCurrentId] = useState<string | null>(null)
   const [sortMode, setSortMode] = useState<PhotoSortMode>('import')
@@ -266,6 +306,7 @@ export default function App() {
   const decodedPhotoIdRef = useRef<string | null>(null)
   const previewUrlRef = useRef<string | null>(null)
   const originalUrlRef = useRef<string | null>(null)
+  const exportSnapshotRef = useRef<{ photos: PhotoRecord[]; settings: StampSettings; currentId: string | null } | null>(null)
   const exportUrlsRef = useRef<string[]>([])
   const importingRef = useRef(false)
   const abortRef = useRef<AbortController | null>(null)
@@ -504,9 +545,18 @@ export default function App() {
     (fileList: FileList | null) => {
       if (!fileList) return
       const files = Array.from(fileList)
-      if (files.length) void handleImport(files)
+      if (!files.length) return
+      // Keep the user gesture on the originating page. Navigate only after
+      // selection so cancelling never loses the help page or its scroll position.
+      if (showInfo) {
+        window.history.pushState({ memoryStampEditor: true }, '', import.meta.env.BASE_URL + window.location.search)
+        document.title = 'MemoryStamp'
+        setPage('home')
+        window.scrollTo(0, 0)
+      }
+      void handleImport(files)
     },
-    [handleImport],
+    [handleImport, showInfo],
   )
 
   /** Switch scene: only the four visible-field switches change. */
@@ -841,6 +891,7 @@ export default function App() {
     if (!targets.length) return
     if (settings.showDate && targets.some((photo) => !effectiveDateOf(photo))) return
 
+    exportSnapshotRef.current = { photos, settings, currentId }
     const snapshot = { ...settings }
     const names = assignUniqueExportNames(targets.map((photo) => photo.fileName))
     const items = targets.map((photo, index) => ({ photo, name: names[index] }))
@@ -1016,27 +1067,47 @@ export default function App() {
     void handleExport(current ? [current] : [])
   }
 
+  const staleExport = exportSnapshotRef.current !== null && (exportSnapshotRef.current.photos !== photos || exportSnapshotRef.current.settings !== settings || exportSnapshotRef.current.currentId !== currentId)
+  useEffect(() => {
+    if (staleExport && exportState.status !== 'running' && exportState.status !== 'idle') {
+      clearExportResults()
+      exportSnapshotRef.current = null
+    }
+  }, [staleExport, exportState.status])
+  const visibleExport = staleExport && exportState.status !== 'running' ? INITIAL_EXPORT : exportState
+  const downloads = [...visibleExport.files, ...visibleExport.parts]
+  const finished = visibleExport.status === 'done' || visibleExport.status === 'canceled'
+  const showResults = () => document.getElementById('export-results')?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+
   const shownPreview = current && previewImage?.id === current.id ? previewImage : null
   const shownOriginal = current && originalImage?.id === current.id ? originalImage : null
   const displayImage = previewOriginal && shownOriginal ? shownOriginal : shownPreview
   const allSelected = photos.length > 0 && photos.every((photo) => photo.selectedForExport)
 
+  const fileInput = (
+    <input
+      ref={fileInputRef}
+      type="file"
+      multiple
+      accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif"
+      className="hidden"
+      data-testid="file-input"
+      onChange={(event) => {
+        onFileInput(event.target.files)
+        event.target.value = ''
+      }}
+    />
+  )
+
+  if (showInfo && InfoPage) {
+    return <>{fileInput}<InfoPage onChoose={openPicker} /></>
+  }
+
   return (
-    <div className="min-h-screen">
+    <div className={photos.length ? (isBatch ? "min-h-screen pb-24 xl:pb-0" : "min-h-screen pb-24 lg:pb-0") : "min-h-screen"}>
       <SiteHeader />
 
-      <input
-        ref={fileInputRef}
-        type="file"
-        multiple
-        accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif"
-        className="hidden"
-        data-testid="file-input"
-        onChange={(event) => {
-          onFileInput(event.target.files)
-          event.target.value = ''
-        }}
-      />
+      {fileInput}
 
       {importState.active || importState.failures.length > 0 ? (
         <ImportBanner
@@ -1117,34 +1188,53 @@ export default function App() {
           </div>
 
           <div
-            className={`mt-5 grid gap-5 ${
+            className={`mt-5 grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-5 ${
               isBatch
-                ? 'xl:grid-cols-[200px_minmax(0,1fr)_400px]'
+                ? 'xl:grid-cols-[200px_minmax(0,1fr)_400px] xl:grid-rows-[auto_1fr]'
                 : 'lg:grid-cols-[minmax(0,1fr)_400px]'
             }`}
           >
             {isBatch ? (
-              <aside className="card order-1 p-3 xl:order-none xl:row-span-2" data-testid="photo-rail">
+              <aside className="card min-w-0 order-1 p-3 xl:order-none xl:row-span-2 xl:sticky xl:top-20" data-testid="photo-rail">
                 <div className="mb-2 flex items-center justify-between">
                   <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
                     {t('app.yourPhotos')}
                   </h2>
                   <span className="text-[11px] text-muted">{photos.length}</span>
                 </div>
-                <PhotoStrip
+                <div className="hidden xl:block"><PhotoStrip
                   variant="rail"
                   photos={sortedPhotos}
                   currentId={currentId}
                   showDate={settings.showDate}
                   onSelect={setCurrentId}
                   onToggle={toggleSelection}
-                />
+                /></div>
+                <div className="xl:hidden"><PhotoStrip
+                  photos={sortedPhotos} currentId={currentId} showDate={settings.showDate}
+                  onSelect={setCurrentId} onToggle={toggleSelection}
+                /></div>
+              <div className="mt-2 mb-2 flex items-center justify-between flex-wrap gap-2 text-[11px] text-muted">
+                <label htmlFor="photo-sort">{t('app.sortLabel')}</label>
+                <select
+                  id="photo-sort"
+                  data-testid="photo-sort"
+                  className="rounded-md border border-line bg-white px-2 py-1 text-[11px] text-ink"
+                  value={sortMode}
+                  onChange={(event) => setSortMode(event.target.value as PhotoSortMode)}
+                >
+                  <option value="import">{t('app.sortImport')}</option>
+                  <option value="date-asc">{t('app.sortDateAsc')}</option>
+                  <option value="date-desc">{t('app.sortDateDesc')}</option>
+                </select>
+              </div>
+              <p className="mt-1 text-[11px] leading-relaxed text-muted">{t('app.photoStripHint')}</p>
               </aside>
             ) : null}
 
-            <section className={`card p-4 sm:p-5 ${isBatch ? 'order-2 xl:order-none' : 'order-1'}`}>
+            <section className={`card min-w-0 p-4 sm:p-5 ${isBatch ? 'order-2 xl:order-none' : 'order-1'}`}>
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="min-w-0">
+                <div className="min-w-0 max-w-full">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="font-serif text-xl">{t('app.preview')}</h2>
                     {current?.isSample ? (
@@ -1214,33 +1304,9 @@ export default function App() {
                 ) : null}
               </div>
 
-              <div className="mt-3 mb-2 flex items-center justify-end gap-2 text-[11px] text-muted">
-                <label htmlFor="photo-sort">{t('app.sortLabel')}</label>
-                <select
-                  id="photo-sort"
-                  data-testid="photo-sort"
-                  className="rounded-md border border-line bg-white px-2 py-1 text-[11px] text-ink"
-                  value={sortMode}
-                  onChange={(event) => setSortMode(event.target.value as PhotoSortMode)}
-                >
-                  <option value="import">{t('app.sortImport')}</option>
-                  <option value="date-asc">{t('app.sortDateAsc')}</option>
-                  <option value="date-desc">{t('app.sortDateDesc')}</option>
-                </select>
-              </div>
-              <div className={isBatch ? 'xl:hidden' : ''}>
-                <PhotoStrip
-                  photos={sortedPhotos}
-                  currentId={currentId}
-                  showDate={settings.showDate}
-                  onSelect={setCurrentId}
-                  onToggle={toggleSelection}
-                />
-              </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-muted">{t('app.photoStripHint')}</p>
             </section>
 
-            <div className={isBatch ? 'order-3 xl:order-none' : 'order-2 lg:row-span-2'}>
+            <div className={isBatch ? 'min-w-0 order-3 xl:order-none xl:row-span-2' : 'min-w-0 order-2 lg:row-span-2'}>
               {current ? (
                 <EditorPanel
                   photo={current}
@@ -1252,6 +1318,7 @@ export default function App() {
                   onSettings={updateSettings}
                   onPhoto={updatePhoto}
                   onLocation={updateLocation}
+                  resolvePosition={async (lat, lon) => (await geoClientPromise()).detect(lat, lon)}
                   onDetect={() => {
                     void detectPlacesFor(current)
                   }}
@@ -1262,9 +1329,9 @@ export default function App() {
               ) : null}
             </div>
 
-            <div className={isBatch ? 'order-4 xl:order-none xl:col-start-2' : 'order-3'}>
+            <div className={isBatch ? 'min-w-0 order-4 xl:order-none xl:col-start-2' : 'min-w-0 order-3'}>
               <ExportPanel
-                state={exportState}
+                state={visibleExport}
                 selectedCount={selectedPhotos.length}
                 totalCount={photos.length}
                 missingDates={missingDatePhotos.length}
@@ -1296,7 +1363,7 @@ export default function App() {
 
       {photos.length > 0 ? (
         <div
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-paper/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden"
+          className={`fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-paper/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur ${isBatch ? "xl:hidden" : "lg:hidden"}`}
           data-testid="sticky-bar"
         >
           <div className="mx-auto flex max-w-6xl items-center gap-3">
@@ -1304,23 +1371,26 @@ export default function App() {
               <p className="text-sm font-medium text-ink">
                 {t('app.selected', { count: selectedPhotos.length })}
               </p>
-              <p className={`truncate text-[11px] ${missingDatePhotos.length ? 'text-amber-800' : 'text-muted'}`}>
-                {missingDatePhotos.length
-                  ? t('app.mobileNeedsDate', { count: missingDatePhotos.length })
-                  : exportState.status === 'running'
-                    ? t('app.mobileCreating', { completed: exportState.completed, total: exportState.total })
-                    : t('app.mobileReady')}
+              <p role="status" className="text-[11px] text-muted">
+                {exportState.status === 'running' ? t('app.mobileCreating', { completed: exportState.completed, total: exportState.total })
+                  : finished ? t(downloads.length ? 'app.mobileFinished' : 'app.mobileFailed')
+                  : missingDatePhotos.length ? t('app.mobileNeedsDate', { count: missingDatePhotos.length })
+                  : t('app.mobileReady')}
               </p>
             </div>
-            <button
-              type="button"
-              className="btn-accent shrink-0 px-5 py-2.5 text-sm"
-              data-testid="create-button-mobile"
-              onClick={handleCreate}
-              disabled={Boolean(exportDisabledReason) || exportState.status === 'running'}
-            >
-              {exportState.status === 'running' ? t('export.createRunning', { completed: exportState.completed, total: exportState.total }) : t('app.mobileCreate')}
-            </button>
+            {finished && downloads.length === 1 && visibleExport.failed === 0 && visibleExport.status === 'done' ? (
+              <a className="btn-accent shrink-0 px-3 py-2.5 text-sm" data-testid="mobile-download" href={downloads[0].url} download={downloads[0].name}>
+                {t(visibleExport.parts.length ? 'app.mobileDownloadZip' : 'app.mobileDownloadPhoto')}
+              </a>
+            ) : (
+              <button type="button" className="btn-accent shrink-0 px-3 py-2.5 text-sm"
+                data-testid="create-button-mobile"
+                onClick={finished ? showResults : handleCreate}
+                disabled={!finished && (Boolean(exportDisabledReason) || exportState.status === 'running')}>
+                {exportState.status === 'running' ? t('export.createRunning', { completed: exportState.completed, total: exportState.total })
+                  : finished ? t('app.mobileResults') : t('app.mobileCreate')}
+              </button>
+            )}
           </div>
         </div>
       ) : null}

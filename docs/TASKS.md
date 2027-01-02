@@ -71,6 +71,7 @@ TEMPLATE-A4 第二轮已实施，基于 3879f45。G050 并行负载敏感、文�
 | UX-OPT | P0 | CR-004 产品 UI 与交互优化（UX-R01–R06，新增验收 UX-001–032） | VERIFIED | 首页示例与场景卡片、单/批量共享工作台、三栏 rail、原图切换、当前 JPEG 独立导出、清空确认、高级设置层级、移动端 sticky、导出异常与完成态；修复桌面多张时排序控件被隐藏的真实缺陷。UX 自动化 **30 PASS / 0 FAIL / 2 NOT_TESTED**（UX-031 真机、UX-032 用户抽测如实未测）；`docs/test-results/ux-e2e.txt`、`ux-online.txt`、`docs/screenshots/ux-baseline-*.png` 与 `ux-after-*.png`；原产品 E2E 根/子路径/线上各 92/92、地理 E2E 26/26 回归通过；提交 `64f7130` 已推送，Pages 部署 run 46607144542 成功 |
 | BASE-DEPLOY | P0 | Cloudflare 根路径线上、实机与 D001–D010 验收 | TODO | GitHub Pages 已上线；Cloudflare 未实际部署 |
 | BASE-LICENSE | P0 | HEIC WASM 许可与示例素材来源复核 | TODO | DEPENDENCIES / FEASIBILITY §7；正式上线前 |
+| EDITOR-007 | P0 | CR-007 编辑交互及跨页一次选图 | IMPLEMENTED | 基线 645e568，[复测记录](HANDOVER.md) |
 | TEMPLATE-A4 | P0 | CR-006 八模板视觉精修 | IMPLEMENTED | 6291c97，[自动化结果与双语样张](test-results/a4-20270101/README.md)。待人工和真机验收 |
 | TEMPLATE-005 | P0 | CR-005 八种水印模板与颜色自定义 | IMPLEMENTED | D1–D6 已实施；D5 阶段性自动化验收、D6 真实缩略图浏览器验收通过。A3 当前：单测 224/224、字体 Canvas 105/105、模板 E2E 29/29、产品 E2E 93/93、D6 根路径和子路径各 45/45；typecheck、根/子路径 build、docs:check 通过。D5 人工/真机视觉、剩余 TM、正式部署与 CR-005 整体验收未完成。整体保持 IMPLEMENTED。D6 证据 `docs/test-results/d6-template-thumbnails-20261205/`。 |
 
@@ -116,3 +117,6 @@ CR-005 后续视觉还原待办（人工复核 G032 导出图后登记）：Sign
 - 验收：Node v24.14.1 / Windows / Chrome 158.0.8127.88；类型检查、单测 224/224、生产构建、模板 E2E 29/29、产品 E2E 93/93、D6 根路径及 `/MemoryStamp-Trae/` 子路径各 45/45 通过。子路径实际挂载 `dist` 测试，图片和字体均同源；缩略图未触发额外字体请求；英文/中文桌面和 390px 移动截图无溢出。build 仍报告约 2.04 MB chunk 警告。
 - 实际产品截图、缩略图 JPEG/manifest、HTML 画廊、D5 Instant/Gallery/Diary 六张高清样本和底栏对照图位于 `docs/test-results/d6-template-thumbnails-20261205/`。样本由合成图生成，不代替 A5 真实照片人工视觉验收。
 - D6 已实施并通过本地浏览器专项；D5 为已实施、阶段性自动化验收通过。二者仍需人工视觉/真机复核。A4 视觉精修、400 组布局及完整配色、A5 真照片复核、TM-003 完整 48 样本、真机与 48MP/50MB/高清批量、性能预算、在线 CI 与正式部署仍待完成。CR-005 保持 IMPLEMENTED，未标 VERIFIED/RELEASED；D6 尚未提交、未推送或部署。
+
+## SITE-A5（CR-008）
+| SITE-A5 | P0 | CR-008 全站修复 | VERIFIED | `docs/test-results/a5-20270102/`；私密测试站已部署，待人工及真机验收。 |

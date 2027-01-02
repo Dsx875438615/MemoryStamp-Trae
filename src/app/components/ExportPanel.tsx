@@ -60,7 +60,7 @@ export default function ExportPanel({
           <div>
             <h2 id="export-heading" className="font-serif text-xl">{t('export.title')}</h2>
             <p className="mt-1 text-xs text-muted" data-testid="export-summary">
-              {t('export.summary', { selected: selectedCount, total: totalCount })}
+              {t(selectedCount > 1 ? 'export.summary' : 'export.summarySingle', { selected: selectedCount, total: totalCount })}
             </p>
           </div>
           {missingDates > 0 ? (
@@ -225,8 +225,8 @@ export default function ExportPanel({
           </div>
         ) : null}
 
-        {!running && state.status === 'done' && state.total > 0 ? (
-          <div className="mt-4" data-testid="export-done">
+        {!running && (state.status === 'done' || state.status === 'canceled') && state.total > 0 ? (
+          <div className="mt-4 scroll-mt-28" id="export-results" data-testid="export-done" role="status">
             <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
               {state.succeeded === state.total
                 ? state.total === 1
@@ -240,7 +240,7 @@ export default function ExportPanel({
                   key={`file-${file.name}`}
                   className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 py-2.5"
                 >
-                  <span className="min-w-0">
+                  <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium text-ink">{file.name}</span>
                     <span className="block text-[11px] text-muted">
                       {t('app.photoCount', { count: 1 })} · {formatBytes(file.bytes)}
@@ -261,7 +261,7 @@ export default function ExportPanel({
                   key={`zip-${part.name}`}
                   className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 py-2.5"
                 >
-                  <span className="min-w-0">
+                  <span className="min-w-0 flex-1">
                     <span className="block text-sm font-medium text-ink">{part.name}</span>
                     <span className="block text-[11px] text-muted">
                       {t('app.photoCount', { count: part.count })} · {formatBytes(part.bytes)}
@@ -278,7 +278,7 @@ export default function ExportPanel({
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-[11px] leading-relaxed text-muted">{t('export.phoneDownloadHint')}</p>
+            {parts.length > 1 && <p className="mt-2 text-[11px] leading-relaxed text-muted">{t('export.phoneDownloadHint')}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" className="btn text-xs" data-testid="export-continue" onClick={onContinue}>
                 {t('export.continueEditing')}
