@@ -34,7 +34,7 @@ GitHub Actions 工作流会计算该值；通常无需手动修改。
 
 - 三个静态页面：`/`、`/how-it-works/`、`/privacy/`。
 - 主包约 349 KB（gzip 约 116 KB）；HEIC 解码块约 2.04 MB（gzip 约 714 KB），按需加载。
-- `public/robots.txt`、`public/favicon.svg`、`public/404.html`、`public/_headers`、
+- `public/robots.txt`、`public/favicon.svg`、`404.html`（Vite 入口，构建后为 dist/404.html）、`public/_headers`、
   `public/.nojekyll` 随构建复制。
 
 ## GitHub Pages

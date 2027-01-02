@@ -119,11 +119,11 @@ export default function Hero({ onChoose, onFiles, onTry, busy }: HeroProps) {
 
         <div className="relative mx-auto w-full max-w-[520px]">
           <div
-            className={`pointer-events-none absolute -inset-6 rounded-[40px] border-2 border-dashed transition ${
+            className={`pointer-events-none absolute -inset-2 sm:-inset-6 rounded-[40px] border-2 border-dashed transition ${
               dragging ? 'border-accent bg-accent/[0.06] opacity-100' : 'border-transparent opacity-0'
             }`}
           />
-          <div className="absolute -right-6 -top-8 h-48 w-48 rounded-full bg-[#e7d9c7]/60 blur-3xl" aria-hidden />
+          <div className="absolute -right-2 -top-8 sm:-right-6 h-48 w-48 rounded-full bg-[#e7d9c7]/60 blur-3xl" aria-hidden />
           <div className="relative">
             <StampedExample
               card={HERO_MAIN}

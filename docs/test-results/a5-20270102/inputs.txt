@@ -1,0 +1,4 @@
+PASS zh-CN 390 picker, date, name, export, current place, denial, network, width
+PASS zh-CN late location after switching photos
+PASS en 1440 picker, date, name, export, current place, denial, network, width
+PASS en late location after switching photos

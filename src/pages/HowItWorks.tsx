@@ -27,7 +27,7 @@ export default function HowItWorks({ onChoose }: { onChoose: () => void }) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
           <div className="grid gap-5 md:grid-cols-3">
             {[
               [t('howitworks.step1Title'), t('howitworks.step1Body')],
@@ -42,7 +42,7 @@ export default function HowItWorks({ onChoose }: { onChoose: () => void }) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 pb-8 sm:px-6">
+        <section className="mx-auto max-w-4xl px-4 pb-8 sm:px-6">
           <div className="rounded-[28px] border border-line/70 bg-white/60 p-6 sm:p-9">
             <h2 className="font-serif text-2xl sm:text-3xl">{t('howitworks.whatToAddTitle')}</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -66,7 +66,7 @@ export default function HowItWorks({ onChoose }: { onChoose: () => void }) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
           <div className="grid gap-8 md:grid-cols-[1fr_1.2fr]">
             <div>
               <h2 className="font-serif text-2xl sm:text-3xl">{t('howitworks.formatsLimitsTitle')}</h2>
@@ -94,7 +94,7 @@ export default function HowItWorks({ onChoose }: { onChoose: () => void }) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
           <h2 className="font-serif text-2xl sm:text-3xl">{t('howitworks.honestTitle')}</h2>
           <div className="mt-5 space-y-3 text-sm leading-relaxed text-muted">
             <p>
@@ -112,7 +112,7 @@ export default function HowItWorks({ onChoose }: { onChoose: () => void }) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+        <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
           <h2 className="font-serif text-2xl sm:text-3xl">{t('howitworks.questionsTitle')}</h2>
           <div className="mt-5 divide-y divide-line/70 rounded-2xl border border-line/70 bg-white/65">
             {[

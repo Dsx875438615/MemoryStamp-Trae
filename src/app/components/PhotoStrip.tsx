@@ -23,7 +23,7 @@ export default function PhotoStrip({
   const rail = variant === 'rail'
 
   return (
-    <div className="relative">
+    <div className="relative min-w-0 max-w-full">
       <div
         className={
           rail
@@ -82,7 +82,7 @@ export default function PhotoStrip({
                     aria-pressed={photo.selectedForExport}
                     data-testid={selectTestId}
                     onClick={() => onToggle(photo.id)}
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-[11px] font-bold transition ${
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md border text-[11px] font-bold transition ${
                       photo.selectedForExport
                         ? 'border-accent bg-accent text-white'
                         : 'border-line bg-paper text-transparent hover:border-accent/60'
@@ -115,7 +115,7 @@ export default function PhotoStrip({
                     aria-pressed={photo.selectedForExport}
                     data-testid={selectTestId}
                     onClick={() => onToggle(photo.id)}
-                    className={`absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-md border text-[11px] font-bold transition ${
+                    className={`absolute right-1 top-1 flex h-8 w-8 items-center justify-center rounded-md border text-[11px] font-bold transition ${
                       photo.selectedForExport
                         ? 'border-accent bg-accent text-white'
                         : 'border-white/80 bg-black/25 text-transparent hover:bg-black/40'

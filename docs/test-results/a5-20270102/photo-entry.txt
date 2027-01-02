@@ -1,0 +1,6 @@
+PASS touch how-it-works/ 0
+PASS touch how-it-works/ 1
+PASS touch privacy/ 0
+PASS desktop how-it-works/ 0
+PASS desktop how-it-works/ 1
+PASS desktop privacy/ 0

@@ -70,7 +70,7 @@
   "exampleGallery": {
     "eyebrow": "Made to be kept",
     "title": "The little details, kept close.",
-    "sub": "A date, a place, and a season of growing. Three quiet styles, sized for the photo — never stamped across it."
+    "sub": "A date, a place, and a season of growing. Eight ways to preserve the moment."
   },
   "scene": {
     "eyebrow": "Start with a scene",
@@ -108,7 +108,7 @@
     "removeThisPhoto": "Remove this photo",
     "preparingPreview": "Preparing preview…",
     "loadingPhoto": "Loading photo…",
-    "photoStripHint": "Tap a photo to preview it. The small square controls whether it is included in the ZIP.",
+    "photoStripHint": "Tap a photo to preview it. Use the checkbox to include or exclude a photo from export.",
     "sortLabel": "Sort photos",
     "sortImport": "Import order",
     "sortDateAsc": "Date: oldest first",
@@ -128,7 +128,12 @@
     "importFailures_one": "{{count}} file could not be added.",
     "importFailures_other": "{{count}} files could not be added.",
     "dismiss": "Dismiss",
-    "exportZipTooBig": "The ZIP could not be created: {{error}}"
+    "exportZipTooBig": "The ZIP could not be created: {{error}}",
+    "mobileFinished": "Ready to download",
+    "mobileFailed": "See export status",
+    "mobileDownloadZip": "Download ZIP",
+    "mobileDownloadPhoto": "Download photo",
+    "mobileResults": "View results"
   },
   "editor": {
     "thisPhoto": "This photo",
@@ -174,7 +179,7 @@
     "countryPrefix": "Country: {{value}}",
     "detectIntro": "Detect a nearby place from this photo's GPS. Data is downloaded once and stays on your device.",
     "styleTitle": "Style",
-    "styleSub": "The bar sits below the photo. Nothing is covered.",
+    "styleSub": "Choose a frame or an on-photo Retro Date stamp.",
     "toggleDate": "Date",
     "toggleDateHint": "Uses the camera date, or the date you entered.",
     "toggleTime": "Time",
@@ -227,7 +232,7 @@
     "rowHeicDecoder": "HEIC decoder",
     "rowHeicWasm": "Browser WASM",
     "rowHeicNative": "Built-in browser decoder",
-    "exifDisclaimer": "File modified time and dates in filenames are never treated as capture dates. GPS stays in this tab and is removed from every export unless you explicitly print it.",
+    "exifDisclaimer": "File names and modified times are never capture dates. GPS metadata is removed from every export. If enabled, coordinates are printed visibly on supported templates.",
     "birthLimit": "Birthday cannot be later than today.",
     "dateFirst": "Choose a photo date first.",
     "locate": "Get current location",
@@ -308,7 +313,8 @@
     "canceled": "Export canceled. Any finished ZIP files above are still available.",
     "couldNotCreate_one": "Could not export {{count}} photo",
     "couldNotCreate_other": "Could not export {{count}} photos",
-    "checkNote": "Every export is checked before it is packed: the date is re-read, orientation is reset, and GPS and camera details are left out."
+    "checkNote": "Every export is checked before it is packed: the date is re-read, orientation is reset, and GPS and camera details are left out.",
+    "summarySingle": "{{selected}} of {{total}} selected · JPEG"
   },
   "photoStrip": {
     "excludeExport": "Exclude from export",
@@ -349,9 +355,9 @@
     "addBabyAge": "Baby age",
     "addBabyAgeBody": "Calendar-accurate years, months and days from a birthday.",
     "addNameNote": "Name and note",
-    "addNameNoteBody": "A nickname, a first word, a tiny detail.",
-    "addTemplates": "Three templates",
-    "addTemplatesBody": "Minimal White, Warm Diary and Dark Film.",
+    "addNameNoteBody": "A name and a short note about the moment.",
+    "addTemplates": "Eight templates",
+    "addTemplatesBody": "Choose from eight frame and date styles, including Retro Date, which prints only the date on the photo.",
     "addQuality": "JPEG quality",
     "addQualityBody": "Choose 0.60–1.00. Default is 0.92.",
     "formatsLimitsTitle": "Formats and limits",
@@ -429,8 +435,23 @@
     "savedPrefsTitle": "Saved preferences",
     "savedPrefsBody": "Your interface language, template, toggles, birthday, name, note and JPEG quality are saved in this browser's local storage so the next visit feels familiar. Photos are not saved there. You can remove the preferences at any time by clearing site data in your browser.",
     "exportedFilesTitle": "Exported files",
-    "exportedFilesBody": "Exports are new JPEG files created on your device. GPS and camera identifiers are removed by default. A complete, trustworthy capture date can be written back into the new file so it still sorts correctly in photo apps. The original file is never changed.",
+    "exportedFilesBody": "Exports are new JPEG files created on your device. GPS metadata and camera identifiers are removed. If enabled, coordinates may be visible in the stamped image. A complete, trustworthy capture date can be written back into the new file so it sorts correctly. The original file is never changed.",
     "questionsTitle": "Questions about privacy",
     "questionsBody": "This project deliberately has no contact form and no server that receives personal data. If you are auditing the code, the full source and the browser tests are part of the project repository."
+  },
+  "credits": {
+    "intro": "Offline place suggestions use the following open data and libraries. Thank you to their contributors.",
+    "geonames": "Place data is licensed under CC BY 4.0. We filter populated places and English names. Accuracy and completeness are not guaranteed.",
+    "naturalEarth": "Public-domain map data. Simplified boundaries are geographic references and are not legal boundary evidence.",
+    "libraries": "Spatial indexing and nearest-place search libraries, ISC licensed, copyright Vladimir Agafonkin.",
+    "snapshotTitle": "Snapshot and licenses",
+    "snapshot": "Snapshot dated 2026-11-30. See the original notice for sources, licenses and transformations.",
+    "notice": "Read the original notice",
+    "visit": "Visit source"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This address may no longer exist. Return to MemoryStamp to continue adding photo stamps.",
+    "home": "Return home"
   }
 }

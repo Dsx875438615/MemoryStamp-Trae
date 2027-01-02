@@ -1,0 +1,12 @@
+PASS zh-CN 320 3
+PASS zh-CN 390 10
+PASS zh-CN 768 10
+PASS zh-CN 1024 10
+PASS zh-CN 1440 10
+PASS en 320 3
+PASS en 390 10
+PASS en 768 10
+PASS en 1024 10
+PASS en 1440 10
+PASS direct credits picker, single download, multi-page history
+PASS mobile 100 photos

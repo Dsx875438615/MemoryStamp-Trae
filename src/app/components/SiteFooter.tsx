@@ -20,28 +20,26 @@ export default function SiteFooter() {
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{t('footer.explore')}</p>
-          <ul className="mt-3 space-y-2 text-sm text-ink/80">
+          <ul className="mt-2 text-sm text-ink/80">
             <li>
-              <a className="transition hover:text-accent" href={BASE}>
+              <a className="inline-flex min-h-11 items-center transition hover:text-accent" href={BASE}>
                 {t('footer.addStamp')}
               </a>
             </li>
             <li>
-              <a className="transition hover:text-accent" href={`${BASE}how-it-works/`}>
+              <a className="inline-flex min-h-11 items-center transition hover:text-accent" href={`${BASE}how-it-works/`}>
                 {t('header.howItWorks')}
               </a>
             </li>
             <li>
-              <a className="transition hover:text-accent" href={`${BASE}privacy/`}>
+              <a className="inline-flex min-h-11 items-center transition hover:text-accent" href={`${BASE}privacy/`}>
                 {t('header.privacy')}
               </a>
             </li>
             <li>
               <a
-                className="transition hover:text-accent"
-                href={`${BASE}geo/2026-11-30-cities5000-v1/NOTICE.txt`}
-                target="_blank"
-                rel="noreferrer"
+                className="inline-flex min-h-11 items-center transition hover:text-accent"
+                href={`${BASE}credits/`}
               >
                 {t('footer.dataSources')}
               </a>

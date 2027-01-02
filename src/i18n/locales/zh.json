@@ -59,7 +59,7 @@
     "noTrackingTitle": "不追踪",
     "noTrackingBody": "没有分析脚本或第三方像素。",
     "cleanExportsTitle": "干净导出",
-    "cleanExportsBody": "默认去除 GPS 和相机信息。"
+    "cleanExportsBody": "去除 GPS 元数据和相机信息。"
   },
   "closingCall": {
     "title": "下一张照片已经是回忆。",
@@ -70,7 +70,7 @@
   "exampleGallery": {
     "eyebrow": "值得珍藏",
     "title": "小细节，留在身边。",
-    "sub": "一个日期、一个地点、一个成长的季节。三种安静的风格，贴合照片——不会盖在上面。"
+    "sub": "日期、地点和成长时光。八种水印样式，记录珍贵瞬间。"
   },
   "scene": {
     "eyebrow": "从场景开始",
@@ -108,7 +108,7 @@
     "removeThisPhoto": "移除这张照片",
     "preparingPreview": "正在准备预览…",
     "loadingPhoto": "正在加载照片…",
-    "photoStripHint": "点击照片进行预览。右下角的小方框控制它是否包含在 ZIP 中。",
+    "photoStripHint": "点击照片进行预览。勾选框控制照片是否包含在导出中。",
     "sortLabel": "照片排序",
     "sortImport": "导入顺序",
     "sortDateAsc": "日期：从早到晚",
@@ -128,7 +128,12 @@
     "importFailures_one": "{{count}} 个文件无法添加。",
     "importFailures_other": "{{count}} 个文件无法添加。",
     "dismiss": "关闭",
-    "exportZipTooBig": "ZIP 文件无法创建：{{error}}"
+    "exportZipTooBig": "ZIP 文件无法创建：{{error}}",
+    "mobileFinished": "已生成，可下载",
+    "mobileFailed": "查看导出状态",
+    "mobileDownloadZip": "下载 ZIP",
+    "mobileDownloadPhoto": "下载照片",
+    "mobileResults": "查看结果"
   },
   "editor": {
     "thisPhoto": "当前照片",
@@ -174,7 +179,7 @@
     "countryPrefix": "国家：{{value}}",
     "detectIntro": "根据这张照片的 GPS 检测附近地点。数据仅下载一次并保留在你的设备。",
     "styleTitle": "样式",
-    "styleSub": "水印条位于照片下方，不会遮挡主体。",
+    "styleSub": "选择相框水印，或在照片右下角叠印复古日期。",
     "toggleDate": "日期",
     "toggleDateHint": "使用相机日期，或你手动输入的日期。",
     "toggleTime": "时间",
@@ -227,7 +232,7 @@
     "rowHeicDecoder": "HEIC 解码器",
     "rowHeicWasm": "浏览器 WASM",
     "rowHeicNative": "浏览器内置解码器",
-    "exifDisclaimer": "文件修改时间和文件名中的日期永远不会被当作拍摄日期。GPS 保留在此面板中，除非你显式开启，否则会从所有导出文件中移除。",
+    "exifDisclaimer": "文件名及修改时间不会被当作拍摄日期。所有导出均移除 GPS 元数据。开启坐标显示后，支持该选项的模板会将坐标印在照片上。",
     "birthLimit": "生日不能晚于今天。",
     "dateFirst": "请先选择拍摄日期。",
     "locate": "获取当前位置",
@@ -308,7 +313,8 @@
     "canceled": "导出已取消。上方已完成的 ZIP 文件仍然可用。",
     "couldNotCreate_one": "无法导出 {{count}} 张照片",
     "couldNotCreate_other": "无法导出 {{count}} 张照片",
-    "checkNote": "每次导出都会在打包前检查：重新读取日期、重置方向、剥离 GPS 和相机信息。"
+    "checkNote": "每次导出都会在打包前检查：重新读取日期、重置方向、剥离 GPS 和相机信息。",
+    "summarySingle": "已选 {{selected}} / {{total}} · JPEG"
   },
   "photoStrip": {
     "excludeExport": "从导出中排除",
@@ -348,10 +354,10 @@
     "addPlaceBody": "一个城市、一片海滩、外公外婆的厨房——你来定。",
     "addBabyAge": "宝宝年龄",
     "addBabyAgeBody": "根据生日精确计算年、月、日。",
-    "addNameNote": "名字和备注",
-    "addNameNoteBody": "一个昵称、第一个词、一个小细节。",
-    "addTemplates": "三种模板",
-    "addTemplatesBody": "极简白、温暖日记、深色胶片。",
+    "addNameNote": "姓名和备注",
+    "addNameNoteBody": "可填写姓名和简短的纪念备注。",
+    "addTemplates": "八种模板",
+    "addTemplatesBody": "八种相框与日期样式，包括仅在照片上叠印日期的复古胶片。",
     "addQuality": "JPEG 质量",
     "addQualityBody": "可选 0.60–1.00，默认 0.92。",
     "formatsLimitsTitle": "格式与限制",
@@ -386,9 +392,9 @@
     "questionHeic": "可以用 iPhone 的 HEIC 照片吗？",
     "answerHeic": "可以。现代 Safari 自带 HEIC 解码。其他浏览器在你选择 HEIC 照片时首次加载本地解码器。如果某个 HEIC 变体无法解码，应用会如实告诉你，而不是静默失败。",
     "questionGpsExport": "导出的照片会保留我的位置吗？",
-    "answerGpsExport": "不会。GPS 和相机标识符默认会被剥离。只有当日期和时间完整可信时，拍摄日期才会被重新写入新文件。精确坐标只有在你开启对应选项后才会打印到照片上。",
+    "answerGpsExport": "不会。GPS 元数据和相机标识符会被剥离。只有当日期和时间完整可信时，拍摄日期才会被重新写入新文件。精确坐标只有在你开启对应选项后才会打印到照片上。",
     "questionEdit": "可以让一张照片和其他照片不一样吗？",
-    "answerEdit": "可以。日期和地点属于每张照片。模板、生日、名字、备注和质量是共享的样式设置，所以批量导出时保持一致。",
+    "answerEdit": "可以。日期和地点属于每张照片。模板、生日、姓名、备注和质量是共享的样式设置，所以批量导出时保持一致。",
     "questionRefresh": "刷新页面会怎样？",
     "answerRefresh": "照片会从标签页消失。只有你的样式偏好会在这个浏览器中被记住。你设备上的原始文件永远不会被修改。",
     "questionLossless": "导出是无损的吗？",
@@ -405,7 +411,7 @@
     "devicePhotoBytes": "你选择的照片文件",
     "deviceExif": "EXIF 拍摄日期和相机信息",
     "deviceGps": "GPS 坐标（如果存在）",
-    "deviceTyped": "你输入的地点、名字和备注",
+    "deviceTyped": "你输入的地点、姓名和备注",
     "deviceStamped": "添加水印后的预览和导出文件",
     "downloadsTitle": "页面会下载什么",
     "downloadHtml": "本网站的 HTML、CSS 和 JavaScript",
@@ -427,10 +433,25 @@
     "notCloudTitle": "不做云存储",
     "notCloudBody": "关闭标签页后照片就从页面上消失了。",
     "savedPrefsTitle": "保存的偏好",
-    "savedPrefsBody": "你的界面语言、模板、开关、生日、名字、备注和 JPEG 质量会保存在这个浏览器的 localStorage 里，下次访问时你会觉得熟悉。照片不会被保存在那里。你可以随时通过清除浏览器的站点数据来移除这些偏好。",
+    "savedPrefsBody": "你的界面语言、模板、开关、生日、姓名、备注和 JPEG 质量会保存在这个浏览器的 localStorage 里，下次访问时你会觉得熟悉。照片不会被保存在那里。你可以随时通过清除浏览器的站点数据来移除这些偏好。",
     "exportedFilesTitle": "导出的文件",
-    "exportedFilesBody": "导出的是在你设备上创建的新 JPEG 文件。GPS 和相机标识符默认会被剥离。完整可信的拍摄日期可以被重新写入新文件，这样在照片应用里仍能正确排序。原文件永远不会被改动。",
+    "exportedFilesBody": "导出的是在设备上创建的新 JPEG。GPS 元数据和相机标识符会被移除。若开启坐标显示，坐标可能直接出现在水印照片上。完整可信的拍摄日期可重新写入新文件用于排序。原文件永远不会被改动。",
     "questionsTitle": "关于隐私的问题",
     "questionsBody": "这个项目特意没有联系表单，也没有接收个人数据的服务器。如果你要审计代码，完整源码和浏览器测试都在项目仓库里。"
+  },
+  "credits": {
+    "intro": "离线地点建议依赖以下开放数据与开源组件。感谢贡献者。",
+    "geonames": "地名数据采用 CC BY 4.0 许可。本站使用筛选过的居民地及英文地名数据，不保证其准确性或完整性。",
+    "naturalEarth": "公共领域地图数据。简化的边界仅供地理参考，不作为法律边界依据。",
+    "libraries": "地理空间索引与邻近搜索组件，采用 ISC 许可，作者 Vladimir Agafonkin。",
+    "snapshotTitle": "数据版本与授权",
+    "snapshot": "数据快照 2026-11-30。完整来源、许可与转换说明见原始鸣谢文件。",
+    "notice": "查看原始授权与鸣谢",
+    "visit": "访问来源网站"
+  },
+  "notFound": {
+    "title": "找不到此页面",
+    "body": "这个地址可能已失效。你可以返回 MemoryStamp 继续添加照片水印。",
+    "home": "返回首页"
   }
 }

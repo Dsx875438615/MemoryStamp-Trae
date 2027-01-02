@@ -117,3 +117,6 @@ CR-005 后续视觉还原待办（人工复核 G032 导出图后登记）：Sign
 - 验收：Node v24.14.1 / Windows / Chrome 158.0.8127.88；类型检查、单测 224/224、生产构建、模板 E2E 29/29、产品 E2E 93/93、D6 根路径及 `/MemoryStamp-Trae/` 子路径各 45/45 通过。子路径实际挂载 `dist` 测试，图片和字体均同源；缩略图未触发额外字体请求；英文/中文桌面和 390px 移动截图无溢出。build 仍报告约 2.04 MB chunk 警告。
 - 实际产品截图、缩略图 JPEG/manifest、HTML 画廊、D5 Instant/Gallery/Diary 六张高清样本和底栏对照图位于 `docs/test-results/d6-template-thumbnails-20261205/`。样本由合成图生成，不代替 A5 真实照片人工视觉验收。
 - D6 已实施并通过本地浏览器专项；D5 为已实施、阶段性自动化验收通过。二者仍需人工视觉/真机复核。A4 视觉精修、400 组布局及完整配色、A5 真照片复核、TM-003 完整 48 样本、真机与 48MP/50MB/高清批量、性能预算、在线 CI 与正式部署仍待完成。CR-005 保持 IMPLEMENTED，未标 VERIFIED/RELEASED；D6 尚未提交、未推送或部署。
+
+## SITE-A5（CR-008）
+| SITE-A5 | P0 | CR-008 全站修复 | VERIFIED | `docs/test-results/a5-20270102/`；私密测试站已部署，待人工及真机验收。 |

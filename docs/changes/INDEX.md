@@ -12,4 +12,6 @@
 | CR-006 | [A4-Visual](CR-006-A4-Visual.md) | PRODUCT/TECH/QUALITY | APPROVED | A4 八模板排版、配色对比度及缩略图；独立分支评审 | TEMPLATE-A4 |
 | CR-007 | [Editor](CR-007-Editor.md) | PRODUCT/TECH/QUALITY | APPROVED | 编辑器输入、主动定位和导出文案 | EDITOR-007 |
 
-新 CR 从 CR-008 起查重分配；如实际仓库已有并行 CR，先核对并重新映射，不覆盖。原 PRD 的已批准基线不人为伪造历史 CR 编号。详细模板：[TEMPLATE](TEMPLATE.md)。
+| CR-008 | [Site Quality](CR-008-Site-Quality.md) | PRODUCT/TECH/QUALITY | APPROVED | A5 全站修复及测试站，未授权合并 main | SITE-A5 |
+
+新 CR 从 CR-009 起查重分配；如实际仓库已有并行 CR，先核对并重新映射，不覆盖。原 PRD 的已批准基线不人为伪造历史 CR 编号。详细模板：[TEMPLATE](TEMPLATE.md)。
